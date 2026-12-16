@@ -1,0 +1,11 @@
+scenario_id,scenario_type,disrupted_suppliers_ids,disrupted_suppliers_names,num_disrupted_suppliers,total_unique_exposed,total_direct_customers,total_indirect_companies,maximum_cascade_depth,pct_network_exposed,sum_of_individual_exposures,double_counting_avoided,overlapping_exposed_companies_count,unique_source_exposed_companies_count,overlap_percentage_of_exposed,disrupted_targets_also_downstream_count,companies_with_unaffected_suppliers,companies_without_unaffected_suppliers,structural_resilience_percentage,master_graph_nodes_after,master_graph_edges_after
+amzn,single,amzn,Amazon,1,21,16,5,3,8.4,21,0,0,21,0.0,0,7,14,33.33,250,445
+msft,single,msft,Microsoft,1,10,10,0,1,4.0,10,0,0,10,0.0,0,5,5,50.0,250,445
+nvda,single,nvda,Nvidia,1,59,15,44,4,23.6,59,0,0,59,0.0,0,26,33,44.07,250,445
+intc,single,intc,Intel,1,33,3,30,4,13.2,33,0,0,33,0.0,0,12,21,36.36,250,445
+amzn_msft,multi,amzn; msft,Amazon; Microsoft,2,28,23,5,3,11.2,31,3,3,25,10.71,0,7,21,25.0,250,445
+nvda_intc,multi,nvda; intc,Nvidia; Intel,2,59,15,44,4,23.6,92,33,33,26,55.93,0,26,33,44.07,250,445
+amzn_nvda,multi,amzn; nvda,Amazon; Nvidia,2,58,30,28,4,23.2,80,22,21,37,36.21,1,25,33,43.1,250,445
+msft_intc,multi,msft; intc,Microsoft; Intel,2,32,12,20,4,12.8,43,11,10,22,31.25,1,11,21,34.38,250,445
+amzn_msft_nvda,multi,amzn; msft; nvda,Amazon; Microsoft; Nvidia,3,57,35,22,4,22.8,90,33,28,29,49.12,2,24,33,42.11,250,445
+amzn_msft_nvda_intc,multi,amzn; msft; nvda; intc,Amazon; Microsoft; Nvidia; Intel,4,57,35,22,4,22.8,123,66,31,26,54.39,2,24,33,42.11,250,445

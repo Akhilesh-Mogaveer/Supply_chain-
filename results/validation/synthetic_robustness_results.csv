@@ -1,0 +1,11 @@
+synthetic_case,nodes,edges,graph_immutability_ok,validation_passed,observed_metrics
+1_single_highly_connected_supplier,7,6,True,True,"top=hub, reach=6, depth=1"
+2_multiple_independent_suppliers,4,2,True,True,"union=2, overlap=0"
+3_chain_shaped_network,4,3,True,True,"top=s, reach=3, depth=3"
+4_branching_network,7,6,True,True,"top=s, reach=6, depth=2"
+5_redundant_alternative_suppliers,3,2,True,True,"resilient=1, conc_c=0.5"
+6_overlapping_supplier_cascades,5,4,True,True,"union=3, overlap=2"
+7_disconnected_graph,5,3,True,True,"top=b1, reach=2, depth=1"
+8_isolated_company,3,1,True,True,"crit=0.0, vuln=0.0"
+9_node_with_no_downstream_customers,2,1,True,True,"sink_crit=0.0, sink_vuln=80.0"
+10_single_recorded_supplier_buyer,2,1,True,True,"conc=1.0, unbuf_exp=1"

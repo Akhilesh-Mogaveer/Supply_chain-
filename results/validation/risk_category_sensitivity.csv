@@ -1,0 +1,7 @@
+weighting_scheme,Critical_ge_60,High_40_to_60,Moderate_20_to_40,Low_gt_0_to_20,Minimal_0,category_changes_vs_baseline
+baseline,12,22,14,113,89,0
+equal,11,22,21,107,89,10
+reach_heavy,13,25,10,113,89,7
+unbuffered_heavy,13,26,4,118,89,11
+centrality_heavy,2,7,37,115,89,34
+depth_heavy,23,19,35,84,89,48

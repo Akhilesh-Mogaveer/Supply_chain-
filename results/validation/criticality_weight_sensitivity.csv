@@ -1,0 +1,7 @@
+weighting_scheme,w_downstream_reach,w_unbuffered_downstream,w_reverse_pagerank,w_betweenness,w_cascade_depth,spearman_rho_all_nodes,spearman_rho_active_suppliers,top_10_overlap_count,top_10_overlap_pct,top_20_overlap_count,top_20_overlap_pct,mean_abs_rank_shift_all,max_abs_rank_shift_all,category_changes_vs_baseline,active_score_mean,active_score_median,active_score_std,active_score_max
+baseline,0.3,0.25,0.2,0.15,0.1,1.0,1.0,10,100.0,20,100.0,0.0,0,0,19.71,8.29,20.16,78.87
+equal,0.2,0.2,0.2,0.2,0.2,0.998628,0.995094,9,90.0,19,95.0,1.68,25,10,20.82,10.85,18.38,73.52
+reach_heavy,0.5,0.2,0.15,0.1,0.05,0.998196,0.993551,10,100.0,19,95.0,1.9,23,7,20.09,7.75,22.44,83.18
+unbuffered_heavy,0.2,0.5,0.15,0.1,0.05,0.997634,0.991539,10,100.0,19,95.0,2.24,27,11,19.75,5.19,23.88,85.07
+centrality_heavy,0.15,0.15,0.35,0.3,0.05,0.99378,0.97776,6,60.0,18,90.0,4.36,33,34,14.77,7.4,13.75,78.52
+depth_heavy,0.2,0.15,0.1,0.1,0.45,0.997262,0.990208,10,100.0,17,85.0,2.8,24,48,28.63,17.93,22.12,81.2

@@ -1,0 +1,5 @@
+target_id,target_name,sector,country,total_direct_customers,total_indirect_companies,total_downstream_reachable,maximum_cascade_depth,pct_network_exposed,companies_with_unaffected_suppliers,companies_without_unaffected_suppliers,structural_resilience_percentage,master_graph_nodes_after,master_graph_edges_after
+amzn,Amazon,ai,USA,16,5,21,3,8.4,7,14,33.33,250,445
+msft,Microsoft,ai,USA,10,0,10,1,4.0,5,5,50.0,250,445
+nvda,Nvidia,ai,USA,15,44,59,4,23.6,26,33,44.07,250,445
+intc,Intel,ai,USA,3,30,33,4,13.2,12,21,36.36,250,445

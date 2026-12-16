@@ -1,0 +1,441 @@
+{
+    "metadata": {
+        "phase": "Phase 6 - Risk Intelligence Validation & Robustness Testing",
+        "master_graph_nodes_verified": 250,
+        "master_graph_edges_verified": 445,
+        "scoring_logic_modified": false,
+        "limitations": {
+            "structural_reach_only": "Cascade reach is determined strictly by topological directed paths. A reachable downstream firm has structural exposure, not necessarily operational failure.",
+            "structural_vs_operational_resilience": "Having at least one unaffected recorded supplier indicates structural supplier redundancy in the recorded dataset only. It does not guarantee sufficient alternative capacity, component compatibility, or uninterrupted supply availability.",
+            "no_failure_inference": "Classifying a company as 'No Unaffected Recorded Supplier' indicates zero recorded suppliers outside the affected cascade set; it does not mean the company has operationally failed.",
+            "absence_of_flow_data": "The Sectivia dataset lacks transaction volumes, inventory buffer stock (days of inventory), order frequency, component criticality, and contract terms. All relationships are treated as unweighted binary dependencies.",
+            "no_instantaneous_rerouting": "The model reports existing recorded alternative suppliers outside the affected set. It does not model dynamic spot-market contracting, supplier switching costs, or unrecorded qualified replacement suppliers.",
+            "no_financial_claims": "This simulation does not estimate dollar financial losses, revenue impacts, or stock price changes.",
+            "scores_not_failure_probabilities": "Criticality and structural vulnerability scores are normalized [0, 100] topological indices derived from recorded graph relationships. They do not represent actual supplier failure probabilities, disruption likelihoods, or dollar financial risk.",
+            "warnings_not_live_alerts": "Early warnings identify structural concentration and cascade exposure patterns in recorded supply links. Confirming operational risk requires real-world volume, inventory buffer, lead-time, and contract substitutability data.",
+            "stability_not_predictive_accuracy": "High Spearman correlation and ranking stability demonstrate mathematical robustness to weight perturbations on the recorded graph, NOT real-world predictive accuracy or empirical procurement risk."
+        }
+    },
+    "criticality_sensitivity_summary": [
+        {
+            "weighting_scheme": "baseline",
+            "w_downstream_reach": 0.3,
+            "w_unbuffered_downstream": 0.25,
+            "w_reverse_pagerank": 0.2,
+            "w_betweenness": 0.15,
+            "w_cascade_depth": 0.1,
+            "spearman_rho_all_nodes": 1.0,
+            "spearman_rho_active_suppliers": 1.0,
+            "top_10_overlap_count": 10,
+            "top_10_overlap_pct": 100.0,
+            "top_20_overlap_count": 20,
+            "top_20_overlap_pct": 100.0,
+            "mean_abs_rank_shift_all": 0.0,
+            "max_abs_rank_shift_all": 0,
+            "category_changes_vs_baseline": 0,
+            "active_score_mean": 19.71,
+            "active_score_median": 8.29,
+            "active_score_std": 20.16,
+            "active_score_max": 78.87
+        },
+        {
+            "weighting_scheme": "equal",
+            "w_downstream_reach": 0.2,
+            "w_unbuffered_downstream": 0.2,
+            "w_reverse_pagerank": 0.2,
+            "w_betweenness": 0.2,
+            "w_cascade_depth": 0.2,
+            "spearman_rho_all_nodes": 0.998628,
+            "spearman_rho_active_suppliers": 0.995094,
+            "top_10_overlap_count": 9,
+            "top_10_overlap_pct": 90.0,
+            "top_20_overlap_count": 19,
+            "top_20_overlap_pct": 95.0,
+            "mean_abs_rank_shift_all": 1.68,
+            "max_abs_rank_shift_all": 25,
+            "category_changes_vs_baseline": 10,
+            "active_score_mean": 20.82,
+            "active_score_median": 10.85,
+            "active_score_std": 18.38,
+            "active_score_max": 73.52
+        },
+        {
+            "weighting_scheme": "reach_heavy",
+            "w_downstream_reach": 0.5,
+            "w_unbuffered_downstream": 0.2,
+            "w_reverse_pagerank": 0.15,
+            "w_betweenness": 0.1,
+            "w_cascade_depth": 0.05,
+            "spearman_rho_all_nodes": 0.998196,
+            "spearman_rho_active_suppliers": 0.993551,
+            "top_10_overlap_count": 10,
+            "top_10_overlap_pct": 100.0,
+            "top_20_overlap_count": 19,
+            "top_20_overlap_pct": 95.0,
+            "mean_abs_rank_shift_all": 1.9,
+            "max_abs_rank_shift_all": 23,
+            "category_changes_vs_baseline": 7,
+            "active_score_mean": 20.09,
+            "active_score_median": 7.75,
+            "active_score_std": 22.44,
+            "active_score_max": 83.18
+        },
+        {
+            "weighting_scheme": "unbuffered_heavy",
+            "w_downstream_reach": 0.2,
+            "w_unbuffered_downstream": 0.5,
+            "w_reverse_pagerank": 0.15,
+            "w_betweenness": 0.1,
+            "w_cascade_depth": 0.05,
+            "spearman_rho_all_nodes": 0.997634,
+            "spearman_rho_active_suppliers": 0.991539,
+            "top_10_overlap_count": 10,
+            "top_10_overlap_pct": 100.0,
+            "top_20_overlap_count": 19,
+            "top_20_overlap_pct": 95.0,
+            "mean_abs_rank_shift_all": 2.24,
+            "max_abs_rank_shift_all": 27,
+            "category_changes_vs_baseline": 11,
+            "active_score_mean": 19.75,
+            "active_score_median": 5.19,
+            "active_score_std": 23.88,
+            "active_score_max": 85.07
+        },
+        {
+            "weighting_scheme": "centrality_heavy",
+            "w_downstream_reach": 0.15,
+            "w_unbuffered_downstream": 0.15,
+            "w_reverse_pagerank": 0.35,
+            "w_betweenness": 0.3,
+            "w_cascade_depth": 0.05,
+            "spearman_rho_all_nodes": 0.99378,
+            "spearman_rho_active_suppliers": 0.97776,
+            "top_10_overlap_count": 6,
+            "top_10_overlap_pct": 60.0,
+            "top_20_overlap_count": 18,
+            "top_20_overlap_pct": 90.0,
+            "mean_abs_rank_shift_all": 4.36,
+            "max_abs_rank_shift_all": 33,
+            "category_changes_vs_baseline": 34,
+            "active_score_mean": 14.77,
+            "active_score_median": 7.4,
+            "active_score_std": 13.75,
+            "active_score_max": 78.52
+        },
+        {
+            "weighting_scheme": "depth_heavy",
+            "w_downstream_reach": 0.2,
+            "w_unbuffered_downstream": 0.15,
+            "w_reverse_pagerank": 0.1,
+            "w_betweenness": 0.1,
+            "w_cascade_depth": 0.45,
+            "spearman_rho_all_nodes": 0.997262,
+            "spearman_rho_active_suppliers": 0.990208,
+            "top_10_overlap_count": 10,
+            "top_10_overlap_pct": 100.0,
+            "top_20_overlap_count": 17,
+            "top_20_overlap_pct": 85.0,
+            "mean_abs_rank_shift_all": 2.8,
+            "max_abs_rank_shift_all": 24,
+            "category_changes_vs_baseline": 48,
+            "active_score_mean": 28.63,
+            "active_score_median": 17.93,
+            "active_score_std": 22.12,
+            "active_score_max": 81.2
+        }
+    ],
+    "ranking_stability_highlights": {
+        "consistently_top_10_across_all_6_schemes": [
+            "Nvidia",
+            "Cadence Design Systems",
+            "Synopsys",
+            "Micron",
+            "Teradyne"
+        ],
+        "consistently_top_20_across_all_6_schemes": [
+            "Nvidia",
+            "Cadence Design Systems",
+            "Synopsys",
+            "Micron",
+            "Teradyne",
+            "Applied Materials",
+            "Entegris",
+            "KLA",
+            "Lam Research",
+            "Monolithic Power",
+            "Arm Holdings",
+            "Amphenol",
+            "Woodward",
+            "GE Vernova",
+            "FormFactor"
+        ],
+        "largest_rank_movers": [
+            {
+                "company_id": "msft",
+                "company_name": "Microsoft",
+                "baseline_rank": 43,
+                "min_rank": 10,
+                "max_rank": 65,
+                "rank_range": 55,
+                "rank_shift_explanation": "Rank varies from #10 (centrality_heavy) to #65 (depth_heavy) due to trade-off between out_degree/reach=10, betweenness=0.00715, reverse_PR=0.01622, and depth=1."
+            },
+            {
+                "company_id": "hxl",
+                "company_name": "Hexcel",
+                "baseline_rank": 87,
+                "min_rank": 75,
+                "max_rank": 112,
+                "rank_range": 37,
+                "rank_shift_explanation": "Rank varies from #75 (reach_heavy) to #112 (equal) due to trade-off between out_degree/reach=7, betweenness=0.00000, reverse_PR=0.00464, and depth=1."
+            },
+            {
+                "company_id": "hwm",
+                "company_name": "Howmet Aerospace",
+                "baseline_rank": 88,
+                "min_rank": 76,
+                "max_rank": 113,
+                "rank_range": 37,
+                "rank_shift_explanation": "Rank varies from #76 (reach_heavy) to #113 (equal) due to trade-off between out_degree/reach=7, betweenness=0.00000, reverse_PR=0.00464, and depth=1."
+            },
+            {
+                "company_id": "ncno",
+                "company_name": "nCino",
+                "baseline_rank": 99,
+                "min_rank": 79,
+                "max_rank": 115,
+                "rank_range": 36,
+                "rank_shift_explanation": "Rank varies from #79 (centrality_heavy) to #115 (reach_heavy) due to trade-off between out_degree/reach=1, betweenness=0.00070, reverse_PR=0.00423, and depth=1."
+            },
+            {
+                "company_id": "ibm",
+                "company_name": "IBM",
+                "baseline_rank": 119,
+                "min_rank": 90,
+                "max_rank": 126,
+                "rank_range": 36,
+                "rank_shift_explanation": "Rank varies from #90 (centrality_heavy) to #126 (reach_heavy) due to trade-off between out_degree/reach=1, betweenness=0.00019, reverse_PR=0.00423, and depth=1."
+            }
+        ]
+    },
+    "concentration_metric_validation": {
+        "equal_share_hhi_mathematical_identity": "Under equal assumed supplier shares (1/in_degree), HHI = sum_{i=1..k}(1/k)^2 = 1/k, which is mathematically identical to inverse_supplier_count.",
+        "variant_comparisons_vs_baseline": {
+            "inverse_supplier_count": {
+                "spearman_rho_vs_baseline_vuln": 1.0,
+                "top_10_overlap_count": 10,
+                "top_10_overlap_pct": 100.0,
+                "top_20_overlap_count": 20,
+                "top_20_overlap_pct": 100.0
+            },
+            "hhi_equal_share_proxy_0_1": {
+                "spearman_rho_vs_baseline_vuln": 1.0,
+                "top_10_overlap_count": 10,
+                "top_10_overlap_pct": 100.0,
+                "top_20_overlap_count": 20,
+                "top_20_overlap_pct": 100.0
+            },
+            "normalized_hhi_equal_share_proxy": {
+                "spearman_rho_vs_baseline_vuln": 0.91299,
+                "top_10_overlap_count": 10,
+                "top_10_overlap_pct": 100.0,
+                "top_20_overlap_count": 19,
+                "top_20_overlap_pct": 95.0
+            },
+            "log_diversification_concentration": {
+                "spearman_rho_vs_baseline_vuln": 0.982159,
+                "top_10_overlap_count": 10,
+                "top_10_overlap_pct": 100.0,
+                "top_20_overlap_count": 20,
+                "top_20_overlap_pct": 100.0
+            }
+        }
+    },
+    "vulnerability_validation": {
+        "active_suppliers_count": 161,
+        "isolated_nodes_count": 11,
+        "all_isolated_score_zero": true,
+        "zero_in_degree_nodes_count": 104,
+        "all_zero_in_degree_concentration_zero": true,
+        "all_scores_decomposition_consistent": true,
+        "tie_group_77_93_audit": {
+            "firms": [
+                {
+                    "company_id": "adbe",
+                    "company_name": "Adobe",
+                    "predecessors": [
+                        "msft"
+                    ],
+                    "successors": [],
+                    "upstream_exposure_count": 52,
+                    "unbuffered_exposure_count": 52,
+                    "structural_vulnerability_score": 77.93
+                },
+                {
+                    "company_id": "ctsh",
+                    "company_name": "Cognizant",
+                    "predecessors": [
+                        "msft"
+                    ],
+                    "successors": [],
+                    "upstream_exposure_count": 52,
+                    "unbuffered_exposure_count": 52,
+                    "structural_vulnerability_score": 77.93
+                },
+                {
+                    "company_id": "cvlt",
+                    "company_name": "Commvault Systems",
+                    "predecessors": [
+                        "msft"
+                    ],
+                    "successors": [],
+                    "upstream_exposure_count": 52,
+                    "unbuffered_exposure_count": 52,
+                    "structural_vulnerability_score": 77.93
+                },
+                {
+                    "company_id": "now",
+                    "company_name": "ServiceNow",
+                    "predecessors": [
+                        "msft"
+                    ],
+                    "successors": [],
+                    "upstream_exposure_count": 52,
+                    "unbuffered_exposure_count": 52,
+                    "structural_vulnerability_score": 77.93
+                },
+                {
+                    "company_id": "vrns",
+                    "company_name": "Varonis Systems",
+                    "predecessors": [
+                        "msft"
+                    ],
+                    "successors": [],
+                    "upstream_exposure_count": 52,
+                    "unbuffered_exposure_count": 52,
+                    "structural_vulnerability_score": 77.93
+                }
+            ],
+            "identical_graph_neighborhoods": true,
+            "is_mathematically_justified": true,
+            "justification": "All five firms (Adobe, Cognizant, Commvault Systems, ServiceNow, Varonis Systems) are structurally automorphic leaf nodes with identical neighborhoods (predecessors=['msft'], successors=[]). On an unweighted graph without firm-level revenue or buffer attributes, identical topological positions must yield identical structural vulnerability scores."
+        }
+    },
+    "scenario_recommendation_validation": {
+        "total_recommended_scenarios": 7,
+        "duplicate_target_sets_count": 0,
+        "all_reachability_verified_by_nx": true,
+        "all_overlap_verified": true,
+        "distinct_selection_strategies": 7,
+        "distinct_exposed_set_profiles": 6,
+        "cdns_snps_overlap_audit": {
+            "cdns_predecessors": [],
+            "snps_predecessors": [],
+            "cdns_successors": [
+                "amd",
+                "avgo",
+                "intc",
+                "nvda",
+                "qcom"
+            ],
+            "snps_successors": [
+                "amd",
+                "avgo",
+                "intc",
+                "nvda",
+                "qcom"
+            ],
+            "identical_direct_customers": true,
+            "cdns_downstream_count": 65,
+            "snps_downstream_count": 65,
+            "identical_downstream_sets": true,
+            "practical_caveat": "Cadence (cdns) and Synopsys (snps) exhibit 100% overlap in recorded edges because both connect exclusively as suppliers to ['amd', 'avgo', 'intc', 'nvda', 'qcom']. This reflects identical recorded EDA-to-chipmaker graph links, not necessarily identical practical risk or simultaneous failure likelihood."
+        }
+    },
+    "synthetic_robustness_summary": {
+        "total_cases": 10,
+        "passed_cases": 10,
+        "all_passed": true,
+        "cases": [
+            {
+                "synthetic_case": "1_single_highly_connected_supplier",
+                "nodes": 7,
+                "edges": 6,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "top=hub, reach=6, depth=1"
+            },
+            {
+                "synthetic_case": "2_multiple_independent_suppliers",
+                "nodes": 4,
+                "edges": 2,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "union=2, overlap=0"
+            },
+            {
+                "synthetic_case": "3_chain_shaped_network",
+                "nodes": 4,
+                "edges": 3,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "top=s, reach=3, depth=3"
+            },
+            {
+                "synthetic_case": "4_branching_network",
+                "nodes": 7,
+                "edges": 6,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "top=s, reach=6, depth=2"
+            },
+            {
+                "synthetic_case": "5_redundant_alternative_suppliers",
+                "nodes": 3,
+                "edges": 2,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "resilient=1, conc_c=0.5"
+            },
+            {
+                "synthetic_case": "6_overlapping_supplier_cascades",
+                "nodes": 5,
+                "edges": 4,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "union=3, overlap=2"
+            },
+            {
+                "synthetic_case": "7_disconnected_graph",
+                "nodes": 5,
+                "edges": 3,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "top=b1, reach=2, depth=1"
+            },
+            {
+                "synthetic_case": "8_isolated_company",
+                "nodes": 3,
+                "edges": 1,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "crit=0.0, vuln=0.0"
+            },
+            {
+                "synthetic_case": "9_node_with_no_downstream_customers",
+                "nodes": 2,
+                "edges": 1,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "sink_crit=0.0, sink_vuln=80.0"
+            },
+            {
+                "synthetic_case": "10_single_recorded_supplier_buyer",
+                "nodes": 2,
+                "edges": 1,
+                "graph_immutability_ok": true,
+                "validation_passed": true,
+                "observed_metrics": "conc=1.0, unbuf_exp=1"
+            }
+        ]
+    }
+}

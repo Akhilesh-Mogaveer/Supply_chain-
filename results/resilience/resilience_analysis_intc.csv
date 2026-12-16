@@ -1,0 +1,34 @@
+company_id,company_name,sector,country,cascade_depth,exposure_type,is_direct_customer,total_recorded_suppliers,suppliers_in_affected_set_count,unaffected_suppliers_count,has_unaffected_recorded_supplier,resilience_classification,immediate_supplier_in_cascade,propagation_path,suppliers_in_affected_set_list,unaffected_suppliers_list
+dell,Dell Technologies,ai,USA,1,Direct Customer (Tier 1),True,7,1,6,True,Has Unaffected Recorded Supplier,Intel,Intel -> Dell Technologies,Intel,Analog Devices; AMD; Micron; Nvidia; Texas Instruments; Western Digital
+amzn,Amazon,ai,USA,1,Direct Customer (Tier 1),True,16,1,15,True,Has Unaffected Recorded Supplier,Intel,Intel -> Amazon,Intel,Astera Labs; AMD; Arm Holdings; Broadcom; Credo Technology; Cisco; Equinix; Generac; IonQ; Marvell; Nvidia; Rigetti Computing; Seagate; Talen Energy; Western Digital
+msft,Microsoft,ai,USA,1,Direct Customer (Tier 1),True,20,2,18,True,Has Unaffected Recorded Supplier,Intel,Intel -> Microsoft,CoreWeave; Intel,AMD; Arista Networks; Arm Holdings; Broadcom; Constellation Energy; Ciena; Credo Technology; Cisco; Digital Realty; Equinix; IonQ; Marvell; NetApp; Nvidia; Qualcomm; Quantinuum; Rigetti Computing; Vertiv
+adbe,Adobe,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Intel -> Microsoft -> Adobe,Microsoft,None
+ctsh,Cognizant,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Intel -> Microsoft -> Cognizant,Microsoft,None
+cvlt,Commvault Systems,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Intel -> Microsoft -> Commvault Systems,Microsoft,None
+crwd,CrowdStrike,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> CrowdStrike,Amazon,None
+ddog,Datadog,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Datadog,Amazon,None
+duol,Duolingo,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Duolingo,Amazon,None
+intu,Intuit,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Intuit,Amazon,None
+mdb,MongoDB,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> MongoDB,Amazon,None
+ndaq,Nasdaq,finans,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Nasdaq,Amazon,None
+pltr,Palantir,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Palantir,Amazon,None
+rpd,Rapid7,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Rapid7,Amazon,None
+sail,SailPoint,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> SailPoint,Amazon,None
+crm,Salesforce,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Salesforce,Amazon,None
+s,SentinelOne,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> SentinelOne,Amazon,None
+now,ServiceNow,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Intel -> Microsoft -> ServiceNow,Microsoft,None
+vrns,Varonis Systems,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Intel -> Microsoft -> Varonis Systems,Microsoft,None
+wday,Workday,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Workday,Amazon,None
+snow,Snowflake,ai,USA,2,Indirect Exposure (Tier 2),False,2,2,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Snowflake,Amazon; Microsoft,None
+tenb,Tenable,forsvar,USA,2,Indirect Exposure (Tier 2),False,2,2,0,False,No Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Tenable,Amazon; Microsoft,None
+acn,Accenture,ai,Ireland,2,Indirect Exposure (Tier 2),False,2,1,1,True,Has Unaffected Recorded Supplier,Microsoft,Intel -> Microsoft -> Accenture,Microsoft,Nvidia
+ftnt,Fortinet,forsvar,USA,2,Indirect Exposure (Tier 2),False,2,1,1,True,Has Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Fortinet,Amazon,Equinix
+cdw,CDW,ai,USA,2,Indirect Exposure (Tier 2),False,3,2,1,True,Has Unaffected Recorded Supplier,Dell Technologies,Intel -> Dell Technologies -> CDW,Dell Technologies; Microsoft,Cisco
+crwv,CoreWeave,ai,USA,2,Indirect Exposure (Tier 2),False,3,1,2,True,Has Unaffected Recorded Supplier,Dell Technologies,Intel -> Dell Technologies -> CoreWeave,Dell Technologies,Nvidia; Super Micro
+estc,Elastic,forsvar,USA,2,Indirect Exposure (Tier 2),False,3,2,1,True,Has Unaffected Recorded Supplier,Amazon,Intel -> Amazon -> Elastic,Amazon; Microsoft,Alphabet
+tdc,Teradata,ai,USA,2,Indirect Exposure (Tier 2),False,3,1,2,True,Has Unaffected Recorded Supplier,Dell Technologies,Intel -> Dell Technologies -> Teradata,Dell Technologies,NetApp; Nvidia
+ncno,nCino,finans,USA,3,Indirect Exposure (Tier 3),False,1,1,0,False,No Unaffected Recorded Supplier,Salesforce,Intel -> Amazon -> Salesforce -> nCino,Salesforce,None
+hood,Robinhood,finans,USA,3,Indirect Exposure (Tier 3),False,4,1,3,True,Has Unaffected Recorded Supplier,Nasdaq,Intel -> Amazon -> Nasdaq -> Robinhood,Nasdaq,CME Group; Visa; Virtu Financial
+gs,Goldman Sachs,finans,USA,3,Indirect Exposure (Tier 3),False,5,1,4,True,Has Unaffected Recorded Supplier,Nasdaq,Intel -> Amazon -> Nasdaq -> Goldman Sachs,Nasdaq,Broadridge; CME Group; Intercontinental Exchange; S&P Global
+zion,Zions Bancorporation,finans,USA,4,Indirect Exposure (Tier 4),False,1,1,0,False,No Unaffected Recorded Supplier,nCino,Intel -> Amazon -> Salesforce -> nCino -> Zions Bancorporation,nCino,None
+kkr,KKR,finans,USA,4,Indirect Exposure (Tier 4),False,4,1,3,True,Has Unaffected Recorded Supplier,Goldman Sachs,Intel -> Amazon -> Nasdaq -> Goldman Sachs -> KKR,Goldman Sachs,Broadridge; Moody’s; SS&C Technologies

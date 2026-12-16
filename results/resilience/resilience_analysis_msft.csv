@@ -1,0 +1,11 @@
+company_id,company_name,sector,country,cascade_depth,exposure_type,is_direct_customer,total_recorded_suppliers,suppliers_in_affected_set_count,unaffected_suppliers_count,has_unaffected_recorded_supplier,resilience_classification,immediate_supplier_in_cascade,propagation_path,suppliers_in_affected_set_list,unaffected_suppliers_list
+adbe,Adobe,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Microsoft -> Adobe,Microsoft,None
+ctsh,Cognizant,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Microsoft -> Cognizant,Microsoft,None
+cvlt,Commvault Systems,forsvar,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Microsoft -> Commvault Systems,Microsoft,None
+now,ServiceNow,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Microsoft -> ServiceNow,Microsoft,None
+vrns,Varonis Systems,forsvar,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Microsoft -> Varonis Systems,Microsoft,None
+acn,Accenture,ai,Ireland,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Microsoft,Microsoft -> Accenture,Microsoft,Nvidia
+snow,Snowflake,ai,USA,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Microsoft,Microsoft -> Snowflake,Microsoft,Amazon
+tenb,Tenable,forsvar,USA,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Microsoft,Microsoft -> Tenable,Microsoft,Amazon
+cdw,CDW,ai,USA,1,Direct Customer (Tier 1),True,3,1,2,True,Has Unaffected Recorded Supplier,Microsoft,Microsoft -> CDW,Microsoft,Cisco; Dell Technologies
+estc,Elastic,forsvar,USA,1,Direct Customer (Tier 1),True,3,1,2,True,Has Unaffected Recorded Supplier,Microsoft,Microsoft -> Elastic,Microsoft,Amazon; Alphabet

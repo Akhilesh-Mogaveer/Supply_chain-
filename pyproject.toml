@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sccs"
+version = "0.6.0"
+description = "Supply Chain Cascade Simulator (SCCS): network analysis, disruption simulation, structural resilience, risk intelligence, and validation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.8",
+    "networkx>=3.2",
+    "pandas>=2.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["sccs*"]

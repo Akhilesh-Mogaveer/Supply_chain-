@@ -1,0 +1,60 @@
+company_id,company_name,sector,country,cascade_depth,exposure_type,is_direct_customer,total_recorded_suppliers,suppliers_in_affected_set_count,unaffected_suppliers_count,has_unaffected_recorded_supplier,resilience_classification,immediate_supplier_in_cascade,propagation_path,suppliers_in_affected_set_list,unaffected_suppliers_list
+hpe,HPE,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Nvidia,Nvidia -> HPE,Nvidia,None
+ibm,IBM,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Nvidia,Nvidia -> IBM,Nvidia,None
+isrg,Intuitive Surgical,medicin,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Nvidia,Nvidia -> Intuitive Surgical,Nvidia,None
+smci,Super Micro,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Nvidia,Nvidia -> Super Micro,Nvidia,None
+acn,Accenture,ai,Ireland,1,Direct Customer (Tier 1),True,2,2,0,False,No Unaffected Recorded Supplier,Nvidia,Nvidia -> Accenture,Microsoft; Nvidia,None
+crwv,CoreWeave,ai,USA,1,Direct Customer (Tier 1),True,3,3,0,False,No Unaffected Recorded Supplier,Nvidia,Nvidia -> CoreWeave,Dell Technologies; Nvidia; Super Micro,None
+mrcy,Mercury Systems,forsvar,USA,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Mercury Systems,Nvidia,AMD
+orcl,Oracle,ai,USA,1,Direct Customer (Tier 1),True,3,1,2,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Oracle,Nvidia,AMD; Bloom Energy
+tdc,Teradata,ai,USA,1,Direct Customer (Tier 1),True,3,2,1,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Teradata,Dell Technologies; Nvidia,NetApp
+tsla,Tesla,ai,USA,1,Direct Customer (Tier 1),True,3,1,2,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Tesla,Nvidia,Microchip Technology; ON Semiconductor
+googl,Alphabet,ai,USA,1,Direct Customer (Tier 1),True,6,1,5,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Alphabet,Nvidia,AMD; Arm Holdings; Broadcom; Marvell; Seagate
+dell,Dell Technologies,ai,USA,1,Direct Customer (Tier 1),True,7,1,6,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Dell Technologies,Nvidia,Analog Devices; AMD; Intel; Micron; Texas Instruments; Western Digital
+meta,Meta Platforms,ai,USA,1,Direct Customer (Tier 1),True,9,1,8,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Meta Platforms,Nvidia,AMD; Arista Networks; Arm Holdings; Broadcom; Entergy; Oklo; Everpure; Vistra
+amzn,Amazon,ai,USA,1,Direct Customer (Tier 1),True,16,1,15,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Amazon,Nvidia,Astera Labs; AMD; Arm Holdings; Broadcom; Credo Technology; Cisco; Equinix; Generac; Intel; IonQ; Marvell; Rigetti Computing; Seagate; Talen Energy; Western Digital
+msft,Microsoft,ai,USA,1,Direct Customer (Tier 1),True,20,3,17,True,Has Unaffected Recorded Supplier,Nvidia,Nvidia -> Microsoft,CoreWeave; Digital Realty; Nvidia,AMD; Arista Networks; Arm Holdings; Broadcom; Constellation Energy; Ciena; Credo Technology; Cisco; Equinix; Intel; IonQ; Marvell; NetApp; Qualcomm; Quantinuum; Rigetti Computing; Vertiv
+adbe,Adobe,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Nvidia -> Microsoft -> Adobe,Microsoft,None
+app,AppLovin,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Alphabet,Nvidia -> Alphabet -> AppLovin,Alphabet,None
+cme,CME Group,finans,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Alphabet,Nvidia -> Alphabet -> CME Group,Alphabet,None
+ctsh,Cognizant,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Nvidia -> Microsoft -> Cognizant,Microsoft,None
+cvlt,Commvault Systems,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Nvidia -> Microsoft -> Commvault Systems,Microsoft,None
+crwd,CrowdStrike,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> CrowdStrike,Amazon,None
+ddog,Datadog,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Datadog,Amazon,None
+duol,Duolingo,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Duolingo,Amazon,None
+intu,Intuit,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Intuit,Amazon,None
+kd,Kyndryl,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,IBM,Nvidia -> IBM -> Kyndryl,IBM,None
+mdb,MongoDB,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> MongoDB,Amazon,None
+ndaq,Nasdaq,finans,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Nasdaq,Amazon,None
+pltr,Palantir,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Palantir,Amazon,None
+panw,Palo Alto Networks,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Alphabet,Nvidia -> Alphabet -> Palo Alto Networks,Alphabet,None
+rpd,Rapid7,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Rapid7,Amazon,None
+rbrk,Rubrik,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Super Micro,Nvidia -> Super Micro -> Rubrik,Super Micro,None
+sail,SailPoint,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> SailPoint,Amazon,None
+crm,Salesforce,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Salesforce,Amazon,None
+s,SentinelOne,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> SentinelOne,Amazon,None
+now,ServiceNow,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Nvidia -> Microsoft -> ServiceNow,Microsoft,None
+vrns,Varonis Systems,forsvar,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Microsoft,Nvidia -> Microsoft -> Varonis Systems,Microsoft,None
+wday,Workday,ai,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Workday,Amazon,None
+snow,Snowflake,ai,USA,2,Indirect Exposure (Tier 2),False,2,2,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Snowflake,Amazon; Microsoft,None
+tenb,Tenable,forsvar,USA,2,Indirect Exposure (Tier 2),False,2,2,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Tenable,Amazon; Microsoft,None
+estc,Elastic,forsvar,USA,2,Indirect Exposure (Tier 2),False,3,3,0,False,No Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Elastic,Amazon; Alphabet; Microsoft,None
+ftnt,Fortinet,forsvar,USA,2,Indirect Exposure (Tier 2),False,2,1,1,True,Has Unaffected Recorded Supplier,Amazon,Nvidia -> Amazon -> Fortinet,Amazon,Equinix
+run,Sunrun,energi,USA,2,Indirect Exposure (Tier 2),False,2,1,1,True,Has Unaffected Recorded Supplier,Tesla,Nvidia -> Tesla -> Sunrun,Tesla,Enphase Energy
+cdw,CDW,ai,USA,2,Indirect Exposure (Tier 2),False,3,2,1,True,Has Unaffected Recorded Supplier,Dell Technologies,Nvidia -> Dell Technologies -> CDW,Dell Technologies; Microsoft,Cisco
+lhx,L3Harris,forsvar,USA,2,Indirect Exposure (Tier 2),False,5,1,4,True,Has Unaffected Recorded Supplier,Mercury Systems,Nvidia -> Mercury Systems -> L3Harris,Mercury Systems,Firefly Aerospace; Infleqtion; Intuitive Machines; Teledyne Technologies
+dlr,Digital Realty,ai,USA,2,Indirect Exposure (Tier 2),False,6,1,5,True,Has Unaffected Recorded Supplier,HPE,Nvidia -> HPE -> Digital Realty,HPE,Carrier Global; EMCOR Group; Comfort Systems USA; Modine Manufacturing; Vertiv
+noc,Northrop Grumman,forsvar,USA,2,Indirect Exposure (Tier 2),False,8,1,7,True,Has Unaffected Recorded Supplier,Mercury Systems,Nvidia -> Mercury Systems -> Northrop Grumman,Mercury Systems,Ducommun; HEICO; Honeywell; Howmet Aerospace; Hexcel; TransDigm Group; Teledyne Technologies
+rtx,RTX,forsvar,USA,2,Indirect Exposure (Tier 2),False,10,2,8,True,Has Unaffected Recorded Supplier,Mercury Systems,Nvidia -> Mercury Systems -> RTX,L3Harris; Mercury Systems,Ducommun; HEICO; Howmet Aerospace; Hexcel; Kratos Defense; TransDigm Group; Teledyne Technologies; Woodward
+lmt,Lockheed Martin,forsvar,USA,2,Indirect Exposure (Tier 2),False,14,3,11,True,Has Unaffected Recorded Supplier,Mercury Systems,Nvidia -> Mercury Systems -> Lockheed Martin,Mercury Systems; Northrop Grumman; RTX,Ducommun; Firefly Aerospace; GE Aerospace; HEICO; Honeywell; Howmet Aerospace; Hexcel; Karman Space & Defense; Moog; TransDigm Group; Teledyne Technologies
+ncno,nCino,finans,USA,3,Indirect Exposure (Tier 3),False,1,1,0,False,No Unaffected Recorded Supplier,Salesforce,Nvidia -> Amazon -> Salesforce -> nCino,Salesforce,None
+ibkr,Interactive Brokers,finans,USA,3,Indirect Exposure (Tier 3),False,2,1,1,True,Has Unaffected Recorded Supplier,CME Group,Nvidia -> Alphabet -> CME Group -> Interactive Brokers,CME Group,Intercontinental Exchange
+ms,Morgan Stanley,finans,USA,3,Indirect Exposure (Tier 3),False,3,1,2,True,Has Unaffected Recorded Supplier,CME Group,Nvidia -> Alphabet -> CME Group -> Morgan Stanley,CME Group,American Express; S&P Global
+hood,Robinhood,finans,USA,3,Indirect Exposure (Tier 3),False,4,2,2,True,Has Unaffected Recorded Supplier,Nasdaq,Nvidia -> Amazon -> Nasdaq -> Robinhood,CME Group; Nasdaq,Visa; Virtu Financial
+gs,Goldman Sachs,finans,USA,3,Indirect Exposure (Tier 3),False,5,2,3,True,Has Unaffected Recorded Supplier,Nasdaq,Nvidia -> Amazon -> Nasdaq -> Goldman Sachs,CME Group; Nasdaq,Broadridge; Intercontinental Exchange; S&P Global
+jpm,JPMorgan Chase,finans,USA,3,Indirect Exposure (Tier 3),False,5,1,4,True,Has Unaffected Recorded Supplier,CME Group,Nvidia -> Alphabet -> CME Group -> JPMorgan Chase,CME Group,Mastercard; Moody’s; S&P Global; Visa
+schw,Charles Schwab,finans,USA,3,Indirect Exposure (Tier 3),False,6,1,5,True,Has Unaffected Recorded Supplier,CME Group,Nvidia -> Alphabet -> CME Group -> Charles Schwab,CME Group,American Express; Intercontinental Exchange; S&P Global; State Street; Virtu Financial
+boeing,Boeing,forsvar,USA,3,Indirect Exposure (Tier 3),False,12,2,10,True,Has Unaffected Recorded Supplier,Northrop Grumman,Nvidia -> Mercury Systems -> Northrop Grumman -> Boeing,Northrop Grumman; RTX,Ducommun; GE Aerospace; HEICO; Honeywell; Howmet Aerospace; Hexcel; Moog; TransDigm Group; Teledyne Technologies; Woodward
+zion,Zions Bancorporation,finans,USA,4,Indirect Exposure (Tier 4),False,1,1,0,False,No Unaffected Recorded Supplier,nCino,Nvidia -> Amazon -> Salesforce -> nCino -> Zions Bancorporation,nCino,None
+kkr,KKR,finans,USA,4,Indirect Exposure (Tier 4),False,4,1,3,True,Has Unaffected Recorded Supplier,Goldman Sachs,Nvidia -> Amazon -> Nasdaq -> Goldman Sachs -> KKR,Goldman Sachs,Broadridge; Moody’s; SS&C Technologies
+blk,BlackRock,finans,USA,4,Indirect Exposure (Tier 4),False,6,1,5,True,Has Unaffected Recorded Supplier,JPMorgan Chase,Nvidia -> Alphabet -> CME Group -> JPMorgan Chase -> BlackRock,JPMorgan Chase,BNY; Coinbase; Intercontinental Exchange; MSCI; S&P Global

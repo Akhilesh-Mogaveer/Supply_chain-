@@ -1,0 +1,22 @@
+company_id,company_name,sector,country,cascade_depth,exposure_type,is_direct_customer,total_recorded_suppliers,suppliers_in_affected_set_count,unaffected_suppliers_count,has_unaffected_recorded_supplier,resilience_classification,immediate_supplier_in_cascade,propagation_path,suppliers_in_affected_set_list,unaffected_suppliers_list
+crwd,CrowdStrike,forsvar,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> CrowdStrike,Amazon,None
+ddog,Datadog,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Datadog,Amazon,None
+duol,Duolingo,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Duolingo,Amazon,None
+intu,Intuit,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Intuit,Amazon,None
+mdb,MongoDB,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> MongoDB,Amazon,None
+ndaq,Nasdaq,finans,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Nasdaq,Amazon,None
+pltr,Palantir,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Palantir,Amazon,None
+rpd,Rapid7,forsvar,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Rapid7,Amazon,None
+sail,SailPoint,forsvar,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> SailPoint,Amazon,None
+crm,Salesforce,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Salesforce,Amazon,None
+s,SentinelOne,forsvar,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> SentinelOne,Amazon,None
+wday,Workday,ai,USA,1,Direct Customer (Tier 1),True,1,1,0,False,No Unaffected Recorded Supplier,Amazon,Amazon -> Workday,Amazon,None
+ftnt,Fortinet,forsvar,USA,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Amazon,Amazon -> Fortinet,Amazon,Equinix
+snow,Snowflake,ai,USA,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Amazon,Amazon -> Snowflake,Amazon,Microsoft
+tenb,Tenable,forsvar,USA,1,Direct Customer (Tier 1),True,2,1,1,True,Has Unaffected Recorded Supplier,Amazon,Amazon -> Tenable,Amazon,Microsoft
+estc,Elastic,forsvar,USA,1,Direct Customer (Tier 1),True,3,1,2,True,Has Unaffected Recorded Supplier,Amazon,Amazon -> Elastic,Amazon,Alphabet; Microsoft
+ncno,nCino,finans,USA,2,Indirect Exposure (Tier 2),False,1,1,0,False,No Unaffected Recorded Supplier,Salesforce,Amazon -> Salesforce -> nCino,Salesforce,None
+hood,Robinhood,finans,USA,2,Indirect Exposure (Tier 2),False,4,1,3,True,Has Unaffected Recorded Supplier,Nasdaq,Amazon -> Nasdaq -> Robinhood,Nasdaq,CME Group; Visa; Virtu Financial
+gs,Goldman Sachs,finans,USA,2,Indirect Exposure (Tier 2),False,5,1,4,True,Has Unaffected Recorded Supplier,Nasdaq,Amazon -> Nasdaq -> Goldman Sachs,Nasdaq,Broadridge; CME Group; Intercontinental Exchange; S&P Global
+zion,Zions Bancorporation,finans,USA,3,Indirect Exposure (Tier 3),False,1,1,0,False,No Unaffected Recorded Supplier,nCino,Amazon -> Salesforce -> nCino -> Zions Bancorporation,nCino,None
+kkr,KKR,finans,USA,3,Indirect Exposure (Tier 3),False,4,1,3,True,Has Unaffected Recorded Supplier,Goldman Sachs,Amazon -> Nasdaq -> Goldman Sachs -> KKR,Goldman Sachs,Broadridge; Moody’s; SS&C Technologies
