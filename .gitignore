@@ -22,3 +22,7 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Frontend build & dependencies
+node_modules/
+frontend/.env

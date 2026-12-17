@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T16:45:00+05:30",
+  "title": "Design System: Supply Chain Cascade Simulator (SCCS)",
+  "extensions": {
+    "colorMeta": {
+      "abyss-ground": {
+        "role": "neutral",
+        "displayName": "Abyss Ground",
+        "canonical": "#070B12",
+        "tonalRamp": ["#04060A", "#070B12", "#0D131F", "#131B2B", "#1B263B", "#334155", "#64748B", "#CBD5E1"]
+      },
+      "basalt-surface": {
+        "role": "neutral",
+        "displayName": "Basalt Surface",
+        "canonical": "#0D131F",
+        "tonalRamp": ["#070B12", "#0D131F", "#131B2B", "#1B263B", "#293751", "#475569", "#94A3B8", "#E2E8F0"]
+      },
+      "carbon-card": {
+        "role": "neutral",
+        "displayName": "Carbon Card",
+        "canonical": "#131B2B",
+        "tonalRamp": ["#0D131F", "#131B2B", "#1B263B", "#24324D", "#334155", "#64748B", "#CBD5E1", "#F1F5F9"]
+      },
+      "signal-teal": {
+        "role": "primary",
+        "displayName": "Signal Teal",
+        "canonical": "#2DD4BF",
+        "tonalRamp": ["#042F2E", "#115E59", "#0D9488", "#14B8A6", "#2DD4BF", "#5EEAD4", "#99F6E4", "#CCFBF1"]
+      },
+      "copper-amber": {
+        "role": "secondary",
+        "displayName": "Copper Amber",
+        "canonical": "#F59E0B",
+        "tonalRamp": ["#451A03", "#78350F", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FDE68A", "#FEF3C7"]
+      },
+      "fault-crimson": {
+        "role": "secondary",
+        "displayName": "Fault Crimson",
+        "canonical": "#F43F5E",
+        "tonalRamp": ["#4C0519", "#881337", "#BE123C", "#E11D48", "#F43F5E", "#FB7185", "#FDA4AF", "#FFE4E6"]
+      },
+      "resilient-emerald": {
+        "role": "tertiary",
+        "displayName": "Resilient Emerald",
+        "canonical": "#10B981",
+        "tonalRamp": ["#022C22", "#064E3B", "#047857", "#059669", "#10B981", "#34D399", "#6EE7B7", "#D1FAE5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Headline", "purpose": "Landing hero statement and display anchor." },
+      "headline": { "displayName": "Section Headline", "purpose": "Primary analytical module and landing section headings." },
+      "title": { "displayName": "Card Title", "purpose": "Chart and table container headers." },
+      "body": { "displayName": "UI Body", "purpose": "Explanations, rationales, and scientific scope disclaimers." },
+      "mono": { "displayName": "Telemetry Mono", "purpose": "Tabular figures, IDs, centrality coordinates, and API routes." }
+    },
+    "shadows": [
+      { "name": "none-hairline", "value": "none", "purpose": "Elevation is expressed strictly through tonal step and 1px #1E293B borders." }
+    ],
+    "motion": [
+      { "name": "word-rise", "value": "680ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Staggered entrance for hero headline typography (disabled under reduced-motion)." },
+      { "name": "scroll-reveal", "value": "640ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "IntersectionObserver reveal for below-the-fold methodology and module grids." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary workspace action and simulation execution CTA.",
+      "html": "<button class=\"ds-btn-primary\">Open Intelligence Dashboard</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #2DD4BF; color: #070B12; font-family: 'Public Sans', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.5); transition: background-color 150ms ease; cursor: pointer; } .ds-btn-primary:hover { background: #5EEAD4; } .ds-btn-primary:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Analytical Card",
+      "kind": "card",
+      "refersTo": "card-container",
+      "description": "Primary container for charts, KPI matrices, and company tables.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Criticality Ranking</h3><p class=\"ds-card-sub\">Weighted reach and centrality index</p></section>",
+      "css": ".ds-card { background: #131B2B; color: #F1F5F9; border: 1px solid #1E293B; border-radius: 12px; padding: 16px; } .ds-card-title { margin: 0; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 600; } .ds-card-sub { margin: 4px 0 0; font-size: 12px; color: #8B9BB4; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "description": "Semantic badge pairing tinted translucent background with explicit state label.",
+      "html": "<span class=\"ds-badge-emerald\">Has Unaffected Recorded Supplier</span>",
+      "css": ".ds-badge-emerald { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; background: rgba(16,185,129,0.12); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.35); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "description": "Compact dark filter input for 250-company graph and directory queries.",
+      "html": "<input class=\"ds-input\" placeholder=\"Filter by ID or company name...\" />",
+      "css": ".ds-input { min-height: 36px; background: #0D131F; color: #F1F5F9; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 12px; } .ds-input::placeholder { color: #8B9BB4; } .ds-input:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "description": "Module switcher item inside the persistent 256px desktop navigation rail.",
+      "html": "<button class=\"ds-nav-item\">Network Explorer</button>",
+      "css": ".ds-nav-item { display: flex; width: 100%; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.4); background: rgba(45,212,191,0.12); color: #99F6E4; font-size: 12px; font-weight: 500; text-align: left; } .ds-nav-item:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Systemic Contagion Atlas",
+    "overview": "SCCS treats directed industrial dependency analysis as a calm, high-precision bathymetric clearinghouse rather than an ornament-heavy SaaS dashboard. An obsidian abyss ground supports basalt navigation rails and graphite analytical panels separated strictly by 1px hairline seams (#1E293B). Color carries domain semantics only: signal teal traces topological flow and primary workspace actions, copper amber marks Tier 1 direct exposure and high warnings, fault crimson isolates critical suppliers and missing alternative paths, emerald denotes unaffected recorded redundancy, and iris tracks multi-source overlap.",
+    "keyCharacteristics": [
+      "Hairline-seam container hierarchy (1px borders) over diffuse drop shadows.",
+      "Strict separation of narrative landing entry (Persuade) from dense, single-scroll operational intelligence (Operate).",
+      "Tabular JetBrains Mono numerals strictly reserved for counts, IDs, coordinates, and risk scores.",
+      "Accessible table fallbacks alongside interactive Canvas graph and SVG data visualizations."
+    ],
+    "rules": [
+      { "name": "The Semantic State Rule", "body": "Chromatic accents never decorate inactive borders or empty cards; color appears only to encode active selection, primary CTAs, risk tiering, or BFS cascade wave state.", "section": "colors" },
+      { "name": "The Monospace Discipline Rule", "body": "Monospace renders numeric metrics, graph IDs, API routes, and formula labels—never prose headings or marketing copy.", "section": "typography" },
+      { "name": "The Hairline Seam Rule", "body": "Adjacent analytical cards divide cleanly with 1px solid #1E293B (or gap-px bg-seam seamless grids), never box-shadow stacks or one-sided accent stripes.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do preserve ScientificDisclaimer scope notices alongside every metric, simulation, and risk table.",
+      "Do provide keyboard focus (outline: 2px solid #2DD4BF), non-color text labels on every status badge, and tabular numerals on numeric columns.",
+      "Do halt or simplify animations cleanly when prefers-reduced-motion is enabled."
+    ],
+    "donts": [
+      "Don't invent procurement spend, production capacities, revenue losses, or failure probabilities in UI copy or mockups.",
+      "Don't place decorative kickers above headings, gradient text treatments, or one-sided accent stripes (border-l-4) on rounded cards.",
+      "Don't use raw ASCII/Unicode symbols or emojis in place of lucide-react vector SVG icons."
+    ]
+  }
+}

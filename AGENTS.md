@@ -7,16 +7,17 @@ These project guidelines apply to all AI coding assistants and sessions working 
 ## 1. Repository Architecture & Folder Responsibilities
 
 - **`data/raw/` & `data/processed/`**: Read-only Sectivia datasets (`250` companies, `445` directed `supplier_id -> customer_id` edges).
-- **`sccs/utils/paths.py`**: Centralized `pathlib` helpers (`get_project_root`, `resolve_processed_data_paths`, `resolve_raw_data_paths`, `get_results_dir`). Always use these instead of fragile relative paths.
-- **`sccs/data_processing/`**: Raw inspection, cleaning, and integrity scripts (`clean_companies`, `clean_data`, `check_relationships`, `validate_data`, `inspect_companies`, `inspect_data`).
-- **`sccs/network/`**: `build_network.py` (graph construction, `250` nodes / `445` edges) and `network_analysis.py` (degree, betweenness, WCC/SCC, DAG checks, MPCI).
-- **`sccs/simulation/`**: `disruption_simulator.py` (`DisruptionSimulator` single & multi-supplier BFS engines) and `multi_disruption_analysis.py` (Phase 4 experiments).
-- **`sccs/resilience/`**: `resilience_analysis.py` (Phase 3 structural resilience orchestration).
-- **`sccs/risk_intelligence/`**: `risk_intelligence.py` (Phase 5 criticality, vulnerability, recommendations, comparison, and early warnings).
-- **`sccs/validation/`**: `validation_analysis.py` (Phase 6 weight sensitivity, concentration proxies, tie audit, and synthetic robustness checks).
-- **`sccs/visualization/`**: `visualize_network.py` standalone graph plot.
-- **`scripts/`**: Runnable CLI wrappers from the repo root.
-- **`tests/unit/` & `tests/integration/`**: `unittest` suite (`python -m unittest discover -s tests -v`).
+- **`backend/app/`**: FastAPI Phase 7A backend (`main.py`, `api/v1/`, `core/`, `schemas/`, `services/`, `utils/`). Services wrap `sccs.*` engines and verified `results/` reports without duplicating scientific logic.
+- **`backend/sccs/utils/paths.py`**: Centralized `pathlib` helpers (`get_project_root`, `resolve_processed_data_paths`, `resolve_raw_data_paths`, `get_results_dir`). Always use these instead of fragile relative paths.
+- **`backend/sccs/data_processing/`**: Raw inspection, cleaning, and integrity scripts (`clean_companies`, `clean_data`, `check_relationships`, `validate_data`, `inspect_companies`, `inspect_data`).
+- **`backend/sccs/network/`**: `build_network.py` (graph construction, `250` nodes / `445` edges) and `network_analysis.py` (degree, betweenness, WCC/SCC, DAG checks, MPCI).
+- **`backend/sccs/simulation/`**: `disruption_simulator.py` (`DisruptionSimulator` single & multi-supplier BFS engines) and `multi_disruption_analysis.py` (Phase 4 experiments).
+- **`backend/sccs/resilience/`**: `resilience_analysis.py` (Phase 3 structural resilience orchestration).
+- **`backend/sccs/risk_intelligence/`**: `risk_intelligence.py` (Phase 5 criticality, vulnerability, recommendations, comparison, and early warnings).
+- **`backend/sccs/validation/`**: `validation_analysis.py` (Phase 6 weight sensitivity, concentration proxies, tie audit, and synthetic robustness checks).
+- **`backend/sccs/visualization/`**: `visualize_network.py` standalone graph plot.
+- **`backend/scripts/`**: Runnable CLI wrappers from the repo root.
+- **`backend/tests/`**: `unittest` scientific regression suite (`33` tests) and `pytest` backend unit/API tests (`python -m pytest backend/tests -v` or `python -m unittest discover -s backend/tests -v`).
 - **`results/`**: Phase-specific outputs (`analysis/`, `simulation/`, `resilience/`, `multi_disruption/`, `risk_intelligence/`, `validation/`).
 - **`docs/`**: Technical architecture documentation (`docs/architecture.md`).
 
@@ -41,8 +42,8 @@ These project guidelines apply to all AI coding assistants and sessions working 
 
 ## 4. Testing Requirements
 
-- Run `python -m unittest discover -s tests -v` after any change to `sccs/` modules.
-- Place synthetic/math unit tests in `tests/unit/` and real-network / end-to-end report tests in `tests/integration/`.
+- Run `python -m pytest backend/tests -v` (or `python -m unittest discover -s backend/tests -v`) after any change to `backend/sccs/` or `backend/app/`.
+- Place synthetic/math unit tests in `backend/tests/unit/` and real-network / API integration tests in `backend/tests/integration/`.
 - Include master-graph invariant assertions (`250` nodes, `445` edges) for any new graph or simulation feature.
 - Report only directly observed test outputs, file paths, and metrics.
 

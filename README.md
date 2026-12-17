@@ -8,22 +8,18 @@ A modular Python network science and disruption simulation platform for analyzin
 
 ```text
 Supply_chain-/
+├── backend/
+│   ├── app/                  # FastAPI REST API (main, v1 endpoints, core, schemas, services, utils)
+│   ├── sccs/                 # Core analytical Python engine (Phases 1–6)
+│   ├── scripts/              # Convenient CLI entry points
+│   ├── tests/                # 33 scientific regression tests + backend unit & FastAPI integration tests
+│   ├── requirements.txt      # Backend API and scientific engine dependencies
+│   ├── pyproject.toml        # Python package & pytest configuration
+│   ├── .env.example          # Non-secret backend configuration template
+│   └── README.md             # Backend architecture and API endpoint documentation
 ├── data/
 │   ├── raw/                  # Immutable Sectivia raw CSV datasets
 │   └── processed/            # Cleaned company (250) and relation (445) CSVs
-├── sccs/
-│   ├── data_processing/      # Dataset inspection, cleaning, and validation
-│   ├── network/              # Directed graph construction and centrality analysis
-│   ├── simulation/           # Single- and multi-supplier disruption engines
-│   ├── resilience/           # Phase 3 structural supplier resilience analysis
-│   ├── risk_intelligence/    # Phase 5 criticality, vulnerability, recommendations, warnings
-│   ├── validation/           # Phase 6 sensitivity, proxy, tie, and synthetic validation
-│   ├── visualization/        # Standalone network visualization script
-│   └── utils/                # Centralized project-root, data, and results path helpers
-├── scripts/                  # Convenient CLI entry points runnable from repo root
-├── tests/
-│   ├── unit/                 # Synthetic graph and mathematical unit tests
-│   └── integration/          # Real 250-node / 445-edge network and report tests
 ├── results/
 │   ├── analysis/             # Phase 2 global metrics & centrality deliverables
 │   ├── simulation/           # Initial single-supplier simulation deliverables
@@ -32,10 +28,9 @@ Supply_chain-/
 │   ├── risk_intelligence/    # Phase 5 risk ranking, recommendations, and warnings
 │   └── validation/           # Phase 6 validation and robustness reports
 ├── docs/
-│   └── architecture.md       # System architecture and future Phase 7 API/UI boundary
+│   └── architecture.md       # System architecture and future Phase 7B React boundary
 ├── .github/workflows/ci.yml  # GitHub Actions automated test workflow
 ├── AGENTS.md                 # Portable AI coding assistant guidelines
-├── pyproject.toml            # Python package configuration
 └── README.md
 ```
 
@@ -46,14 +41,29 @@ Supply_chain-/
 Requires Python 3.11+ (tested on Python 3.13).
 
 ```bash
-pip install -e .
+pip install -r backend/requirements.txt
+pip install -e ./backend --no-deps
 ```
 
-Or install runtime dependencies directly:
+Or install directly from `backend/pyproject.toml`:
 
 ```bash
-pip install networkx pandas matplotlib
+pip install -e "./backend[dev]"
 ```
+
+---
+
+## Starting the FastAPI Backend
+
+Run from the repository root:
+
+```bash
+python -m uvicorn app.main:app --app-dir backend --reload
+```
+
+- **Swagger UI**: `http://127.0.0.1:8000/docs`
+- **OpenAPI JSON**: `http://127.0.0.1:8000/openapi.json`
+- See [backend/README.md](backend/README.md) for full endpoint documentation and `.env` settings.
 
 ---
 
@@ -70,40 +80,41 @@ Run all entry points from the repository root:
 
 ```bash
 # Phase 2: Network topology & centrality analysis
-python scripts/run_network_analysis.py
+python backend/scripts/run_network_analysis.py
 
 # Single-supplier disruption simulation (benchmark suite or specific company)
-python scripts/run_single_disruption.py --company Nvidia
-python scripts/run_single_disruption.py --suite
+python backend/scripts/run_single_disruption.py --company Nvidia
+python backend/scripts/run_single_disruption.py --suite
 
 # Phase 3: Structural resilience analysis (Amazon, Microsoft, Nvidia, Intel)
-python scripts/run_resilience_analysis.py
+python backend/scripts/run_resilience_analysis.py
 
 # Phase 4: Multiple simultaneous supplier disruption analysis
-python scripts/run_multi_disruption.py
+python backend/scripts/run_multi_disruption.py
 
 # Phase 5: Risk intelligence, scenario recommendation, & early warnings
-python scripts/run_risk_intelligence.py
+python backend/scripts/run_risk_intelligence.py
 
 # Phase 6: Risk intelligence validation & robustness testing
-python scripts/run_validation_analysis.py
+python backend/scripts/run_validation_analysis.py
 ```
 
 ---
 
 ## Test Commands
 
-Run the full unit and integration test suite (`33` tests across Phases 3–6):
+Run all scientific regression tests and FastAPI backend tests:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pytest backend/tests -v
 ```
 
-Run unit or integration tests individually:
+Run the 33 core `unittest` scientific regression tests individually:
 
 ```bash
-python -m unittest discover -s tests/unit -v
-python -m unittest discover -s tests/integration -v
+python -m unittest discover -s backend/tests -v
+python -m unittest discover -s backend/tests/unit -v
+python -m unittest discover -s backend/tests/integration -v
 ```
 
 ---

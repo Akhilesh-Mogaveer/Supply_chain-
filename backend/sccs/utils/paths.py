@@ -9,8 +9,14 @@ from typing import Optional, Tuple
 
 
 def get_project_root() -> Path:
-    """Return the repository root directory (parent of the `sccs` package)."""
-    return Path(__file__).resolve().parents[2]
+    """Return the repository root directory containing shared `data/` and `results/`."""
+    here = Path(__file__).resolve()
+    for candidate in here.parents:
+        if (candidate / "data").is_dir() and (
+            (candidate / "backend").is_dir() or (candidate / "results").is_dir()
+        ):
+            return candidate
+    return here.parents[3] if len(here.parents) > 3 else here.parents[-1]
 
 
 def get_data_dir(base_dir: Optional[Path] = None) -> Path:
