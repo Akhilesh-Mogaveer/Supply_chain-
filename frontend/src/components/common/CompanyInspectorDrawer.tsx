@@ -56,20 +56,17 @@ export function CompanyInspectorDrawer({
   return (
     <aside
       aria-label="Company Intelligence Inspector Drawer"
-      className="flex flex-col gap-3.5 rounded-xl border border-teal-400/35 bg-carbon p-4"
+      className="flex flex-col gap-4 rounded-xl border border-seam-strong bg-carbon p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span className="inline-block rounded-full border border-teal-400/35 bg-teal-400/12 px-2.5 py-0.5 font-mono text-xs text-teal-300">
-            {companyId}
-          </span>
-          <h3 className="mt-2 font-display text-base font-bold text-slate-100">
-            {isLoading ? "Loading company profile..." : detail?.company_name ?? companyId}
+          <span className="font-mono text-xs text-[#7C8CA4]">{companyId}</span>
+          <h3 className="mt-1 font-display text-base font-medium text-slate-100">
+            {isLoading ? "Loading company profile" : detail?.company_name ?? companyId}
           </h3>
           {detail ? (
-            <p className="mt-0.5 text-xs text-[#8B9BB4]">
-              {detail.sector ?? "Unknown sector"} • {detail.country ?? "—"} •{" "}
-              {detail.segment ?? "—"}
+            <p className="mt-1 text-xs text-[#7C8CA4]">
+              {detail.sector ?? "Unknown sector"} · {detail.country ?? "—"} · {detail.segment ?? "—"}
             </p>
           ) : null}
         </div>
@@ -77,9 +74,9 @@ export function CompanyInspectorDrawer({
           type="button"
           onClick={onClose}
           aria-label="Close company inspector"
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-300 hover:border-teal-400/50 hover:text-slate-100"
+          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
         >
-          <X size={15} aria-hidden="true" />
+          <X size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
 
@@ -131,34 +128,34 @@ export function CompanyInspectorDrawer({
           <button
             type="button"
             onClick={() => onSimulateCompany(detail.company_id)}
-            className="inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-lg bg-teal-400 px-3 py-2 text-xs font-semibold text-abyss hover:bg-teal-300"
+            className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors duration-150 hover:bg-teal-300"
           >
-            <Zap size={14} aria-hidden="true" />
-            <span>Simulate {detail.company_name} Disruption</span>
+            <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
+            <span>Simulate {detail.company_name} disruption</span>
           </button>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg border border-seam bg-basalt px-3 py-2">
-              <div className="text-[11px] text-[#8B9BB4]">Suppliers / Customers</div>
-              <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-slate-100">
+            <div className="rounded-lg border border-seam bg-basalt px-3 py-2.5">
+              <div className="text-xs text-[#7C8CA4]">Suppliers / Customers</div>
+              <div className="mt-1 font-mono text-sm font-medium tabular-nums text-slate-100">
                 {detail.network_metrics.in_degree} / {detail.network_metrics.out_degree}
               </div>
             </div>
-            <div className="rounded-lg border border-seam bg-basalt px-3 py-2">
-              <div className="text-[11px] text-[#8B9BB4]">Betweenness</div>
-              <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-slate-100">
+            <div className="rounded-lg border border-seam bg-basalt px-3 py-2.5">
+              <div className="text-xs text-[#7C8CA4]">Betweenness</div>
+              <div className="mt-1 font-mono text-sm font-medium tabular-nums text-slate-100">
                 {detail.network_metrics.betweenness_centrality?.toFixed(5) ?? "0.00000"}
               </div>
             </div>
-            <div className="rounded-lg border border-seam bg-basalt px-3 py-2">
-              <div className="text-[11px] text-[#8B9BB4]">Criticality</div>
-              <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-amber-300">
+            <div className="rounded-lg border border-seam bg-basalt px-3 py-2.5">
+              <div className="text-xs text-[#7C8CA4]">Criticality</div>
+              <div className="mt-1 font-mono text-sm font-medium tabular-nums text-slate-100">
                 {detail.risk_information?.supplier_criticality_score?.toFixed(2) ?? "0.00"}
               </div>
             </div>
-            <div className="rounded-lg border border-seam bg-basalt px-3 py-2">
-              <div className="text-[11px] text-[#8B9BB4]">Vulnerability</div>
-              <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-rose-300">
+            <div className="rounded-lg border border-seam bg-basalt px-3 py-2.5">
+              <div className="text-xs text-[#7C8CA4]">Vulnerability</div>
+              <div className="mt-1 font-mono text-sm font-medium tabular-nums text-slate-100">
                 {detail.risk_information?.structural_vulnerability_score?.toFixed(2) ?? "0.00"}
               </div>
             </div>
@@ -167,31 +164,31 @@ export function CompanyInspectorDrawer({
           {resilience ? (
             <div className="rounded-lg border border-seam bg-basalt p-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-                  <ShieldAlert size={13} aria-hidden="true" className="text-amber-300" />
-                  Downstream Exposure
+                <span className="inline-flex items-center gap-1.5 font-medium text-slate-200">
+                  <ShieldAlert size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+                  Downstream exposure
                 </span>
-                <span className="font-mono font-semibold text-teal-300">
+                <span className="font-mono font-medium tabular-nums text-slate-100">
                   {resilience.total_downstream_reachable} firms
                 </span>
               </div>
-              <div className="mt-1 text-[#8B9BB4]">
-                Depth {resilience.maximum_cascade_depth} • Reach {resilience.pct_network_exposed}% •
+              <div className="mt-1.5 text-[#7C8CA4]">
+                Depth {resilience.maximum_cascade_depth} · Reach {resilience.pct_network_exposed}% ·
                 Resilience{" "}
-                <strong className="font-mono text-emerald-400">
+                <span className="font-mono font-medium text-emerald-400">
                   {resilience.structural_resilience_percentage}%
-                </strong>
+                </span>
               </div>
             </div>
           ) : null}
 
           <div>
-            <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#8B9BB4]">
-              <ArrowDownRight size={13} aria-hidden="true" className="text-teal-300" />
-              <span>Recorded Suppliers ({detail.recorded_suppliers_count})</span>
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[#A8B5C8]">
+              <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+              <span>Recorded suppliers ({detail.recorded_suppliers_count})</span>
             </div>
             {detail.recorded_suppliers.length === 0 ? (
-              <p className="m-0 text-xs text-[#8B9BB4]">None recorded (upstream source node).</p>
+              <p className="m-0 text-xs text-[#7C8CA4]">None recorded (upstream source node)</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {detail.recorded_suppliers.map((sup) => (
@@ -199,7 +196,7 @@ export function CompanyInspectorDrawer({
                     key={sup.company_id}
                     type="button"
                     onClick={() => onSelectCompany(sup.company_id)}
-                    className="rounded-md border border-seam-strong bg-basalt px-2 py-1 text-xs text-slate-200 hover:border-teal-400/50 hover:text-teal-200"
+                    className="rounded-md border border-seam-strong bg-basalt px-2 py-1 text-xs text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
                   >
                     {sup.company_name}
                   </button>
@@ -209,12 +206,12 @@ export function CompanyInspectorDrawer({
           </div>
 
           <div>
-            <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#8B9BB4]">
-              <ArrowUpRight size={13} aria-hidden="true" className="text-amber-300" />
-              <span>Recorded Customers ({detail.recorded_customers_count})</span>
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[#A8B5C8]">
+              <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+              <span>Recorded customers ({detail.recorded_customers_count})</span>
             </div>
             {detail.recorded_customers.length === 0 ? (
-              <p className="m-0 text-xs text-[#8B9BB4]">None recorded (downstream sink node).</p>
+              <p className="m-0 text-xs text-[#7C8CA4]">None recorded (downstream sink node)</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {detail.recorded_customers.map((cust) => (
@@ -222,7 +219,7 @@ export function CompanyInspectorDrawer({
                     key={cust.company_id}
                     type="button"
                     onClick={() => onSelectCompany(cust.company_id)}
-                    className="rounded-md border border-seam-strong bg-basalt px-2 py-1 text-xs text-slate-200 hover:border-teal-400/50 hover:text-teal-200"
+                    className="rounded-md border border-seam-strong bg-basalt px-2 py-1 text-xs text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
                   >
                     {cust.company_name}
                   </button>

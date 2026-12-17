@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Search, ShieldCheck, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Search, Zap } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   CompanyDetailData,
@@ -88,21 +88,22 @@ export function CompanyInspectorView({
       <ScientificDisclaimer />
 
       {/* Selector Bar */}
-      <section aria-label="Company Selection Bar" className="rounded-xl border border-seam bg-carbon p-4">
+      <section aria-label="Company Selection Bar" className="rounded-xl border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative">
               <Search
-                size={14}
+                size={15}
+                strokeWidth={1.5}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8B9BB4]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7C8CA4]"
               />
               <input
                 aria-label="Filter company selector"
-                placeholder="Filter 250 companies..."
+                placeholder="Search companies"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="min-h-9 rounded-md border border-seam-strong bg-basalt pl-8 pr-3 text-xs text-slate-100 placeholder:text-[#8B9BB4]"
+                className="h-9 rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
               />
             </div>
 
@@ -113,7 +114,7 @@ export function CompanyInspectorView({
               id="inspector-select"
               value={companyId}
               onChange={(e) => onSelectCompany(e.target.value)}
-              className="min-h-9 min-w-60 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-60"
             >
               {filteredDirectory.map((c) => (
                 <option key={c.company_id} value={c.company_id}>
@@ -127,10 +128,10 @@ export function CompanyInspectorView({
             <button
               type="button"
               onClick={() => onSimulateCompany(detail.company_id)}
-              className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 py-1.5 text-xs font-semibold text-abyss hover:bg-teal-300"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors hover:bg-teal-300"
             >
-              <Zap size={14} aria-hidden="true" />
-              <span>Simulate {detail.company_name} Disruption</span>
+              <Zap size={15} strokeWidth={1.5} aria-hidden="true" />
+              <span>Simulate {detail.company_name} disruption</span>
             </button>
           ) : null}
         </div>
@@ -139,7 +140,7 @@ export function CompanyInspectorView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
@@ -152,21 +153,19 @@ export function CompanyInspectorView({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-teal-400/35 bg-teal-400/12 px-2.5 py-0.5 font-mono text-xs text-teal-300">
-                    {detail.company_id}
-                  </span>
+                  <span className="font-mono text-xs text-[#7C8CA4]">{detail.company_id}</span>
                   {detail.network_metrics.structural_role ? (
                     <StatusBadge label={detail.network_metrics.structural_role} variant="teal" />
                   ) : null}
                   {critDetail ? <StatusBadge label={`Crit: ${critDetail.criticality_category}`} variant="amber" /> : null}
                   {vulnDetail ? <StatusBadge label={`Vuln: ${vulnDetail.vulnerability_category}`} variant="crimson" /> : null}
                 </div>
-                <h2 className="mt-2 font-display text-2xl font-bold text-slate-100">
+                <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-100">
                   {detail.company_name}
                 </h2>
-                <p className="mt-1 text-xs text-[#8B9BB4]">
-                  Sector: {detail.sector ?? "Unknown"} • Country: {detail.country ?? "—"} • Segment:{" "}
-                  {detail.segment ?? "—"} • WCC: {detail.network_metrics.component_id ?? "—"} (
+                <p className="mt-1 text-xs text-[#7C8CA4]">
+                  Sector {detail.sector ?? "Unknown"} · Country {detail.country ?? "—"} · Segment{" "}
+                  {detail.segment ?? "—"} · WCC {detail.network_metrics.component_id ?? "—"} (
                   {detail.network_metrics.component_size ?? 1} firms)
                 </p>
               </div>
@@ -175,28 +174,25 @@ export function CompanyInspectorView({
 
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricReadout
-              label="Criticality Score"
+              label="Criticality score"
               value={critDetail?.supplier_criticality_score.toFixed(2) ?? "0.00"}
-              hint={`Rank #${critDetail?.criticality_rank ?? "—"} • ${critDetail?.downstream_reachable_count ?? 0} reachable`}
-              tone="amber"
+              hint={`Rank #${critDetail?.criticality_rank ?? "—"} · ${critDetail?.downstream_reachable_count ?? 0} reachable`}
             />
             <MetricReadout
-              label="Vulnerability Score"
+              label="Vulnerability score"
               value={vulnDetail?.structural_vulnerability_score.toFixed(2) ?? "0.00"}
-              hint={`Rank #${vulnDetail?.vulnerability_rank ?? "—"} • ${vulnDetail?.unbuffered_exposure_count ?? 0} unbuffered exposures`}
+              hint={`Rank #${vulnDetail?.vulnerability_rank ?? "—"} · ${vulnDetail?.unbuffered_exposure_count ?? 0} unbuffered exposures`}
               tone="crimson"
             />
             <MetricReadout
-              label="Downstream Cascade Reach"
+              label="Downstream cascade reach"
               value={resilience?.total_downstream_reachable ?? 0}
-              hint={`Direct Tier 1: ${resilience?.total_direct_customers ?? 0} • Depth: ${resilience?.maximum_cascade_depth ?? 0}`}
-              tone="teal"
+              hint={`Direct Tier 1 ${resilience?.total_direct_customers ?? 0} · Depth ${resilience?.maximum_cascade_depth ?? 0}`}
             />
             <MetricReadout
-              label="Downstream Resilience"
+              label="Downstream resilience"
               value={`${resilience?.structural_resilience_percentage ?? 0}%`}
-              hint={`${resilience?.companies_with_unaffected_suppliers ?? 0} buffered / ${resilience?.companies_without_unaffected_suppliers ?? 0} unbuffered`}
-              icon={<ShieldCheck size={16} />}
+              hint={`${resilience?.companies_with_unaffected_suppliers ?? 0} buffered · ${resilience?.companies_without_unaffected_suppliers ?? 0} unbuffered`}
               tone="emerald"
             />
           </section>
@@ -278,15 +274,15 @@ export function CompanyInspectorView({
 
           {/* Neighbors Lists */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-xl border border-seam bg-carbon p-4">
+            <section className="rounded-xl border border-seam bg-carbon p-5">
               <div className="mb-3 flex items-center gap-2">
-                <ArrowDownRight size={15} aria-hidden="true" className="text-teal-300" />
-                <h3 className="font-display text-sm font-semibold text-slate-100">
-                  Recorded Direct Suppliers ({detail.recorded_suppliers_count})
+                <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+                <h3 className="font-display text-sm font-medium text-slate-100">
+                  Recorded direct suppliers ({detail.recorded_suppliers_count})
                 </h3>
               </div>
               {detail.recorded_suppliers.length === 0 ? (
-                <p className="text-xs text-[#8B9BB4]">None recorded (source node).</p>
+                <p className="text-xs text-[#7C8CA4]">None recorded (source node)</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {detail.recorded_suppliers.map((s) => (
@@ -294,25 +290,25 @@ export function CompanyInspectorView({
                       key={s.company_id}
                       type="button"
                       onClick={() => onSelectCompany(s.company_id)}
-                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 hover:border-teal-400/50 hover:text-teal-200"
+                      className="rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-slate-100"
                     >
                       {s.company_name}{" "}
-                      <span className="font-mono text-[#8B9BB4]">({s.company_id})</span>
+                      <span className="font-mono text-[#7C8CA4]">({s.company_id})</span>
                     </button>
                   ))}
                 </div>
               )}
             </section>
 
-            <section className="rounded-xl border border-seam bg-carbon p-4">
+            <section className="rounded-xl border border-seam bg-carbon p-5">
               <div className="mb-3 flex items-center gap-2">
-                <ArrowUpRight size={15} aria-hidden="true" className="text-amber-300" />
-                <h3 className="font-display text-sm font-semibold text-slate-100">
-                  Recorded Direct Customers ({detail.recorded_customers_count})
+                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+                <h3 className="font-display text-sm font-medium text-slate-100">
+                  Recorded direct customers ({detail.recorded_customers_count})
                 </h3>
               </div>
               {detail.recorded_customers.length === 0 ? (
-                <p className="text-xs text-[#8B9BB4]">None recorded (sink node).</p>
+                <p className="text-xs text-[#7C8CA4]">None recorded (sink node)</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {detail.recorded_customers.map((c) => (
@@ -320,10 +316,10 @@ export function CompanyInspectorView({
                       key={c.company_id}
                       type="button"
                       onClick={() => onSelectCompany(c.company_id)}
-                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 hover:border-teal-400/50 hover:text-teal-200"
+                      className="rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-slate-100"
                     >
                       {c.company_name}{" "}
-                      <span className="font-mono text-[#8B9BB4]">({c.company_id})</span>
+                      <span className="font-mono text-[#7C8CA4]">({c.company_id})</span>
                     </button>
                   ))}
                 </div>

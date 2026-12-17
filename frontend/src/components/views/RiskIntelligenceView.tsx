@@ -93,18 +93,18 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
     <div className="flex flex-col gap-5">
       <ScientificDisclaimer note="Phase 5 Criticality and Structural Vulnerability scores in [0, 100] reflect graph reach, centrality, and equal-weight supplier concentration proxies (1 / in_degree)—never failure probabilities or empirical spend shares." />
 
-      <section aria-label="Risk Intelligence Filters" className="rounded-xl border border-seam bg-carbon p-4">
+      <section aria-label="Risk Intelligence Filters" className="rounded-xl border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-2" role="tablist" aria-label="Risk analysis focus">
+          <div className="flex gap-1.5 rounded-lg border border-seam bg-basalt p-1" role="tablist" aria-label="Risk analysis focus">
             <button
               type="button"
               role="tab"
               aria-selected={subTab === "criticality"}
               onClick={() => setSubTab("criticality")}
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
+              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${
                 subTab === "criticality"
-                  ? "border-teal-400/50 bg-teal-400 text-abyss"
-                  : "border-seam-strong bg-basalt text-slate-200"
+                  ? "bg-teal-400 text-abyss"
+                  : "text-[#A8B5C8] hover:text-slate-100"
               }`}
             >
               Supplier Criticality ({critItems.length})
@@ -114,10 +114,10 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
               role="tab"
               aria-selected={subTab === "vulnerability"}
               onClick={() => setSubTab("vulnerability")}
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
+              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${
                 subTab === "vulnerability"
-                  ? "border-teal-400/50 bg-teal-400 text-abyss"
-                  : "border-seam-strong bg-basalt text-slate-200"
+                  ? "bg-teal-400 text-abyss"
+                  : "text-[#A8B5C8] hover:text-slate-100"
               }`}
             >
               Structural Vulnerability ({vulnItems.length})
@@ -127,16 +127,17 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative">
               <Search
-                size={14}
+                size={15}
+                strokeWidth={1.5}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8B9BB4]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7C8CA4]"
               />
               <input
                 aria-label="Search suppliers"
-                placeholder="Search company..."
+                placeholder="Search companies"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="min-h-9 rounded-md border border-seam-strong bg-basalt pl-8 pr-3 text-xs text-slate-100 placeholder:text-[#8B9BB4]"
+                className="h-9 rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
               />
             </div>
 
@@ -144,9 +145,9 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
               aria-label="Filter by risk category"
               value={riskCategory}
               onChange={(e) => setRiskCategory(e.target.value)}
-              className="min-h-9 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
             >
-              <option value="">All Categories</option>
+              <option value="">All categories</option>
               <option value="Critical">Critical (&ge;60)</option>
               <option value="High">High (40–60)</option>
               <option value="Moderate">Moderate (20–40)</option>
@@ -154,7 +155,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
             </select>
 
             {subTab === "criticality" ? (
-              <label className="inline-flex items-center gap-2 text-xs text-slate-300">
+              <label className="inline-flex items-center gap-2 text-xs text-[#A8B5C8]">
                 <input
                   type="checkbox"
                   checked={activeOnly}
@@ -163,7 +164,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                 Active suppliers only
               </label>
             ) : (
-              <label className="inline-flex items-center gap-2 text-xs text-slate-300">
+              <label className="inline-flex items-center gap-2 text-xs text-[#A8B5C8]">
                 <input
                   type="checkbox"
                   checked={singleSupplierOnly}
@@ -187,21 +188,21 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
         <div className="h-56 animate-pulse rounded-xl border border-seam bg-carbon" />
       ) : subTab === "criticality" ? (
         <>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
             <HorizontalBarChart
-              title="Criticality Score Ranking (Click Bar for Decomposition)"
+              title="Criticality score ranking"
               subtitle="C_crit = 100 * (0.30 Reach + 0.25 Unbuffered + 0.20 RevPR + 0.15 Betw + 0.10 Depth)"
               items={critItems.slice(0, 12).map((c) => ({
                 id: c.company_id,
                 label: `#${c.criticality_rank} ${c.company_name}`,
-                subLabel: `${c.out_degree} direct • ${c.downstream_reachable_count} reachable`,
+                subLabel: `${c.out_degree} direct · ${c.downstream_reachable_count} reachable`,
                 value: c.supplier_criticality_score,
                 category: c.criticality_category,
                 color:
                   c.criticality_category === "Critical"
-                    ? "#F43F5E"
+                    ? "#E5484D"
                     : c.criticality_category === "High"
-                    ? "#F59E0B"
+                    ? "#E5A03D"
                     : "#2DD4BF",
               }))}
               maxValue={100}
@@ -225,19 +226,19 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                     id: "unbuf",
                     label: "Non-Resilient Downstream (0.25)",
                     value: selectedCritDetail.contrib_non_resilient_downstream,
-                    color: "#F43F5E",
+                    color: "#E5484D",
                   },
                   {
                     id: "pr",
                     label: "Reverse PageRank Influence (0.20)",
                     value: selectedCritDetail.contrib_reverse_pagerank,
-                    color: "#10B981",
+                    color: "#3DD68C",
                   },
                   {
                     id: "betw",
                     label: "Chokepoint Betweenness (0.15)",
                     value: selectedCritDetail.contrib_betweenness,
-                    color: "#F59E0B",
+                    color: "#E5A03D",
                   },
                   {
                     id: "depth",
@@ -250,20 +251,20 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
             ) : null}
           </div>
 
-          <section className="rounded-xl border border-seam bg-carbon p-4">
+          <section className="rounded-xl border border-seam bg-carbon p-5">
             <div className="overflow-x-auto rounded-lg border border-seam">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                    <th className="px-3 py-2">Rank</th>
-                    <th className="px-3 py-2">Supplier</th>
-                    <th className="px-3 py-2">Score</th>
-                    <th className="px-3 py-2">Category</th>
-                    <th className="px-3 py-2">Out</th>
-                    <th className="px-3 py-2">Reachable</th>
-                    <th className="px-3 py-2">Depth</th>
-                    <th className="px-3 py-2">Unbuffered</th>
-                    <th className="px-3 py-2">Rationale</th>
+                  <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                    <th className="px-3 py-2.5 font-medium">Rank</th>
+                    <th className="px-3 py-2.5 font-medium">Supplier</th>
+                    <th className="px-3 py-2.5 font-medium">Score</th>
+                    <th className="px-3 py-2.5 font-medium">Category</th>
+                    <th className="px-3 py-2.5 font-medium">Out</th>
+                    <th className="px-3 py-2.5 font-medium">Reachable</th>
+                    <th className="px-3 py-2.5 font-medium">Depth</th>
+                    <th className="px-3 py-2.5 font-medium">Unbuffered</th>
+                    <th className="px-3 py-2.5 font-medium">Rationale</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-seam/60">
@@ -272,36 +273,38 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                       key={c.company_id}
                       className={
                         selectedCritDetail?.company_id === c.company_id
-                          ? "bg-teal-400/12"
-                          : "hover:bg-teal-400/[0.04]"
+                          ? "bg-white/[0.06]"
+                          : "hover:bg-white/[0.02]"
                       }
                     >
-                      <td className="px-3 py-2 font-mono">#{c.criticality_rank}</td>
-                      <td className="px-3 py-2">
+                      <td className="px-3 py-2.5 font-mono tabular-nums text-[#7C8CA4]">
+                        #{c.criticality_rank}
+                      </td>
+                      <td className="px-3 py-2.5">
                         <button
                           type="button"
                           onClick={() => {
                             loadCriticalityBreakdown(c.company_id);
                             onInspectCompany(c.company_id);
                           }}
-                          className="rounded border border-seam-strong bg-basalt px-2 py-0.5 font-semibold text-slate-100 hover:border-teal-400/50"
+                          className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                         >
                           {c.company_name}
                         </button>
                       </td>
-                      <td className="px-3 py-2 font-mono font-bold tabular-nums text-slate-100">
+                      <td className="px-3 py-2.5 font-mono font-medium tabular-nums text-slate-100">
                         {c.supplier_criticality_score.toFixed(2)}
                       </td>
-                      <td className="px-3 py-2">
+                      <td className="px-3 py-2.5">
                         <StatusBadge label={c.criticality_category} />
                       </td>
-                      <td className="px-3 py-2 font-mono">{c.out_degree}</td>
-                      <td className="px-3 py-2 font-mono tabular-nums">
+                      <td className="px-3 py-2.5 font-mono tabular-nums">{c.out_degree}</td>
+                      <td className="px-3 py-2.5 font-mono tabular-nums">
                         {c.downstream_reachable_count} ({c.downstream_reachability_pct.toFixed(1)}%)
                       </td>
-                      <td className="px-3 py-2 font-mono">{c.max_cascade_depth}</td>
-                      <td className="px-3 py-2 font-mono">{c.non_resilient_downstream_count}</td>
-                      <td className="max-w-sm px-3 py-2 text-slate-300">
+                      <td className="px-3 py-2.5 font-mono tabular-nums">{c.max_cascade_depth}</td>
+                      <td className="px-3 py-2.5 font-mono tabular-nums">{c.non_resilient_downstream_count}</td>
+                      <td className="max-w-sm px-3 py-2.5 text-[#A8B5C8]">
                         {c.criticality_explanation}
                       </td>
                     </tr>
@@ -312,56 +315,58 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
           </section>
         </>
       ) : (
-        <section className="rounded-xl border border-seam bg-carbon p-4">
+        <section className="rounded-xl border border-seam bg-carbon p-5">
           <div className="mb-3">
-            <h3 className="font-display text-sm font-semibold text-slate-100">
-              Structural Vulnerability Ranking
+            <h3 className="font-display text-sm font-medium text-slate-100">
+              Structural vulnerability ranking
             </h3>
-            <p className="mt-0.5 text-xs text-[#8B9BB4]">
-              Ranks upstream exposure frequency, inverse recorded supplier concentration (1 / in_degree), and systemic spillover.
+            <p className="mt-1 text-xs text-[#7C8CA4]">
+              Ranks upstream exposure frequency, inverse recorded supplier concentration (1 / in_degree), and systemic spillover
             </p>
           </div>
           <div className="overflow-x-auto rounded-lg border border-seam">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                  <th className="px-3 py-2">Rank</th>
-                  <th className="px-3 py-2">Company</th>
-                  <th className="px-3 py-2">Score</th>
-                  <th className="px-3 py-2">Category</th>
-                  <th className="px-3 py-2">In-Degree</th>
-                  <th className="px-3 py-2">Concentration</th>
-                  <th className="px-3 py-2">Upstream Exp</th>
-                  <th className="px-3 py-2">Unbuffered Exp</th>
-                  <th className="px-3 py-2">Rationale</th>
+                <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                  <th className="px-3 py-2.5 font-medium">Rank</th>
+                  <th className="px-3 py-2.5 font-medium">Company</th>
+                  <th className="px-3 py-2.5 font-medium">Score</th>
+                  <th className="px-3 py-2.5 font-medium">Category</th>
+                  <th className="px-3 py-2.5 font-medium">In-degree</th>
+                  <th className="px-3 py-2.5 font-medium">Concentration</th>
+                  <th className="px-3 py-2.5 font-medium">Upstream exp</th>
+                  <th className="px-3 py-2.5 font-medium">Unbuffered exp</th>
+                  <th className="px-3 py-2.5 font-medium">Rationale</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-seam/60">
                 {vulnItems.map((v) => (
-                  <tr key={v.company_id} className="hover:bg-teal-400/[0.04]">
-                    <td className="px-3 py-2 font-mono">#{v.vulnerability_rank}</td>
-                    <td className="px-3 py-2">
+                  <tr key={v.company_id} className="hover:bg-white/[0.02]">
+                    <td className="px-3 py-2.5 font-mono tabular-nums text-[#7C8CA4]">
+                      #{v.vulnerability_rank}
+                    </td>
+                    <td className="px-3 py-2.5">
                       <button
                         type="button"
                         onClick={() => onInspectCompany(v.company_id)}
-                        className="rounded border border-seam-strong bg-basalt px-2 py-0.5 font-semibold text-slate-100 hover:border-teal-400/50"
+                        className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                       >
                         {v.company_name}
                       </button>
                     </td>
-                    <td className="px-3 py-2 font-mono font-bold tabular-nums text-slate-100">
+                    <td className="px-3 py-2.5 font-mono font-medium tabular-nums text-slate-100">
                       {v.structural_vulnerability_score.toFixed(2)}
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="px-3 py-2.5">
                       <StatusBadge label={v.vulnerability_category} />
                     </td>
-                    <td className="px-3 py-2 font-mono">{v.in_degree}</td>
-                    <td className="px-3 py-2 font-mono tabular-nums">
+                    <td className="px-3 py-2.5 font-mono tabular-nums">{v.in_degree}</td>
+                    <td className="px-3 py-2.5 font-mono tabular-nums">
                       {v.supplier_concentration_index.toFixed(2)}
                     </td>
-                    <td className="px-3 py-2 font-mono">{v.upstream_exposure_count}</td>
-                    <td className="px-3 py-2 font-mono">{v.unbuffered_exposure_count}</td>
-                    <td className="max-w-sm px-3 py-2 text-slate-300">
+                    <td className="px-3 py-2.5 font-mono tabular-nums">{v.upstream_exposure_count}</td>
+                    <td className="px-3 py-2.5 font-mono tabular-nums">{v.unbuffered_exposure_count}</td>
+                    <td className="max-w-sm px-3 py-2.5 text-[#A8B5C8]">
                       {v.vulnerability_explanation}
                     </td>
                   </tr>

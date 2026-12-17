@@ -58,8 +58,8 @@
       { "name": "none-hairline", "value": "none", "purpose": "Elevation is expressed strictly through tonal step and 1px #1E293B borders." }
     ],
     "motion": [
-      { "name": "word-rise", "value": "680ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Staggered entrance for hero headline typography (disabled under reduced-motion)." },
-      { "name": "scroll-reveal", "value": "640ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "IntersectionObserver reveal for below-the-fold methodology and module grids." }
+      { "name": "word-rise", "value": "420ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Staggered entrance for hero headline typography (disabled under reduced-motion)." },
+      { "name": "scroll-reveal", "value": "420ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "IntersectionObserver reveal for below-the-fold methodology and module grids." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -74,36 +74,36 @@
       "refersTo": "button-primary",
       "description": "Primary workspace action and simulation execution CTA.",
       "html": "<button class=\"ds-btn-primary\">Open Intelligence Dashboard</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #2DD4BF; color: #070B12; font-family: 'Public Sans', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.5); transition: background-color 150ms ease; cursor: pointer; } .ds-btn-primary:hover { background: #5EEAD4; } .ds-btn-primary:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #2DD4BF; color: #070B12; font-family: 'Public Sans', sans-serif; font-weight: 500; font-size: 14px; padding: 10px 20px; border-radius: 8px; transition: background-color 150ms ease; cursor: pointer; } .ds-btn-primary:hover { background: #5EEAD4; } .ds-btn-primary:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
     },
     {
       "name": "Analytical Card",
       "kind": "card",
       "refersTo": "card-container",
       "description": "Primary container for charts, KPI matrices, and company tables.",
-      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Criticality Ranking</h3><p class=\"ds-card-sub\">Weighted reach and centrality index</p></section>",
-      "css": ".ds-card { background: #131B2B; color: #F1F5F9; border: 1px solid #1E293B; border-radius: 12px; padding: 16px; } .ds-card-title { margin: 0; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 600; } .ds-card-sub { margin: 4px 0 0; font-size: 12px; color: #8B9BB4; }"
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Criticality ranking</h3><p class=\"ds-card-sub\">Weighted reach and centrality index</p></section>",
+      "css": ".ds-card { background: #131B2B; color: #F1F5F9; border: 1px solid rgba(241,245,249,0.08); border-radius: 12px; padding: 20px; } .ds-card-title { margin: 0; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; } .ds-card-sub { margin: 4px 0 0; font-size: 12px; color: #7C8CA4; }"
     },
     {
-      "name": "Status Badge",
+      "name": "Status Tag",
       "kind": "chip",
-      "description": "Semantic badge pairing tinted translucent background with explicit state label.",
+      "description": "Semantic tag pairing translucent fill with explicit dot indicator and state label.",
       "html": "<span class=\"ds-badge-emerald\">Has Unaffected Recorded Supplier</span>",
-      "css": ".ds-badge-emerald { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; background: rgba(16,185,129,0.12); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.35); }"
+      "css": ".ds-badge-emerald { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: rgba(16,185,129,0.10); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.25); }"
     },
     {
       "name": "Search Input",
       "kind": "input",
       "description": "Compact dark filter input for 250-company graph and directory queries.",
-      "html": "<input class=\"ds-input\" placeholder=\"Filter by ID or company name...\" />",
-      "css": ".ds-input { min-height: 36px; background: #0D131F; color: #F1F5F9; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 12px; } .ds-input::placeholder { color: #8B9BB4; } .ds-input:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
+      "html": "<input class=\"ds-input\" placeholder=\"Search companies\" />",
+      "css": ".ds-input { height: 36px; background: #0D131F; color: #F1F5F9; border: 1px solid rgba(241,245,249,0.16); border-radius: 8px; padding: 6px 12px; font-size: 12px; } .ds-input::placeholder { color: #7C8CA4; } .ds-input:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
     },
     {
       "name": "Sidebar Nav Item",
       "kind": "nav",
       "description": "Module switcher item inside the persistent 256px desktop navigation rail.",
       "html": "<button class=\"ds-nav-item\">Network Explorer</button>",
-      "css": ".ds-nav-item { display: flex; width: 100%; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.4); background: rgba(45,212,191,0.12); color: #99F6E4; font-size: 12px; font-weight: 500; text-align: left; } .ds-nav-item:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
+      "css": ".ds-nav-item { display: flex; width: 100%; height: 36px; align-items: center; gap: 10px; padding: 0 10px; border-radius: 8px; background: #1B263B; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); color: #F1F5F9; font-size: 12px; font-weight: 500; text-align: left; } .ds-nav-item:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; }"
     }
   ],
   "narrative": {

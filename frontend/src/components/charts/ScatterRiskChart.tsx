@@ -48,20 +48,20 @@ export function ScatterRiskChart({
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+      className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="font-display text-sm font-semibold text-slate-100">{title}</h3>
-          {subtitle ? <p className="mt-0.5 text-xs text-[#8B9BB4]">{subtitle}</p> : null}
+          <h3 className="font-display text-sm font-medium text-slate-100">{title}</h3>
+          {subtitle ? <p className="mt-1 text-xs text-[#7C8CA4]">{subtitle}</p> : null}
         </div>
         {hovered ? (
-          <span className="rounded-full border border-teal-400/35 bg-teal-400/12 px-2.5 py-0.5 font-mono text-xs tabular-nums text-teal-200">
-            {hovered.label}: ({hovered.x.toFixed(1)}, {hovered.y.toFixed(1)})
+          <span className="font-mono text-xs tabular-nums text-teal-300">
+            {hovered.label} ({hovered.x.toFixed(1)}, {hovered.y.toFixed(1)})
           </span>
         ) : (
-          <span className="rounded-full border border-seam-strong bg-basalt px-2.5 py-0.5 font-mono text-xs text-slate-300">
-            {points.length} companies
+          <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+            {points.length} firms
           </span>
         )}
       </div>

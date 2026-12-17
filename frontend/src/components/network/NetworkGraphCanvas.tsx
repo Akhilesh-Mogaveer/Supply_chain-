@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LocateFixed, ZoomIn, ZoomOut } from "lucide-react";
 import type { GraphEdgeItem, GraphNodeItem } from "../../types/sccs";
+import {
+  placeNonOverlappingLabels,
+  type LabelCandidate,
+  type NodeCircleObstacle,
+} from "./graphLabelLayout";
 
 interface PositionedNode extends GraphNodeItem {
   x: number;
@@ -148,7 +153,9 @@ export function NetworkGraphCanvas({
   highlightIds,
   height = 540,
 }: NetworkGraphCanvasProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [viewportWidth, setViewportWidth] = useState(760);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
@@ -162,6 +169,19 @@ export function NetworkGraphCanvas({
     screenX: number;
     screenY: number;
   } | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver((entries) => {
+      const nextW = Math.round(entries[0]?.contentRect.width ?? 0);
+      if (nextW > 0) {
+        setViewportWidth((prev) => (prev === nextW ? prev : nextW));
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const layoutMap = useMemo(() => computeGraphLayout(nodes, edges), [nodes, edges]);
 
@@ -183,7 +203,7 @@ export function NetworkGraphCanvas({
     if (!ctx) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const width = canvas.clientWidth || 760;
+    const width = canvas.clientWidth || viewportWidth || 760;
     const h = canvas.clientHeight || height;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(h * dpr);
@@ -257,6 +277,9 @@ export function NetworkGraphCanvas({
       }
     }
 
+    const labelCandidates: LabelCandidate[] = [];
+    const circleObstacles: NodeCircleObstacle[] = [];
+
     for (const node of layoutMap.values()) {
       const sx = cx + node.x * zoom;
       const sy = cy + node.y * zoom;
@@ -318,18 +341,63 @@ export function NetworkGraphCanvas({
       ctx.strokeStyle = stroke;
       ctx.stroke();
 
-      const showLabel =
+      if (alpha > 0.35) {
+        circleObstacles.push({ id: node.company_id, sx, sy, radius });
+      }
+
+      const isFocused =
         node.company_id === selectedCompanyId ||
         hoveredNode?.node.company_id === node.company_id ||
-        simulationOverlay?.targetIds.has(node.company_id) ||
-        (zoom >= 1.2 && node.total_degree >= 8) ||
-        (node.criticality_score ?? 0) >= 48;
+        Boolean(simulationOverlay?.targetIds.has(node.company_id));
+      const isCriticalHub = (node.criticality_score ?? 0) >= 62;
+      const isZoomHub = zoom >= 1.25 && node.total_degree >= 8;
 
-      if (showLabel && alpha > 0.35) {
-        ctx.font = "500 10.5px 'Public Sans', sans-serif";
-        ctx.fillStyle = "#F1F5F9";
-        ctx.fillText(node.company_name, sx + radius + 5, sy + 3.5);
+      if ((isFocused || isCriticalHub || isZoomHub) && alpha > 0.35) {
+        labelCandidates.push({
+          id: node.company_id,
+          text: node.company_name,
+          sx,
+          sy,
+          radius,
+          priority: isFocused ? 3000 : isCriticalHub ? 2000 + (node.criticality_score ?? 0) : 1000 + node.total_degree,
+          alpha,
+        });
       }
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.font = "500 10.5px 'Public Sans', sans-serif";
+    const placedLabels = placeNonOverlappingLabels(
+      labelCandidates,
+      circleObstacles,
+      width,
+      h,
+      (t) => (typeof ctx.measureText === "function" ? ctx.measureText(t).width : t.length * 6.4)
+    );
+
+    for (const lbl of placedLabels) {
+      ctx.globalAlpha = lbl.alpha;
+      if (lbl.needsLeader) {
+        const edgeX = Math.max(lbl.boxX, Math.min(lbl.sx, lbl.boxX + lbl.boxW));
+        const edgeY = Math.max(lbl.boxY, Math.min(lbl.sy, lbl.boxY + lbl.boxH));
+        const theta = Math.atan2(edgeY - lbl.sy, edgeX - lbl.sx);
+        const startX = lbl.sx + Math.cos(theta) * (lbl.radius + 1.5);
+        const startY = lbl.sy + Math.sin(theta) * (lbl.radius + 1.5);
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(edgeX, edgeY);
+        ctx.strokeStyle = "rgba(241, 245, 249, 0.28)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      if (typeof ctx.fillRect === "function") {
+        ctx.fillStyle = "rgba(7, 11, 18, 0.84)";
+        ctx.fillRect(lbl.boxX, lbl.boxY, lbl.boxW, lbl.boxH);
+      }
+
+      ctx.fillStyle = "#F1F5F9";
+      ctx.fillText(lbl.text, lbl.textX, lbl.textY);
       ctx.globalAlpha = 1;
     }
 
@@ -345,6 +413,7 @@ export function NetworkGraphCanvas({
     simulationOverlay,
     highlightIds,
     height,
+    viewportWidth,
   ]);
 
   const findNodeAt = (clientX: number, clientY: number) => {
@@ -372,7 +441,8 @@ export function NetworkGraphCanvas({
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-lg border border-seam bg-[radial-gradient(circle_at_50%_45%,#0F172A_0%,#070B12_100%)]"
+      ref={containerRef}
+      className="relative w-full overflow-hidden rounded-lg border border-seam bg-abyss"
       style={{ height }}
     >
       <canvas
@@ -422,17 +492,17 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom in network graph"
           onClick={() => setZoom((z) => Math.min(3.5, z * 1.2))}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt/90 text-slate-200 hover:border-teal-400/50 hover:text-teal-300"
+          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt/95 text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
         >
-          <ZoomIn size={15} aria-hidden="true" />
+          <ZoomIn size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
         <button
           type="button"
           aria-label="Zoom out network graph"
           onClick={() => setZoom((z) => Math.max(0.45, z * 0.85))}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt/90 text-slate-200 hover:border-teal-400/50 hover:text-teal-300"
+          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt/95 text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
         >
-          <ZoomOut size={15} aria-hidden="true" />
+          <ZoomOut size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -441,33 +511,33 @@ export function NetworkGraphCanvas({
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt/90 text-slate-200 hover:border-teal-400/50 hover:text-teal-300"
+          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt/95 text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
         >
-          <LocateFixed size={15} aria-hidden="true" />
+          <LocateFixed size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
 
       {hoveredNode ? (
         <div
-          className="pointer-events-none absolute z-10 max-w-60 rounded-md border border-seam-strong bg-abyss/95 px-3 py-2 text-xs shadow-xl"
+          className="pointer-events-none absolute z-10 max-w-60 rounded-lg border border-seam-strong bg-abyss/95 px-3 py-2 text-xs"
           style={{
-            left: Math.min(hoveredNode.screenX + 12, 460),
+            left: Math.min(hoveredNode.screenX + 12, Math.max(12, viewportWidth - 252)),
             top: Math.max(12, hoveredNode.screenY - 12),
           }}
         >
-          <div className="font-semibold text-slate-100">
+          <div className="font-medium text-slate-100">
             {hoveredNode.node.company_name}{" "}
-            <span className="font-mono text-teal-300">({hoveredNode.node.company_id})</span>
+            <span className="font-mono text-[#7C8CA4]">({hoveredNode.node.company_id})</span>
           </div>
-          <div className="text-[11px] text-[#8B9BB4]">
-            {hoveredNode.node.sector ?? "Unknown sector"} • {hoveredNode.node.country ?? "—"}
+          <div className="text-xs text-[#7C8CA4]">
+            {hoveredNode.node.sector ?? "Unknown sector"} · {hoveredNode.node.country ?? "—"}
           </div>
-          <div className="mt-1 font-mono text-[11px] tabular-nums text-slate-200">
-            Suppliers: {hoveredNode.node.in_degree} | Customers: {hoveredNode.node.out_degree}
+          <div className="mt-1 font-mono text-xs tabular-nums text-[#A8B5C8]">
+            Suppliers {hoveredNode.node.in_degree} · Customers {hoveredNode.node.out_degree}
           </div>
           {hoveredNode.node.criticality_score !== null ? (
-            <div className="font-mono text-[11px] tabular-nums text-teal-200">
-              Crit: {hoveredNode.node.criticality_score.toFixed(1)} | Vuln:{" "}
+            <div className="font-mono text-xs tabular-nums text-slate-200">
+              Criticality {hoveredNode.node.criticality_score.toFixed(1)} · Vuln{" "}
               {hoveredNode.node.vulnerability_score?.toFixed(1) ?? "—"}
             </div>
           ) : null}

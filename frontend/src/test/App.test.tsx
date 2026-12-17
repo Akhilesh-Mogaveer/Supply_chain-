@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
+import { placeNonOverlappingLabels } from "../components/network/graphLabelLayout";
 
 function envelope<T>(data: T, meta: Record<string, unknown> = {}) {
   return {
@@ -615,5 +616,41 @@ describe("SCCS Enterprise Platform (Landing + 8 Modules)", () => {
     await waitFor(() => {
       expect(screen.getByText(/Recorded Direct Suppliers/i)).toBeInTheDocument();
     });
+  });
+
+  it("places clustered hub labels without bounding-box overlap at 1.0x zoom", () => {
+    const candidates = [
+      { id: "nvda", text: "Nvidia", sx: 480, sy: 250, radius: 10, priority: 2079, alpha: 1 },
+      { id: "cdns", text: "Cadence Design Systems", sx: 482, sy: 292, radius: 8, priority: 2071, alpha: 1 },
+      { id: "snps", text: "Synopsys", sx: 470, sy: 294, radius: 8, priority: 2070, alpha: 1 },
+      { id: "mu", text: "Micron", sx: 485, sy: 332, radius: 8, priority: 2069, alpha: 1 },
+    ];
+    const obstacles = candidates.map((c) => ({
+      id: c.id,
+      sx: c.sx,
+      sy: c.sy,
+      radius: c.radius,
+    }));
+
+    const placed = placeNonOverlappingLabels(candidates, obstacles, 960, 540);
+    expect(placed).toHaveLength(4);
+
+    for (let i = 0; i < placed.length; i++) {
+      const a = placed[i];
+      expect(a.boxX).toBeGreaterThanOrEqual(4);
+      expect(a.boxY).toBeGreaterThanOrEqual(4);
+      expect(a.boxX + a.boxW).toBeLessThanOrEqual(956);
+      expect(a.boxY + a.boxH).toBeLessThanOrEqual(536);
+
+      for (let j = i + 1; j < placed.length; j++) {
+        const b = placed[j];
+        const separated =
+          a.boxX + a.boxW <= b.boxX ||
+          b.boxX + b.boxW <= a.boxX ||
+          a.boxY + a.boxH <= b.boxY ||
+          b.boxY + b.boxH <= a.boxY;
+        expect(separated).toBe(true);
+      }
+    }
   });
 });

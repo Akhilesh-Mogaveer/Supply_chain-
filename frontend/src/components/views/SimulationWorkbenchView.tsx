@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Layers, Play, Plus, ShieldAlert, Trash2, Zap } from "lucide-react";
+import { Layers, Play, Plus, Trash2, Zap } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   CompanySummaryItem,
@@ -218,43 +218,43 @@ export function SimulationWorkbenchView({
 
       <section
         aria-label="Disruption Simulation Controls"
-        className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-4"
+        className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-sm font-semibold text-slate-100">
-              Disruption Simulation Workbench
+            <h3 className="font-display text-sm font-medium text-slate-100">
+              Disruption scenario configuration
             </h3>
-            <p className="mt-0.5 text-xs text-[#8B9BB4]">
-              Configure single-supplier BFS or simultaneous multi-supplier disruption experiments.
+            <p className="mt-1 text-xs text-[#7C8CA4]">
+              Single-supplier BFS traversal or simultaneous multi-supplier cascade removal
             </p>
           </div>
-          <div className="flex gap-2" role="group" aria-label="Simulation mode selector">
+          <div className="flex gap-1.5 rounded-lg border border-seam bg-basalt p-1" role="group" aria-label="Simulation mode selector">
             <button
               type="button"
               aria-pressed={mode === "single"}
               onClick={() => setMode("single")}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
                 mode === "single"
-                  ? "border-teal-400/50 bg-teal-400 text-abyss"
-                  : "border-seam-strong bg-basalt text-slate-200 hover:border-teal-400/40"
+                  ? "bg-teal-400 text-abyss"
+                  : "text-[#A8B5C8] hover:text-slate-100"
               }`}
             >
-              <Zap size={13} aria-hidden="true" />
-              <span>Single Supplier</span>
+              <Zap size={14} strokeWidth={1.5} aria-hidden="true" />
+              <span>Single supplier</span>
             </button>
             <button
               type="button"
               aria-pressed={mode === "multiple"}
               onClick={() => setMode("multiple")}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
                 mode === "multiple"
-                  ? "border-teal-400/50 bg-teal-400 text-abyss"
-                  : "border-seam-strong bg-basalt text-slate-200 hover:border-teal-400/40"
+                  ? "bg-teal-400 text-abyss"
+                  : "text-[#A8B5C8] hover:text-slate-100"
               }`}
             >
-              <Layers size={13} aria-hidden="true" />
-              <span>Multi-Supplier</span>
+              <Layers size={14} strokeWidth={1.5} aria-hidden="true" />
+              <span>Multi-supplier</span>
             </button>
           </div>
         </div>
@@ -274,7 +274,7 @@ export function SimulationWorkbenchView({
               id="sim-single-target"
               value={singleTarget}
               onChange={(e) => setSingleTarget(e.target.value)}
-              className="min-h-9 min-w-64 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-64"
             >
               {companies.length === 0 ? (
                 <option value="nvda">Nvidia (nvda)</option>
@@ -292,19 +292,19 @@ export function SimulationWorkbenchView({
             </label>
             <input
               id="sim-scen-id"
-              placeholder="Optional scenario ID..."
+              placeholder="Scenario ID (optional)"
               value={scenarioId}
               onChange={(e) => setScenarioId(e.target.value)}
-              className="min-h-9 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#8B9BB4]"
+              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
             />
 
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex min-h-9 items-center gap-2 rounded-md bg-teal-400 px-4 py-1.5 text-xs font-semibold text-abyss hover:bg-teal-300 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors hover:bg-teal-300 disabled:opacity-50"
             >
-              <Play size={13} aria-hidden="true" />
-              <span>{loading ? "Simulating..." : "Execute Single BFS"}</span>
+              <Play size={14} strokeWidth={1.5} aria-hidden="true" />
+              <span>{loading ? "Simulating" : "Execute single BFS"}</span>
             </button>
           </form>
         ) : (
@@ -317,7 +317,7 @@ export function SimulationWorkbenchView({
                 id="sim-multi-add"
                 value={addCandidate}
                 onChange={(e) => setAddCandidate(e.target.value)}
-                className="min-h-9 min-w-64 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+                className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-64"
               >
                 {companies.map((c) => (
                   <option key={c.company_id} value={c.company_id}>
@@ -333,39 +333,39 @@ export function SimulationWorkbenchView({
                     setMultiTargets((prev) => [...prev, addCandidate]);
                   }
                 }}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-teal-400/50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25"
               >
-                <Plus size={13} aria-hidden="true" />
-                <span>Add Target</span>
+                <Plus size={14} strokeWidth={1.5} aria-hidden="true" />
+                <span>Add target</span>
               </button>
 
               <input
                 aria-label="Multi-scenario identifier"
-                placeholder="Optional scenario ID..."
+                placeholder="Scenario ID (optional)"
                 value={scenarioId}
                 onChange={(e) => setScenarioId(e.target.value)}
-                className="min-h-9 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#8B9BB4]"
+                className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
               />
 
               <button
                 type="button"
                 disabled={loading || multiTargets.length === 0}
                 onClick={() => void executeMulti(multiTargets, scenarioId)}
-                className="ml-auto inline-flex min-h-9 items-center gap-2 rounded-md bg-rose-500 px-4 py-1.5 text-xs font-semibold text-white hover:bg-rose-400 disabled:opacity-50"
+                className="ml-auto inline-flex h-9 items-center gap-2 rounded-lg bg-rose-500 px-4 text-xs font-medium text-white transition-colors hover:bg-rose-400 disabled:opacity-50"
               >
-                <Play size={13} aria-hidden="true" />
-                <span>{loading ? "Simulating..." : "Run Simultaneous Removal"}</span>
+                <Play size={14} strokeWidth={1.5} aria-hidden="true" />
+                <span>{loading ? "Simulating" : "Run simultaneous removal"}</span>
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-[#8B9BB4]">
-                Active Disruption Set ({multiTargets.length}):
+              <span className="text-xs text-[#7C8CA4]">
+                Active disruption set ({multiTargets.length})
               </span>
               {multiTargets.map((tid) => (
                 <span
                   key={tid}
-                  className="inline-flex items-center gap-2 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-xs font-medium text-rose-200"
+                  className="inline-flex items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/12 px-2.5 py-1 text-xs font-medium text-rose-200"
                 >
                   <span>
                     {companyNameMap.get(tid) ?? tid} ({tid})
@@ -374,9 +374,9 @@ export function SimulationWorkbenchView({
                     type="button"
                     aria-label={`Remove ${tid}`}
                     onClick={() => setMultiTargets((prev) => prev.filter((item) => item !== tid))}
-                    className="rounded p-0.5 hover:bg-rose-500/30"
+                    className="rounded p-0.5 hover:bg-rose-500/25"
                   >
-                    <Trash2 size={12} aria-hidden="true" />
+                    <Trash2 size={12} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </span>
               ))}
@@ -384,7 +384,7 @@ export function SimulationWorkbenchView({
 
             {recommended.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2 border-t border-seam pt-3">
-                <span className="text-xs text-[#8B9BB4]">Phase 5 Presets:</span>
+                <span className="text-xs text-[#7C8CA4]">Phase 5 presets</span>
                 {recommended.slice(0, 5).map((rec) => {
                   const tids = rec.target_supplier_ids
                     .split(";")
@@ -399,7 +399,7 @@ export function SimulationWorkbenchView({
                         setScenarioId(rec.scenario_id);
                         void executeMulti(tids, rec.scenario_id);
                       }}
-                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs text-slate-200 hover:border-teal-400/50 hover:text-teal-200"
+                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs text-[#A8B5C8] transition-colors hover:border-white/25 hover:text-slate-100"
                     >
                       {rec.target_supplier_names}
                     </button>
@@ -423,28 +423,25 @@ export function SimulationWorkbenchView({
       {singleResult ? (
         <section aria-label="Single Disruption Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <MetricReadout
-            label="Disrupted Supplier"
+            label="Disrupted supplier"
             value={singleResult.target_company_name}
-            hint={`${singleResult.target_company_id} • Isolated removal: ${singleResult.scenario_graph_removed_target ? "Yes" : "No"}`}
-            icon={<ShieldAlert size={16} />}
+            hint={`${singleResult.target_company_id} · Isolated removal ${singleResult.scenario_graph_removed_target ? "Yes" : "No"}`}
             tone="crimson"
           />
           <MetricReadout
-            label="Downstream Exposed Firms"
+            label="Downstream exposed firms"
             value={singleResult.total_downstream_reachable}
-            hint={`Direct Tier 1: ${singleResult.total_direct_customers} • Indirect Tier 2+: ${singleResult.total_indirect_companies}`}
-            tone="amber"
+            hint={`Direct Tier 1 ${singleResult.total_direct_customers} · Indirect Tier 2+ ${singleResult.total_indirect_companies}`}
           />
           <MetricReadout
-            label="Max Cascade Depth"
+            label="Max cascade depth"
             value={`Tier ${singleResult.maximum_cascade_depth}`}
-            hint={`${singleResult.percentage_of_network_exposed}% of ${singleResult.master_graph_nodes_after}-company network`}
-            tone="teal"
+            hint={`${singleResult.percentage_of_network_exposed}% of ${singleResult.master_graph_nodes_after}-firm network`}
           />
           <MetricReadout
-            label="Structural Resilience"
+            label="Structural resilience"
             value={`${singleResult.structural_resilience_percentage}%`}
-            hint={`${singleResult.companies_with_unaffected_suppliers} buffered / ${singleResult.companies_without_unaffected_suppliers} without unaffected supplier`}
+            hint={`${singleResult.companies_with_unaffected_suppliers} buffered · ${singleResult.companies_without_unaffected_suppliers} unbuffered`}
             tone="emerald"
           />
         </section>
@@ -453,28 +450,25 @@ export function SimulationWorkbenchView({
       {multiResult ? (
         <section aria-label="Multi-Disruption Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <MetricReadout
-            label="Unique Combined Exposed"
+            label="Unique combined exposed"
             value={multiResult.total_unique_exposed}
-            hint={`Direct: ${multiResult.total_direct_customers} • Indirect: ${multiResult.total_indirect_companies} (${multiResult.percentage_of_network_exposed}% network)`}
-            icon={<ShieldAlert size={16} />}
+            hint={`Direct ${multiResult.total_direct_customers} · Indirect ${multiResult.total_indirect_companies} (${multiResult.percentage_of_network_exposed}%)`}
             tone="crimson"
           />
           <MetricReadout
-            label="Overlapping Exposure"
+            label="Overlapping exposure"
             value={`${multiResult.overlapping_exposed_companies_count} (${multiResult.overlap_percentage_of_exposed}%)`}
-            hint={`Individual sum ${multiResult.sum_of_individual_exposures} -> ${multiResult.double_counting_avoided} double-counts avoided`}
-            tone="iris"
+            hint={`Individual sum ${multiResult.sum_of_individual_exposures} · ${multiResult.double_counting_avoided} double-counts avoided`}
           />
           <MetricReadout
-            label="Max Minimum Depth"
+            label="Max minimum depth"
             value={`Tier ${multiResult.maximum_cascade_depth}`}
-            hint={`Master invariant: ${multiResult.master_graph_nodes_after} nodes / ${multiResult.master_graph_edges_after} edges`}
-            tone="teal"
+            hint={`Master invariant ${multiResult.master_graph_nodes_after} nodes · ${multiResult.master_graph_edges_after} edges`}
           />
           <MetricReadout
-            label="Structural Resilience"
+            label="Structural resilience"
             value={`${multiResult.structural_resilience_percentage}%`}
-            hint={`${multiResult.companies_with_unaffected_suppliers} buffered / ${multiResult.companies_without_unaffected_suppliers} unbuffered`}
+            hint={`${multiResult.companies_with_unaffected_suppliers} buffered · ${multiResult.companies_without_unaffected_suppliers} unbuffered`}
             tone="emerald"
           />
         </section>
@@ -482,17 +476,17 @@ export function SimulationWorkbenchView({
 
       {(singleResult || multiResult) ? (
         <>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
             <section
               aria-label="Cascade Propagation Graph Overlay"
-              className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+              className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
             >
               <div>
-                <h3 className="font-display text-sm font-semibold text-slate-100">
-                  Cascade Propagation Topology
+                <h3 className="font-display text-sm font-medium text-slate-100">
+                  Cascade propagation topology
                 </h3>
-                <p className="mt-0.5 text-xs text-[#8B9BB4]">
-                  Crimson = disrupted target(s), Amber = Tier 1 direct, Teal = Tier 2+ indirect.
+                <p className="mt-1 text-xs text-[#7C8CA4]">
+                  Crimson target(s), amber Tier 1 direct, teal Tier 2+ indirect
                 </p>
               </div>
               <NetworkGraphCanvas
@@ -509,23 +503,23 @@ export function SimulationWorkbenchView({
             </section>
 
             <HorizontalBarChart
-              title="Cascade Tier & Redundancy Breakdown"
-              subtitle="Primary bar = total exposed companies; iris bar = lacking unaffected recorded suppliers."
+              title="Cascade tier & redundancy breakdown"
+              subtitle="Primary bar = total exposed; iris bar = zero unaffected recorded suppliers"
               items={activeTierItems}
-              secondaryLabel="No Unaffected Supplier"
+              secondaryLabel="No unaffected supplier"
             />
           </div>
 
           <section
             aria-label="Exposed Downstream Companies"
-            className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+            className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
           >
             <div>
-              <h3 className="font-display text-sm font-semibold text-slate-100">
-                Exposed Downstream Companies
+              <h3 className="font-display text-sm font-medium text-slate-100">
+                Exposed downstream companies
               </h3>
-              <p className="mt-0.5 text-xs text-[#8B9BB4]">
-                Click any firm to open full supplier/customer trace inside the Company Inspector.
+              <p className="mt-1 text-xs text-[#7C8CA4]">
+                Select any company to inspect recorded upstream suppliers and cascade path
               </p>
             </div>
 
@@ -533,12 +527,12 @@ export function SimulationWorkbenchView({
               {singleResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                      <th className="px-3 py-2">Company</th>
-                      <th className="px-3 py-2">Depth</th>
-                      <th className="px-3 py-2">Immediate Cascade Supplier</th>
-                      <th className="px-3 py-2">Recorded / Unaffected</th>
-                      <th className="px-3 py-2">Resilience Classification</th>
+                    <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                      <th className="px-3 py-2.5 font-medium">Company</th>
+                      <th className="px-3 py-2.5 font-medium">Depth</th>
+                      <th className="px-3 py-2.5 font-medium">Immediate cascade supplier</th>
+                      <th className="px-3 py-2.5 font-medium">Recorded / Unaffected</th>
+                      <th className="px-3 py-2.5 font-medium">Resilience classification</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-seam/60">
@@ -546,26 +540,26 @@ export function SimulationWorkbenchView({
                       ...singleResult.directly_exposed_companies,
                       ...singleResult.indirectly_exposed_companies,
                     ].map((row) => (
-                      <tr key={row.company_id} className="hover:bg-teal-400/[0.04]">
-                        <td className="px-3 py-2">
+                      <tr key={row.company_id} className="hover:bg-white/[0.02]">
+                        <td className="px-3 py-2.5">
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="rounded border border-seam-strong bg-basalt px-2 py-0.5 font-semibold text-slate-100 hover:border-teal-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                           >
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="px-3 py-2 font-mono text-amber-300">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                           Tier {row.cascade_depth}
                         </td>
-                        <td className="px-3 py-2 text-slate-300">
+                        <td className="px-3 py-2.5 text-[#A8B5C8]">
                           {row.immediate_supplier_in_cascade}
                         </td>
-                        <td className="px-3 py-2 font-mono tabular-nums text-slate-200">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                           {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
                         </td>
-                        <td className="px-3 py-2">
+                        <td className="px-3 py-2.5">
                           <StatusBadge label={row.resilience_classification} />
                         </td>
                       </tr>
@@ -575,13 +569,13 @@ export function SimulationWorkbenchView({
               ) : multiResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                      <th className="px-3 py-2">Company</th>
-                      <th className="px-3 py-2">Min Depth</th>
-                      <th className="px-3 py-2">Disrupting Sources</th>
-                      <th className="px-3 py-2">Closest Source</th>
-                      <th className="px-3 py-2">Recorded / Unaffected</th>
-                      <th className="px-3 py-2">Resilience Classification</th>
+                    <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                      <th className="px-3 py-2.5 font-medium">Company</th>
+                      <th className="px-3 py-2.5 font-medium">Min depth</th>
+                      <th className="px-3 py-2.5 font-medium">Disrupting sources</th>
+                      <th className="px-3 py-2.5 font-medium">Closest source</th>
+                      <th className="px-3 py-2.5 font-medium">Recorded / Unaffected</th>
+                      <th className="px-3 py-2.5 font-medium">Resilience classification</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-seam/60">
@@ -589,32 +583,28 @@ export function SimulationWorkbenchView({
                       ...multiResult.direct_exposed_companies,
                       ...multiResult.indirect_exposed_companies,
                     ].map((row) => (
-                      <tr key={row.company_id} className="hover:bg-teal-400/[0.04]">
-                        <td className="px-3 py-2">
+                      <tr key={row.company_id} className="hover:bg-white/[0.02]">
+                        <td className="px-3 py-2.5">
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="rounded border border-seam-strong bg-basalt px-2 py-0.5 font-semibold text-slate-100 hover:border-teal-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                           >
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="px-3 py-2 font-mono text-amber-300">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                           Tier {row.min_cascade_depth}
                         </td>
-                        <td className="px-3 py-2">
-                          <StatusBadge
-                            label={`${row.disrupting_sources_count} source(s)`}
-                            variant={row.is_overlapping_exposure ? "iris" : "teal"}
-                            showIcon={false}
-                          />{" "}
-                          <span className="ml-1 text-[#8B9BB4]">{row.disrupting_sources_list}</span>
+                        <td className="px-3 py-2.5">
+                          <span className="font-mono text-slate-200">{row.disrupting_sources_count}</span>
+                          <span className="ml-2 text-[#7C8CA4]">{row.disrupting_sources_list}</span>
                         </td>
-                        <td className="px-3 py-2 text-slate-300">{row.closest_disrupted_supplier}</td>
-                        <td className="px-3 py-2 font-mono tabular-nums text-slate-200">
+                        <td className="px-3 py-2.5 text-[#A8B5C8]">{row.closest_disrupted_supplier}</td>
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                           {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
                         </td>
-                        <td className="px-3 py-2">
+                        <td className="px-3 py-2.5">
                           <StatusBadge label={row.resilience_classification} />
                         </td>
                       </tr>

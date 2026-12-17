@@ -164,23 +164,21 @@ export default function App() {
       {/* Desktop Clearinghouse Sidebar */}
       <aside
         aria-label="Primary Console Navigation"
-        className="sticky top-0 hidden h-screen flex-col justify-between border-r border-seam bg-basalt/95 px-3.5 py-4 md:flex"
+        className="sticky top-0 hidden h-screen flex-col justify-between border-r border-seam bg-basalt px-3 py-4 md:flex"
       >
-        <div className="flex flex-col gap-4 overflow-y-auto">
-          <div className="flex items-center justify-between gap-2 border-b border-seam pb-3.5">
-            <div className="flex items-center gap-2.5">
-              <div
-                aria-hidden="true"
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-teal-400/40 bg-teal-400/12 text-teal-300"
-              >
-                <Activity size={17} />
-              </div>
-              <div>
-                <p className="m-0 font-display text-sm font-bold tracking-tight text-slate-100">
-                  SCCS Console
-                </p>
-                <p className="m-0 text-[11px] text-[#8B9BB4]">Risk &amp; Cascade Engine</p>
-              </div>
+        <div className="flex flex-col gap-5 overflow-y-auto">
+          <div className="flex items-center gap-2.5 border-b border-seam px-2 pb-4">
+            <div
+              aria-hidden="true"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-seam-strong bg-carbon text-teal-300"
+            >
+              <Activity size={16} strokeWidth={1.5} />
+            </div>
+            <div>
+              <p className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
+                SCCS Console
+              </p>
+              <p className="m-0 text-xs text-[#7C8CA4]">Risk and cascade engine</p>
             </div>
           </div>
 
@@ -194,13 +192,18 @@ export default function App() {
                   type="button"
                   aria-current={current ? "page" : undefined}
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                  className={`flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-xs font-medium transition-colors duration-150 ${
                     current
-                      ? "border-teal-400/40 bg-teal-400/12 text-teal-200"
-                      : "border-transparent text-slate-300 hover:bg-carbon hover:text-slate-100"
+                      ? "bg-graphite text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                      : "text-[#A8B5C8] hover:bg-carbon hover:text-slate-100"
                   }`}
                 >
-                  <Icon size={15} aria-hidden="true" />
+                  <Icon
+                    size={16}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className={current ? "shrink-0 text-teal-300" : "shrink-0 text-[#7C8CA4]"}
+                  />
                   <span className="truncate">{item.label}</span>
                 </button>
               );
@@ -208,18 +211,18 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-2.5 border-t border-seam pt-3">
+        <div className="flex flex-col gap-3 border-t border-seam px-1 pt-4">
           <button
             type="button"
             onClick={() => setAppMode("landing")}
-            className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-carbon px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-teal-400/40 hover:text-teal-200"
+            className="inline-flex h-8 items-center gap-2 rounded-lg border border-seam-strong bg-carbon px-2.5 text-xs font-medium text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
           >
-            <ArrowLeft size={13} aria-hidden="true" />
-            <span>Overview Landing</span>
+            <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
+            <span>Overview landing</span>
           </button>
 
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-[#8B9BB4]">FastAPI Status</span>
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs text-[#7C8CA4]">FastAPI status</span>
             {health ? (
               <StatusBadge label={health.status} />
             ) : healthError ? (
@@ -229,46 +232,46 @@ export default function App() {
             )}
           </div>
           {health ? (
-            <div className="font-mono text-[11px] tabular-nums text-[#8B9BB4]">
-              {health.master_graph_nodes ?? "—"} nodes / {health.master_graph_edges ?? "—"} edges
+            <div className="px-1 font-mono text-xs tabular-nums text-[#7C8CA4]">
+              {health.master_graph_nodes ?? "—"} nodes · {health.master_graph_edges ?? "—"} edges
               <br />
-              API v{health.app_version} ({health.environment})
+              v{health.app_version} · {health.environment}
             </div>
           ) : null}
         </div>
       </aside>
 
       {/* Main Content Workspace */}
-      <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-seam bg-abyss/90 px-4 py-3 backdrop-blur-md sm:px-6">
+      <div className="flex min-w-0 max-w-full flex-col overflow-x-clip">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-seam bg-abyss/95 px-4 py-3 backdrop-blur-sm sm:px-6">
           <div className="min-w-0">
-            <h1 className="m-0 font-display text-base font-bold tracking-tight text-slate-100 sm:text-lg">
+            <h1 className="m-0 font-display text-base font-medium tracking-tight text-slate-100 sm:text-lg">
               {currentNav.label}
             </h1>
-            <p className="m-0 text-xs text-[#8B9BB4]">{currentNav.subtitle}</p>
+            <p className="m-0 text-xs text-[#7C8CA4]">{currentNav.subtitle}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => setAppMode("landing")}
-              className="inline-flex items-center gap-1 rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs text-slate-300 md:hidden"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-[#A8B5C8] md:hidden"
             >
-              <ArrowLeft size={12} aria-hidden="true" />
+              <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
               <span>Landing</span>
             </button>
             {health ? (
-              <span className="rounded-full border border-teal-400/35 bg-teal-400/10 px-3 py-1 font-mono text-xs tabular-nums text-teal-200">
-                Master Graph: {health.master_graph_nodes} Firms / {health.master_graph_edges} Links
+              <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+                Master graph {health.master_graph_nodes} firms · {health.master_graph_edges} links
               </span>
             ) : null}
             {showSideDrawer ? (
               <button
                 type="button"
                 onClick={() => setDrawerCompanyId(null)}
-                className="rounded-md border border-seam-strong bg-carbon px-3 py-1 text-xs font-medium text-slate-200 hover:border-teal-400/40"
+                className="h-8 rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25"
               >
-                Close Inspector ({drawerCompanyId})
+                Close inspector ({drawerCompanyId})
               </button>
             ) : null}
           </div>
@@ -288,20 +291,25 @@ export default function App() {
                 type="button"
                 aria-current={current ? "page" : undefined}
                 onClick={() => setActiveTab(item.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium ${
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
                   current
-                    ? "border-teal-400/40 bg-teal-400 text-abyss"
-                    : "border-seam-strong bg-carbon text-slate-200"
+                    ? "border-white/20 bg-graphite text-slate-100"
+                    : "border-transparent text-[#A8B5C8] hover:text-slate-100"
                 }`}
               >
-                <Icon size={13} aria-hidden="true" />
+                <Icon
+                  size={15}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className={current ? "text-teal-300" : "text-[#7C8CA4]"}
+                />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <main className="mx-auto w-full max-w-[1560px] px-4 py-5 sm:px-6 sm:py-6">
+        <main className="mx-auto w-full max-w-[1520px] px-4 py-6 sm:px-8">
           <div className={showSideDrawer ? "grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]" : ""}>
             <div className="min-w-0">
               {activeTab === "executive" ? (

@@ -1,12 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Activity,
-  GitBranch,
-  Layers,
-  Network,
-  ShieldAlert,
-  Zap,
-} from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   ConsoleTab,
@@ -145,43 +137,45 @@ export function OverviewView({
 
       <section aria-label="Master Network KPIs" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricReadout
-          label="Recorded Companies"
+          label="Recorded companies"
           value={summary?.total_nodes ?? "—"}
-          hint={`${summary?.number_of_source_nodes ?? 0} sources • ${summary?.number_of_sink_nodes ?? 0} sinks • ${summary?.number_of_isolated_companies ?? 0} isolated`}
-          icon={<Network size={18} />}
-          tone="teal"
+          hint={`${summary?.number_of_source_nodes ?? 0} sources · ${summary?.number_of_sink_nodes ?? 0} sinks · ${summary?.number_of_isolated_companies ?? 0} isolated`}
         />
         <MetricReadout
-          label="Directed Supply Links"
+          label="Directed supply links"
           value={summary?.total_edges ?? "—"}
-          hint={`Density ${(summary?.network_density ?? 0).toFixed(4)} • Avg degree ${(summary?.average_out_degree ?? 0).toFixed(2)}`}
-          icon={<GitBranch size={18} />}
-          tone="emerald"
+          hint={`Density ${(summary?.network_density ?? 0).toFixed(4)} · Avg degree ${(summary?.average_out_degree ?? 0).toFixed(2)}`}
         />
         <MetricReadout
-          label="Component Structure"
+          label="Component structure"
           value={`${summary?.number_of_weakly_connected_components ?? "—"} WCC`}
-          hint={`Largest WCC: ${summary?.size_of_largest_weakly_connected_component ?? 0} firms • ${summary?.is_dag ? "Strict DAG" : "Cyclic"}`}
-          icon={<Layers size={18} />}
-          tone="amber"
+          hint={`Largest WCC ${summary?.size_of_largest_weakly_connected_component ?? 0} firms · ${summary?.is_dag ? "Strict DAG" : "Cyclic"}`}
         />
         <MetricReadout
-          label="Critical Suppliers (>=60)"
+          label="Critical suppliers (>=60)"
           value={allCrit.filter((c) => c.supplier_criticality_score >= 60).length}
-          hint={`Lead: ${topCrit[0]?.company_name ?? "—"} (${topCrit[0]?.supplier_criticality_score.toFixed(1) ?? "0"})`}
-          icon={<ShieldAlert size={18} />}
+          hint={`Lead ${topCrit[0]?.company_name ?? "—"} (${topCrit[0]?.supplier_criticality_score.toFixed(1) ?? "0"})`}
           tone="crimson"
         />
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+        <ScatterRiskChart
+          title="Criticality vs. structural vulnerability landscape"
+          subtitle="250 firms by systemic downstream impact (X) and upstream concentration (Y)"
+          xLabel="Supplier criticality score [0–100]"
+          yLabel="Structural vulnerability score [0–100]"
+          points={scatterPoints}
+          onSelect={(pt) => onInspectCompany(pt.id)}
+        />
+
         <HorizontalBarChart
-          title="Top 10 Critical Suppliers (Structural Index)"
-          subtitle="Weighted downstream reach, unbuffered exposure, reverse PageRank, betweenness, and depth."
+          title="Top 10 critical suppliers"
+          subtitle="Weighted downstream reach, unbuffered exposure, reverse PageRank, betweenness, and depth"
           items={topCrit.map((c) => ({
             id: c.company_id,
             label: `${c.criticality_rank}. ${c.company_name}`,
-            subLabel: `${c.downstream_reachable_count} reachable • ${c.non_resilient_downstream_count} without unaffected supplier`,
+            subLabel: `${c.downstream_reachable_count} reachable · ${c.non_resilient_downstream_count} unbuffered`,
             value: c.supplier_criticality_score,
             category: c.criticality_category,
             color: categoryColor(c.criticality_category),
@@ -189,46 +183,36 @@ export function OverviewView({
           maxValue={100}
           onSelect={(item) => onInspectCompany(item.id)}
         />
-
-        <ScatterRiskChart
-          title="Criticality vs. Structural Vulnerability Landscape"
-          subtitle="All 250 companies plotted by systemic downstream impact (X) vs. upstream concentration (Y)."
-          xLabel="Supplier Criticality Score [0–100]"
-          yLabel="Structural Vulnerability Score [0–100]"
-          points={scatterPoints}
-          onSelect={(pt) => onInspectCompany(pt.id)}
-        />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
         <section
           aria-label="Phase 5 Recommended Compound Scenarios"
-          className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+          className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-sm font-semibold text-slate-100">
-                Curated Multi-Disruption Scenarios
+              <h3 className="font-display text-sm font-medium text-slate-100">
+                Curated multi-disruption scenarios
               </h3>
-              <p className="mt-0.5 text-xs text-[#8B9BB4]">
-                Deduplicated high-impact combinations evaluated via union reachability.
+              <p className="mt-1 text-xs text-[#7C8CA4]">
+                Deduplicated high-impact combinations evaluated via union reachability
               </p>
             </div>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => onNavigateTab("scenarios")}
-                className="rounded-md border border-seam-strong bg-basalt px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-teal-400/50"
+                className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-[#A8B5C8] transition-colors hover:border-white/25 hover:text-slate-100"
               >
-                Scenario Matrix
+                Scenario matrix
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateTab("simulator")}
-                className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-graphite px-3 py-1.5 text-xs font-semibold text-teal-300 hover:border-teal-400/50"
+                className="h-8 rounded-lg border border-seam-strong bg-graphite px-3 text-xs font-medium text-slate-100 transition-colors hover:border-white/25"
               >
-                <Zap size={13} aria-hidden="true" />
-                <span>Workbench</span>
+                Workbench
               </button>
             </div>
           </div>
@@ -236,13 +220,13 @@ export function OverviewView({
           <div className="overflow-x-auto rounded-lg border border-seam">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                  <th className="px-3 py-2">Strategy</th>
-                  <th className="px-3 py-2">Targets</th>
-                  <th className="px-3 py-2">Unique</th>
-                  <th className="px-3 py-2">Overlap</th>
-                  <th className="px-3 py-2">Resilience</th>
-                  <th className="px-3 py-2">Action</th>
+                <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                  <th className="px-3 py-2.5 font-medium">Strategy</th>
+                  <th className="px-3 py-2.5 font-medium">Targets</th>
+                  <th className="px-3 py-2.5 font-medium">Unique</th>
+                  <th className="px-3 py-2.5 font-medium">Overlap</th>
+                  <th className="px-3 py-2.5 font-medium">Resilience</th>
+                  <th className="px-3 py-2.5 font-medium">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-seam/60">
@@ -252,26 +236,26 @@ export function OverviewView({
                     .map((s) => s.trim())
                     .filter(Boolean);
                   return (
-                    <tr key={rec.scenario_id} className="hover:bg-teal-400/[0.04]">
+                    <tr key={rec.scenario_id} className="hover:bg-white/[0.02]">
                       <td className="px-3 py-2.5">
-                        <div className="font-semibold text-slate-100">{rec.selection_strategy}</div>
-                        <div className="text-[11px] text-[#8B9BB4]">{rec.recommendation_reason}</div>
+                        <div className="font-medium text-slate-100">{rec.selection_strategy}</div>
+                        <div className="text-xs text-[#7C8CA4]">{rec.recommendation_reason}</div>
                       </td>
-                      <td className="px-3 py-2.5 text-slate-200">{rec.target_supplier_names}</td>
-                      <td className="px-3 py-2.5 font-mono font-semibold tabular-nums text-teal-300">
+                      <td className="px-3 py-2.5 text-[#A8B5C8]">{rec.target_supplier_names}</td>
+                      <td className="px-3 py-2.5 font-mono font-medium tabular-nums text-slate-100">
                         {rec.total_unique_exposed}
                       </td>
-                      <td className="px-3 py-2.5 font-mono tabular-nums text-indigo-300">
+                      <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                         {rec.overlapping_exposed_count}
                       </td>
-                      <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
+                      <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                         {rec.structural_resilience_pct.toFixed(1)}%
                       </td>
                       <td className="px-3 py-2.5">
                         <button
                           type="button"
                           onClick={() => onRunRecommendedScenario(targetIds, rec.scenario_id)}
-                          className="rounded-md bg-teal-400 px-2.5 py-1 text-xs font-semibold text-abyss hover:bg-teal-300"
+                          className="rounded-md bg-teal-400 px-2.5 py-1 text-xs font-medium text-abyss transition-colors hover:bg-teal-300"
                         >
                           Run
                         </button>
@@ -286,45 +270,44 @@ export function OverviewView({
 
         <section
           aria-label="Most Structurally Vulnerable Companies"
-          className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+          className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
         >
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="font-display text-sm font-semibold text-slate-100">
-                Most Structurally Vulnerable
+              <h3 className="font-display text-sm font-medium text-slate-100">
+                Most structurally vulnerable
               </h3>
-              <p className="mt-0.5 text-xs text-[#8B9BB4]">
-                Repeated unbuffered exposure paired with single-supplier concentration.
+              <p className="mt-1 text-xs text-[#7C8CA4]">
+                Repeated unbuffered exposure paired with single-supplier concentration
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab("risk")}
-              className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-teal-400/50"
+              className="h-8 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-[#A8B5C8] transition-colors hover:border-white/25 hover:text-slate-100"
             >
-              <Activity size={13} aria-hidden="true" />
-              <span>Risk Center</span>
+              Risk center
             </button>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col divide-y divide-seam rounded-lg border border-seam bg-basalt">
             {topVuln.slice(0, 7).map((v) => (
               <button
                 key={v.company_id}
                 type="button"
                 onClick={() => onInspectCompany(v.company_id)}
-                className="flex w-full items-center justify-between gap-3 rounded-lg border border-seam bg-basalt px-3 py-2 text-left transition-colors hover:border-teal-400/40"
+                className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.03]"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold text-slate-100">
+                  <div className="truncate text-xs font-medium text-slate-100">
                     #{v.vulnerability_rank} {v.company_name}
                   </div>
-                  <div className="text-[11px] text-[#8B9BB4]">
-                    Suppliers: {v.in_degree} • Unbuffered exposures: {v.unbuffered_exposure_count}
+                  <div className="text-xs text-[#7C8CA4]">
+                    {v.in_degree} suppliers · {v.unbuffered_exposure_count} unbuffered exposures
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <span className="font-mono text-xs font-bold tabular-nums text-slate-100">
+                <div className="flex shrink-0 items-center gap-2.5">
+                  <span className="font-mono text-xs font-medium tabular-nums text-slate-100">
                     {v.structural_vulnerability_score.toFixed(2)}
                   </span>
                   <StatusBadge label={v.vulnerability_category} showIcon={false} />

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { GitBranch, ShieldCheck } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type { CompanySummaryItem, ResilienceSummaryData } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
@@ -79,20 +78,20 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
     <div className="flex flex-col gap-5">
       <ScientificDisclaimer note="Phase 3 Structural Resilience separates topological exposure from supplier redundancy against the complete affected set (target S union all downstream exposed firms). Having an unaffected recorded supplier does not guarantee sufficient capacity." />
 
-      <section aria-label="Target Supplier Selector" className="rounded-xl border border-seam bg-carbon p-4">
+      <section aria-label="Target Supplier Selector" className="rounded-xl border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#8B9BB4]">Phase 3 Benchmarks:</span>
+            <span className="text-xs font-medium text-[#7C8CA4]">Phase 3 benchmarks</span>
             {BENCHMARKS.map((b) => (
               <button
                 key={b.id}
                 type="button"
                 aria-pressed={targetId === b.id}
                 onClick={() => setTargetId(b.id)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
+                className={`h-8 rounded-lg border px-3 text-xs font-medium transition-colors ${
                   targetId === b.id
                     ? "border-teal-400/50 bg-teal-400 text-abyss"
-                    : "border-seam-strong bg-basalt text-slate-200 hover:border-teal-400/40"
+                    : "border-seam-strong bg-basalt text-[#A8B5C8] hover:border-white/25 hover:text-slate-100"
                 }`}
               >
                 {b.label}
@@ -101,14 +100,14 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="res-company-select" className="text-xs text-[#8B9BB4]">
-              Or any company:
+            <label htmlFor="res-company-select" className="text-xs text-[#7C8CA4]">
+              Company
             </label>
             <select
               id="res-company-select"
               value={targetId}
               onChange={(e) => setTargetId(e.target.value)}
-              className="min-h-9 min-w-56 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-56"
             >
               {companies.map((c) => (
                 <option key={c.company_id} value={c.company_id}>
@@ -123,7 +122,7 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
@@ -133,89 +132,84 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
         <>
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricReadout
-              label="Target Supplier"
+              label="Target supplier"
               value={data.target_name}
-              hint={`${data.sector ?? "Unknown"} • Source: ${data.source_mode}`}
-              icon={<GitBranch size={16} />}
-              tone="teal"
+              hint={`${data.sector ?? "Unknown"} · ${data.source_mode}`}
             />
             <MetricReadout
-              label="Total Downstream Exposed"
+              label="Total downstream exposed"
               value={data.total_downstream_reachable}
-              hint={`Direct Tier 1: ${data.total_direct_customers} • Indirect Tier 2+: ${data.total_indirect_companies}`}
-              tone="amber"
+              hint={`Direct Tier 1 ${data.total_direct_customers} · Indirect Tier 2+ ${data.total_indirect_companies}`}
             />
             <MetricReadout
-              label="Max Cascade Depth"
+              label="Max cascade depth"
               value={`Tier ${data.maximum_cascade_depth}`}
               hint={`${data.pct_network_exposed}% of master network reached`}
-              tone="crimson"
             />
             <MetricReadout
-              label="Structural Resilience"
+              label="Structural resilience"
               value={`${data.structural_resilience_percentage}%`}
-              hint={`${data.companies_with_unaffected_suppliers} with unaffected / ${data.companies_without_unaffected_suppliers} without`}
-              icon={<ShieldCheck size={16} />}
+              hint={`${data.companies_with_unaffected_suppliers} buffered · ${data.companies_without_unaffected_suppliers} unbuffered`}
               tone="emerald"
             />
           </section>
 
           <HorizontalBarChart
             title={`Resilience by Cascade Tier: ${data.target_name}`}
-            subtitle="Emerald bar = companies with unaffected recorded supplier(s); iris bar = companies with zero unaffected recorded suppliers."
+            subtitle="Emerald bar = unaffected recorded supplier present; iris bar = zero unaffected recorded suppliers"
             items={tierBars}
-            secondaryLabel="No Unaffected Supplier"
+            secondaryLabel="No unaffected supplier"
           />
 
-          <section className="rounded-xl border border-seam bg-carbon p-4">
+          <section className="rounded-xl border border-seam bg-carbon p-5">
             <div className="mb-3">
-              <h3 className="font-display text-sm font-semibold text-slate-100">
-                Exposed Companies &amp; Unaffected Recorded Supplier Audit ({data.exposed_companies.length})
+              <h3 className="font-display text-sm font-medium text-slate-100">
+                Exposed companies &amp; unaffected supplier audit ({data.exposed_companies.length})
               </h3>
             </div>
             {data.exposed_companies.length === 0 ? (
-              <p className="text-xs text-[#8B9BB4]">
-                No downstream customers recorded for {data.target_name} (downstream sink node).
+              <p className="text-xs text-[#7C8CA4]">
+                No downstream customers recorded for {data.target_name} (downstream sink node)
               </p>
             ) : (
               <div className="overflow-x-auto rounded-lg border border-seam">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                      <th className="px-3 py-2">Company</th>
-                      <th className="px-3 py-2">Depth</th>
-                      <th className="px-3 py-2">Recorded / Affected / Unaffected</th>
-                      <th className="px-3 py-2">Classification</th>
-                      <th className="px-3 py-2">Unaffected Suppliers List</th>
-                      <th className="px-3 py-2">Propagation Path</th>
+                    <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                      <th className="px-3 py-2.5 font-medium">Company</th>
+                      <th className="px-3 py-2.5 font-medium">Depth</th>
+                      <th className="px-3 py-2.5 font-medium">Recorded / Affected / Unaffected</th>
+                      <th className="px-3 py-2.5 font-medium">Classification</th>
+                      <th className="px-3 py-2.5 font-medium">Unaffected suppliers</th>
+                      <th className="px-3 py-2.5 font-medium">Propagation path</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-seam/60">
                     {data.exposed_companies.map((row) => (
-                      <tr key={row.company_id} className="hover:bg-teal-400/[0.04]">
-                        <td className="px-3 py-2">
+                      <tr key={row.company_id} className="hover:bg-white/[0.02]">
+                        <td className="px-3 py-2.5">
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="rounded border border-seam-strong bg-basalt px-2 py-0.5 font-semibold text-slate-100 hover:border-teal-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                           >
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="px-3 py-2 font-mono text-amber-300">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                           Tier {row.cascade_depth}
                         </td>
-                        <td className="px-3 py-2 font-mono tabular-nums text-slate-200">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                           {row.total_recorded_suppliers} / {row.suppliers_in_affected_set_count} /{" "}
                           <span className="text-emerald-300">{row.unaffected_suppliers_count}</span>
                         </td>
-                        <td className="px-3 py-2">
+                        <td className="px-3 py-2.5">
                           <StatusBadge label={row.resilience_classification} />
                         </td>
-                        <td className="max-w-xs px-3 py-2 text-slate-300">
+                        <td className="max-w-xs px-3 py-2.5 text-[#A8B5C8]">
                           {row.unaffected_suppliers_list}
                         </td>
-                        <td className="max-w-xs px-3 py-2 font-mono text-[11px] text-[#8B9BB4]">
+                        <td className="max-w-xs px-3 py-2.5 font-mono text-xs text-[#7C8CA4]">
                           {row.propagation_path}
                         </td>
                       </tr>

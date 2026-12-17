@@ -97,7 +97,7 @@ export function NetworkExplorerView({
 
   return (
     <div className="flex flex-col gap-4">
-      <section aria-label="Network Filter Bar" className="rounded-xl border border-seam bg-carbon p-4">
+      <section aria-label="Network Filter Bar" className="rounded-xl border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="net-search" className="sr-only">
@@ -105,14 +105,15 @@ export function NetworkExplorerView({
             </label>
             <div className="relative">
               <Search
-                size={14}
+                size={15}
+                strokeWidth={1.5}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8B9BB4]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7C8CA4]"
               />
               <input
                 id="net-search"
-                className="min-h-9 min-w-60 rounded-md border border-seam-strong bg-basalt pl-8 pr-3 text-xs text-slate-100 placeholder:text-[#8B9BB4]"
-                placeholder="Filter by ID or company name..."
+                className="h-9 w-full rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] sm:min-w-60"
+                placeholder="Search companies"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -131,9 +132,9 @@ export function NetworkExplorerView({
                 setSector(e.target.value);
                 setPage(1);
               }}
-              className="min-h-9 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
             >
-              <option value="">All Sectors ({sectors.length})</option>
+              <option value="">All sectors ({sectors.length})</option>
               {sectors.map((sec) => (
                 <option key={sec} value={sec}>
                   {sec}
@@ -151,19 +152,19 @@ export function NetworkExplorerView({
                 setSortBy(e.target.value);
                 setPage(1);
               }}
-              className="min-h-9 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
             >
-              <option value="supplier_criticality_score">Sort: Criticality Score</option>
-              <option value="structural_vulnerability_score">Sort: Vulnerability Score</option>
-              <option value="betweenness_centrality">Sort: Betweenness</option>
-              <option value="out_degree">Sort: Customers (Out-Degree)</option>
-              <option value="in_degree">Sort: Suppliers (In-Degree)</option>
-              <option value="company_name">Sort: Name (A–Z)</option>
+              <option value="supplier_criticality_score">Sort by criticality</option>
+              <option value="structural_vulnerability_score">Sort by vulnerability</option>
+              <option value="betweenness_centrality">Sort by betweenness</option>
+              <option value="out_degree">Sort by customers</option>
+              <option value="in_degree">Sort by suppliers</option>
+              <option value="company_name">Sort by name</option>
             </select>
           </div>
 
-          <span className="rounded-full border border-teal-400/35 bg-teal-400/12 px-3 py-1 font-mono text-xs text-teal-200">
-            {nodes.length} nodes • {edges.length} directed edges
+          <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+            {nodes.length} nodes · {edges.length} directed edges
           </span>
         </div>
       </section>
@@ -180,14 +181,14 @@ export function NetworkExplorerView({
       <div className={selectedCompanyId ? "grid gap-4 lg:grid-cols-[1fr_360px]" : ""}>
         <section
           aria-label="Interactive Directed Graph Canvas"
-          className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+          className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
         >
           <div>
-            <h3 className="font-display text-sm font-semibold text-slate-100">
-              Directed Supply-Chain Topology (supplier_id &rarr; customer_id)
+            <h3 className="font-display text-sm font-medium text-slate-100">
+              Directed supply-chain topology (supplier_id &rarr; customer_id)
             </h3>
-            <p className="mt-0.5 text-xs text-[#8B9BB4]">
-              Drag to pan, scroll or use zoom buttons, click any node to inspect suppliers &amp; customers.
+            <p className="mt-1 text-xs text-[#7C8CA4]">
+              Drag to pan, scroll or use zoom controls, click any node to inspect suppliers and customers
             </p>
           </div>
 
@@ -203,22 +204,22 @@ export function NetworkExplorerView({
             />
           )}
 
-          <div className="flex flex-wrap gap-4 border-t border-seam pt-2 text-xs text-[#8B9BB4]">
+          <div className="flex flex-wrap gap-4 border-t border-seam pt-3 text-xs text-[#7C8CA4]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-              Critical Supplier
+              <span className="h-2 w-2 rounded-full bg-rose-500" />
+              Critical supplier
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-              High / Outgoing Edge
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
+              High / outgoing edge
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-teal-400" />
-              Moderate / Incoming Edge
+              <span className="h-2 w-2 rounded-full bg-teal-400" />
+              Moderate / incoming edge
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              Low Criticality
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Low criticality
             </span>
           </div>
         </section>
@@ -235,15 +236,15 @@ export function NetworkExplorerView({
 
       <section
         aria-label="Company Directory & Adjacency Index"
-        className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+        className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-sm font-semibold text-slate-100">
+            <h3 className="font-display text-sm font-medium text-slate-100">
               Company Directory &amp; Adjacency Index
             </h3>
-            <p className="mt-0.5 text-xs text-[#8B9BB4]">
-              Keyboard-accessible directory listing {totalItems} matching firms.
+            <p className="mt-1 text-xs text-[#7C8CA4]">
+              {totalItems} matching companies
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -251,18 +252,18 @@ export function NetworkExplorerView({
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-md border border-seam-strong bg-basalt px-3 py-1 text-xs font-medium text-slate-200 disabled:opacity-45"
+              className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 disabled:opacity-45"
             >
               Previous
             </button>
-            <span className="font-mono text-xs text-[#8B9BB4]">
+            <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
               Page {page} / {totalPages}
             </span>
             <button
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-md border border-seam-strong bg-basalt px-3 py-1 text-xs font-medium text-slate-200 disabled:opacity-45"
+              className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 disabled:opacity-45"
             >
               Next
             </button>
@@ -272,15 +273,15 @@ export function NetworkExplorerView({
         <div className="overflow-x-auto rounded-lg border border-seam">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                <th className="px-3 py-2">Company</th>
-                <th className="px-3 py-2">ID</th>
-                <th className="px-3 py-2">Sector / Country</th>
-                <th className="px-3 py-2">Structural Role</th>
-                <th className="px-3 py-2">Suppliers</th>
-                <th className="px-3 py-2">Customers</th>
-                <th className="px-3 py-2">Criticality</th>
-                <th className="px-3 py-2">Vulnerability</th>
+              <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                <th className="px-3 py-2.5 font-medium">Company</th>
+                <th className="px-3 py-2.5 font-medium">ID</th>
+                <th className="px-3 py-2.5 font-medium">Sector / Country</th>
+                <th className="px-3 py-2.5 font-medium">Structural role</th>
+                <th className="px-3 py-2.5 font-medium">Suppliers</th>
+                <th className="px-3 py-2.5 font-medium">Customers</th>
+                <th className="px-3 py-2.5 font-medium">Criticality</th>
+                <th className="px-3 py-2.5 font-medium">Vulnerability</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-seam/60">
@@ -289,37 +290,37 @@ export function NetworkExplorerView({
                   key={c.company_id}
                   className={
                     selectedCompanyId === c.company_id
-                      ? "bg-teal-400/12"
-                      : "hover:bg-teal-400/[0.04]"
+                      ? "bg-white/[0.06]"
+                      : "hover:bg-white/[0.02]"
                   }
                 >
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     <button
                       type="button"
                       onClick={() => onSelectCompany(c.company_id)}
-                      className="rounded border border-seam-strong bg-basalt px-2 py-0.5 font-semibold text-slate-100 hover:border-teal-400/50"
+                      className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                     >
                       {c.company_name}
                     </button>
                   </td>
-                  <td className="px-3 py-2 font-mono text-teal-300">{c.company_id}</td>
-                  <td className="px-3 py-2 text-slate-300">
-                    {c.sector ?? "—"} • {c.country ?? "—"}
+                  <td className="px-3 py-2.5 font-mono text-[#7C8CA4]">{c.company_id}</td>
+                  <td className="px-3 py-2.5 text-[#A8B5C8]">
+                    {c.sector ?? "—"} · {c.country ?? "—"}
                   </td>
-                  <td className="px-3 py-2 text-slate-300">{c.structural_role ?? "—"}</td>
-                  <td className="px-3 py-2 font-mono tabular-nums text-slate-200">
+                  <td className="px-3 py-2.5 text-[#A8B5C8]">{c.structural_role ?? "—"}</td>
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                     {c.in_degree}
                   </td>
-                  <td className="px-3 py-2 font-mono tabular-nums text-slate-200">
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                     {c.out_degree}
                   </td>
-                  <td className="px-3 py-2 font-mono tabular-nums text-slate-100">
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-100">
                     <span className="mr-2">{c.supplier_criticality_score?.toFixed(2) ?? "0.00"}</span>
                     {c.criticality_category ? (
                       <StatusBadge label={c.criticality_category} showIcon={false} />
                     ) : null}
                   </td>
-                  <td className="px-3 py-2 font-mono tabular-nums text-slate-200">
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                     {c.structural_vulnerability_score?.toFixed(2) ?? "0.00"}
                   </td>
                 </tr>

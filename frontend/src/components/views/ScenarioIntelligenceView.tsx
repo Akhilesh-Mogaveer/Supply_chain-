@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Layers, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   RecommendedScenarioItem,
@@ -68,36 +68,32 @@ export function ScenarioIntelligenceView({
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricReadout
-          label="Curated Scenarios"
+          label="Curated scenarios"
           value={recommended.length}
           hint="Deduplicated multi-supplier benchmarks"
-          icon={<Layers size={16} />}
-          tone="teal"
         />
         <MetricReadout
-          label="Compared Scenarios"
+          label="Compared scenarios"
           value={comparison.length}
-          hint={`Filter: ${typeFilter === "all" ? "Single & Multi" : typeFilter}`}
-          tone="amber"
+          hint={`Filter ${typeFilter === "all" ? "Single and multi" : typeFilter}`}
         />
         <MetricReadout
-          label="Peak Unique Exposure"
+          label="Peak unique exposure"
           value={maxExposure}
           hint="Downstream firms in widest scenario"
           tone="crimson"
         />
         <MetricReadout
-          label="Peak Multi-Source Overlap"
+          label="Peak multi-source overlap"
           value={maxOverlap}
-          hint="Companies hit simultaneously by >=2 targets"
-          tone="iris"
+          hint="Companies reached simultaneously by >=2 targets"
         />
       </section>
 
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
@@ -105,27 +101,27 @@ export function ScenarioIntelligenceView({
         <div className="h-60 animate-pulse rounded-xl border border-seam bg-carbon" />
       ) : (
         <>
-          <section className="rounded-xl border border-seam bg-carbon p-4">
+          <section className="rounded-xl border border-seam bg-carbon px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-display text-sm font-semibold text-slate-100">
-                  Scenario Comparison Filter
+                <h3 className="font-display text-sm font-medium text-slate-100">
+                  Scenario comparison filter
                 </h3>
-                <p className="mt-0.5 text-xs text-[#8B9BB4]">
-                  Switch between single-supplier baselines and multi-supplier disruption strategies.
+                <p className="mt-1 text-xs text-[#7C8CA4]">
+                  Switch between single-supplier baselines and multi-supplier disruption strategies
                 </p>
               </div>
-              <div className="flex gap-2" role="group" aria-label="Scenario type filter">
+              <div className="flex gap-1.5 rounded-lg border border-seam bg-basalt p-1" role="group" aria-label="Scenario type filter">
                 {(["all", "single", "multi"] as const).map((t) => (
                   <button
                     key={t}
                     type="button"
                     aria-pressed={typeFilter === t}
                     onClick={() => setTypeFilter(t)}
-                    className={`rounded-md border px-3 py-1.5 text-xs font-semibold capitalize ${
+                    className={`h-8 rounded-md px-3 text-xs font-medium capitalize transition-colors ${
                       typeFilter === t
-                        ? "border-teal-400/50 bg-teal-400 text-abyss"
-                        : "border-seam-strong bg-basalt text-slate-200"
+                        ? "bg-teal-400 text-abyss"
+                        : "text-[#A8B5C8] hover:text-slate-100"
                     }`}
                   >
                     {t}
@@ -136,40 +132,40 @@ export function ScenarioIntelligenceView({
           </section>
 
           <HorizontalBarChart
-            title="Unique Combined Exposure vs. Overlapping Exposure"
-            subtitle="Primary bar = unique exposed firms; iris bar = firms hit simultaneously by multiple disrupted targets."
+            title="Unique combined exposure vs. overlapping exposure"
+            subtitle="Primary bar = unique exposed firms; iris bar = firms hit simultaneously by multiple disrupted targets"
             items={comparison.map((s) => ({
               id: s.scenario_id,
               label: `${s.target_supplier_names} (${s.scenario_type})`,
-              subLabel: `Sum of singles: ${s.sum_of_individual_exposures} • Double-counting avoided: ${s.double_counting_avoided}`,
+              subLabel: `Sum of singles ${s.sum_of_individual_exposures} · Double-counting avoided ${s.double_counting_avoided}`,
               value: s.unique_exposed_companies,
               secondaryValue: s.overlapping_exposed_companies,
-              color: s.scenario_type === "multi" ? "#F59E0B" : "#2DD4BF",
+              color: s.scenario_type === "multi" ? "#E5A03D" : "#2DD4BF",
             }))}
-            secondaryLabel="Overlapping Exposed"
+            secondaryLabel="Overlapping exposed"
           />
 
-          <section className="rounded-xl border border-seam bg-carbon p-4">
+          <section className="rounded-xl border border-seam bg-carbon p-5">
             <div className="mb-3">
-              <h3 className="font-display text-sm font-semibold text-slate-100">
-                Recommended Compound Scenarios &amp; Launchpad
+              <h3 className="font-display text-sm font-medium text-slate-100">
+                Recommended compound scenarios
               </h3>
-              <p className="mt-0.5 text-xs text-[#8B9BB4]">
-                Launch any curated scenario directly in the Disruption Simulation Workbench.
+              <p className="mt-1 text-xs text-[#7C8CA4]">
+                Launch any curated scenario directly in the Disruption Simulation Workbench
               </p>
             </div>
             <div className="overflow-x-auto rounded-lg border border-seam">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                    <th className="px-3 py-2">Rank</th>
-                    <th className="px-3 py-2">Strategy</th>
-                    <th className="px-3 py-2">Target Suppliers</th>
-                    <th className="px-3 py-2">Unique Exposed</th>
-                    <th className="px-3 py-2">Overlap</th>
-                    <th className="px-3 py-2">Max Depth</th>
-                    <th className="px-3 py-2">Resilience %</th>
-                    <th className="px-3 py-2">Workbench</th>
+                  <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                    <th className="px-3 py-2.5 font-medium">Rank</th>
+                    <th className="px-3 py-2.5 font-medium">Strategy</th>
+                    <th className="px-3 py-2.5 font-medium">Target suppliers</th>
+                    <th className="px-3 py-2.5 font-medium">Unique exposed</th>
+                    <th className="px-3 py-2.5 font-medium">Overlap</th>
+                    <th className="px-3 py-2.5 font-medium">Max depth</th>
+                    <th className="px-3 py-2.5 font-medium">Resilience</th>
+                    <th className="px-3 py-2.5 font-medium">Workbench</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-seam/60">
@@ -179,30 +175,34 @@ export function ScenarioIntelligenceView({
                       .map((s) => s.trim())
                       .filter(Boolean);
                     return (
-                      <tr key={rec.scenario_id} className="hover:bg-teal-400/[0.04]">
-                        <td className="px-3 py-2 font-mono">#{rec.recommendation_rank}</td>
-                        <td className="px-3 py-2">
-                          <div className="font-semibold text-slate-100">{rec.selection_strategy}</div>
-                          <div className="text-[11px] text-[#8B9BB4]">{rec.recommendation_reason}</div>
+                      <tr key={rec.scenario_id} className="hover:bg-white/[0.02]">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#7C8CA4]">
+                          #{rec.recommendation_rank}
                         </td>
-                        <td className="px-3 py-2 text-slate-200">{rec.target_supplier_names}</td>
-                        <td className="px-3 py-2 font-mono font-bold text-teal-300">
+                        <td className="px-3 py-2.5">
+                          <div className="font-medium text-slate-100">{rec.selection_strategy}</div>
+                          <div className="text-xs text-[#7C8CA4]">{rec.recommendation_reason}</div>
+                        </td>
+                        <td className="px-3 py-2.5 text-[#A8B5C8]">{rec.target_supplier_names}</td>
+                        <td className="px-3 py-2.5 font-mono font-medium tabular-nums text-slate-100">
                           {rec.total_unique_exposed}
                         </td>
-                        <td className="px-3 py-2 font-mono text-indigo-300">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                           {rec.overlapping_exposed_count}
                         </td>
-                        <td className="px-3 py-2 font-mono">Tier {rec.maximum_cascade_depth}</td>
-                        <td className="px-3 py-2 font-mono">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                          Tier {rec.maximum_cascade_depth}
+                        </td>
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                           {rec.structural_resilience_pct.toFixed(2)}%
                         </td>
-                        <td className="px-3 py-2">
+                        <td className="px-3 py-2.5">
                           <button
                             type="button"
                             onClick={() => onRunRecommendedScenario(tids, rec.scenario_id)}
-                            className="inline-flex items-center gap-1 rounded-md bg-teal-400 px-2.5 py-1 text-xs font-semibold text-abyss hover:bg-teal-300"
+                            className="inline-flex h-7 items-center gap-1 rounded-md bg-teal-400 px-2.5 text-xs font-medium text-abyss transition-colors hover:bg-teal-300"
                           >
-                            <Zap size={12} aria-hidden="true" />
+                            <Zap size={12} strokeWidth={1.5} aria-hidden="true" />
                             <span>Simulate</span>
                           </button>
                         </td>
@@ -214,43 +214,43 @@ export function ScenarioIntelligenceView({
             </div>
           </section>
 
-          <section className="rounded-xl border border-seam bg-carbon p-4">
+          <section className="rounded-xl border border-seam bg-carbon p-5">
             <div className="mb-3">
-              <h3 className="font-display text-sm font-semibold text-slate-100">
+              <h3 className="font-display text-sm font-medium text-slate-100">
                 Full Scenario Comparison Ledger
               </h3>
             </div>
             <div className="overflow-x-auto rounded-lg border border-seam">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                    <th className="px-3 py-2">Scenario ID</th>
-                    <th className="px-3 py-2">Type</th>
-                    <th className="px-3 py-2">Targets</th>
-                    <th className="px-3 py-2">Unique</th>
-                    <th className="px-3 py-2">Individual Sum</th>
-                    <th className="px-3 py-2">Avoided Double-Count</th>
-                    <th className="px-3 py-2">Network %</th>
-                    <th className="px-3 py-2">Resilience %</th>
+                  <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                    <th className="px-3 py-2.5 font-medium">Scenario ID</th>
+                    <th className="px-3 py-2.5 font-medium">Type</th>
+                    <th className="px-3 py-2.5 font-medium">Targets</th>
+                    <th className="px-3 py-2.5 font-medium">Unique</th>
+                    <th className="px-3 py-2.5 font-medium">Individual sum</th>
+                    <th className="px-3 py-2.5 font-medium">Avoided double-count</th>
+                    <th className="px-3 py-2.5 font-medium">Network share</th>
+                    <th className="px-3 py-2.5 font-medium">Resilience</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-seam/60">
                   {comparison.map((s) => (
-                    <tr key={s.scenario_id} className="hover:bg-teal-400/[0.04]">
-                      <td className="px-3 py-2 font-mono text-teal-300">{s.scenario_id}</td>
-                      <td className="px-3 py-2">
+                    <tr key={s.scenario_id} className="hover:bg-white/[0.02]">
+                      <td className="px-3 py-2.5 font-mono text-[#7C8CA4]">{s.scenario_id}</td>
+                      <td className="px-3 py-2.5">
                         <StatusBadge label={s.scenario_type} showIcon={false} />
                       </td>
-                      <td className="px-3 py-2 text-slate-200">{s.target_supplier_names}</td>
-                      <td className="px-3 py-2 font-mono font-bold text-slate-100">
+                      <td className="px-3 py-2.5 text-[#A8B5C8]">{s.target_supplier_names}</td>
+                      <td className="px-3 py-2.5 font-mono font-medium tabular-nums text-slate-100">
                         {s.unique_exposed_companies}
                       </td>
-                      <td className="px-3 py-2 font-mono">{s.sum_of_individual_exposures}</td>
-                      <td className="px-3 py-2 font-mono text-indigo-300">
+                      <td className="px-3 py-2.5 font-mono tabular-nums">{s.sum_of_individual_exposures}</td>
+                      <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                         {s.double_counting_avoided}
                       </td>
-                      <td className="px-3 py-2 font-mono">{s.network_exposure_pct.toFixed(2)}%</td>
-                      <td className="px-3 py-2 font-mono">
+                      <td className="px-3 py-2.5 font-mono tabular-nums">{s.network_exposure_pct.toFixed(2)}%</td>
+                      <td className="px-3 py-2.5 font-mono tabular-nums">
                         {s.structural_resilience_pct.toFixed(2)}%
                       </td>
                     </tr>

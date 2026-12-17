@@ -40,40 +40,46 @@ export function HorizontalBarChart({
       1,
       ...items.map((it) => Math.max(it.value, it.secondaryValue ?? 0))
     );
+  const valueDecimals = items.some((it) => it.value % 1 !== 0) ? 2 : 0;
+  const secondaryDecimals = items.some(
+    (it) => it.secondaryValue !== undefined && it.secondaryValue % 1 !== 0
+  )
+    ? 2
+    : 0;
 
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-4"
+      className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-sm font-semibold text-slate-100">{title}</h3>
-          {subtitle ? <p className="mt-0.5 text-xs text-[#8B9BB4]">{subtitle}</p> : null}
+          <h3 className="font-display text-sm font-medium text-slate-100">{title}</h3>
+          {subtitle ? <p className="mt-1 text-xs text-[#7C8CA4]">{subtitle}</p> : null}
         </div>
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-seam-strong bg-graphite px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/50 hover:text-teal-200"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
         >
-          <Table size={13} aria-hidden="true" />
-          <span>{showTable ? "Bar View" : "Table View"}</span>
+          <Table size={15} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+          <span>{showTable ? "Bar view" : "Table view"}</span>
         </button>
       </div>
 
       {items.length === 0 ? (
-        <p className="m-0 text-xs text-[#8B9BB4]">No chart records available for the active filter.</p>
+        <p className="m-0 text-xs text-[#7C8CA4]">No chart records available for the active filter.</p>
       ) : showTable ? (
         <div className="overflow-x-auto rounded-lg border border-seam">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-seam bg-basalt text-[11px] uppercase tracking-wider text-[#8B9BB4]">
-                <th className="px-3 py-2 font-semibold">Entity</th>
-                <th className="px-3 py-2 font-semibold">Value{unit ? ` (${unit})` : ""}</th>
-                {secondaryLabel ? <th className="px-3 py-2 font-semibold">{secondaryLabel}</th> : null}
+              <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                <th className="px-3 py-2.5 font-medium">Entity</th>
+                <th className="px-3 py-2.5 font-medium">Value{unit ? ` (${unit})` : ""}</th>
+                {secondaryLabel ? <th className="px-3 py-2.5 font-medium">{secondaryLabel}</th> : null}
                 {items.some((i) => i.category) ? (
-                  <th className="px-3 py-2 font-semibold">Category</th>
+                  <th className="px-3 py-2.5 font-medium">Category</th>
                 ) : null}
               </tr>
             </thead>
@@ -82,15 +88,15 @@ export function HorizontalBarChart({
                 <tr
                   key={item.id}
                   className={
-                    selectedId === item.id ? "bg-teal-400/12" : "hover:bg-teal-400/[0.05]"
+                    selectedId === item.id ? "bg-white/[0.06]" : "hover:bg-white/[0.02]"
                   }
                 >
-                  <td className="px-3 py-2 text-slate-200">
+                  <td className="px-3 py-2.5 text-slate-200">
                     {onSelect ? (
                       <button
                         type="button"
                         onClick={() => onSelect(item)}
-                        className="rounded border border-seam-strong bg-basalt px-2 py-0.5 text-left font-medium text-slate-100 hover:border-teal-400/50"
+                        className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                       >
                         {item.label}
                       </button>
@@ -98,19 +104,19 @@ export function HorizontalBarChart({
                       item.label
                     )}
                   </td>
-                  <td className="px-3 py-2 font-mono tabular-nums text-slate-100">
-                    {item.value.toFixed(item.value % 1 === 0 ? 0 : 2)}
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-100">
+                    {item.value.toFixed(valueDecimals)}
                     {unit}
                   </td>
                   {secondaryLabel ? (
-                    <td className="px-3 py-2 font-mono tabular-nums text-indigo-300">
+                    <td className="px-3 py-2.5 font-mono tabular-nums text-indigo-300">
                       {item.secondaryValue !== undefined
-                        ? `${item.secondaryValue.toFixed(item.secondaryValue % 1 === 0 ? 0 : 2)}${unit}`
+                        ? `${item.secondaryValue.toFixed(secondaryDecimals)}${unit}`
                         : "—"}
                     </td>
                   ) : null}
                   {items.some((i) => i.category) ? (
-                    <td className="px-3 py-2 text-slate-300">{item.category ?? "—"}</td>
+                    <td className="px-3 py-2.5 text-slate-300">{item.category ?? "—"}</td>
                   ) : null}
                 </tr>
               ))}
@@ -118,7 +124,7 @@ export function HorizontalBarChart({
           </table>
         </div>
       ) : (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           {items.map((item) => {
             const pct = Math.max(0, Math.min(100, (item.value / computedMax) * 100));
             const secPct =
@@ -131,8 +137,8 @@ export function HorizontalBarChart({
             return (
               <div
                 key={item.id}
-                className={`grid grid-cols-[minmax(115px,200px)_minmax(0,1fr)_68px] items-center gap-3 rounded-lg px-2 py-1.5 transition-colors ${
-                  isSelected ? "bg-teal-400/12 ring-1 ring-teal-400/35" : "hover:bg-white/[0.03]"
+                className={`grid grid-cols-[minmax(96px,130px)_minmax(0,1fr)_52px] items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-150 sm:grid-cols-[minmax(120px,210px)_minmax(0,1fr)_64px] sm:gap-3 sm:px-2.5 ${
+                  isSelected ? "bg-white/[0.06] ring-1 ring-white/20" : "hover:bg-white/[0.03]"
                 }`}
               >
                 <div className="min-w-0">
@@ -141,17 +147,17 @@ export function HorizontalBarChart({
                       type="button"
                       onClick={() => onSelect(item)}
                       title={item.label}
-                      className="w-full truncate text-left text-xs font-semibold text-slate-100 hover:text-teal-300"
+                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-teal-300"
                     >
                       {item.label}
                     </button>
                   ) : (
-                    <div className="truncate text-xs font-semibold text-slate-100" title={item.label}>
+                    <div className="truncate text-xs font-medium text-slate-100" title={item.label}>
                       {item.label}
                     </div>
                   )}
                   {item.subLabel ? (
-                    <div className="truncate text-[11px] text-[#8B9BB4]">{item.subLabel}</div>
+                    <div className="truncate text-xs text-[#7C8CA4]">{item.subLabel}</div>
                   ) : null}
                 </div>
 
@@ -159,25 +165,25 @@ export function HorizontalBarChart({
                   <div
                     role="img"
                     aria-label={`${item.label}: ${item.value}${unit}`}
-                    className="h-2.5 w-full overflow-hidden rounded-full border border-seam bg-abyss"
+                    className="h-2 w-full overflow-hidden rounded-[3px] bg-abyss"
                   >
                     <div
-                      className="h-full rounded-full transition-all duration-300"
+                      className="h-full rounded-[3px] transition-[width] duration-300"
                       style={{ width: `${pct}%`, backgroundColor: barColor }}
                     />
                   </div>
                   {secPct !== null ? (
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-abyss">
+                    <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-abyss">
                       <div
-                        className="h-full rounded-full bg-indigo-400 transition-all duration-300"
+                        className="h-full rounded-[3px] bg-indigo-400 transition-[width] duration-300"
                         style={{ width: `${secPct}%` }}
                       />
                     </div>
                   ) : null}
                 </div>
 
-                <div className="text-right font-mono text-xs font-semibold tabular-nums text-slate-100">
-                  {item.value.toFixed(item.value % 1 === 0 ? 0 : 2)}
+                <div className="text-right font-mono text-xs font-medium tabular-nums text-slate-100">
+                  {item.value.toFixed(valueDecimals)}
                   {unit}
                 </div>
               </div>

@@ -6,33 +6,33 @@ colors:
   basalt-surface: "#0D131F"
   carbon-card: "#131B2B"
   graphite-hover: "#1B263B"
-  hairline-seam: "#1E293B"
-  seam-strong: "#334155"
+  hairline-seam: "rgba(241, 245, 249, 0.08)"
+  seam-strong: "rgba(241, 245, 249, 0.16)"
   bone-ink: "#F1F5F9"
-  slate-secondary: "#CBD5E1"
-  muted-telemetry: "#8B9BB4"
+  slate-secondary: "#A8B5C8"
+  muted-telemetry: "#7C8CA4"
   signal-teal: "#2DD4BF"
-  copper-amber: "#F59E0B"
-  fault-crimson: "#F43F5E"
-  resilient-emerald: "#10B981"
+  copper-amber: "#E5A03D"
+  fault-crimson: "#E5484D"
+  resilient-emerald: "#3DD68C"
   overlap-iris: "#818CF8"
 typography:
   display:
     fontFamily: "Archivo, Public Sans, system-ui, sans-serif"
     fontSize: "3.75rem"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.06
     letterSpacing: "-0.03em"
   headline:
     fontFamily: "Archivo, Public Sans, system-ui, sans-serif"
     fontSize: "1.875rem"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Archivo, Public Sans, system-ui, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 1.4
   body:
     fontFamily: "Public Sans, system-ui, -apple-system, sans-serif"
@@ -42,19 +42,18 @@ typography:
   mono:
     fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.75rem"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 1.35
 rounded:
   sm: "6px"
   md: "8px"
   lg: "12px"
-  pill: "9999px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "24px"
+  xl: "20px"
 components:
   button-primary:
     backgroundColor: "{colors.signal-teal}"
@@ -70,7 +69,7 @@ components:
     backgroundColor: "{colors.carbon-card}"
     textColor: "{colors.bone-ink}"
     rounded: "{rounded.lg}"
-    padding: "16px"
+    padding: "20px"
 ---
 
 # Design System: Supply Chain Cascade Simulator (SCCS)
@@ -113,48 +112,48 @@ Dark bathymetric neutrals ground high-density tables while five calibrated accen
 
 ## Typography
 
-**Display Font:** `Archivo` (weights `500`, `600`, `700`, `800`)
-**Body Font:** `Public Sans` (weights `400`, `500`, `600`, `700`)
-**Label/Mono Font:** `JetBrains Mono` (weights `400`, `500`, `600`, `700`)
+**Display Font:** `Archivo` (weights `400`, `500`, `600`)
+**Body Font:** `Public Sans` (weights `400`, `500`, `600`)
+**Label/Mono Font:** `JetBrains Mono` (weights `400`, `500`)
 
 **Character:** Compact architectural grotesk headlines (`Archivo`) anchored by USWDS-grade `Public Sans` UI copy and fixed-width `JetBrains Mono` tabular figures (`tabular-nums`).
 
 ### Hierarchy
-- **Display** (`700`, `3.75rem` / `60px` on desktop, `1.06` line-height, `-0.03em` tracking): Landing hero headline only.
-- **Headline** (`700`, `1.875rem` / `30px`, `1.2` line-height): Landing section titles.
-- **Title** (`600`, `0.875rem` / `14px`, `1.4` line-height): Console card and chart headers.
+- **Display** (`500`, `3.75rem` / `60px` on desktop, `1.06` line-height, `-0.03em` tracking): Landing hero headline only.
+- **Headline** (`500`, `1.875rem` / `30px`, `1.2` line-height): Landing section titles.
+- **Title** (`500`, `0.875rem` / `14px`, `1.4` line-height): Console card and chart headers.
 - **Body** (`400`, `0.875rem` / `14px`, `1.5` line-height): Explanatory rationale, descriptions, and scientific disclaimers.
-- **Label / Numeric** (`600`, `0.75rem` / `12px`, `tabular-nums`): KPI figures, company IDs, rank indicators, and table metrics.
+- **Label / Numeric** (`500`, `0.75rem` / `12px`, `tabular-nums`): KPI figures, company IDs, rank indicators, and table metrics.
 
 **The Monospace Discipline Rule.** Monospace renders numeric metrics, graph IDs, API routes, and formula labels—never prose headings or marketing copy.
 
 ## Layout
 
-Desktop uses a `256px` sticky left navigation rail paired with a constrained `1560px` scrollable analytical canvas (`px-6 py-6`). Grid sections use explicit responsive tracks (`sm:grid-cols-2 lg:grid-cols-4` for KPI bands; `lg:grid-cols-2` for paired charts; `lg:grid-cols-[minmax(0,1fr)_360px]` when the Company Intelligence Inspector drawer opens). Below `768px`, the sidebar collapses into a horizontal scrollable module bar above the viewport. Spacing strictly follows `4px` increments (`gap-2`, `gap-3`, `gap-4`, `gap-5`).
+Desktop uses a `256px` sticky left navigation rail paired with a constrained `1520px` scrollable analytical canvas (`px-8 py-6`). Grid sections use explicit responsive tracks (`sm:grid-cols-2 lg:grid-cols-4` for KPI bands; asymmetric splits such as `lg:grid-cols-[1.35fr_1fr]` and `lg:grid-cols-[1.45fr_1fr]` so primary charts/graphs lead over subordinate tables; `lg:grid-cols-[minmax(0,1fr)_360px]` when the Company Intelligence Inspector drawer opens). Below `768px`, the sidebar collapses into a horizontal scrollable module bar above the viewport. Spacing strictly follows `4px` increments (`gap-2`, `gap-3`, `gap-4`, `gap-5`).
 
 ## Elevation & Depth
 
-SCCS uses **flat tonal layering and `1px` hairline seams** rather than ambient drop shadows. Depth steps from Abyss Ground (`#070B12`) to Basalt Surface (`#0D131F`) to Carbon Card (`#131B2B`) and Graphite Hover (`#1B263B`), with subtle `backdrop-blur-md` reserved exclusively for sticky topbars and the desktop navigation rail.
+SCCS uses **flat tonal layering and `1px` hairline seams** (`rgba(241, 245, 249, 0.08)`) rather than ambient drop shadows or radial glows. Depth steps from Abyss Ground (`#070B12`) to Basalt Surface (`#0D131F`) to Carbon Card (`#131B2B`) and Graphite Hover (`#1B263B`), with subtle `backdrop-blur-sm` reserved exclusively for sticky headers.
 
-**The Hairline Seam Rule.** Adjacent analytical cards divide cleanly with `1px solid #1E293B` (or `gap-px bg-seam` seamless grids), never `box-shadow` stacks or one-sided accent stripes.
+**The Hairline Seam Rule.** Adjacent analytical cards divide cleanly with `1px` hairline borders (or `gap-px bg-seam` seamless grids), never `box-shadow` stacks or one-sided accent stripes.
 
 ## Shapes
 
 - **Cards & Sections:** `12px` radius (`rounded-xl`) with `1px` seam border.
-- **Buttons, Selects & Inputs:** `6px`–`8px` radius (`rounded-md` / `rounded-lg`) maintaining consistent minimum `36px` control height.
-- **Status Pills & Target Chips:** Full pill radius (`9999px`) pairing translucent tinted fill (`10%–15%` opacity) with `35%–40%` matching border and text label/icon.
+- **Buttons, Selects & Inputs:** `8px` radius (`rounded-lg`) maintaining consistent `36px` control height.
+- **Status Tags & Target Chips:** `6px` radius (`rounded-md`) pairing translucent tinted fill (`10%–12%` opacity) with `25%–30%` matching border and sentence-case text label.
 
 ## Components
 
 ### Buttons
-- **Shape:** Gently rounded (`6px–8px`) across primary actions and toolbar triggers.
-- **Primary:** Solid Signal Teal (`#2DD4BF`) with Abyss text (`#070B12`), `font-semibold`, `px-3.5` to `px-5`, brightening on hover (`#5EEAD4`).
-- **Secondary:** Carbon (`#131B2B`) or Basalt (`#0D131F`) background with `1px` Strong Seam border (`#334155`), shifting border toward teal on hover.
-- **Destructive / Simulation Execution:** Rose Crimson (`#F43F5E`) reserved for simultaneous multi-supplier removal triggers, spatially isolated with `ml-auto`.
+- **Shape:** `8px` radius (`rounded-lg`) across primary actions and toolbar triggers.
+- **Primary:** Solid Signal Teal (`#2DD4BF`) with Abyss text (`#070B12`), `font-medium`, `h-9` (`36px`) inside console or `h-11` (`44px`) in hero, brightening on hover (`#5EEAD4`).
+- **Secondary:** Carbon (`#131B2B`) or Basalt (`#0D131F`) background with `1px` Strong Seam border, brightening border on hover.
+- **Destructive / Simulation Execution:** Rose Crimson (`#E5484D`) reserved for simultaneous multi-supplier removal triggers, spatially isolated with `ml-auto`.
 
 ### Cards & Tables
-- **Cards:** Carbon background (`#131B2B`), `12px` radius, `16px` internal padding (`p-4`), `1px` seam border.
-- **Tables:** Enclosed in `8px`-radius seam frames with uppercase tracked `11px` Basalt column headers and horizontal scroll wrappers (`overflow-x-auto`).
+- **Cards:** Carbon background (`#131B2B`), `12px` radius, `20px` internal padding (`p-5`), `1px` seam border.
+- **Tables:** Enclosed in `8px`-radius seam frames with sentence-case `12px` Basalt column headers (`font-medium`), clickable underlined entity links, and horizontal scroll wrappers (`overflow-x-auto`).
 
 ### Interactive Network Graph Canvas
 - **Signature Component:** HTML5 Canvas seeded force topology (`250` nodes, `445` edges) supporting drag-pan, wheel/button zoom, hover tooltip, click-to-inspect company handoff, and cascade tier color overlays paired with a mandatory keyboard-accessible directory table below.
