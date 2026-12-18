@@ -5,10 +5,12 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
+    combined,
     companies,
     criticality,
     health,
     network,
+    operational,
     resilience,
     scenarios,
     simulations,
@@ -26,3 +28,5 @@ api_v1_router.include_router(simulations.router)
 api_v1_router.include_router(scenarios.router)
 api_v1_router.include_router(resilience.router)
 api_v1_router.include_router(validation.router)
+api_v1_router.include_router(operational.router)
+api_v1_router.include_router(combined.router)

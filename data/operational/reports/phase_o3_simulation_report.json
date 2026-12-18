@@ -1,0 +1,2224 @@
+{
+  "phase": "O3",
+  "scope": "Product-Aware Operational Disruption Simulation Engine",
+  "quality_status": "passed",
+  "validation_errors": 0,
+  "scenario_consistency": {
+    "is_valid": true,
+    "error_count": 0,
+    "errors": [],
+    "warnings": [
+      "Pathway 'comp_pharma_elastomer_containment' relies on candidate structural links (['rel_sec_tmo_lly', 'rel_sec_wst_lly']); candidates are NOT promoted to disclosed."
+    ],
+    "pathway_count": 5,
+    "pathways": [
+      {
+        "component_id": "comp_auto_inverter",
+        "component_name": "Automotive High-Voltage Power Electronics Inverter",
+        "industry": "automotive",
+        "unit": "inverter_unit",
+        "period": "2026",
+        "supplier_ids": [
+          "bwa"
+        ],
+        "buyer_ids": [
+          "f",
+          "gm"
+        ],
+        "relationship_ids": [
+          "rel_disc_bwa_f",
+          "rel_disc_bwa_gm"
+        ],
+        "capability_ids": [
+          "scen_cap_bwa_inverter"
+        ],
+        "inventory_ids": [
+          "scen_inv_f_inverter",
+          "scen_inv_gm_inverter"
+        ],
+        "requirement_ids": [
+          "scen_req_f_inverter",
+          "scen_req_gm_inverter"
+        ]
+      },
+      {
+        "component_id": "comp_food_raw_oilseed_grain",
+        "component_name": "Raw Corn & Soybean Oilseed Agricultural Input",
+        "industry": "food_agriculture",
+        "unit": "bushel",
+        "period": "2026",
+        "supplier_ids": [
+          "bg"
+        ],
+        "buyer_ids": [
+          "adm"
+        ],
+        "relationship_ids": [
+          "scen_rel_bg_adm_grain"
+        ],
+        "capability_ids": [
+          "scen_cap_bg_grain"
+        ],
+        "inventory_ids": [
+          "scen_inv_adm_grain"
+        ],
+        "requirement_ids": [
+          "scen_req_adm_grain"
+        ]
+      },
+      {
+        "component_id": "comp_pharma_elastomer_containment",
+        "component_name": "Elastomeric Parenteral Vial Containment & Plungers",
+        "industry": "pharmaceuticals",
+        "unit": "closure_unit",
+        "period": "2026",
+        "supplier_ids": [
+          "wst"
+        ],
+        "buyer_ids": [
+          "lly"
+        ],
+        "relationship_ids": [
+          "rel_sec_tmo_lly",
+          "rel_sec_wst_lly"
+        ],
+        "capability_ids": [
+          "scen_cap_wst_elastomer"
+        ],
+        "inventory_ids": [
+          "scen_inv_lly_elastomer"
+        ],
+        "requirement_ids": [
+          "scen_req_lly_elastomer"
+        ]
+      },
+      {
+        "component_id": "comp_semi_hbm_dram",
+        "component_name": "High-Bandwidth Memory (HBM / DRAM Memory Die)",
+        "industry": "electronics",
+        "unit": "memory_stack",
+        "period": "2026",
+        "supplier_ids": [
+          "mu"
+        ],
+        "buyer_ids": [
+          "nvda"
+        ],
+        "relationship_ids": [
+          "rel_disc_mu_nvda"
+        ],
+        "capability_ids": [
+          "scen_cap_mu_hbm"
+        ],
+        "inventory_ids": [
+          "scen_inv_nvda_hbm"
+        ],
+        "requirement_ids": [
+          "scen_req_nvda_hbm"
+        ]
+      },
+      {
+        "component_id": "comp_semi_logic_wafer_euv",
+        "component_name": "Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)",
+        "industry": "electronics",
+        "unit": "wafer_300mm",
+        "period": "2026",
+        "supplier_ids": [
+          "tsm"
+        ],
+        "buyer_ids": [
+          "nvda"
+        ],
+        "relationship_ids": [
+          "rel_disc_tsm_nvda"
+        ],
+        "capability_ids": [
+          "scen_cap_tsm_euv"
+        ],
+        "inventory_ids": [
+          "scen_inv_nvda_euv"
+        ],
+        "requirement_ids": [
+          "scen_req_nvda_euv"
+        ]
+      }
+    ]
+  },
+  "demonstrations": {
+    "electronics_tsm_nvda_evidence_only": {
+      "phase": "O3",
+      "mode": "evidence_only",
+      "period": "2026",
+      "scenario_consistency_valid": true,
+      "disruption_target": {
+        "industry": "electronics",
+        "disrupted_supplier_id": "tsm",
+        "disrupted_supplier_name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+        "disrupted_facility_id": null,
+        "disrupted_facility_role": null,
+        "disrupted_facility_manufacturing_capable": null,
+        "component_id": "comp_semi_logic_wafer_euv",
+        "component_name": "Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)",
+        "unit": "wafer_300mm",
+        "product_id": null,
+        "product_name": null,
+        "required_spec_keywords": [
+          "EUV",
+          "CoWoS"
+        ],
+        "resolution_notes": []
+      },
+      "disrupted_supplier_baseline": {
+        "real_disclosed_capacity": null,
+        "real_capacity_status": "unknown",
+        "scenario_assumed_capacity": null,
+        "scenario_assumed_lead_time_days": null,
+        "unit": "wafer_300mm",
+        "period": "2026"
+      },
+      "totals_actual_evidence": {
+        "affected_buyer_count": 2,
+        "disclosed_or_verified_relationships": 2,
+        "candidate_relationships_unverified": 0,
+        "formulation_composition_references": 0,
+        "excluded_financial_balance_sheet_records": 2,
+        "verified_physical_inventory_quantity": null,
+        "verified_supplier_capacity_available": false,
+        "physical_shortage_calculable_from_real_data_only": false
+      },
+      "totals_scenario_stress_test": null,
+      "affected_buyers": [
+        {
+          "buyer_company_id": "amd",
+          "buyer_company_name": "ADVANCED MICRO DEVICES INC",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_disc_tsm_amd",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "evidence_date": "2026-02-04",
+          "affected_products": [
+            {
+              "product_id": "prod_amd_epyc_instinct",
+              "product_name": "AMD EPYC & Instinct Adaptive Compute Processors",
+              "code_system": "SEC_10K_ITEM1"
+            }
+          ],
+          "demand": {
+            "quantity": null,
+            "unit": null,
+            "period": null,
+            "provenance": "unknown"
+          },
+          "inventory": {
+            "usable_physical_quantity": null,
+            "applied_quantity": null,
+            "unit": null,
+            "period": null,
+            "availability_status": "unknown",
+            "provenance": "unknown",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": null,
+          "unmet_demand_pct": null,
+          "shortage_status": "unknown_insufficient_operational_data",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "intc",
+              "candidate_supplier_name": "INTEL CORP",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "verified_or_disclosed",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": true,
+              "manufacturing_facility_count": 2,
+              "headquarters_only": false,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Verified manufacturing/processing facility presence (2 site(s)).",
+                "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "dell",
+              "candidate_supplier_name": "Dell Technologies Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Enterprise Server, Storage & PC Hardware OEM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "nvda",
+              "candidate_supplier_name": "NVIDIA CORP",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: euv.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "No verified/disclosed physical component stock recorded.",
+            "Physical buyer demand for this component is unknown; residual physical shortage is not estimated."
+          ]
+        },
+        {
+          "buyer_company_id": "nvda",
+          "buyer_company_name": "NVIDIA CORP",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_disc_tsm_nvda",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "evidence_date": "2026-02-25",
+          "affected_products": [
+            {
+              "product_id": "prod_nvda_gpu_platform",
+              "product_name": "NVIDIA Accelerated Computing GPU Platform",
+              "code_system": "SEC_10K_ITEM1"
+            }
+          ],
+          "demand": {
+            "quantity": null,
+            "unit": null,
+            "period": null,
+            "provenance": "unknown"
+          },
+          "inventory": {
+            "usable_physical_quantity": null,
+            "applied_quantity": null,
+            "unit": null,
+            "period": null,
+            "availability_status": "unknown",
+            "provenance": "unknown",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": null,
+          "unmet_demand_pct": null,
+          "shortage_status": "unknown_insufficient_operational_data",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "intc",
+              "candidate_supplier_name": "INTEL CORP",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "verified_or_disclosed",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": true,
+              "manufacturing_facility_count": 2,
+              "headquarters_only": false,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Verified manufacturing/processing facility presence (2 site(s)).",
+                "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "amd",
+              "candidate_supplier_name": "ADVANCED MICRO DEVICES INC",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Same industry ('electronics') with related product scope, but lacks verified SKU match for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "dell",
+              "candidate_supplier_name": "Dell Technologies Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Enterprise Server, Storage & PC Hardware OEM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "No verified/disclosed physical component stock recorded.",
+            "Physical buyer demand for this component is unknown; residual physical shortage is not estimated."
+          ]
+        }
+      ],
+      "formulation_dependencies": [],
+      "alternative_suppliers_assessed": [
+        {
+          "buyer_company_id": "amd",
+          "candidate_supplier_id": "intc",
+          "candidate_supplier_name": "INTEL CORP",
+          "eligibility": "ineligible",
+          "component_category_compatible": true,
+          "technical_spec_compatible": false,
+          "manufacturer_capability_status": "verified_or_disclosed",
+          "qualification_status": "unqualified",
+          "has_manufacturing_facility": true,
+          "headquarters_only": false,
+          "capacity_availability": "unknown",
+          "capacity_value": null,
+          "capacity_unit": null,
+          "remaining_pool_capacity": 0.0,
+          "reasons": [
+            "Verified manufacturing/processing facility presence (2 site(s)).",
+            "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+            "Missing/unverified technical specifications: cowos.",
+            "No disclosed direct qualification with buyer 'amd'.",
+            "Capacity is unknown (not assumed unlimited)."
+          ]
+        },
+        {
+          "buyer_company_id": "nvda",
+          "candidate_supplier_id": "intc",
+          "candidate_supplier_name": "INTEL CORP",
+          "eligibility": "ineligible",
+          "component_category_compatible": true,
+          "technical_spec_compatible": false,
+          "manufacturer_capability_status": "verified_or_disclosed",
+          "qualification_status": "unqualified",
+          "has_manufacturing_facility": true,
+          "headquarters_only": false,
+          "capacity_availability": "unknown",
+          "capacity_value": null,
+          "capacity_unit": null,
+          "remaining_pool_capacity": 0.0,
+          "reasons": [
+            "Verified manufacturing/processing facility presence (2 site(s)).",
+            "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+            "Missing/unverified technical specifications: cowos.",
+            "No disclosed direct qualification with buyer 'nvda'.",
+            "Capacity is unknown (not assumed unlimited)."
+          ]
+        }
+      ],
+      "scientific_constraints_enforced": [
+        "No financial balance-sheet USD inventory entered physical stock calculations.",
+        "Corporate headquarters without verified manufacturing facilities were rejected as producers.",
+        "Unknown alternative capacities were treated as non-allocatable (0 allocatable), never unlimited.",
+        "Candidate structural links remained classified as 'candidate' and were never promoted to 'disclosed'.",
+        "Inventory and alternative capacity pools enforced strict per-simulation non-double-counting.",
+        "Evidence-only mode excluded all scenario datasets and refused to fabricate physical shortages."
+      ]
+    },
+    "electronics_tsm_nvda_scenario": {
+      "phase": "O3",
+      "mode": "scenario_stress_test",
+      "period": "2026",
+      "scenario_consistency_valid": true,
+      "disruption_target": {
+        "industry": "electronics",
+        "disrupted_supplier_id": "tsm",
+        "disrupted_supplier_name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+        "disrupted_facility_id": null,
+        "disrupted_facility_role": null,
+        "disrupted_facility_manufacturing_capable": null,
+        "component_id": "comp_semi_logic_wafer_euv",
+        "component_name": "Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)",
+        "unit": "wafer_300mm",
+        "product_id": null,
+        "product_name": null,
+        "required_spec_keywords": [
+          "EUV",
+          "CoWoS"
+        ],
+        "resolution_notes": []
+      },
+      "disrupted_supplier_baseline": {
+        "real_disclosed_capacity": null,
+        "real_capacity_status": "unknown",
+        "scenario_assumed_capacity": 120000.0,
+        "scenario_assumed_lead_time_days": 90.0,
+        "unit": "wafer_300mm",
+        "period": "2026"
+      },
+      "totals_actual_evidence": {
+        "affected_buyer_count": 2,
+        "disclosed_or_verified_relationships": 2,
+        "candidate_relationships_unverified": 0,
+        "formulation_composition_references": 0,
+        "excluded_financial_balance_sheet_records": 2,
+        "verified_physical_inventory_quantity": null,
+        "verified_supplier_capacity_available": false,
+        "physical_shortage_calculable_from_real_data_only": false
+      },
+      "totals_scenario_stress_test": {
+        "total_affected_buyers_including_scenario": 2,
+        "scenario_relationships_used": 0,
+        "buyers_with_scenario_demand": 1,
+        "buyers_with_unknown_demand": 1,
+        "total_scenario_demand": 90000.0,
+        "total_scenario_inventory_applied": 15000.0,
+        "total_alternative_capacity_allocated": 0.0,
+        "total_residual_unmet_demand": 75000.0,
+        "unit": "wafer_300mm",
+        "period": "2026",
+        "provenance_label": "SCENARIO_STRESS_TEST_HYPOTHETICAL_ASSUMPTIONS"
+      },
+      "affected_buyers": [
+        {
+          "buyer_company_id": "amd",
+          "buyer_company_name": "ADVANCED MICRO DEVICES INC",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_disc_tsm_amd",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "evidence_date": "2026-02-04",
+          "affected_products": [
+            {
+              "product_id": "prod_amd_epyc_instinct",
+              "product_name": "AMD EPYC & Instinct Adaptive Compute Processors",
+              "code_system": "SEC_10K_ITEM1"
+            }
+          ],
+          "demand": {
+            "quantity": null,
+            "unit": null,
+            "period": null,
+            "provenance": "unknown"
+          },
+          "inventory": {
+            "usable_physical_quantity": null,
+            "applied_quantity": null,
+            "unit": null,
+            "period": null,
+            "availability_status": "unknown",
+            "provenance": "unknown",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": null,
+          "unmet_demand_pct": null,
+          "shortage_status": "unknown_insufficient_operational_data",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "intc",
+              "candidate_supplier_name": "INTEL CORP",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "verified_or_disclosed",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": true,
+              "manufacturing_facility_count": 2,
+              "headquarters_only": false,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Verified manufacturing/processing facility presence (2 site(s)).",
+                "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "dell",
+              "candidate_supplier_name": "Dell Technologies Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Enterprise Server, Storage & PC Hardware OEM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "nvda",
+              "candidate_supplier_name": "NVIDIA CORP",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "scenario_available",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: euv.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "No verified/disclosed physical component stock recorded.",
+            "Physical buyer demand for this component is unknown; residual physical shortage is not estimated."
+          ]
+        },
+        {
+          "buyer_company_id": "nvda",
+          "buyer_company_name": "NVIDIA CORP",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_disc_tsm_nvda",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "evidence_date": "2026-02-25",
+          "affected_products": [
+            {
+              "product_id": "prod_nvda_gpu_platform",
+              "product_name": "NVIDIA Accelerated Computing GPU Platform",
+              "code_system": "SEC_10K_ITEM1"
+            }
+          ],
+          "demand": {
+            "quantity": 90000.0,
+            "unit": "wafer_300mm",
+            "period": "2026",
+            "provenance": "scenario"
+          },
+          "inventory": {
+            "usable_physical_quantity": 15000.0,
+            "applied_quantity": 15000.0,
+            "unit": "wafer_300mm",
+            "period": "2026",
+            "availability_status": "scenario_available",
+            "provenance": "scenario",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": 75000.0,
+          "unmet_demand_pct": 83.33,
+          "shortage_status": "scenario_residual_shortage",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "intc",
+              "candidate_supplier_name": "INTEL CORP",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "verified_or_disclosed",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": true,
+              "manufacturing_facility_count": 2,
+              "headquarters_only": false,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Verified manufacturing/processing facility presence (2 site(s)).",
+                "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "amd",
+              "candidate_supplier_name": "ADVANCED MICRO DEVICES INC",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Same industry ('electronics') with related product scope, but lacks verified SKU match for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "dell",
+              "candidate_supplier_name": "Dell Technologies Inc.",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Enterprise Server, Storage & PC Hardware OEM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_logic_wafer_euv",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": false,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "Missing/unverified technical specifications: euv, cowos.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation."
+          ]
+        }
+      ],
+      "formulation_dependencies": [],
+      "alternative_suppliers_assessed": [
+        {
+          "buyer_company_id": "amd",
+          "candidate_supplier_id": "intc",
+          "candidate_supplier_name": "INTEL CORP",
+          "eligibility": "ineligible",
+          "component_category_compatible": true,
+          "technical_spec_compatible": false,
+          "manufacturer_capability_status": "verified_or_disclosed",
+          "qualification_status": "unqualified",
+          "has_manufacturing_facility": true,
+          "headquarters_only": false,
+          "capacity_availability": "unknown",
+          "capacity_value": null,
+          "capacity_unit": null,
+          "remaining_pool_capacity": 0.0,
+          "reasons": [
+            "Verified manufacturing/processing facility presence (2 site(s)).",
+            "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+            "Missing/unverified technical specifications: cowos.",
+            "No disclosed direct qualification with buyer 'amd'.",
+            "Capacity is unknown (not assumed unlimited)."
+          ]
+        },
+        {
+          "buyer_company_id": "nvda",
+          "candidate_supplier_id": "intc",
+          "candidate_supplier_name": "INTEL CORP",
+          "eligibility": "ineligible",
+          "component_category_compatible": true,
+          "technical_spec_compatible": false,
+          "manufacturer_capability_status": "verified_or_disclosed",
+          "qualification_status": "unqualified",
+          "has_manufacturing_facility": true,
+          "headquarters_only": false,
+          "capacity_availability": "unknown",
+          "capacity_value": null,
+          "capacity_unit": null,
+          "remaining_pool_capacity": 0.0,
+          "reasons": [
+            "Verified manufacturing/processing facility presence (2 site(s)).",
+            "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+            "Missing/unverified technical specifications: cowos.",
+            "No disclosed direct qualification with buyer 'nvda'.",
+            "Capacity is unknown (not assumed unlimited)."
+          ]
+        }
+      ],
+      "scientific_constraints_enforced": [
+        "No financial balance-sheet USD inventory entered physical stock calculations.",
+        "Corporate headquarters without verified manufacturing facilities were rejected as producers.",
+        "Unknown alternative capacities were treated as non-allocatable (0 allocatable), never unlimited.",
+        "Candidate structural links remained classified as 'candidate' and were never promoted to 'disclosed'.",
+        "Inventory and alternative capacity pools enforced strict per-simulation non-double-counting.",
+        "All scenario quantities carry explicit provenance labels and do not represent real-world predictions."
+      ]
+    },
+    "electronics_mu_nvda_scenario": {
+      "phase": "O3",
+      "mode": "scenario_stress_test",
+      "period": "2026",
+      "scenario_consistency_valid": true,
+      "disruption_target": {
+        "industry": "electronics",
+        "disrupted_supplier_id": "mu",
+        "disrupted_supplier_name": "MICRON TECHNOLOGY INC",
+        "disrupted_facility_id": null,
+        "disrupted_facility_role": null,
+        "disrupted_facility_manufacturing_capable": null,
+        "component_id": "comp_semi_hbm_dram",
+        "component_name": "High-Bandwidth Memory (HBM / DRAM Memory Die)",
+        "unit": "memory_stack",
+        "product_id": null,
+        "product_name": null,
+        "required_spec_keywords": [],
+        "resolution_notes": []
+      },
+      "disrupted_supplier_baseline": {
+        "real_disclosed_capacity": null,
+        "real_capacity_status": "unknown",
+        "scenario_assumed_capacity": 80000.0,
+        "scenario_assumed_lead_time_days": 60.0,
+        "unit": "memory_stack",
+        "period": "2026"
+      },
+      "totals_actual_evidence": {
+        "affected_buyer_count": 3,
+        "disclosed_or_verified_relationships": 1,
+        "candidate_relationships_unverified": 2,
+        "formulation_composition_references": 0,
+        "excluded_financial_balance_sheet_records": 3,
+        "verified_physical_inventory_quantity": null,
+        "verified_supplier_capacity_available": false,
+        "physical_shortage_calculable_from_real_data_only": false
+      },
+      "totals_scenario_stress_test": {
+        "total_affected_buyers_including_scenario": 3,
+        "scenario_relationships_used": 0,
+        "buyers_with_scenario_demand": 1,
+        "buyers_with_unknown_demand": 2,
+        "total_scenario_demand": 60000.0,
+        "total_scenario_inventory_applied": 24000.0,
+        "total_alternative_capacity_allocated": 0.0,
+        "total_residual_unmet_demand": 36000.0,
+        "unit": "memory_stack",
+        "period": "2026",
+        "provenance_label": "SCENARIO_STRESS_TEST_HYPOTHETICAL_ASSUMPTIONS"
+      },
+      "affected_buyers": [
+        {
+          "buyer_company_id": "nvda",
+          "buyer_company_name": "NVIDIA CORP",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_disc_mu_nvda",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "evidence_date": "2026-02-25",
+          "affected_products": [
+            {
+              "product_id": "prod_nvda_gpu_platform",
+              "product_name": "NVIDIA Accelerated Computing GPU Platform",
+              "code_system": "SEC_10K_ITEM1"
+            }
+          ],
+          "demand": {
+            "quantity": 60000.0,
+            "unit": "memory_stack",
+            "period": "2026",
+            "provenance": "scenario"
+          },
+          "inventory": {
+            "usable_physical_quantity": 24000.0,
+            "applied_quantity": 24000.0,
+            "unit": "memory_stack",
+            "period": "2026",
+            "availability_status": "scenario_available",
+            "provenance": "scenario",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": 36000.0,
+          "unmet_demand_pct": 60.0,
+          "shortage_status": "scenario_residual_shortage",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "amd",
+              "candidate_supplier_name": "ADVANCED MICRO DEVICES INC",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Same industry ('electronics') with related product scope, but lacks verified SKU match for 'High-Bandwidth Memory (HBM / DRAM Memory Die)'.",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "dell",
+              "candidate_supplier_name": "Dell Technologies Inc.",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Enterprise Server, Storage & PC Hardware OEM).",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "nvda",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "No disclosed direct qualification with buyer 'nvda'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation."
+          ]
+        },
+        {
+          "buyer_company_id": "amd",
+          "buyer_company_name": "ADVANCED MICRO DEVICES INC",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_sec_mu_amd",
+          "relationship_evidence_status": "candidate",
+          "relationship_match_basis": "candidate_structural_link_no_sku",
+          "evidence_url": "repo://data/processed/clean_relations.csv",
+          "evidence_date": "2026-12-17",
+          "affected_products": [],
+          "demand": {
+            "quantity": null,
+            "unit": null,
+            "period": null,
+            "provenance": "unknown"
+          },
+          "inventory": {
+            "usable_physical_quantity": null,
+            "applied_quantity": null,
+            "unit": null,
+            "period": null,
+            "availability_status": "unknown",
+            "provenance": "unknown",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": null,
+          "unmet_demand_pct": null,
+          "shortage_status": "unknown_insufficient_operational_data",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "dell",
+              "candidate_supplier_name": "Dell Technologies Inc.",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Enterprise Server, Storage & PC Hardware OEM).",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "nvda",
+              "candidate_supplier_name": "NVIDIA CORP",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": true,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "scenario_available",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Direct evidence of component/capability alignment for 'High-Bandwidth Memory (HBM / DRAM Memory Die)'.",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "amd",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "No disclosed direct qualification with buyer 'amd'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "No verified/disclosed physical component stock recorded.",
+            "Relationship 'rel_sec_mu_amd' is an unverified structural candidate (kept classified as 'candidate', not promoted to 'disclosed').",
+            "Physical buyer demand for this component is unknown; residual physical shortage is not estimated."
+          ]
+        },
+        {
+          "buyer_company_id": "dell",
+          "buyer_company_name": "Dell Technologies Inc.",
+          "buyer_industry": "electronics",
+          "relationship_id": "rel_sec_mu_dell",
+          "relationship_evidence_status": "candidate",
+          "relationship_match_basis": "candidate_structural_link_no_sku",
+          "evidence_url": "repo://data/processed/clean_relations.csv",
+          "evidence_date": "2026-12-17",
+          "affected_products": [],
+          "demand": {
+            "quantity": null,
+            "unit": null,
+            "period": null,
+            "provenance": "unknown"
+          },
+          "inventory": {
+            "usable_physical_quantity": null,
+            "applied_quantity": null,
+            "unit": null,
+            "period": null,
+            "availability_status": "unknown",
+            "provenance": "unknown",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": null,
+          "unmet_demand_pct": null,
+          "shortage_status": "unknown_insufficient_operational_data",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "dell",
+              "candidate_supplier_id": "amd",
+              "candidate_supplier_name": "ADVANCED MICRO DEVICES INC",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "candidate_unverified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Same industry ('electronics') with related product scope, but lacks verified SKU match for 'High-Bandwidth Memory (HBM / DRAM Memory Die)'.",
+                "Only unverified structural candidate link exists with buyer 'dell'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "dell",
+              "candidate_supplier_id": "avgo",
+              "candidate_supplier_name": "Broadcom Inc.",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Infrastructure & Networking Semiconductor Supplier).",
+                "No disclosed direct qualification with buyer 'dell'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "dell",
+              "candidate_supplier_id": "nvda",
+              "candidate_supplier_name": "NVIDIA CORP",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": true,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "candidate_unverified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "scenario_available",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Direct evidence of component/capability alignment for 'High-Bandwidth Memory (HBM / DRAM Memory Die)'.",
+                "Only unverified structural candidate link exists with buyer 'dell'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "dell",
+              "candidate_supplier_id": "txn",
+              "candidate_supplier_name": "TEXAS INSTRUMENTS INC",
+              "component_id": "comp_semi_hbm_dram",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "candidate_unverified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'High-Bandwidth Memory (HBM / DRAM Memory Die)' (electronics / Analog & Embedded Processing Semiconductor IDM).",
+                "Only unverified structural candidate link exists with buyer 'dell'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "No verified/disclosed physical component stock recorded.",
+            "Relationship 'rel_sec_mu_dell' is an unverified structural candidate (kept classified as 'candidate', not promoted to 'disclosed').",
+            "Physical buyer demand for this component is unknown; residual physical shortage is not estimated."
+          ]
+        }
+      ],
+      "formulation_dependencies": [],
+      "alternative_suppliers_assessed": [],
+      "scientific_constraints_enforced": [
+        "No financial balance-sheet USD inventory entered physical stock calculations.",
+        "Corporate headquarters without verified manufacturing facilities were rejected as producers.",
+        "Unknown alternative capacities were treated as non-allocatable (0 allocatable), never unlimited.",
+        "Candidate structural links remained classified as 'candidate' and were never promoted to 'disclosed'.",
+        "Inventory and alternative capacity pools enforced strict per-simulation non-double-counting.",
+        "All scenario quantities carry explicit provenance labels and do not represent real-world predictions."
+      ]
+    },
+    "automotive_bwa_oem_inverter_scenario": {
+      "phase": "O3",
+      "mode": "scenario_stress_test",
+      "period": "2026",
+      "scenario_consistency_valid": true,
+      "disruption_target": {
+        "industry": "automotive",
+        "disrupted_supplier_id": "bwa",
+        "disrupted_supplier_name": "BORGWARNER INC",
+        "disrupted_facility_id": null,
+        "disrupted_facility_role": null,
+        "disrupted_facility_manufacturing_capable": null,
+        "component_id": "comp_auto_inverter",
+        "component_name": "Automotive High-Voltage Power Electronics Inverter",
+        "unit": "inverter_unit",
+        "product_id": null,
+        "product_name": null,
+        "required_spec_keywords": [],
+        "resolution_notes": []
+      },
+      "disrupted_supplier_baseline": {
+        "real_disclosed_capacity": null,
+        "real_capacity_status": "unknown",
+        "scenario_assumed_capacity": 450000.0,
+        "scenario_assumed_lead_time_days": 42.0,
+        "unit": "inverter_unit",
+        "period": "2026"
+      },
+      "totals_actual_evidence": {
+        "affected_buyer_count": 2,
+        "disclosed_or_verified_relationships": 2,
+        "candidate_relationships_unverified": 0,
+        "formulation_composition_references": 0,
+        "excluded_financial_balance_sheet_records": 2,
+        "verified_physical_inventory_quantity": null,
+        "verified_supplier_capacity_available": false,
+        "physical_shortage_calculable_from_real_data_only": false
+      },
+      "totals_scenario_stress_test": {
+        "total_affected_buyers_including_scenario": 2,
+        "scenario_relationships_used": 0,
+        "buyers_with_scenario_demand": 2,
+        "buyers_with_unknown_demand": 0,
+        "total_scenario_demand": 300000.0,
+        "total_scenario_inventory_applied": 32500.0,
+        "total_alternative_capacity_allocated": 0.0,
+        "total_residual_unmet_demand": 267500.0,
+        "unit": "inverter_unit",
+        "period": "2026",
+        "provenance_label": "SCENARIO_STRESS_TEST_HYPOTHETICAL_ASSUMPTIONS"
+      },
+      "affected_buyers": [
+        {
+          "buyer_company_id": "f",
+          "buyer_company_name": "FORD MOTOR CO",
+          "buyer_industry": "automotive",
+          "relationship_id": "rel_disc_bwa_f",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000011/bwa-20251231.htm",
+          "evidence_date": "2026-02-11",
+          "affected_products": [
+            {
+              "product_id": "prod_f_passenger_car",
+              "product_name": "Passenger Car (F)",
+              "code_system": "NHTSA_WMI"
+            }
+          ],
+          "demand": {
+            "quantity": 120000.0,
+            "unit": "inverter_unit",
+            "period": "2026",
+            "provenance": "scenario"
+          },
+          "inventory": {
+            "usable_physical_quantity": 14500.0,
+            "applied_quantity": 14500.0,
+            "unit": "inverter_unit",
+            "period": "2026",
+            "availability_status": "scenario_available",
+            "provenance": "scenario",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": 105500.0,
+          "unmet_demand_pct": 87.92,
+          "shortage_status": "scenario_residual_shortage",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "f",
+              "candidate_supplier_id": "aptv",
+              "candidate_supplier_name": "Aptiv PLC",
+              "component_id": "comp_auto_inverter",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Tier-1 Electrical Architecture & Vehicle Compute Supplier).",
+                "No disclosed direct qualification with buyer 'f'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "f",
+              "candidate_supplier_id": "gm",
+              "candidate_supplier_name": "General Motors Co",
+              "component_id": "comp_auto_inverter",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "scenario_available",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Global Vehicle OEM).",
+                "No disclosed direct qualification with buyer 'f'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "f",
+              "candidate_supplier_id": "tm",
+              "candidate_supplier_name": "TOYOTA MOTOR CORP/",
+              "component_id": "comp_auto_inverter",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Global Vehicle OEM).",
+                "No disclosed direct qualification with buyer 'f'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation."
+          ]
+        },
+        {
+          "buyer_company_id": "gm",
+          "buyer_company_name": "General Motors Co",
+          "buyer_industry": "automotive",
+          "relationship_id": "rel_disc_bwa_gm",
+          "relationship_evidence_status": "disclosed",
+          "relationship_match_basis": "component_specific_disclosure",
+          "evidence_url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000011/bwa-20251231.htm",
+          "evidence_date": "2026-02-11",
+          "affected_products": [
+            {
+              "product_id": "prod_gm_passenger_car",
+              "product_name": "Passenger Car (GM)",
+              "code_system": "NHTSA_WMI"
+            }
+          ],
+          "demand": {
+            "quantity": 180000.0,
+            "unit": "inverter_unit",
+            "period": "2026",
+            "provenance": "scenario"
+          },
+          "inventory": {
+            "usable_physical_quantity": 18000.0,
+            "applied_quantity": 18000.0,
+            "unit": "inverter_unit",
+            "period": "2026",
+            "availability_status": "scenario_available",
+            "provenance": "scenario",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": 162000.0,
+          "unmet_demand_pct": 90.0,
+          "shortage_status": "scenario_residual_shortage",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "gm",
+              "candidate_supplier_id": "aptv",
+              "candidate_supplier_name": "Aptiv PLC",
+              "component_id": "comp_auto_inverter",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Tier-1 Electrical Architecture & Vehicle Compute Supplier).",
+                "No disclosed direct qualification with buyer 'gm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "gm",
+              "candidate_supplier_id": "f",
+              "candidate_supplier_name": "FORD MOTOR CO",
+              "component_id": "comp_auto_inverter",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "scenario_available",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Global Light & Commercial Vehicle OEM).",
+                "No disclosed direct qualification with buyer 'gm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "gm",
+              "candidate_supplier_id": "tm",
+              "candidate_supplier_name": "TOYOTA MOTOR CORP/",
+              "component_id": "comp_auto_inverter",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Global Vehicle OEM).",
+                "No disclosed direct qualification with buyer 'gm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation."
+          ]
+        }
+      ],
+      "formulation_dependencies": [],
+      "alternative_suppliers_assessed": [],
+      "scientific_constraints_enforced": [
+        "No financial balance-sheet USD inventory entered physical stock calculations.",
+        "Corporate headquarters without verified manufacturing facilities were rejected as producers.",
+        "Unknown alternative capacities were treated as non-allocatable (0 allocatable), never unlimited.",
+        "Candidate structural links remained classified as 'candidate' and were never promoted to 'disclosed'.",
+        "Inventory and alternative capacity pools enforced strict per-simulation non-double-counting.",
+        "All scenario quantities carry explicit provenance labels and do not represent real-world predictions."
+      ]
+    },
+    "pharmaceuticals_pfe_formulation_evidence_only": {
+      "phase": "O3",
+      "mode": "evidence_only",
+      "period": "2026",
+      "scenario_consistency_valid": true,
+      "disruption_target": {
+        "industry": "pharmaceuticals",
+        "disrupted_supplier_id": "pfe",
+        "disrupted_supplier_name": "PFIZER INC",
+        "disrupted_facility_id": null,
+        "disrupted_facility_role": null,
+        "disrupted_facility_manufacturing_capable": null,
+        "component_id": "comp_api_amlodipine_besylate",
+        "component_name": "Amlodipine Besylate",
+        "unit": "mg_or_mL_dosage_strength",
+        "product_id": "prod_pfe_0069_6180",
+        "product_name": "Caduet",
+        "required_spec_keywords": [],
+        "resolution_notes": [
+          "Product 'prod_pfe_0069_6180' uses OpenFDA 'formulation_composition' records; active ingredient 'comp_api_amlodipine_besylate' represents drug composition rather than a verified B2B supplier contract."
+        ]
+      },
+      "disrupted_supplier_baseline": {
+        "real_disclosed_capacity": null,
+        "real_capacity_status": "unknown",
+        "scenario_assumed_capacity": null,
+        "scenario_assumed_lead_time_days": null,
+        "unit": "mg_or_mL_dosage_strength",
+        "period": "2026"
+      },
+      "totals_actual_evidence": {
+        "affected_buyer_count": 1,
+        "disclosed_or_verified_relationships": 0,
+        "candidate_relationships_unverified": 1,
+        "formulation_composition_references": 2,
+        "excluded_financial_balance_sheet_records": 1,
+        "verified_physical_inventory_quantity": null,
+        "verified_supplier_capacity_available": false,
+        "physical_shortage_calculable_from_real_data_only": false
+      },
+      "totals_scenario_stress_test": null,
+      "affected_buyers": [
+        {
+          "buyer_company_id": "mck",
+          "buyer_company_name": "MCKESSON CORP",
+          "buyer_industry": "pharmaceuticals",
+          "relationship_id": "rel_sec_pfe_mck",
+          "relationship_evidence_status": "candidate",
+          "relationship_match_basis": "candidate_structural_link_no_sku",
+          "evidence_url": "repo://data/processed/clean_relations.csv",
+          "evidence_date": "2026-12-17",
+          "affected_products": [],
+          "demand": {
+            "quantity": null,
+            "unit": null,
+            "period": null,
+            "provenance": "unknown"
+          },
+          "inventory": {
+            "usable_physical_quantity": null,
+            "applied_quantity": null,
+            "unit": null,
+            "period": null,
+            "availability_status": "unknown",
+            "provenance": "unknown",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": null,
+          "unmet_demand_pct": null,
+          "shortage_status": "unknown_insufficient_operational_data",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "mck",
+              "candidate_supplier_id": "jnj",
+              "candidate_supplier_name": "JOHNSON & JOHNSON",
+              "component_id": "comp_api_amlodipine_besylate",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "candidate_unverified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Amlodipine Besylate' (pharmaceuticals / Biopharmaceutical & Medical Technology Manufacturer).",
+                "Only unverified structural candidate link exists with buyer 'mck'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "mck",
+              "candidate_supplier_id": "lly",
+              "candidate_supplier_name": "ELI LILLY & Co",
+              "component_id": "comp_api_amlodipine_besylate",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "candidate_unverified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Amlodipine Besylate' (pharmaceuticals / Biopharmaceutical & Metabolic Therapeutics Manufacturer).",
+                "Only unverified structural candidate link exists with buyer 'mck'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "mck",
+              "candidate_supplier_id": "mrk",
+              "candidate_supplier_name": "Merck & Co., Inc.",
+              "component_id": "comp_api_amlodipine_besylate",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "candidate_unverified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Amlodipine Besylate' (pharmaceuticals / Biopharmaceutical & Vaccine Manufacturer).",
+                "Only unverified structural candidate link exists with buyer 'mck'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "mck",
+              "candidate_supplier_id": "tmo",
+              "candidate_supplier_name": "THERMO FISHER SCIENTIFIC INC.",
+              "component_id": "comp_api_amlodipine_besylate",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Amlodipine Besylate' (pharmaceuticals / Biopharma Instruments, Reagents & CDMO Services Supplier).",
+                "No disclosed direct qualification with buyer 'mck'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "No verified/disclosed physical component stock recorded.",
+            "Relationship 'rel_sec_pfe_mck' is an unverified structural candidate (kept classified as 'candidate', not promoted to 'disclosed').",
+            "Physical buyer demand for this component is unknown; residual physical shortage is not estimated."
+          ]
+        }
+      ],
+      "formulation_dependencies": [
+        {
+          "bom_item_id": "bom_prod_pfe_0069_6180_comp_api_amlodipine_besylate",
+          "product_id": "prod_pfe_0069_6180",
+          "product_name": "Caduet",
+          "company_id": "pfe",
+          "company_name": "PFIZER INC",
+          "component_id": "comp_api_amlodipine_besylate",
+          "bom_type": "formulation_composition",
+          "quantity_per_unit": 5.0,
+          "quantity_unit": "mg/",
+          "measurement_status": "verified",
+          "evidence_status": "verified",
+          "provenance_note": "FDA NDC drug composition (not a verified procurement supplier relationship)."
+        },
+        {
+          "bom_item_id": "bom_prod_pfe_0069_6180_comp_api_atorvastatin_calcium_trihydr",
+          "product_id": "prod_pfe_0069_6180",
+          "product_name": "Caduet",
+          "company_id": "pfe",
+          "company_name": "PFIZER INC",
+          "component_id": "comp_api_atorvastatin_calcium_trihydrate",
+          "bom_type": "formulation_composition",
+          "quantity_per_unit": 10.0,
+          "quantity_unit": "mg/",
+          "measurement_status": "verified",
+          "evidence_status": "verified",
+          "provenance_note": "FDA NDC drug composition (not a verified procurement supplier relationship)."
+        }
+      ],
+      "alternative_suppliers_assessed": [],
+      "scientific_constraints_enforced": [
+        "No financial balance-sheet USD inventory entered physical stock calculations.",
+        "Corporate headquarters without verified manufacturing facilities were rejected as producers.",
+        "Unknown alternative capacities were treated as non-allocatable (0 allocatable), never unlimited.",
+        "Candidate structural links remained classified as 'candidate' and were never promoted to 'disclosed'.",
+        "Inventory and alternative capacity pools enforced strict per-simulation non-double-counting.",
+        "Evidence-only mode excluded all scenario datasets and refused to fabricate physical shortages."
+      ]
+    },
+    "food_bg_adm_commodity_scenario": {
+      "phase": "O3",
+      "mode": "scenario_stress_test",
+      "period": "2026",
+      "scenario_consistency_valid": true,
+      "disruption_target": {
+        "industry": "food_agriculture",
+        "disrupted_supplier_id": "bg",
+        "disrupted_supplier_name": "Bunge Global SA",
+        "disrupted_facility_id": null,
+        "disrupted_facility_role": null,
+        "disrupted_facility_manufacturing_capable": null,
+        "component_id": "comp_food_raw_oilseed_grain",
+        "component_name": "Raw Corn & Soybean Oilseed Agricultural Input",
+        "unit": "bushel",
+        "product_id": null,
+        "product_name": null,
+        "required_spec_keywords": [],
+        "resolution_notes": []
+      },
+      "disrupted_supplier_baseline": {
+        "real_disclosed_capacity": null,
+        "real_capacity_status": "unknown",
+        "scenario_assumed_capacity": 70000000.0,
+        "scenario_assumed_lead_time_days": 21.0,
+        "unit": "bushel",
+        "period": "2026"
+      },
+      "totals_actual_evidence": {
+        "affected_buyer_count": 0,
+        "disclosed_or_verified_relationships": 0,
+        "candidate_relationships_unverified": 0,
+        "formulation_composition_references": 0,
+        "excluded_financial_balance_sheet_records": 1,
+        "verified_physical_inventory_quantity": null,
+        "verified_supplier_capacity_available": false,
+        "physical_shortage_calculable_from_real_data_only": false
+      },
+      "totals_scenario_stress_test": {
+        "total_affected_buyers_including_scenario": 1,
+        "scenario_relationships_used": 1,
+        "buyers_with_scenario_demand": 1,
+        "buyers_with_unknown_demand": 0,
+        "total_scenario_demand": 56000000.0,
+        "total_scenario_inventory_applied": 12000000.0,
+        "total_alternative_capacity_allocated": 0.0,
+        "total_residual_unmet_demand": 44000000.0,
+        "unit": "bushel",
+        "period": "2026",
+        "provenance_label": "SCENARIO_STRESS_TEST_HYPOTHETICAL_ASSUMPTIONS"
+      },
+      "affected_buyers": [
+        {
+          "buyer_company_id": "adm",
+          "buyer_company_name": "Archer-Daniels-Midland Co",
+          "buyer_industry": "food_agriculture",
+          "relationship_id": "scen_rel_bg_adm_grain",
+          "relationship_evidence_status": "scenario-only",
+          "relationship_match_basis": "component_specific_scenario",
+          "evidence_url": null,
+          "evidence_date": null,
+          "affected_products": [
+            {
+              "product_id": "prod_adm_soy_corn_ingredients",
+              "product_name": "ADM Refined Soybean Meal, Oil & Wet-Milled Corn Ingredients",
+              "code_system": "SEC_10K_ITEM1"
+            }
+          ],
+          "demand": {
+            "quantity": 56000000.0,
+            "unit": "bushel",
+            "period": "2026",
+            "provenance": "scenario"
+          },
+          "inventory": {
+            "usable_physical_quantity": 12000000.0,
+            "applied_quantity": 12000000.0,
+            "unit": "bushel",
+            "period": "2026",
+            "availability_status": "scenario_available",
+            "provenance": "scenario",
+            "excluded_financial_balance_sheet_records": 1
+          },
+          "alternative_allocations": [],
+          "total_alternative_allocated": 0.0,
+          "residual_unmet_demand": 44000000.0,
+          "unmet_demand_pct": 78.57,
+          "shortage_status": "scenario_residual_shortage",
+          "assessed_alternatives": [
+            {
+              "buyer_company_id": "adm",
+              "candidate_supplier_id": "tsn",
+              "candidate_supplier_name": "TYSON FOODS, INC.",
+              "component_id": "comp_food_raw_oilseed_grain",
+              "eligibility": "ineligible",
+              "component_category_compatible": true,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": true,
+              "manufacturing_facility_count": 1,
+              "headquarters_only": false,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Verified manufacturing/processing facility presence (1 site(s)).",
+                "Same industry ('food_agriculture') with related product scope, but lacks verified SKU match for 'Raw Corn & Soybean Oilseed Agricultural Input'.",
+                "No disclosed direct qualification with buyer 'adm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "adm",
+              "candidate_supplier_id": "ctva",
+              "candidate_supplier_name": "Corteva, Inc.",
+              "component_id": "comp_food_raw_oilseed_grain",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Raw Corn & Soybean Oilseed Agricultural Input' (food_agriculture / Agricultural Seed & Crop Protection Producer).",
+                "No disclosed direct qualification with buyer 'adm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "adm",
+              "candidate_supplier_id": "ntr",
+              "candidate_supplier_name": "Nutrien Ltd.",
+              "component_id": "comp_food_raw_oilseed_grain",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Raw Corn & Soybean Oilseed Agricultural Input' (food_agriculture / Potash, Nitrogen & Phosphate Crop Input Producer).",
+                "No disclosed direct qualification with buyer 'adm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            },
+            {
+              "buyer_company_id": "adm",
+              "candidate_supplier_id": "pep",
+              "candidate_supplier_name": "PEPSICO INC",
+              "component_id": "comp_food_raw_oilseed_grain",
+              "eligibility": "ineligible",
+              "component_category_compatible": false,
+              "technical_spec_compatible": null,
+              "manufacturer_capability_status": "missing",
+              "qualification_status": "unqualified",
+              "has_manufacturing_facility": false,
+              "manufacturing_facility_count": 0,
+              "headquarters_only": true,
+              "capacity_availability": "unknown",
+              "capacity_value": null,
+              "capacity_unit": null,
+              "physical_inventory_status": "unknown",
+              "reasons": [
+                "Headquarters/legal address only; no verified manufacturing facility.",
+                "Ineligible category/product mismatch for 'Raw Corn & Soybean Oilseed Agricultural Input' (food_agriculture / Global Packaged Food & Beverage CPG Manufacturer).",
+                "No disclosed direct qualification with buyer 'adm'.",
+                "Capacity is unknown (not assumed unlimited)."
+              ]
+            }
+          ],
+          "notes": [
+            "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+            "Relationship 'scen_rel_bg_adm_grain' is an explicit 'scenario-only' pathway assumption."
+          ]
+        }
+      ],
+      "formulation_dependencies": [],
+      "alternative_suppliers_assessed": [],
+      "scientific_constraints_enforced": [
+        "No financial balance-sheet USD inventory entered physical stock calculations.",
+        "Corporate headquarters without verified manufacturing facilities were rejected as producers.",
+        "Unknown alternative capacities were treated as non-allocatable (0 allocatable), never unlimited.",
+        "Candidate structural links remained classified as 'candidate' and were never promoted to 'disclosed'.",
+        "Inventory and alternative capacity pools enforced strict per-simulation non-double-counting.",
+        "All scenario quantities carry explicit provenance labels and do not represent real-world predictions."
+      ]
+    }
+  }
+}

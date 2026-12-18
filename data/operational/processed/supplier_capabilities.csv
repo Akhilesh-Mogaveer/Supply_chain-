@@ -1,0 +1,8 @@
+capability_id,company_id,component_id,product_id,capability_type,annual_capacity_value,capacity_unit,period,measurement_status,lead_time_days,lead_time_status,source_id,retrieval_date,evidence_status
+cap_tsm_euv_cowos,tsm,comp_semi_logic_wafer_euv,,Pure-play EUV wafer foundry & CoWoS packaging (leading-edge <=5nm),,,2025,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed
+cap_intc_foundry_logic,intc,comp_semi_logic_wafer_euv,,"IDM & Intel Foundry logic wafer manufacturing (EUV lithography, EMIB and Foveros advanced packaging)",,,2025,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed
+cap_mu_hbm_dram,mu,comp_semi_hbm_dram,,High-Bandwidth Memory (HBM / DRAM) wafer fabrication & packaging,,,2026,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed
+cap_bwa_inverter,bwa,comp_auto_inverter,,PowerDrive automotive traction inverter & power electronics,,,2025,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed
+cap_lea_seating,lea,comp_auto_seating,,OEM complete seating & E-Systems manufacturing,,,2025,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed
+cap_alv_safety,alv,comp_auto_safety_airbag,,"OEM airbags, inflators, and seatbelt passive safety systems",,,2025,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed
+cap_wst_elastomer,wst,comp_pharma_elastomer_containment,,Proprietary elastomeric parenteral containment closures & delivery components,,,2025,unknown,,unknown,src_sec_edgar,2026-12-17,disclosed

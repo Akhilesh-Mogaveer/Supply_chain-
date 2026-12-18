@@ -14,8 +14,8 @@ T = TypeVar("T")
 
 def to_json_safe(value: Any) -> Any:
     """Recursively convert NumPy/Pandas/NetworkX-adjacent values into JSON-safe Python primitives."""
-    if value is None:
-        return None
+    if value is None or isinstance(value, (str, bytes)):
+        return value
     if isinstance(value, (bool, np.bool_)):
         return bool(value)
     if isinstance(value, (int, np.integer)):

@@ -133,6 +133,11 @@ class EngineRegistry:
             raise ResourceDataUnavailableError(f"Required {label} artifact is unavailable.")
         return payload
 
+    def invalidate_artifact(self, cache_key: str) -> None:
+        """Remove a single cached artifact entry without disturbing the master graph."""
+        with self._lock:
+            self._artifact_cache.pop(cache_key, None)
+
     def clear_cache(self) -> None:
         """Clear cached artifacts and graph (useful in tests)."""
         with self._lock:

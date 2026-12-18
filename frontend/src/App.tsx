@@ -1,96 +1,75 @@
 import { useEffect, useState } from "react";
-import {
-  Activity,
-  ArrowLeft,
-  GitBranch,
-  Layers,
-  LayoutDashboard,
-  Network,
-  ShieldAlert,
-  ShieldCheck,
-  Target,
-  Zap,
-} from "lucide-react";
+import { Activity, ArrowLeft } from "lucide-react";
 import { sccsApi } from "./api/client";
 import { CompanyInspectorDrawer } from "./components/common/CompanyInspectorDrawer";
+import { OperationalSimulationProvider } from "./components/common/OperationalSimulationProvider";
 import { StatusBadge } from "./components/common/StatusBadge";
 import { CompanyInspectorView } from "./components/views/CompanyInspectorView";
+import { CombinedCompareView } from "./components/views/CombinedCompareView";
+import { CombinedComponentScarcityView } from "./components/views/CombinedComponentScarcityView";
+import { CombinedExposureExplorerView } from "./components/views/CombinedExposureExplorerView";
+import { CombinedMappingTraceabilityView } from "./components/views/CombinedMappingTraceabilityView";
+import { CombinedOverviewView } from "./components/views/CombinedOverviewView";
+import { AlternativeWorkbenchView } from "./components/views/AlternativeWorkbenchView";
+import {
+  OperationalCatalogFoundationView,
+  OperationalCompaniesFoundationView,
+  OperationalQualityFoundationView,
+} from "./components/views/FoundationExplorers";
 import { LandingPage } from "./components/views/LandingPage";
 import { NetworkExplorerView } from "./components/views/NetworkExplorerView";
+import { OperationalImpactView } from "./components/views/OperationalImpactView";
+import { OperationalOverviewView } from "./components/views/OperationalOverviewView";
+import { OperationalSimulationView } from "./components/views/OperationalSimulationView";
 import { OverviewView } from "./components/views/OverviewView";
+import { RelationshipExplorerView } from "./components/views/RelationshipExplorerView";
 import { ResilienceAnalysisView } from "./components/views/ResilienceAnalysisView";
 import { RiskIntelligenceView } from "./components/views/RiskIntelligenceView";
 import { ScenarioIntelligenceView } from "./components/views/ScenarioIntelligenceView";
 import { SimulationWorkbenchView } from "./components/views/SimulationWorkbenchView";
 import { ValidationView } from "./components/views/ValidationView";
+import {
+  NAV_ROUTES,
+  SECTION_META,
+  findRouteByPath,
+  getRouteById,
+} from "./navigation/routes";
 import type {
   AppMode,
   ConsoleTab,
   HealthData,
+  IntelligenceSection,
   NetworkSummaryData,
 } from "./types/sccs";
 
-interface NavDef {
-  id: ConsoleTab;
-  label: string;
-  subtitle: string;
-  icon: typeof LayoutDashboard;
-}
-
-const NAV_ITEMS: NavDef[] = [
-  {
-    id: "executive",
-    label: "Executive Intelligence",
-    subtitle: "Master topology KPIs, top critical suppliers & risk scatter landscape",
-    icon: LayoutDashboard,
-  },
-  {
-    id: "network",
-    label: "Network Explorer",
-    subtitle: "Interactive directed graph canvas & company adjacency directory",
-    icon: Network,
-  },
-  {
-    id: "simulator",
-    label: "Simulation Workbench",
-    subtitle: "Single & multi-supplier simultaneous BFS disruption cascades",
-    icon: Zap,
-  },
-  {
-    id: "risk",
-    label: "Risk Intelligence Center",
-    subtitle: "Phase 5 criticality decomposition & structural vulnerability ranking",
-    icon: ShieldAlert,
-  },
-  {
-    id: "scenarios",
-    label: "Scenario Intelligence",
-    subtitle: "Phase 5 curated multi-disruption strategies & consistent comparison",
-    icon: Layers,
-  },
-  {
-    id: "resilience",
-    label: "Structural Resilience",
-    subtitle: "Phase 3 unaffected recorded supplier audit across cascade tiers",
-    icon: GitBranch,
-  },
-  {
-    id: "validation",
-    label: "Model Validation",
-    subtitle: "Phase 6 weight sensitivity, rank stability & synthetic checks",
-    icon: ShieldCheck,
-  },
-  {
-    id: "company",
-    label: "Company Inspector",
-    subtitle: "Deep-dive upstream suppliers, downstream customers & risk breakdown",
-    icon: Target,
-  },
+const SECTION_ORDER: IntelligenceSection[] = [
+  "structural",
+  "operational",
+  "combined",
 ];
 
+const SECTION_DEFAULT_TAB: Record<IntelligenceSection, ConsoleTab> = {
+  structural: "executive",
+  operational: "op_overview",
+  combined: "comb_overview",
+};
+
+const SECTION_BADGE_VARIANT: Record<
+  IntelligenceSection,
+  "teal" | "emerald" | "iris"
+> = {
+  structural: "teal",
+  operational: "emerald",
+  combined: "iris",
+};
+
 export default function App() {
-  const [appMode, setAppMode] = useState<AppMode>("landing");
-  const [activeTab, setActiveTab] = useState<ConsoleTab>("executive");
+  const initialRoute =
+    typeof window !== "undefined" ? findRouteByPath(window.location.hash) : undefined;
+  const [appMode, setAppMode] = useState<AppMode>(initialRoute ? "console" : "landing");
+  const [activeTab, setActiveTab] = useState<ConsoleTab>(
+    initialRoute ? initialRoute.id : "executive"
+  );
   const [health, setHealth] = useState<HealthData | null>(null);
   const [summary, setSummary] = useState<NetworkSummaryData | null>(null);
   const [healthError, setHealthError] = useState(false);
@@ -99,6 +78,32 @@ export default function App() {
   const [inspectorCompanyId, setInspectorCompanyId] = useState<string>("nvda");
   const [simTargets, setSimTargets] = useState<string[]>(["nvda"]);
   const [simScenarioId, setSimScenarioId] = useState<string | undefined>(undefined);
+  const [compareCompanyIds, setCompareCompanyIds] = useState<string[]>(["nvda", "tsm", "mu"]);
+
+  const selectConsoleTab = (tab: ConsoleTab) => {
+    const route = getRouteById(tab);
+    setActiveTab(route.id);
+    setAppMode("console");
+    if (typeof window !== "undefined") {
+      const targetHash = `#${route.path}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onHashChange = () => {
+      const matched = findRouteByPath(window.location.hash);
+      if (matched) {
+        setActiveTab(matched.id);
+        setAppMode("console");
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -119,8 +124,14 @@ export default function App() {
   }, []);
 
   const handleEnterConsole = (targetTab: ConsoleTab = "executive") => {
-    setActiveTab(targetTab);
-    setAppMode("console");
+    selectConsoleTab(targetTab);
+  };
+
+  const handleReturnLanding = () => {
+    setAppMode("landing");
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
   };
 
   const handleInspectCompany = (companyId: string) => {
@@ -133,15 +144,13 @@ export default function App() {
   const handleSimulateCompany = (companyId: string) => {
     setSimTargets([companyId]);
     setSimScenarioId(undefined);
-    setActiveTab("simulator");
-    setAppMode("console");
+    selectConsoleTab("simulator");
   };
 
   const handleRunRecommendedScenario = (targetIds: string[], scenarioId: string) => {
     setSimTargets(targetIds);
     setSimScenarioId(scenarioId);
-    setActiveTab("simulator");
-    setAppMode("console");
+    selectConsoleTab("simulator");
   };
 
   if (appMode === "landing") {
@@ -154,67 +163,208 @@ export default function App() {
     );
   }
 
-  const currentNav = NAV_ITEMS.find((n) => n.id === activeTab) ?? NAV_ITEMS[0];
+  const currentNav = getRouteById(activeTab);
+  const currentSection = currentNav.section;
+  const activeSectionRoutes = NAV_ROUTES.filter((r) => r.section === currentSection);
   const showSideDrawer = Boolean(
     drawerCompanyId && activeTab !== "network" && activeTab !== "company"
   );
 
+  const renderMainView = () => {
+    switch (activeTab) {
+      case "executive":
+        return (
+          <OverviewView
+            onNavigateTab={selectConsoleTab}
+            onInspectCompany={handleInspectCompany}
+            onRunRecommendedScenario={handleRunRecommendedScenario}
+          />
+        );
+      case "network":
+        return (
+          <NetworkExplorerView
+            selectedCompanyId={drawerCompanyId}
+            onSelectCompany={setDrawerCompanyId}
+            onSimulateCompany={handleSimulateCompany}
+          />
+        );
+      case "simulator":
+        return (
+          <SimulationWorkbenchView
+            key={`${simTargets.join(",")}|${simScenarioId ?? ""}`}
+            initialTargets={simTargets}
+            initialScenarioId={simScenarioId}
+            onInspectCompany={handleInspectCompany}
+          />
+        );
+      case "risk":
+        return <RiskIntelligenceView onInspectCompany={handleInspectCompany} />;
+      case "scenarios":
+        return (
+          <ScenarioIntelligenceView
+            onRunRecommendedScenario={handleRunRecommendedScenario}
+          />
+        );
+      case "resilience":
+        return <ResilienceAnalysisView onInspectCompany={handleInspectCompany} />;
+      case "validation":
+        return <ValidationView onInspectCompany={handleInspectCompany} />;
+      case "company":
+        return (
+          <CompanyInspectorView
+            companyId={inspectorCompanyId}
+            onSelectCompany={setInspectorCompanyId}
+            onSimulateCompany={handleSimulateCompany}
+          />
+        );
+      case "op_overview":
+        return <OperationalOverviewView onNavigateTab={selectConsoleTab} />;
+      case "op_industries":
+        return <OperationalOverviewView onNavigateTab={selectConsoleTab} />;
+      case "op_companies":
+        return <OperationalCompaniesFoundationView />;
+      case "op_catalog":
+        return <OperationalCatalogFoundationView />;
+      case "op_quality":
+        return <OperationalQualityFoundationView />;
+      case "op_relationships":
+        return <RelationshipExplorerView />;
+      case "op_alternatives":
+        return <AlternativeWorkbenchView />;
+      case "op_simulation":
+        return <OperationalSimulationView />;
+      case "op_impact":
+        return <OperationalImpactView onNavigateTab={selectConsoleTab} />;
+      case "comb_overview":
+        return (
+          <CombinedOverviewView
+            onNavigateTab={selectConsoleTab}
+            onInspectCompany={handleInspectCompany}
+          />
+        );
+      case "comb_exposure":
+        return (
+          <CombinedExposureExplorerView
+            onNavigateTab={selectConsoleTab}
+            onInspectStructural={handleInspectCompany}
+            onSendToCompare={(ids) => {
+              setCompareCompanyIds(ids);
+              selectConsoleTab("comb_compare");
+            }}
+          />
+        );
+      case "comb_mapping":
+        return (
+          <CombinedMappingTraceabilityView
+            mode="mapping"
+            onInspectStructural={handleInspectCompany}
+          />
+        );
+      case "comb_traceability":
+        return (
+          <CombinedMappingTraceabilityView
+            mode="traceability"
+            onInspectStructural={handleInspectCompany}
+          />
+        );
+      case "comb_components":
+        return (
+          <CombinedComponentScarcityView
+            onNavigateTab={selectConsoleTab}
+            onInspectStructural={handleInspectCompany}
+          />
+        );
+      case "comb_compare":
+        return (
+          <CombinedCompareView
+            initialCompanyIds={compareCompanyIds}
+            onInspectStructural={handleInspectCompany}
+          />
+        );
+    }
+  };
+
   return (
-    <div className="grid min-h-screen bg-abyss text-slate-100 md:grid-cols-[256px_minmax(0,1fr)]">
-      {/* Desktop Clearinghouse Sidebar */}
+    <OperationalSimulationProvider>
+    <div className="grid min-h-screen bg-abyss text-slate-100 md:grid-cols-[296px_minmax(0,1fr)]">
+      {/* Desktop Clearinghouse Sidebar with 3 Intelligence Groups */}
       <aside
         aria-label="Primary Console Navigation"
-        className="sticky top-0 hidden h-screen flex-col justify-between border-r border-seam bg-basalt px-3 py-4 md:flex"
+        className="sticky top-0 hidden h-screen flex-col justify-between border-r border-seam bg-basalt px-3 py-3 md:flex"
       >
-        <div className="flex flex-col gap-5 overflow-y-auto">
-          <div className="flex items-center gap-2.5 border-b border-seam px-2 pb-4">
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-0.5">
+          <div className="flex items-center gap-2.5 border-b border-seam px-2 pb-2.5">
             <div
               aria-hidden="true"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-seam-strong bg-carbon text-teal-300"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-seam-strong bg-carbon text-teal-300"
             >
-              <Activity size={16} strokeWidth={1.5} />
+              <Activity size={15} strokeWidth={1.5} />
             </div>
             <div>
               <p className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
                 SCCS Console
               </p>
-              <p className="m-0 text-xs text-[#7C8CA4]">Risk and cascade engine</p>
+              <p className="m-0 text-[11px] text-[#7C8CA4]">Systemic Contagion Atlas</p>
             </div>
           </div>
 
-          <nav aria-label="Intelligence Modules" className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const current = activeTab === item.id;
+          <nav aria-label="Intelligence Modules" className="flex flex-col gap-3">
+            {SECTION_ORDER.map((sectionKey) => {
+              const meta = SECTION_META[sectionKey];
+              const items = NAV_ROUTES.filter((r) => r.section === sectionKey);
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={current ? "page" : undefined}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-xs font-medium transition-colors duration-150 ${
-                    current
-                      ? "bg-graphite text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                      : "text-[#A8B5C8] hover:bg-carbon hover:text-slate-100"
-                  }`}
-                >
-                  <Icon
-                    size={16}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className={current ? "shrink-0 text-teal-300" : "shrink-0 text-[#7C8CA4]"}
-                  />
-                  <span className="truncate">{item.label}</span>
-                </button>
+                <div key={sectionKey} className="flex flex-col gap-0.5">
+                  <div className="flex items-center justify-between px-2 pb-0.5">
+                    <span className="text-[10px] font-semibold tracking-wider text-[#7C8CA4] uppercase">
+                      {meta.label}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#64748B]">
+                      {items.length}
+                    </span>
+                  </div>
+                  {items.map((item) => {
+                    const Icon = item.icon;
+                    const current = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        title={item.label}
+                        aria-current={current ? "page" : undefined}
+                        onClick={() => selectConsoleTab(item.id)}
+                        className={`flex h-7 w-full items-center justify-between gap-1.5 rounded-md px-2 text-left text-xs font-medium transition-colors duration-150 ${
+                          current
+                            ? "bg-graphite text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                            : "text-[#A8B5C8] hover:bg-carbon hover:text-slate-100"
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Icon
+                            size={14}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                            className={current ? "shrink-0 text-teal-300" : "shrink-0 text-[#7C8CA4]"}
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        {item.badge === "Live" ? (
+                          <span className="shrink-0 rounded bg-teal-400/10 px-1.5 py-0.5 font-mono text-[9px] text-teal-300">
+                            Live
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
               );
             })}
           </nav>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-seam px-1 pt-4">
+        <div className="flex flex-col gap-2 border-t border-seam px-1 pt-2.5">
           <button
             type="button"
-            onClick={() => setAppMode("landing")}
+            onClick={handleReturnLanding}
             className="inline-flex h-8 items-center gap-2 rounded-lg border border-seam-strong bg-carbon px-2.5 text-xs font-medium text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
           >
             <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
@@ -243,18 +393,30 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <div className="flex min-w-0 max-w-full flex-col overflow-x-clip">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-seam bg-abyss/95 px-4 py-3 backdrop-blur-sm sm:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-seam bg-abyss/95 px-4 py-2.5 backdrop-blur-sm sm:px-6 sm:py-3">
           <div className="min-w-0">
+            <div className="mb-0.5 flex flex-wrap items-center gap-2">
+              <StatusBadge
+                label={SECTION_META[currentSection].label}
+                variant={SECTION_BADGE_VARIANT[currentSection]}
+                showIcon={false}
+              />
+              <span className="hidden font-mono text-[11px] text-[#7C8CA4] sm:inline">
+                {currentNav.path}
+              </span>
+            </div>
             <h1 className="m-0 font-display text-base font-medium tracking-tight text-slate-100 sm:text-lg">
               {currentNav.label}
             </h1>
-            <p className="m-0 text-xs text-[#7C8CA4]">{currentNav.subtitle}</p>
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
+              {currentNav.subtitle}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setAppMode("landing")}
+              onClick={handleReturnLanding}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-[#A8B5C8] md:hidden"
             >
               <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
@@ -277,78 +439,70 @@ export default function App() {
           </div>
         </header>
 
-        {/* Mobile Horizontal Module Bar */}
-        <nav
-          aria-label="Mobile Console Navigation"
-          className="flex gap-1.5 overflow-x-auto border-b border-seam bg-basalt px-4 py-2 md:hidden"
-        >
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const current = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={current ? "page" : undefined}
-                onClick={() => setActiveTab(item.id)}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
-                  current
-                    ? "border-white/20 bg-graphite text-slate-100"
-                    : "border-transparent text-[#A8B5C8] hover:text-slate-100"
-                }`}
-              >
-                <Icon
-                  size={15}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className={current ? "text-teal-300" : "text-[#7C8CA4]"}
-                />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {/* Mobile Domain Switcher + Scrollable Module Strip (zero overflow at 390px) */}
+        <div className="flex flex-col border-b border-seam bg-basalt md:hidden">
+          <div
+            role="tablist"
+            aria-label="Intelligence Systems"
+            className="flex gap-1.5 overflow-x-auto border-b border-seam/60 px-4 py-2"
+          >
+            {SECTION_ORDER.map((sectionKey) => {
+              const meta = SECTION_META[sectionKey];
+              const isCurrentSection = currentSection === sectionKey;
+              return (
+                <button
+                  key={sectionKey}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrentSection}
+                  onClick={() => selectConsoleTab(SECTION_DEFAULT_TAB[sectionKey])}
+                  className={`inline-flex h-7 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                    isCurrentSection
+                      ? "border-teal-400/40 bg-teal-400/10 text-teal-200"
+                      : "border-seam-strong bg-carbon text-[#A8B5C8]"
+                  }`}
+                >
+                  {meta.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          <nav
+            aria-label="Mobile Console Navigation"
+            className="flex gap-1.5 overflow-x-auto px-4 py-2"
+          >
+            {activeSectionRoutes.map((item) => {
+              const Icon = item.icon;
+              const current = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={current ? "page" : undefined}
+                  onClick={() => selectConsoleTab(item.id)}
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                    current
+                      ? "border-white/20 bg-graphite text-slate-100"
+                      : "border-transparent text-[#A8B5C8] hover:text-slate-100"
+                  }`}
+                >
+                  <Icon
+                    size={15}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className={current ? "text-teal-300" : "text-[#7C8CA4]"}
+                  />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
         <main className="mx-auto w-full max-w-[1520px] px-4 py-6 sm:px-8">
           <div className={showSideDrawer ? "grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]" : ""}>
-            <div className="min-w-0">
-              {activeTab === "executive" ? (
-                <OverviewView
-                  onNavigateTab={setActiveTab}
-                  onInspectCompany={handleInspectCompany}
-                  onRunRecommendedScenario={handleRunRecommendedScenario}
-                />
-              ) : activeTab === "network" ? (
-                <NetworkExplorerView
-                  selectedCompanyId={drawerCompanyId}
-                  onSelectCompany={setDrawerCompanyId}
-                  onSimulateCompany={handleSimulateCompany}
-                />
-              ) : activeTab === "simulator" ? (
-                <SimulationWorkbenchView
-                  key={`${simTargets.join(",")}|${simScenarioId ?? ""}`}
-                  initialTargets={simTargets}
-                  initialScenarioId={simScenarioId}
-                  onInspectCompany={handleInspectCompany}
-                />
-              ) : activeTab === "risk" ? (
-                <RiskIntelligenceView onInspectCompany={handleInspectCompany} />
-              ) : activeTab === "scenarios" ? (
-                <ScenarioIntelligenceView
-                  onRunRecommendedScenario={handleRunRecommendedScenario}
-                />
-              ) : activeTab === "resilience" ? (
-                <ResilienceAnalysisView onInspectCompany={handleInspectCompany} />
-              ) : activeTab === "validation" ? (
-                <ValidationView onInspectCompany={handleInspectCompany} />
-              ) : (
-                <CompanyInspectorView
-                  companyId={inspectorCompanyId}
-                  onSelectCompany={setInspectorCompanyId}
-                  onSimulateCompany={handleSimulateCompany}
-                />
-              )}
-            </div>
+            <div className="min-w-0">{renderMainView()}</div>
 
             {showSideDrawer ? (
               <CompanyInspectorDrawer
@@ -362,5 +516,6 @@ export default function App() {
         </main>
       </div>
     </div>
+    </OperationalSimulationProvider>
   );
 }

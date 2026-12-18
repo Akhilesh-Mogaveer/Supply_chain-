@@ -1,0 +1,345 @@
+{
+  "phase": "O2",
+  "scope": "Operational Data Enrichment & Alternative Supplier Compatibility Foundation",
+  "data_corrections": {
+    "total_facilities": 52,
+    "headquarters_legal_facilities": 30,
+    "manufacturing_or_processing_facilities": 21,
+    "distribution_facilities": 1,
+    "financial_balance_sheet_inventories": 29,
+    "usable_physical_inventories_real": 0,
+    "formulation_composition_boms": 48,
+    "manufacturing_procurement_boms": 4,
+    "disclosed_relationships": 7,
+    "candidate_relationships": 18
+  },
+  "physical_inventory_guard_demo": {
+    "nvda_real_only": {
+      "company_id": "nvda",
+      "item_id": null,
+      "physical_quantity": null,
+      "unit": null,
+      "availability_status": "unknown",
+      "excluded_financial_records": 1,
+      "excluded_scenario_records": 0,
+      "notes": [
+        "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation.",
+        "No verified/disclosed physical component stock recorded."
+      ]
+    },
+    "nvda_with_scenario_flag": {
+      "company_id": "nvda",
+      "item_id": "comp_semi_hbm_dram",
+      "physical_quantity": 24000.0,
+      "unit": "memory_stack",
+      "availability_status": "scenario_available",
+      "excluded_financial_records": 1,
+      "excluded_scenario_records": 0,
+      "notes": [
+        "Excluded 1 financial_balance_sheet (USD) record(s) from physical stock calculation."
+      ]
+    }
+  },
+  "compatibility_demonstrations": {
+    "electronics_nvda_euv_wafer_if_tsm_disrupted": [
+      {
+        "buyer_company_id": "nvda",
+        "candidate_supplier_id": "intc",
+        "candidate_supplier_name": "INTEL CORP",
+        "component_id": "comp_semi_logic_wafer_euv",
+        "eligibility": "ineligible",
+        "component_category_compatible": true,
+        "technical_spec_compatible": false,
+        "manufacturer_capability_status": "verified_or_disclosed",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 2,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (2 site(s)).",
+          "Direct evidence of component/capability alignment for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)'.",
+          "Missing/unverified technical specifications: cowos.",
+          "No disclosed direct qualification with buyer 'nvda'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "nvda",
+        "candidate_supplier_id": "mu",
+        "candidate_supplier_name": "MICRON TECHNOLOGY INC",
+        "component_id": "comp_semi_logic_wafer_euv",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": false,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 3,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (3 site(s)).",
+          "Ineligible category/product mismatch for 'Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS)' (electronics / DRAM & NAND Flash Memory Semiconductor Manufacturer).",
+          "Missing/unverified technical specifications: euv, cowos.",
+          "No disclosed direct qualification with buyer 'nvda'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      }
+    ],
+    "automotive_gm_inverter": [
+      {
+        "buyer_company_id": "gm",
+        "candidate_supplier_id": "bwa",
+        "candidate_supplier_name": "BORGWARNER INC",
+        "component_id": "comp_auto_inverter",
+        "eligibility": "conditionally_eligible",
+        "component_category_compatible": true,
+        "technical_spec_compatible": true,
+        "manufacturer_capability_status": "verified_or_disclosed",
+        "qualification_status": "qualified_disclosed",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 1,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (1 site(s)).",
+          "Direct evidence of component/capability alignment for 'Automotive High-Voltage Power Electronics Inverter'.",
+          "Disclosed/verified supply link exists with buyer 'gm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "gm",
+        "candidate_supplier_id": "lea",
+        "candidate_supplier_name": "LEAR CORP",
+        "component_id": "comp_auto_inverter",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 1,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (1 site(s)).",
+          "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Tier-1 Automotive Seating & E-Systems Supplier).",
+          "No disclosed direct qualification with buyer 'gm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "gm",
+        "candidate_supplier_id": "aptv",
+        "candidate_supplier_name": "Aptiv PLC",
+        "component_id": "comp_auto_inverter",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": false,
+        "manufacturing_facility_count": 0,
+        "headquarters_only": true,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Headquarters/legal address only; no verified manufacturing facility.",
+          "Ineligible category/product mismatch for 'Automotive High-Voltage Power Electronics Inverter' (automotive / Tier-1 Electrical Architecture & Vehicle Compute Supplier).",
+          "No disclosed direct qualification with buyer 'gm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      }
+    ],
+    "pharma_pfe_elastomer_containment": [
+      {
+        "buyer_company_id": "pfe",
+        "candidate_supplier_id": "wst",
+        "candidate_supplier_name": "WEST PHARMACEUTICAL SERVICES INC",
+        "component_id": "comp_pharma_elastomer_containment",
+        "eligibility": "conditionally_eligible",
+        "component_category_compatible": true,
+        "technical_spec_compatible": true,
+        "manufacturer_capability_status": "verified_or_disclosed",
+        "qualification_status": "candidate_unverified",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 2,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (2 site(s)).",
+          "Direct evidence of component/capability alignment for 'Elastomeric Parenteral Vial Containment & Plungers'.",
+          "Only unverified structural candidate link exists with buyer 'pfe'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "pfe",
+        "candidate_supplier_id": "jnj",
+        "candidate_supplier_name": "JOHNSON & JOHNSON",
+        "component_id": "comp_pharma_elastomer_containment",
+        "eligibility": "ineligible",
+        "component_category_compatible": true,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": false,
+        "manufacturing_facility_count": 0,
+        "headquarters_only": true,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Headquarters/legal address only; no verified manufacturing facility.",
+          "Same industry ('pharmaceuticals') with related product scope, but lacks verified SKU match for 'Elastomeric Parenteral Vial Containment & Plungers'.",
+          "No disclosed direct qualification with buyer 'pfe'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "pfe",
+        "candidate_supplier_id": "tmo",
+        "candidate_supplier_name": "THERMO FISHER SCIENTIFIC INC.",
+        "component_id": "comp_pharma_elastomer_containment",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "candidate_unverified",
+        "has_manufacturing_facility": false,
+        "manufacturing_facility_count": 0,
+        "headquarters_only": true,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Headquarters/legal address only; no verified manufacturing facility.",
+          "Ineligible category/product mismatch for 'Elastomeric Parenteral Vial Containment & Plungers' (pharmaceuticals / Biopharma Instruments, Reagents & CDMO Services Supplier).",
+          "Only unverified structural candidate link exists with buyer 'pfe'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      }
+    ],
+    "food_adm_raw_oilseed_grain": [
+      {
+        "buyer_company_id": "adm",
+        "candidate_supplier_id": "de",
+        "candidate_supplier_name": "DEERE & CO",
+        "component_id": "comp_food_raw_oilseed_grain",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 2,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (2 site(s)).",
+          "Ineligible category/product mismatch for 'Raw Corn & Soybean Oilseed Agricultural Input' (food_agriculture / Agricultural Machinery & Precision Farming Equipment OEM).",
+          "No disclosed direct qualification with buyer 'adm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "adm",
+        "candidate_supplier_id": "tsn",
+        "candidate_supplier_name": "TYSON FOODS, INC.",
+        "component_id": "comp_food_raw_oilseed_grain",
+        "eligibility": "ineligible",
+        "component_category_compatible": true,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": true,
+        "manufacturing_facility_count": 1,
+        "headquarters_only": false,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Verified manufacturing/processing facility presence (1 site(s)).",
+          "Same industry ('food_agriculture') with related product scope, but lacks verified SKU match for 'Raw Corn & Soybean Oilseed Agricultural Input'.",
+          "No disclosed direct qualification with buyer 'adm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "adm",
+        "candidate_supplier_id": "bg",
+        "candidate_supplier_name": "Bunge Global SA",
+        "component_id": "comp_food_raw_oilseed_grain",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": false,
+        "manufacturing_facility_count": 0,
+        "headquarters_only": true,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Headquarters/legal address only; no verified manufacturing facility.",
+          "Ineligible category/product mismatch for 'Raw Corn & Soybean Oilseed Agricultural Input' (food_agriculture / Global Oilseed Crushing & Grain Logistics Processor).",
+          "No disclosed direct qualification with buyer 'adm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      },
+      {
+        "buyer_company_id": "adm",
+        "candidate_supplier_id": "ctva",
+        "candidate_supplier_name": "Corteva, Inc.",
+        "component_id": "comp_food_raw_oilseed_grain",
+        "eligibility": "ineligible",
+        "component_category_compatible": false,
+        "technical_spec_compatible": null,
+        "manufacturer_capability_status": "missing",
+        "qualification_status": "unqualified",
+        "has_manufacturing_facility": false,
+        "manufacturing_facility_count": 0,
+        "headquarters_only": true,
+        "capacity_availability": "unknown",
+        "capacity_value": null,
+        "capacity_unit": null,
+        "physical_inventory_status": "unknown",
+        "reasons": [
+          "Headquarters/legal address only; no verified manufacturing facility.",
+          "Ineligible category/product mismatch for 'Raw Corn & Soybean Oilseed Agricultural Input' (food_agriculture / Agricultural Seed & Crop Protection Producer).",
+          "No disclosed direct qualification with buyer 'adm'.",
+          "Capacity is unknown (not assumed unlimited)."
+        ]
+      }
+    ]
+  },
+  "quality_status": "passed",
+  "validation_errors": 0
+}

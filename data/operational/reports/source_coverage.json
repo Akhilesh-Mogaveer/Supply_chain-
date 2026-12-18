@@ -1,0 +1,177 @@
+{
+  "phase": "O1",
+  "scope": "Accelerated Multi-Industry Operational Foundation (30 Companies, 4 Industries)",
+  "coverage": {
+    "target_pilot_companies_total": 30,
+    "actual_companies_total": 30,
+    "company_counts_by_industry": {
+      "electronics": {
+        "target": 8,
+        "actual": 8
+      },
+      "automotive": {
+        "target": 8,
+        "actual": 8
+      },
+      "pharmaceuticals": {
+        "target": 7,
+        "actual": 7
+      },
+      "food_agriculture": {
+        "target": 7,
+        "actual": 7
+      }
+    },
+    "structural_identity_reuse": {
+      "matched_existing_structural_companies": 15,
+      "new_operational_entities": 15
+    },
+    "entity_counts_processed": {
+      "facilities": 52,
+      "products": 46,
+      "components": 46,
+      "product_bom_items": 52,
+      "supplier_capabilities": 7,
+      "supply_relationships": 25,
+      "inventory": 30,
+      "buyer_requirements": 0
+    },
+    "relationship_breakdown": {
+      "evidence_backed_total": 25,
+      "by_evidence_status": {
+        "disclosed": 7,
+        "candidate": 18
+      },
+      "scenario_only_total": 1
+    },
+    "unknown_or_missing_operational_fields": {
+      "facilities_with_unknown_capacity": 52,
+      "bom_items_with_unknown_quantity": 12,
+      "inventory_with_unknown_quantity": 1,
+      "disclosed_inventory_records": 29,
+      "processed_supplier_capabilities_actual": 7,
+      "processed_buyer_requirements_actual": 0
+    },
+    "scenario_segregated_counts": {
+      "scenario_supply_relationships": 1,
+      "scenario_supplier_capabilities": 5,
+      "scenario_inventory": 6,
+      "scenario_buyer_requirements": 6
+    },
+    "source_registry_summary": {
+      "total_registered_sources": 8,
+      "acquired_sources": 7,
+      "manual_acquisition_required_sources": 1,
+      "sources": [
+        {
+          "source_id": "src_gleif_api",
+          "source_name": "GLEIF Global Legal Entity Identifier API v1",
+          "publisher": "Global Legal Entity Identifier Foundation (GLEIF)",
+          "source_url": "https://api.gleif.org/api/v1/lei-records",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "access_method": "Public REST JSON API (GET)",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "api-v1-live",
+          "usage_restrictions": "None; open public legal entity registry",
+          "attribution_requirements": "Attribute Global Legal Entity Identifier Foundation (GLEIF)",
+          "access_status": "acquired"
+        },
+        {
+          "source_id": "src_sec_edgar",
+          "source_name": "SEC EDGAR Submissions & XBRL CompanyFacts API",
+          "publisher": "U.S. Securities and Exchange Commission",
+          "source_url": "https://data.sec.gov/submissions/",
+          "license": "Public Domain (U.S. Federal Government Work)",
+          "access_method": "Public REST JSON API with User-Agent declaration",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "edgar-xbrl-live",
+          "usage_restrictions": "Rate-limit compliant <=10 req/s with declared User-Agent",
+          "attribution_requirements": "Cite U.S. SEC EDGAR Form 10-K / 20-F XBRL filings",
+          "access_status": "acquired"
+        },
+        {
+          "source_id": "src_openfda_ndc",
+          "source_name": "openFDA National Drug Code (NDC) Directory API",
+          "publisher": "U.S. Food and Drug Administration (FDA)",
+          "source_url": "https://api.fda.gov/drug/ndc.json",
+          "license": "CC0 1.0 Universal (Public Domain)",
+          "access_method": "Public REST JSON API",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "openfda-ndc-live",
+          "usage_restrictions": "Do not use for clinical decisions; unvalidated drug labeling caveat",
+          "attribution_requirements": "Data provided by U.S. FDA openFDA (https://open.fda.gov)",
+          "access_status": "acquired"
+        },
+        {
+          "source_id": "src_nhtsa_vpic",
+          "source_name": "NHTSA vPIC World Manufacturer Identifier (WMI) Registry",
+          "publisher": "U.S. Department of Transportation \u2014 NHTSA",
+          "source_url": "https://vpic.nhtsa.dot.gov/api/",
+          "license": "Public Domain (U.S. Federal Government Work)",
+          "access_method": "Public REST JSON API",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "vpic-api-live",
+          "usage_restrictions": "No restriction; public domain U.S. federal DOT data",
+          "attribution_requirements": "Cite U.S. DOT NHTSA Product Information Catalog (vPIC)",
+          "access_status": "acquired"
+        },
+        {
+          "source_id": "src_un_comtrade_preview",
+          "source_name": "UN Comtrade Public Preview Trade Flow API",
+          "publisher": "United Nations Statistics Division",
+          "source_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS",
+          "license": "UN Comtrade Open Public Preview (Max 500 records/call)",
+          "access_method": "Public REST JSON API (preview endpoint)",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "comtrade-v1-preview",
+          "usage_restrictions": "Preview tier limited to 500 records/request without subscription key",
+          "attribution_requirements": "Attribution required: United Nations Comtrade Database",
+          "access_status": "acquired"
+        },
+        {
+          "source_id": "src_sectivia_relations",
+          "source_name": "SCCS Existing Structural Dataset (Sectivia Companies & Relations)",
+          "publisher": "Sectivia / SCCS Repository Baseline",
+          "source_url": "repo://data/processed/clean_relations.csv",
+          "license": "Internal Research Dataset (Existing SCCS Baseline)",
+          "access_method": "Local repository processed CSV",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "sccs-baseline-250x445",
+          "usage_restrictions": "Unweighted binary candidate dependencies only; no volumes or contract terms",
+          "attribution_requirements": "Cite SCCS clean_companies.csv & clean_relations.csv",
+          "access_status": "acquired"
+        },
+        {
+          "source_id": "src_open_supply_hub",
+          "source_name": "Open Supply Hub Facility Registry",
+          "publisher": "Open Supply Hub",
+          "source_url": "https://opensupplyhub.org/",
+          "license": "CC BY-SA 4.0 (Portal download / API token required)",
+          "access_method": "Manual portal login or authenticated API v1 token",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "os-hub-2026",
+          "usage_restrictions": "Anonymous API endpoint returned HTTP 401; account/API registration required",
+          "attribution_requirements": "Attribute Open Supply Hub under CC BY-SA 4.0 when downloaded manually",
+          "access_status": "manual_acquisition_required"
+        },
+        {
+          "source_id": "src_phase_o1_scenario",
+          "source_name": "SCCS Phase O1 Segregated Illustrative Scenario Assumptions",
+          "publisher": "SCCS Phase O1 Research Harness",
+          "source_url": "repo://data/operational/scenarios/",
+          "license": "Internal Synthetic Scenario Only",
+          "access_method": "Segregated local scenario CSV",
+          "retrieval_date": "2026-12-17",
+          "dataset_version": "o1-scenario-v1",
+          "usage_restrictions": "SCENARIO-ONLY: never classify or import into verified/disclosed datasets",
+          "attribution_requirements": "Clearly display as scenario-only stress-test assumption",
+          "access_status": "acquired"
+        }
+      ]
+    }
+  },
+  "raw_downloads": {
+    "retrieval_date": "2026-12-17",
+    "downloads": {}
+  }
+}

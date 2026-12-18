@@ -1,0 +1,500 @@
+{
+  "tsla": [
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-04",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 955,
+      "Name": "TESLA, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "5YJ"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-04-16",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 955,
+      "Name": "TESLA, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "SFZ"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2022-10-17",
+      "DateAvailableToPublic": "2022-10-17",
+      "Id": 955,
+      "Name": "TESLA, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Truck",
+      "WMI": "7G2"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2021-11-01",
+      "DateAvailableToPublic": "2021-11-01",
+      "Id": 955,
+      "Name": "TESLA, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Multipurpose Passenger Vehicle (MPV)",
+      "WMI": "7SA"
+    }
+  ],
+  "f": [
+    {
+      "Country": "ENGLAND",
+      "CreatedOn": "2017-03-07",
+      "DateAvailableToPublic": "2017-03-07",
+      "Id": 15387,
+      "Name": "TRIKING OF MARLINGFORD",
+      "UpdatedOn": null,
+      "VehicleType": "Motorcycle",
+      "WMI": "SA9022"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-18",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 976,
+      "Name": "FORD MOTOR COMPANY",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1FA"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-18",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 976,
+      "Name": "FORD MOTOR COMPANY",
+      "UpdatedOn": "2015-03-19",
+      "VehicleType": "Passenger Car",
+      "WMI": "1LN"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-18",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 976,
+      "Name": "FORD MOTOR COMPANY",
+      "UpdatedOn": "2015-03-19",
+      "VehicleType": "Passenger Car",
+      "WMI": "1ME"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-03-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 977,
+      "Name": "FORD MOTOR COMPANY OF CANADA, LTD.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "2FA"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-03-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 977,
+      "Name": "FORD MOTOR COMPANY OF CANADA, LTD.",
+      "UpdatedOn": "2015-03-19",
+      "VehicleType": "Passenger Car",
+      "WMI": "2LN"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-03-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 977,
+      "Name": "FORD MOTOR COMPANY OF CANADA, LTD.",
+      "UpdatedOn": "2015-03-19",
+      "VehicleType": "Passenger Car",
+      "WMI": "2ME"
+    },
+    {
+      "Country": "MEXICO",
+      "CreatedOn": "2015-03-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 979,
+      "Name": "FORD MOTOR COMPANY, MEXICO",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "3FA"
+    },
+    {
+      "Country": "MEXICO",
+      "CreatedOn": "2015-03-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 979,
+      "Name": "FORD MOTOR COMPANY, MEXICO",
+      "UpdatedOn": "2015-03-19",
+      "VehicleType": "Passenger Car",
+      "WMI": "3LN"
+    },
+    {
+      "Country": "MEXICO",
+      "CreatedOn": "2015-03-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 979,
+      "Name": "FORD MOTOR COMPANY, MEXICO",
+      "UpdatedOn": "2015-03-19",
+      "VehicleType": "Passenger Car",
+      "WMI": "3ME"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-05-15",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 976,
+      "Name": "FORD MOTOR COMPANY",
+      "UpdatedOn": "2022-12-08",
+      "VehicleType": "Passenger Car",
+      "WMI": "1F7"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-05-18",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 976,
+      "Name": "FORD MOTOR COMPANY",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1L1"
+    },
+    {
+      "Country": "NORWAY",
+      "CreatedOn": "2015-07-21",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 976,
+      "Name": "FORD MOTOR COMPANY",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1FL"
+    },
+    {
+      "Country": "SOUTH KOREA",
+      "CreatedOn": "2015-08-06",
+      "DateAvailableToPublic": "2015-08-06",
+      "Id": 2350,
+      "Name": "KIA MOTORS (FORD IMPORTS)",
+      "UpdatedOn": "2016-03-08",
+      "VehicleType": "Passenger Car",
+      "WMI": "KNJ"
+    },
+    {
+      "Country": "MEXICO",
+      "CreatedOn": "2015-08-06",
+      "DateAvailableToPublic": "2015-08-06",
+      "Id": 979,
+      "Name": "FORD MOTOR COMPANY, MEXICO",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "3MA"
+    }
+  ],
+  "gm": [
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1G1"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1G4"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1G6"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "5G8"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "1G0"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "2G1"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "2G4"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "2G6"
+    },
+    {
+      "Country": "MEXICO",
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "3G1"
+    },
+    {
+      "Country": null,
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "KL8"
+    },
+    {
+      "Country": null,
+      "CreatedOn": "2015-03-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "6G3"
+    },
+    {
+      "Country": "AUSTRALIA",
+      "CreatedOn": "2015-06-19",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "6G1"
+    },
+    {
+      "Country": "SOUTH KOREA",
+      "CreatedOn": "2015-06-24",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": "2016-03-08",
+      "VehicleType": "Passenger Car",
+      "WMI": "KL1"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-06-26",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": "2015-06-30",
+      "VehicleType": "Passenger Car",
+      "WMI": "LSG"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-06-29",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 984,
+      "Name": "GENERAL MOTORS LLC",
+      "UpdatedOn": "2016-10-20",
+      "VehicleType": "Passenger Car",
+      "WMI": "2C1"
+    }
+  ],
+  "tm": [
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-05-04",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": "2021-09-17",
+      "VehicleType": "Passenger Car",
+      "WMI": "JTH"
+    },
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-05-04",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 962,
+      "Name": "TOYOTA MOTOR NORTH AMERICA, INC",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "JTK"
+    },
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-05-04",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": "2022-02-03",
+      "VehicleType": "Passenger Car",
+      "WMI": "JTD"
+    },
+    {
+      "Country": "CANADA",
+      "CreatedOn": "2015-05-20",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1085,
+      "Name": "TOYOTA MOTOR MANUFACTURING CANADA",
+      "UpdatedOn": "2015-05-20",
+      "VehicleType": "Passenger Car",
+      "WMI": "2T1"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-05-21",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1088,
+      "Name": "TOYOTA MOTOR MANUFACTURING, KENTUCKY, INC.",
+      "UpdatedOn": "2015-05-21",
+      "VehicleType": "Passenger Car",
+      "WMI": "4T1"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-05-21",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1091,
+      "Name": "TOYOTA MOTOR MANUFACTURING, NORTHERN KENTUCKY, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "4T4"
+    },
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-05-21",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "JTN"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2015-06-04",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1145,
+      "Name": "TOYOTA MOTOR MANUFACTURING, MISSISSIPPI, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "5YF"
+    },
+    {
+      "Country": "FRANCE",
+      "CreatedOn": "2015-06-04",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1155,
+      "Name": "TOYOTA MOTOR MANUFACTURING, FRANCE, S.A.S.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "VNK"
+    },
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-06-12",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "JT2"
+    },
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-06-12",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "JT8"
+    },
+    {
+      "Country": "JAPAN",
+      "CreatedOn": "2015-06-16",
+      "DateAvailableToPublic": "2015-01-01",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": "2022-07-28",
+      "VehicleType": "Passenger Car",
+      "WMI": "JT5"
+    },
+    {
+      "Country": "UNITED STATES (USA)",
+      "CreatedOn": "2016-05-19",
+      "DateAvailableToPublic": "2016-05-19",
+      "Id": 1088,
+      "Name": "TOYOTA MOTOR MANUFACTURING, KENTUCKY, INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "58A"
+    },
+    {
+      "Country": "TURKEY",
+      "CreatedOn": "2017-04-10",
+      "DateAvailableToPublic": "2017-04-10",
+      "Id": 16405,
+      "Name": "TOYOTA MOTOR MANUFACTURING,TURKEY ,INC.",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "NMT"
+    },
+    {
+      "Country": "UNITED KINGDOM (UK)",
+      "CreatedOn": "2025-11-13",
+      "DateAvailableToPublic": "2025-11-13",
+      "Id": 1057,
+      "Name": "TOYOTA MOTOR CORPORATION",
+      "UpdatedOn": null,
+      "VehicleType": "Passenger Car",
+      "WMI": "SB1"
+    }
+  ]
+}

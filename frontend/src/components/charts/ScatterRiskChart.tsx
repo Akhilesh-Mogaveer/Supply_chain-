@@ -50,17 +50,21 @@ export function ScatterRiskChart({
       aria-label={title}
       className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 className="font-display text-sm font-medium text-slate-100">{title}</h3>
-          {subtitle ? <p className="mt-1 text-xs text-[#7C8CA4]">{subtitle}</p> : null}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
+            {title}
+          </h3>
+          {subtitle ? (
+            <p className="mt-1 mb-0 text-xs leading-relaxed text-[#8B9BB4]">{subtitle}</p>
+          ) : null}
         </div>
         {hovered ? (
-          <span className="font-mono text-xs tabular-nums text-teal-300">
+          <span className="shrink-0 font-mono text-xs tabular-nums text-teal-300">
             {hovered.label} ({hovered.x.toFixed(1)}, {hovered.y.toFixed(1)})
           </span>
         ) : (
-          <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+          <span className="shrink-0 font-mono text-xs tabular-nums text-[#8B9BB4]">
             {points.length} firms
           </span>
         )}
@@ -138,6 +142,29 @@ export function ScatterRiskChart({
         >
           {yLabel}
         </text>
+
+        {hovered ? (
+          <g pointerEvents="none">
+            <line
+              x1={toX(hovered.x)}
+              y1={padT}
+              x2={toX(hovered.x)}
+              y2={height - padB}
+              stroke="#2DD4BF"
+              strokeOpacity={0.35}
+              strokeDasharray="3 3"
+            />
+            <line
+              x1={padL}
+              y1={toY(hovered.y)}
+              x2={width - padR}
+              y2={toY(hovered.y)}
+              stroke="#2DD4BF"
+              strokeOpacity={0.35}
+              strokeDasharray="3 3"
+            />
+          </g>
+        ) : null}
 
         {points.map((pt) => {
           const cx = toX(pt.x);

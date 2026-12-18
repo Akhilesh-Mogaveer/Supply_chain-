@@ -9,6 +9,7 @@ import type {
 } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
 import { ScatterRiskChart } from "../charts/ScatterRiskChart";
+import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { MetricReadout } from "../common/KpiCard";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
@@ -99,35 +100,16 @@ export function OverviewView({
   }, [allCrit, allVuln]);
 
   if (loading) {
-    return (
-      <div className="flex flex-col gap-4">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <div key={idx} className="h-28 animate-pulse rounded-xl border border-seam bg-carbon" />
-          ))}
-        </div>
-        <div className="h-60 animate-pulse rounded-xl border border-seam bg-carbon" />
-      </div>
-    );
+    return <LoadingSkeleton rows={5} label="Loading master supply network intelligence..." />;
   }
 
   if (error) {
     return (
-      <div
-        role="alert"
-        className="flex items-center justify-between gap-4 rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
-      >
-        <div>
-          <strong>Backend connection error:</strong> {error}
-        </div>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-md border border-seam-strong bg-basalt px-3 py-1.5 font-semibold text-slate-100"
-        >
-          Retry
-        </button>
-      </div>
+      <ErrorState
+        title="Backend connection error"
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
     );
   }
 
@@ -219,14 +201,15 @@ export function OverviewView({
 
           <div className="overflow-x-auto rounded-lg border border-seam">
             <table className="w-full border-collapse text-left text-xs">
+              <caption className="sr-only">Curated multi-disruption scenarios</caption>
               <thead>
-                <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
-                  <th className="px-3 py-2.5 font-medium">Strategy</th>
-                  <th className="px-3 py-2.5 font-medium">Targets</th>
-                  <th className="px-3 py-2.5 font-medium">Unique</th>
-                  <th className="px-3 py-2.5 font-medium">Overlap</th>
-                  <th className="px-3 py-2.5 font-medium">Resilience</th>
-                  <th className="px-3 py-2.5 font-medium">Action</th>
+                <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+                  <th className="px-3.5 py-2.5 font-medium">Strategy</th>
+                  <th className="px-3.5 py-2.5 font-medium">Targets</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Unique</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Overlap</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Resilience</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-seam/60">
@@ -236,22 +219,24 @@ export function OverviewView({
                     .map((s) => s.trim())
                     .filter(Boolean);
                   return (
-                    <tr key={rec.scenario_id} className="hover:bg-white/[0.02]">
-                      <td className="px-3 py-2.5">
+                    <tr key={rec.scenario_id} className="transition-colors hover:bg-white/[0.025]">
+                      <td className="px-3.5 py-2.5">
                         <div className="font-medium text-slate-100">{rec.selection_strategy}</div>
-                        <div className="text-xs text-[#7C8CA4]">{rec.recommendation_reason}</div>
+                        <div className="text-xs leading-relaxed text-[#8B9BB4]">
+                          {rec.recommendation_reason}
+                        </div>
                       </td>
-                      <td className="px-3 py-2.5 text-[#A8B5C8]">{rec.target_supplier_names}</td>
-                      <td className="px-3 py-2.5 font-mono font-medium tabular-nums text-slate-100">
+                      <td className="px-3.5 py-2.5 text-[#A8B5C8]">{rec.target_supplier_names}</td>
+                      <td className="px-3.5 py-2.5 text-right font-mono font-medium tabular-nums text-slate-100">
                         {rec.total_unique_exposed}
                       </td>
-                      <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                      <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#A8B5C8]">
                         {rec.overlapping_exposed_count}
                       </td>
-                      <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                      <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#A8B5C8]">
                         {rec.structural_resilience_pct.toFixed(1)}%
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-3.5 py-2.5 text-right">
                         <button
                           type="button"
                           onClick={() => onRunRecommendedScenario(targetIds, rec.scenario_id)}

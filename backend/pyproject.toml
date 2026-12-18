@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sccs"
-version = "0.6.0"
-description = "Supply Chain Cascade Simulator (SCCS): network analysis, disruption simulation, structural resilience, risk intelligence, and validation."
+version = "0.7.0"
+description = "Supply Chain Cascade Simulator (SCCS): structural topology, operational disruption, combined intelligence, risk analysis, and validation."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -27,7 +27,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["app*", "sccs*"]
+include = ["app*", "sccs*", "sccs_operational*", "sccs_combined*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

@@ -1,0 +1,47 @@
+product_id,company_id,product_name,industry,product_code,code_system,dosage_or_variant,unit_of_measure,source_id,retrieval_date,evidence_status
+prod_pfe_68724_1000,pfe,tofacitinib citrate,pharmaceuticals,68724-1000,FDA_NDC,POWDER,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_0008_1179,pfe,Torisel,pharmaceuticals,0008-1179,FDA_NDC,KIT,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_60793_701,pfe,BICILLIN L-A,pharmaceuticals,60793-701,FDA_NDC,"INJECTION, SUSPENSION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_0069_0334,pfe,Litfulo,pharmaceuticals,0069-0334,FDA_NDC,CAPSULE,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_60793_601,pfe,BICILLIN CR,pharmaceuticals,60793-601,FDA_NDC,"INJECTION, SUSPENSION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_60793_602,pfe,BICILLIN C-R 900/300,pharmaceuticals,60793-602,FDA_NDC,"INJECTION, SUSPENSION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_0069_1501,pfe,Talzenna,pharmaceuticals,0069-1501,FDA_NDC,CAPSULE,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_pfe_0069_6180,pfe,Caduet,pharmaceuticals,0069-6180,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_517,jnj,canagliflozin and metformin hydrochloride,pharmaceuticals,17314-517,FDA_NDC,"TABLET, FILM COATED, EXTENDED RELEASE",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_322,jnj,canagliflozin and metformin hydrochloride,pharmaceuticals,17314-322,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_515,jnj,canagliflozin and metformin hydrochloride,pharmaceuticals,17314-515,FDA_NDC,"TABLET, FILM COATED, EXTENDED RELEASE",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_320,jnj,canagliflozin and metformin hydrochloride,pharmaceuticals,17314-320,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_215,jnj,apalutamide,pharmaceuticals,17314-215,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_315,jnj,canagliflozin and metformin hydrochloride,pharmaceuticals,17314-315,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_317,jnj,canagliflozin and metformin hydrochloride,pharmaceuticals,17314-317,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_jnj_17314_603,jnj,darunavir ethanolate,pharmaceuticals,17314-603,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_4121,mrk,GARDASIL 9,pharmaceuticals,0006-4121,FDA_NDC,"INJECTION, SUSPENSION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_0568,mrk,ZOLINZA,pharmaceuticals,0006-0568,FDA_NDC,CAPSULE,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_5083,mrk,KEYTRUDA QLEX,pharmaceuticals,0006-5083,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_4175,mrk,STERILE DILUENT,pharmaceuticals,0006-4175,FDA_NDC,INJECTION,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_3069,mrk,PIFELTRO,pharmaceuticals,0006-3069,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_5091,mrk,WINREVAIR,pharmaceuticals,0006-5091,FDA_NDC,KIT,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0052_0603,mrk,BCG VACCINE,pharmaceuticals,0052-0603,FDA_NDC,"INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_mrk_0006_0032,mrk,STROMECTOL,pharmaceuticals,0006-0032,FDA_NDC,TABLET,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_9401,lly,Kisunla,pharmaceuticals,0002-9401,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_7737,lly,Insulin Lispro,pharmaceuticals,0002-7737,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_6304,lly,Zepbound,pharmaceuticals,0002-6304,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_2002,lly,Zepbound,pharmaceuticals,0002-2002,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_2340,lly,Mounjaro,pharmaceuticals,0002-2340,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_4491,lly,Reyvow,pharmaceuticals,0002-4491,FDA_NDC,TABLET,dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_4612,lly,Mounjaro,pharmaceuticals,0002-4612,FDA_NDC,"INJECTION, SOLUTION",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_lly_0002_4803,lly,FOUNDAYO,pharmaceuticals,0002-4803,FDA_NDC,"TABLET, FILM COATED",dosage_unit,src_openfda_ndc,2026-12-17,verified
+prod_tsla_passenger_car,tsla,Passenger Car (TSLA),automotive,5YJ,NHTSA_WMI,"TESLA, INC.",vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_tsla_truck,tsla,Truck (TSLA),automotive,7G2,NHTSA_WMI,"TESLA, INC.",vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_tsla_multipurpose_passenger_vehic,tsla,Multipurpose Passenger Vehicle (MPV) (TSLA),automotive,7SA,NHTSA_WMI,"TESLA, INC.",vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_f_motorcycle,f,Motorcycle (F),automotive,SA9022,NHTSA_WMI,TRIKING OF MARLINGFORD,vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_f_passenger_car,f,Passenger Car (F),automotive,1FA,NHTSA_WMI,FORD MOTOR COMPANY,vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_gm_passenger_car,gm,Passenger Car (GM),automotive,1G1,NHTSA_WMI,GENERAL MOTORS LLC,vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_tm_passenger_car,tm,Passenger Car (TM),automotive,JTH,NHTSA_WMI,TOYOTA MOTOR CORPORATION,vehicle_unit,src_nhtsa_vpic,2026-12-17,verified
+prod_nvda_gpu_platform,nvda,NVIDIA Accelerated Computing GPU Platform,electronics,DataCenter-GPU,SEC_10K_ITEM1,Requires TSMC CoWoS logic wafer + Micron/SK hynix HBM memory,gpu_module,src_sec_edgar,2026-12-17,disclosed
+prod_amd_epyc_instinct,amd,AMD EPYC & Instinct Adaptive Compute Processors,electronics,HPC-SoC,SEC_10K_ITEM1,Requires TSMC / GlobalFoundries wafer fabrication,processor_unit,src_sec_edgar,2026-12-17,disclosed
+prod_bwa_inverter,bwa,BorgWarner PowerDrive High-Voltage e-Propulsion Inverter,automotive,PowerDrive-HV,SEC_10K_ITEM1,EV/Hybrid power electronics module,unit,src_sec_edgar,2026-12-17,disclosed
+prod_wst_elastomer_containment,wst,West Proprietary Elastomeric Injectable Drug Containment Systems,pharmaceuticals,WST-Elastomer,SEC_10K_ITEM1,Primary parenteral vial stoppers & plunger components,containment_unit,src_sec_edgar,2026-12-17,disclosed
+prod_adm_soy_corn_ingredients,adm,"ADM Refined Soybean Meal, Oil & Wet-Milled Corn Ingredients",food_agriculture,ADM-Crush,SEC_10K_ITEM1,Crushing and corn processing food/feed ingredients,metric_ton,src_sec_edgar,2026-12-17,disclosed
+prod_de_rowcrop_tractor,de,John Deere 4WD & Row-Crop Agricultural Tractors,food_agriculture,DE-Tractor,SEC_10K_ITEM1,Large Production & Precision Agriculture,machine_unit,src_sec_edgar,2026-12-17,disclosed
+prod_tsn_prepared_protein,tsn,"Tyson Foods Processed Beef, Pork & Chicken Proteins",food_agriculture,TSN-Protein,SEC_10K_ITEM1,Prepared and fresh meat products,pound,src_sec_edgar,2026-12-17,disclosed

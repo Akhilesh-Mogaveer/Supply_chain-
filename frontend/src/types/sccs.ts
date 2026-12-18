@@ -454,7 +454,9 @@ export interface ValidationSummaryData {
 
 export type AppMode = "landing" | "console";
 
-export type ConsoleTab =
+export type IntelligenceSection = "structural" | "operational" | "combined";
+
+export type StructuralTab =
   | "executive"
   | "network"
   | "simulator"
@@ -463,5 +465,26 @@ export type ConsoleTab =
   | "resilience"
   | "validation"
   | "company";
+
+export type OperationalTab =
+  | "op_overview"
+  | "op_industries"
+  | "op_companies"
+  | "op_catalog"
+  | "op_relationships"
+  | "op_alternatives"
+  | "op_simulation"
+  | "op_impact"
+  | "op_quality";
+
+export type CombinedTab =
+  | "comb_overview"
+  | "comb_exposure"
+  | "comb_compare"
+  | "comb_components"
+  | "comb_mapping"
+  | "comb_traceability";
+
+export type ConsoleTab = StructuralTab | OperationalTab | CombinedTab;
 
 export type ActiveTab = ConsoleTab;

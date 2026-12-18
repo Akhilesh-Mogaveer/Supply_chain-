@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { sccsApi } from "../../api/client";
 import type { CompanySummaryItem, ResilienceSummaryData } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
+import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { MetricReadout } from "../common/KpiCard";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
@@ -120,14 +121,9 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
       </section>
 
       {error ? (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
-        >
-          {error}
-        </div>
+        <ErrorState title="Structural resilience analysis failed" message={error} />
       ) : isLoading || !data ? (
-        <div className="h-56 animate-pulse rounded-xl border border-seam bg-carbon" />
+        <LoadingSkeleton rows={5} label={`Auditing resilience for ${targetId}...`} />
       ) : (
         <>
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -174,42 +170,45 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
             ) : (
               <div className="overflow-x-auto rounded-lg border border-seam">
                 <table className="w-full border-collapse text-left text-xs">
+                  <caption className="sr-only">Exposed companies and unaffected supplier audit</caption>
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
-                      <th className="px-3 py-2.5 font-medium">Company</th>
-                      <th className="px-3 py-2.5 font-medium">Depth</th>
-                      <th className="px-3 py-2.5 font-medium">Recorded / Affected / Unaffected</th>
-                      <th className="px-3 py-2.5 font-medium">Classification</th>
-                      <th className="px-3 py-2.5 font-medium">Unaffected suppliers</th>
-                      <th className="px-3 py-2.5 font-medium">Propagation path</th>
+                    <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+                      <th className="px-3.5 py-2.5 font-medium">Company</th>
+                      <th className="px-3.5 py-2.5 font-medium">Depth</th>
+                      <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
+                        Rec / Aff / Unaff
+                      </th>
+                      <th className="px-3.5 py-2.5 font-medium">Classification</th>
+                      <th className="px-3.5 py-2.5 font-medium">Unaffected suppliers</th>
+                      <th className="px-3.5 py-2.5 font-medium">Propagation path</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-seam/60">
                     {data.exposed_companies.map((row) => (
-                      <tr key={row.company_id} className="hover:bg-white/[0.02]">
-                        <td className="px-3 py-2.5">
+                      <tr key={row.company_id} className="transition-colors hover:bg-white/[0.025]">
+                        <td className="px-3.5 py-2.5">
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
+                            className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
                           >
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                        <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
                           Tier {row.cascade_depth}
                         </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-slate-200">
                           {row.total_recorded_suppliers} / {row.suppliers_in_affected_set_count} /{" "}
                           <span className="text-emerald-300">{row.unaffected_suppliers_count}</span>
                         </td>
-                        <td className="px-3 py-2.5">
+                        <td className="px-3.5 py-2.5">
                           <StatusBadge label={row.resilience_classification} />
                         </td>
-                        <td className="max-w-xs px-3 py-2.5 text-[#A8B5C8]">
+                        <td className="max-w-xs px-3.5 py-2.5 text-[#A8B5C8]">
                           {row.unaffected_suppliers_list}
                         </td>
-                        <td className="max-w-xs px-3 py-2.5 font-mono text-xs text-[#7C8CA4]">
+                        <td className="max-w-xs px-3.5 py-2.5 font-mono text-xs text-[#8B9BB4]">
                           {row.propagation_path}
                         </td>
                       </tr>

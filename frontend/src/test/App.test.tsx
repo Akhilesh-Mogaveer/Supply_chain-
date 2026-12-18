@@ -549,11 +549,355 @@ function mockFetchRouter(urlInput: RequestInfo | URL, init?: RequestInit) {
     );
   }
 
+  if (url.includes("/api/v1/operational/overview")) {
+    return Promise.resolve(
+      new Response(
+        JSON.stringify(
+          envelope({
+            phase: "O4",
+            supported_industries: [
+              "electronics",
+              "automotive",
+              "pharmaceuticals",
+              "food_agriculture",
+            ],
+            pilot_company_count: 30,
+            target_pilot_company_count: 30,
+            company_counts_by_industry: {
+              electronics: { target: 8, actual: 8 },
+              automotive: { target: 8, actual: 8 },
+              pharmaceuticals: { target: 7, actual: 7 },
+              food_agriculture: { target: 7, actual: 7 },
+            },
+            product_coverage: {
+              total_products: 46,
+              by_industry: {
+                electronics: 2,
+                automotive: 7,
+                pharmaceuticals: 32,
+                food_agriculture: 5,
+              },
+              verified_count: 44,
+              disclosed_count: 2,
+            },
+            component_coverage: {
+              total_components: 46,
+              by_industry: {
+                electronics: 3,
+                automotive: 5,
+                pharmaceuticals: 34,
+                food_agriculture: 4,
+              },
+              verified_count: 39,
+              disclosed_count: 7,
+              bom_items_total: 52,
+              formulation_composition_boms: 48,
+              manufacturing_procurement_boms: 4,
+            },
+            facility_coverage: {
+              total_facilities: 52,
+              headquarters_legal_facilities: 30,
+              manufacturing_or_processing_facilities: 21,
+              distribution_facilities: 1,
+              facilities_with_unknown_capacity: 52,
+            },
+            relationship_evidence_counts: {
+              evidence_backed_total: 25,
+              verified_count: 0,
+              disclosed_count: 7,
+              candidate_count: 18,
+              scenario_only_count: 1,
+            },
+            physical_inventory_availability: {
+              availability_status: "unavailable_in_real_data",
+              real_usable_record_count: 0,
+              real_non_physical_or_unknown_count: 30,
+              scenario_only_record_count: 6,
+              note: "Corporate SEC XBRL USD inventory balances excluded from physical units.",
+            },
+            supplier_capacity_availability: {
+              availability_status: "unavailable_in_real_data",
+              real_usable_record_count: 0,
+              real_non_physical_or_unknown_count: 7,
+              scenario_only_record_count: 5,
+              note: "All disclosed real capabilities have unknown quantitative capacity.",
+            },
+            buyer_demand_availability: {
+              availability_status: "unavailable_in_real_data",
+              real_usable_record_count: 0,
+              real_non_physical_or_unknown_count: 0,
+              scenario_only_record_count: 6,
+              note: "Zero real unit demand schedules recorded.",
+            },
+            scenario_consistency: {
+              validation_status: "valid",
+              is_valid: true,
+              valid_pathway_count: 5,
+              invalid_pathway_count: 0,
+              pathway_count: 5,
+              error_count: 0,
+              warning_count: 1,
+            },
+            data_quality: {
+              overall_status: "clean",
+              total_validation_errors: 0,
+              total_duplicate_ids: 0,
+              total_scenario_contamination_errors: 0,
+              warnings: ["No real physical unit inventories recorded."],
+            },
+            data_corrections: {
+              total_facilities: 52,
+              headquarters_legal_facilities: 30,
+              manufacturing_or_processing_facilities: 21,
+              distribution_facilities: 1,
+              financial_balance_sheet_inventories: 29,
+              usable_physical_inventories_real: 0,
+              formulation_composition_boms: 48,
+              manufacturing_procurement_boms: 4,
+              disclosed_relationships: 7,
+              candidate_relationships: 18,
+            },
+          })
+        ),
+        { status: 200 }
+      )
+    );
+  }
+
+  if (url.includes("/api/v1/operational/companies")) {
+    return Promise.resolve(
+      new Response(
+        JSON.stringify(
+          envelope({
+            total_count: 1,
+            total_companies: 30,
+            limit: 50,
+            offset: 0,
+            returned_count: 1,
+            items: [
+              {
+                company_id: "nvda",
+                official_name: "NVIDIA CORP",
+                industry: "electronics",
+                business_role: "Fabless GPU Designer",
+                country: "USA",
+                structural_company_id: "nvda",
+                identity_match_status: "matched_existing",
+                lei: "549300S4KLFTLO7GSQ80",
+                cik: "0001045810",
+                manufacturing_facility_count: 0,
+                headquarters_facility_count: 1,
+                distribution_facility_count: 0,
+                verified_or_disclosed_outgoing_relationships: 0,
+                disclosed_outgoing_relationships: 0,
+                candidate_outgoing_relationships: 2,
+                scenario_only_outgoing_relationships: 0,
+              },
+            ],
+          })
+        ),
+        { status: 200 }
+      )
+    );
+  }
+
+  if (url.includes("/api/v1/combined/overview")) {
+    const withScen = url.includes("include_scenario=true");
+    return Promise.resolve(
+      new Response(
+        JSON.stringify(
+          envelope({
+            phase: "O6",
+            structural_network_nodes: 250,
+            structural_network_edges: 445,
+            operational_pilot_companies: 30,
+            total_reconciled_entities: 265,
+            mapping_status_counts: {
+              matched: 15,
+              unmatched: 250,
+              ambiguous: 0,
+              requires_review: 0,
+            },
+            comparison_classification_counts: {
+              structural_and_operational_exposure: 14,
+              structural_exposure_only: 1,
+              operational_exposure_only: 6,
+              insufficient_operational_evidence: 224,
+              insufficient_structural_evidence: 9,
+              no_detected_exposure_in_available_data: 11,
+            },
+            industry_counts: {
+              electronics: 8,
+              automotive: 8,
+              pharmaceuticals: 7,
+              food_agriculture: 7,
+            },
+            components_total: 46,
+            components_with_limited_qualified_alternatives: 7,
+            scenario_consistency_valid: true,
+            question_highlights: [
+              {
+                question_id: "Q1",
+                question: "Which structurally central companies also have disclosed product-specific dependencies?",
+                count: 3,
+                sample_entity_ids: ["nvda", "mu", "amd"],
+                notes: "Entities with High/Critical criticality and disclosed operational links.",
+              },
+              {
+                question_id: "Q5",
+                question: "Which structural chokepoints have scenario-demonstrated operational shortages?",
+                count: withScen ? 4 : 0,
+                sample_entity_ids: withScen ? ["nvda", "mu", "wst", "lly"] : [],
+                notes: withScen ? "SCENARIO_ONLY outcomes shown." : "Hidden because include_scenario=false.",
+              },
+            ],
+            scientific_disclaimer: "Combined engine preserves independent methods.",
+            assumptions_and_limitations: [
+              "No universal combined numeric score is invented.",
+              "USD balance-sheet inventories excluded.",
+            ],
+          })
+        ),
+        { status: 200 }
+      )
+    );
+  }
+
+  if (url.includes("/api/v1/combined/exposure")) {
+    return Promise.resolve(
+      new Response(
+        JSON.stringify(
+          envelope({
+            total_count: 1,
+            limit: 40,
+            offset: 0,
+            include_scenario: false,
+            items: [
+              {
+                canonical_entity_id: "nvda",
+                display_name: "Nvidia",
+                entity_mapping: {
+                  canonical_entity_id: "nvda",
+                  display_name: "Nvidia",
+                  structural_company_id: "nvda",
+                  operational_company_id: "nvda",
+                  structural_name: "Nvidia",
+                  operational_name: "NVIDIA CORP",
+                  structural_sector: "ai",
+                  operational_industry: "electronics",
+                  country: "USA",
+                  mapping_status: "matched",
+                  mapping_confidence: "high",
+                  mapping_method: "verified_curated_link",
+                  evidence: "GLEIF LEI verified",
+                  ambiguity_reason: null,
+                  candidate_structural_ids: ["nvda"],
+                  candidate_operational_ids: ["nvda"],
+                  source_provenance: ["src_gleif_api"],
+                },
+                structural_exposure: {
+                  company_id: "nvda",
+                  company_name: "Nvidia",
+                  sector: "ai",
+                  country: "USA",
+                  segment: "Chips",
+                  in_degree: 6,
+                  out_degree: 15,
+                  total_degree: 21,
+                  betweenness_centrality: 0.0047,
+                  downstream_reachable_count: 59,
+                  downstream_reachability_pct: 23.6,
+                  upstream_exposure_count: 11,
+                  unbuffered_exposure_count: 0,
+                  structural_criticality_score: 78.87,
+                  criticality_rank: 1,
+                  criticality_category: "Critical",
+                  structural_vulnerability_score: 23.73,
+                  vulnerability_rank: 78,
+                  vulnerability_category: "Moderate",
+                  component_id: "WCC-1",
+                  component_size: 184,
+                  structural_role: "Critical Intermediary Chokepoint",
+                  disruption_impact_summary: {
+                    direct_customers_count: 15,
+                    indirect_companies_count: 44,
+                    downstream_reachable_count: 59,
+                    downstream_reachability_pct: 23.6,
+                    max_cascade_depth: 4,
+                    companies_with_unaffected_suppliers: 26,
+                    companies_without_unaffected_suppliers: 33,
+                    structural_resilience_percentage: 44.07,
+                  },
+                  has_structural_exposure: true,
+                  metrics_available: true,
+                  missing_metrics: [],
+                  source_records: [],
+                },
+                operational_exposure: {
+                  company_id: "nvda",
+                  official_name: "NVIDIA CORP",
+                  industry: "electronics",
+                  business_role: "Fabless GPU",
+                  country: "USA",
+                  product_count: 1,
+                  component_dependency_ids: ["comp_semi_logic_wafer_euv"],
+                  procurement_bom_count: 2,
+                  formulation_bom_count: 0,
+                  disclosed_or_verified_relationships_count: 2,
+                  candidate_relationships_count: 2,
+                  upstream_dependencies_count: 2,
+                  downstream_dependencies_count: 2,
+                  relationship_evidence_tier: "mixed",
+                  disclosed_capabilities_count: 0,
+                  manufacturing_facility_count: 0,
+                  headquarters_facility_count: 1,
+                  distribution_facility_count: 0,
+                  has_manufacturing_evidence: false,
+                  physical_inventory_availability: "financial_disclosure_only_excluded",
+                  financial_usd_inventory_records_excluded: 1,
+                  supplier_capacity_availability: "not_disclosed",
+                  buyer_demand_availability: "not_disclosed",
+                  has_real_operational_exposure: true,
+                  dependencies: [],
+                  alternative_summaries: [],
+                  scenario_outcomes: null,
+                  source_records: [],
+                },
+                comparison_classification: "structural_and_operational_exposure",
+                classification_rationale: "Both exposed.",
+                question_flags: {
+                  is_structurally_central_with_disclosed_deps: true,
+                  is_high_structural_insufficient_operational: true,
+                  has_operational_deps_low_structural_centrality: false,
+                  is_structural_chokepoint_with_scenario_shortage: false,
+                  has_insufficient_operational_impact_data: true,
+                  has_limited_qualified_alternatives: true,
+                },
+                risk_signals: [],
+                limitations: [],
+                traceability: {
+                  mapping_status: "matched",
+                  structural_source_records: [],
+                  operational_source_records: [],
+                  evidence_statuses_observed: ["disclosed"],
+                  measurement_statuses_observed: [],
+                  scenario_provenance_notes: [],
+                },
+              },
+            ],
+          })
+        ),
+        { status: 200 }
+      )
+    );
+  }
+
   return Promise.reject(new Error(`Unhandled fetch URL: ${url}`));
 }
 
-describe("SCCS Enterprise Platform (Landing + 8 Modules)", () => {
+describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combined)", () => {
   beforeEach(() => {
+    window.history.replaceState(null, "", "/");
     vi.stubGlobal("fetch", vi.fn(mockFetchRouter));
   });
 
@@ -615,6 +959,67 @@ describe("SCCS Enterprise Platform (Landing + 8 Modules)", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /Company Inspector/i })[0]);
     await waitFor(() => {
       expect(screen.getByText(/Recorded Direct Suppliers/i)).toBeInTheDocument();
+    });
+  });
+
+  it("navigates across Operational Overview, Combined Overview, and foundation views cleanly", async () => {
+    render(<App />);
+
+    await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Open Intelligence Dashboard/i }));
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Operational Overview/i })[0]);
+    await waitFor(() => {
+      expect(screen.getByText("30 / 30")).toBeInTheDocument();
+      expect(screen.getByText(/Four-Industry Pilot Coverage/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Unknown \/ Unavailable/i).length).toBeGreaterThanOrEqual(1);
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Company & Facility Explorer/i })[0]);
+    await waitFor(() => {
+      expect(screen.getByText("NVIDIA CORP")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Combined Intelligence Overview/i })[0]);
+    await waitFor(() => {
+      expect(screen.getByText("265")).toBeInTheDocument();
+      expect(screen.getByText("7 / 46")).toBeInTheDocument();
+      expect(screen.getByText(/Structural vs. Operational Exposure Classifications/i)).toBeInTheDocument();
+    });
+
+    const scenToggle = screen.getByRole("checkbox", { name: /Include SCENARIO_ONLY highlights/i });
+    fireEvent.click(scenToggle);
+    await waitFor(() => {
+      expect(screen.getByText(/SCENARIO_ONLY outcomes shown/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural vs Operational Exposure/i })[0]);
+    await waitFor(() => {
+      expect(screen.getByText(/Structural \+ Operational Exposure/i)).toBeInTheDocument();
+    });
+  });
+
+  it("displays an explicit error state when operational overview API fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((urlInput: RequestInfo | URL, init?: RequestInit) => {
+        if (String(urlInput).includes("/api/v1/operational/overview")) {
+          return Promise.resolve(
+            new Response(JSON.stringify({ success: false, message: "Operational store unreachable", data: null, meta: {} }), {
+              status: 500,
+            })
+          );
+        }
+        return mockFetchRouter(urlInput, init);
+      })
+    );
+
+    window.history.replaceState(null, "", "#/operational/overview");
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+      expect(screen.getByText(/Operational store unreachable/i)).toBeInTheDocument();
     });
   });
 

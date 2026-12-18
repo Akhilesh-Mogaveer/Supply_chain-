@@ -1,0 +1,6357 @@
+{
+  "nvda": {
+    "type": "lei-records",
+    "id": "549300S4KLFTLO7GSQ80",
+    "attributes": {
+      "lei": "549300S4KLFTLO7GSQ80",
+      "entity": {
+        "legalName": {
+          "name": "NVIDIA CORPORATION",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CORPORATION SERVICE COMPANY",
+            "251 LITTLE FALLS DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "2788 SAN TOMAS EXPRESSWAY"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "SANTA CLARA",
+          "region": "US-CA",
+          "country": "US",
+          "postalCode": "95051"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2862596",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1998-02-24T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "REGULATORY_FILING",
+                "effectiveDate": "2024-02-05T00:00:00Z",
+                "recordedDate": "2024-02-05T20:33:04Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2013-04-09T17:39:00Z",
+        "lastUpdateDate": "2026-01-07T01:29:18Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-02-06T17:45:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2862596",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "NVDAUS6SXXX"
+      ],
+      "mic": null,
+      "ocid": "us_de/2862596",
+      "qcc": null,
+      "gem": "E100002024135",
+      "permid": "4295914405",
+      "openSupplyHub": [
+        {
+          "osid": "US202619717GH0C",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202619781GB18",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197Z289G5",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "32307"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300S4KLFTLO7GSQ80"
+    }
+  },
+  "amd": {
+    "type": "lei-records",
+    "id": "R2I72C950HOYXII45366",
+    "attributes": {
+      "lei": "R2I72C950HOYXII45366",
+      "entity": {
+        "legalName": {
+          "name": "ADVANCED MICRO DEVICES, INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "711524",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1969-05-01T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-10-15T18:53:33Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-10-22T21:30:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "711524",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/711524",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295903297",
+      "openSupplyHub": [
+        {
+          "osid": "US20222973PJJPK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20223001KXJF3",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20223009XC7X7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022300A2D1X8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022300J6K4AA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022300NHWXM4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022300SKJ85W",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197NXA559",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197YTATJH",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261983TC8G5",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "168864"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/R2I72C950HOYXII45366"
+    }
+  },
+  "intc": {
+    "type": "lei-records",
+    "id": "KNX4USFCNGPY45LOCE31",
+    "attributes": {
+      "lei": "KNX4USFCNGPY45LOCE31",
+      "entity": {
+        "legalName": {
+          "name": "INTEL CORPORATION",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2189074",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1989-03-01T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:53:00Z",
+        "lastUpdateDate": "2026-06-04T07:17:36Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-06-20T00:00:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2189074",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/2189074",
+      "qcc": null,
+      "gem": "E100002023026",
+      "permid": "4295906830",
+      "openSupplyHub": [
+        {
+          "osid": "US20242450CM4GF",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242455ADM0B",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242455M5WD2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242455NT1N5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242456DQX24",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245AJMCSG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245FKM0P7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245H9N3JZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245MQ9H55",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245VDQPN5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245Y8MMW5",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "21127"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/KNX4USFCNGPY45LOCE31"
+    }
+  },
+  "mu": {
+    "type": "lei-records",
+    "id": "B3DXGBC8GAIYWI2Z0172",
+    "attributes": {
+      "lei": "B3DXGBC8GAIYWI2Z0172",
+      "entity": {
+        "legalName": {
+          "name": "MICRON TECHNOLOGY, INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CORPORATION SERVICE COMPANY",
+            "251 LITTLE FALLS DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "251 LITTLE FALLS DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2032425",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1984-04-06T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-02-10T10:03:45Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-02-11T19:23:54Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2032425",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/2032425",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295903176",
+      "openSupplyHub": [
+        {
+          "osid": "US20222891RS1QB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022289MJJMW9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197979E7H",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197A4M88N",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "289030"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/B3DXGBC8GAIYWI2Z0172"
+    }
+  },
+  "txn": {
+    "type": "lei-records",
+    "id": "WDJNR2L6D8RWOEB8T652",
+    "attributes": {
+      "lei": "WDJNR2L6D8RWOEB8T652",
+      "entity": {
+        "legalName": {
+          "name": "TEXAS INSTRUMENTS INCORPORATED",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "12500 Texas Instruments Boulevard",
+            "MS A3000"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Dallas",
+          "region": "US-TX",
+          "country": "US",
+          "postalCode": "75243"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "368223",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1938-12-23T12:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-03-19T06:48:07Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-04-17T19:31:57Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "368223",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "TXINUS44XXX"
+      ],
+      "mic": null,
+      "ocid": "us_de/368223",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295905063",
+      "openSupplyHub": [
+        {
+          "osid": "US20222978B71QJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202229793278X",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022297BJFTPW",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022297JC54PX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022297M86046",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022297NAF1XC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022297Q13274",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202619740A4RD",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261977KY0RK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202619781DAY1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261978J3EFX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197AFAQEB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197DG54CN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197E4B9FR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197F8BM4X",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197FGDDXS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197NZYBAA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197QNHVVP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197WDMQ7Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197XM1CMN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026198AA8268",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026198NDMES1",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "140283"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/WDJNR2L6D8RWOEB8T652"
+    }
+  },
+  "avgo": {
+    "type": "lei-records",
+    "id": "549300WV6GIDOZJTV909",
+    "attributes": {
+      "lei": "549300WV6GIDOZJTV909",
+      "entity": {
+        "legalName": {
+          "name": "BROADCOM INC.",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "Broadcom Limited",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CORPORATION SERVICE COMPANY",
+            "251 LITTLE FALLS DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "1320 Ridder Park Drive"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "San Jose",
+          "region": "US-CA",
+          "country": "US",
+          "postalCode": "95131"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "6610117",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2018-01-17T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2018-03-02T15:32:00Z",
+        "lastUpdateDate": "2026-03-11T19:20:25Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-04-08T13:27:20Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "6610117",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/6610117",
+      "qcc": null,
+      "gem": null,
+      "permid": "5060689053",
+      "openSupplyHub": [
+        {
+          "osid": "US20222899KMQDN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022289FSB7E9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022289HYVRKP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022289K8Y4A8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261975F060X",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026198D6FP62",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "25016048"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300WV6GIDOZJTV909"
+    }
+  },
+  "dell": {
+    "type": "lei-records",
+    "id": "549300TJB5YBRUPOG437",
+    "attributes": {
+      "lei": "549300TJB5YBRUPOG437",
+      "entity": {
+        "legalName": {
+          "name": "Dell Technologies Inc.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O Corporation Service Company",
+            "2711 Centerville Road",
+            "Suite 400"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Wilmington",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O Silver Lake Partners III, L.P.",
+            "2775 Sand Hill Road",
+            "Suite 100"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Menlo Park",
+          "region": "US-CA",
+          "country": "US",
+          "postalCode": "94025"
+        },
+        "registeredAt": {
+          "id": "RA999999",
+          "other": null
+        },
+        "registeredAs": null,
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": null,
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2016-07-28T01:42:00Z",
+        "lastUpdateDate": "2023-08-04T17:21:17Z",
+        "status": "LAPSED",
+        "nextRenewalDate": "2017-07-15T20:09:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+        "validatedAt": {
+          "id": "RA999999",
+          "other": null
+        },
+        "validatedAs": null,
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": null,
+      "qcc": null,
+      "gem": null,
+      "permid": "5040186364",
+      "openSupplyHub": [
+        {
+          "osid": "US2022289H8Y0XN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2022289QVMX26",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202403721FV29",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202403728ED87",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240372C88E6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240372J15N9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240372TT10H",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240373120YY",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240373H8R8P",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240376ST71V",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240376SXFFM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037773SW0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240377J6KFV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20240377Y8W25",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202403796QSSJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037BXE29V",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037CWJSBR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037DYE15S",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037E23WW5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037E2P2HK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037E4Z4H0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037ESKRYA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037G7QHHA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037GHDQ87",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037H4C7NQ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037HMGEQM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037J4BC29",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037JDJMKJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037JEBK0R",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037KY6S2C",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037NCWVTC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037P11F56",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037P4HC8S",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037PTVHYM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037PWFH0C",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037SED7B0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037SQD696",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037T7XFPX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037TYSAJ7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037WTEEW8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037XTHJTE",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037Z68ZV1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037ZA3Z38",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037ZWCD8P",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024037ZXVR3C",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "266017"
+      ],
+      "conformityFlag": "NON_CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300TJB5YBRUPOG437"
+    }
+  },
+  "tsm": {
+    "type": "lei-records",
+    "id": "549300KB6NK5SBD14S87",
+    "attributes": {
+      "lei": "549300KB6NK5SBD14S87",
+      "entity": {
+        "legalName": {
+          "name": "\u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+          "language": "zh"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [
+          {
+            "name": "Taiwan Semiconductor Manufacturing Company Limited",
+            "language": "zh",
+            "type": "PREFERRED_ASCII_TRANSLITERATED_LEGAL_NAME"
+          }
+        ],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "No. 8",
+            "Lixing 6th Road"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Hsinchu",
+          "region": "TW-HSQ",
+          "country": "TW",
+          "postalCode": "300096"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "No. 8",
+            "Lixing 6th Road"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Hsinchu",
+          "region": "TW-HSZ",
+          "country": "TW",
+          "postalCode": "300096"
+        },
+        "registeredAt": {
+          "id": "RA000551",
+          "other": null
+        },
+        "registeredAs": "22099131",
+        "jurisdiction": "TW",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "TD8P",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1987-02-21T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2017-12-22T15:34:00Z",
+        "lastUpdateDate": "2026-11-19T10:59:34Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2026-12-19T13:09:21Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000551",
+          "other": null
+        },
+        "validatedAs": "22099131",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": null,
+      "qcc": "QTW1X4YKY8",
+      "gem": null,
+      "permid": "4295891425",
+      "openSupplyHub": [
+        {
+          "osid": "TW202229792RM1V",
+          "entityLevel": null
+        },
+        {
+          "osid": "TW2022297CK50MV",
+          "entityLevel": null
+        },
+        {
+          "osid": "TW2022297SVNMZZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "TW2022297T84RCD",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "380075"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300KB6NK5SBD14S87"
+    }
+  },
+  "tsla": {
+    "type": "lei-records",
+    "id": "54930043XZGB27CTOV49",
+    "attributes": {
+      "lei": "54930043XZGB27CTOV49",
+      "entity": {
+        "legalName": {
+          "name": "TESLA, INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O C T Corporation System",
+            "1999 Bryan Street",
+            "Suite 900"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Dallas",
+          "region": "US-TX",
+          "country": "US",
+          "postalCode": "75201"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "1 Tesla Road"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Austin",
+          "region": "US-TX",
+          "country": "US",
+          "postalCode": "78725"
+        },
+        "registeredAt": {
+          "id": "RA000637",
+          "other": null
+        },
+        "registeredAs": "0805587591",
+        "jurisdiction": "US-TX",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "C5K7",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2024-06-14T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "SUPPORTING_DOCUMENTS",
+                "effectiveDate": "2024-06-13T00:00:00Z",
+                "recordedDate": "2024-08-09T00:00:00Z",
+                "type": "CHANGE_LEGAL_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          },
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "SUPPORTING_DOCUMENTS",
+                "effectiveDate": "2024-06-13T00:00:00Z",
+                "recordedDate": "2024-08-09T00:00:00Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2018-01-04T15:35:00Z",
+        "lastUpdateDate": "2026-05-04T05:58:37Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-05-14T15:06:01Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000637",
+          "other": null
+        },
+        "validatedAs": "0805587591",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "TSLAUS66XXX"
+      ],
+      "mic": null,
+      "ocid": "us_tx/0805587591",
+      "qcc": null,
+      "gem": null,
+      "permid": "5088024644",
+      "openSupplyHub": [
+        {
+          "osid": "US20242477XV0HD",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242479GA4DH",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024247JD7WMK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024249TYET10",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261973E77AC",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "27444752"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/54930043XZGB27CTOV49"
+    }
+  },
+  "f": {
+    "type": "lei-records",
+    "id": "20S05OYHG0MQM4VUIC57",
+    "attributes": {
+      "lei": "20S05OYHG0MQM4VUIC57",
+      "entity": {
+        "legalName": {
+          "name": "FORD MOTOR COMPANY",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "85730",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1919-07-09T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-04-24T20:36:32Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-04-26T18:00:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "85730",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "FOMOUS33XXX"
+      ],
+      "mic": null,
+      "ocid": "us_de/85730",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295903068",
+      "openSupplyHub": [
+        {
+          "osid": "US2024136028NKC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024138G77194",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024138ZDR19A",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024212ME2AJN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261975QJ21M",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197H4CB3J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197HTJSZR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197QC99ND",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197V706ES",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "106335"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/20S05OYHG0MQM4VUIC57"
+    }
+  },
+  "gm": {
+    "type": "lei-records",
+    "id": "54930070NSV60J38I987",
+    "attributes": {
+      "lei": "54930070NSV60J38I987",
+      "entity": {
+        "legalName": {
+          "name": "GENERAL MOTORS COMPANY",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "251 Little Falls Drive"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": "c/o Corporation Service Company",
+          "city": "Wilmington",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "300 Renaissance Center"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Detroit",
+          "region": "US-MI",
+          "country": "US",
+          "postalCode": "48265"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "4718317",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2009-08-11T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2013-04-01T17:52:00Z",
+        "lastUpdateDate": "2025-11-23T19:53:13Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-01-22T19:53:16Z",
+        "managingLou": "529900T8BM49AURSDO55",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "4718317",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/4718317",
+      "qcc": null,
+      "gem": null,
+      "permid": "4298546138",
+      "openSupplyHub": [
+        {
+          "osid": "US2026197MJ4X4E",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197R0CHWM",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "61206100"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/54930070NSV60J38I987"
+    }
+  },
+  "tm": {
+    "type": "lei-records",
+    "id": "254900XD4WFWSTW55V46",
+    "attributes": {
+      "lei": "254900XD4WFWSTW55V46",
+      "entity": {
+        "legalName": {
+          "name": "TOYOTA MOTOR CORPORATION ADRHEDGED",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "TOYOTA MOTOR CORPORATION ADRPLUS FUND",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CAPITOL SERVICES, INC.",
+            "108 LAKELAND AVE."
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "DOVER",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19901"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O Precidian Funds LLC",
+            "350 Main Street",
+            "Suite 9"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Bedminster",
+          "region": "US-NJ",
+          "country": "US",
+          "postalCode": "07921"
+        },
+        "registeredAt": {
+          "id": "RA000665",
+          "other": null
+        },
+        "registeredAs": "S000058694",
+        "jurisdiction": "US",
+        "category": "FUND",
+        "legalForm": {
+          "id": "8888",
+          "other": "Fund"
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2024-09-20T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "SUPPORTING_DOCUMENTS",
+                "effectiveDate": "2024-07-24T00:00:00Z",
+                "recordedDate": "2024-07-31T00:00:00Z",
+                "type": "CHANGE_LEGAL_NAME",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2024-07-31T16:00:08Z",
+        "lastUpdateDate": "2026-06-25T07:42:48Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-06-30T16:00:08Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000665",
+          "other": null
+        },
+        "validatedAs": "S000058694",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": null,
+      "qcc": null,
+      "gem": null,
+      "permid": null,
+      "openSupplyHub": null,
+      "spglobal": [
+        "1889433050"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/ultimate-parent-reporting-exception"
+        }
+      },
+      "fund-manager": {
+        "links": {
+          "lei-record": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/fund-manager",
+          "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/fund-manager-relationship"
+        }
+      },
+      "umbrella-fund": {
+        "links": {
+          "lei-record": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/umbrella-fund",
+          "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46/umbrella-fund-relationship"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/254900XD4WFWSTW55V46"
+    }
+  },
+  "aptv": {
+    "type": "lei-records",
+    "id": "254900HTTDFIJZ32GX53",
+    "attributes": {
+      "lei": "254900HTTDFIJZ32GX53",
+      "entity": {
+        "legalName": {
+          "name": "Aptiv PLC",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "13 Castle Street"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "St. Helier",
+          "region": null,
+          "country": "JE",
+          "postalCode": "JE1 1ES"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "5 Hanover Quay",
+            "Grand Canal Dock"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Dublin",
+          "region": "IE-D",
+          "country": "IE",
+          "postalCode": "D02 VY79"
+        },
+        "registeredAt": {
+          "id": "RA000414",
+          "other": null
+        },
+        "registeredAs": "108188",
+        "jurisdiction": "JE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "JOX1",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2011-05-19T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2024-05-22T10:13:46Z",
+        "lastUpdateDate": "2025-05-22T13:30:04Z",
+        "status": "LAPSED",
+        "nextRenewalDate": "2025-05-22T10:13:46Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000414",
+          "other": null
+        },
+        "validatedAs": "108188",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": null,
+      "qcc": "QJEB8UNRSS",
+      "gem": null,
+      "permid": "5035155584",
+      "openSupplyHub": null,
+      "spglobal": [
+        "59502420"
+      ],
+      "conformityFlag": "NON_CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/254900HTTDFIJZ32GX53"
+    }
+  },
+  "bwa": {
+    "type": "lei-records",
+    "id": "549300DSFX2IE88NSX47",
+    "attributes": {
+      "lei": "549300DSFX2IE88NSX47",
+      "entity": {
+        "legalName": {
+          "name": "BORGWARNER INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O The Corporation Trust Company",
+            "Corporation Trust Center",
+            "1209 Orange Street"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Wilmington",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "3850 Hamlin Road"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Auburn Hills",
+          "region": "US-MI",
+          "country": "US",
+          "postalCode": "48326"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "3164994",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2000-01-26T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2013-02-19T18:07:00Z",
+        "lastUpdateDate": "2026-08-10T13:52:40Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-08-10T13:52:40Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "3164994",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "BWBCUS33XXX"
+      ],
+      "mic": null,
+      "ocid": "us_de/3164994",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295903602",
+      "openSupplyHub": [
+        {
+          "osid": "US202413804ABJ7",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "25708"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/ultimate-children"
+        }
+      },
+      "branches": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/branch-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/branches"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300DSFX2IE88NSX47"
+    }
+  },
+  "lea": {
+    "type": "lei-records",
+    "id": "549300UPNBTXA1SYTQ33",
+    "attributes": {
+      "lei": "549300UPNBTXA1SYTQ33",
+      "entity": {
+        "legalName": {
+          "name": "LEAR CORPORATION",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "Lear Seating Corporation",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "21557 TELEGRAPH ROAD"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "SOUTHFIELD",
+          "region": "US-MI",
+          "country": "US",
+          "postalCode": "48033"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2114668",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1987-01-13T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-12-14T19:09:00Z",
+        "lastUpdateDate": "2026-09-24T12:20:55Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-10-23T13:38:53Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2114668",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "LEARUS33XXX"
+      ],
+      "mic": null,
+      "ocid": "us_de/2114668",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295904406",
+      "openSupplyHub": [
+        {
+          "osid": "US2026197269G04",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261972TS6A8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261976FTZ4N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261979VAXAR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197SGNVGC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197W1JBQM",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "30727"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300UPNBTXA1SYTQ33"
+    }
+  },
+  "alv": {
+    "type": "lei-records",
+    "id": "A23RUXWKASG834LTMK28",
+    "attributes": {
+      "lei": "A23RUXWKASG834LTMK28",
+      "entity": {
+        "legalName": {
+          "name": "AUTOLIV, INC.",
+          "language": "en-US"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en-US",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": "C/O THE CORPORATION TRUST COMPANY",
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en-US",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": "C/O THE CORPORATION TRUST COMPANY",
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2155072",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1988-03-17T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-12-09T12:37:00Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2028-01-24T00:00:00Z",
+        "managingLou": "549300O897ZC5H7CY412",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2155072",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/2155072",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295903508",
+      "openSupplyHub": null,
+      "spglobal": [
+        "361581"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/A23RUXWKASG834LTMK28"
+    }
+  },
+  "pfe": {
+    "type": "lei-records",
+    "id": "765LHXWGK1KXCLTFYQ30",
+    "attributes": {
+      "lei": "765LHXWGK1KXCLTFYQ30",
+      "entity": {
+        "legalName": {
+          "name": "PFIZER INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "235 EAST 42ND STREET"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "NEW YORK",
+          "region": "US-NY",
+          "country": "US",
+          "postalCode": "10017"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "383418",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1942-06-02T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-19T13:47:00Z",
+        "lastUpdateDate": "2026-03-19T12:44:11Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-03-25T18:01:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "383418",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/383418",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295904722",
+      "openSupplyHub": [
+        {
+          "osid": "US202424530B8F0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245E5WXT1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024246P0YF32",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242476MN86T",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024247970YJX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024247WXPPSV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024247Z0MN8D",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024278W0H6J6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024280Q9JRVZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283GHP1AZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202428482YSWV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024286K4P3AT",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024286KBSA12",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113GRY714",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197BPAWBN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197HY4BNP",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "162270"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/765LHXWGK1KXCLTFYQ30"
+    }
+  },
+  "jnj": {
+    "type": "lei-records",
+    "id": "549300G0CFPGEF6X2043",
+    "attributes": {
+      "lei": "549300G0CFPGEF6X2043",
+      "entity": {
+        "legalName": {
+          "name": "Johnson & Johnson",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "One Johnson & Johnson Plaza"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "New Brunswick",
+          "region": "US-NJ",
+          "country": "US",
+          "postalCode": "08933"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "One Johnson & Johnson Plaza"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "New Brunswick",
+          "region": "US-NJ",
+          "country": "US",
+          "postalCode": "08933"
+        },
+        "registeredAt": {
+          "id": "RA000625",
+          "other": null
+        },
+        "registeredAs": "5106301000",
+        "jurisdiction": "US-NJ",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XSNP",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1887-11-10T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "SUPPORTING_DOCUMENTS",
+                "effectiveDate": "2023-05-08T00:00:00Z",
+                "recordedDate": "2023-09-22T09:00:01Z",
+                "type": "CHANGE_LEGAL_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          },
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "SUPPORTING_DOCUMENTS",
+                "effectiveDate": "2023-05-08T00:00:00Z",
+                "recordedDate": "2023-09-22T09:00:01Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-12-17T13:50:00Z",
+        "lastUpdateDate": "2026-07-15T13:22:28Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-07-22T11:14:56Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000625",
+          "other": null
+        },
+        "validatedAs": "5106301000",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_nj/5106301000",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295904341",
+      "openSupplyHub": null,
+      "spglobal": [
+        "139677"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300G0CFPGEF6X2043"
+    }
+  },
+  "mrk": {
+    "type": "lei-records",
+    "id": "4YV9Y5M8S0BRK1RP0397",
+    "attributes": {
+      "lei": "4YV9Y5M8S0BRK1RP0397",
+      "entity": {
+        "legalName": {
+          "name": "MERCK & CO., INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "126 EAST LINCOLN AVENUE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "RAHWAY",
+          "region": "US-NJ",
+          "country": "US",
+          "postalCode": "07065"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "126 East Lincoln Avenue",
+            "PO Box 2000"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Rahway",
+          "region": "US-NJ",
+          "country": "US",
+          "postalCode": "07065-1310"
+        },
+        "registeredAt": {
+          "id": "RA000625",
+          "other": null
+        },
+        "registeredAs": "7954610000",
+        "jurisdiction": "US-NJ",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XSNP",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1970-07-28T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "OTHER_OFFICIAL_DOCUMENTS",
+                "effectiveDate": "2023-06-16T00:00:00Z",
+                "recordedDate": "2023-10-31T19:49:25Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-09-28T13:33:16Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-09-30T20:03:43Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000625",
+          "other": null
+        },
+        "validatedAs": "7954610000",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "MEKCUS3WXXX"
+      ],
+      "mic": null,
+      "ocid": "us_nj/7954610000",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295904886",
+      "openSupplyHub": [
+        {
+          "osid": "US2024285KHV4SV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20261976MVAGJ",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "288502"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/4YV9Y5M8S0BRK1RP0397"
+    }
+  },
+  "lly": {
+    "type": "lei-records",
+    "id": "FRDRIPF3EKNDJ2CQJL29",
+    "attributes": {
+      "lei": "FRDRIPF3EKNDJ2CQJL29",
+      "entity": {
+        "legalName": {
+          "name": "ELI LILLY AND COMPANY",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "Lilly Corporation Centre"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Indianapolis",
+          "region": "US-IN",
+          "country": "US",
+          "postalCode": "46285"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "Lilly Corporation Centre"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Indianapolis",
+          "region": "US-IN",
+          "country": "US",
+          "postalCode": "46285"
+        },
+        "registeredAt": {
+          "id": "RA000609",
+          "other": null
+        },
+        "registeredAs": "183025-143",
+        "jurisdiction": "US-IN",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "R0BI",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1901-01-17T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:56:00Z",
+        "lastUpdateDate": "2026-05-15T05:29:22Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-07-12T19:53:48Z",
+        "managingLou": "529900T8BM49AURSDO55",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000609",
+          "other": null
+        },
+        "validatedAs": "183025-143",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "LLYCUS33XXX"
+      ],
+      "mic": null,
+      "ocid": "us_in/183025-143",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295904414",
+      "openSupplyHub": null,
+      "spglobal": [
+        "285467"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/FRDRIPF3EKNDJ2CQJL29"
+    }
+  },
+  "tmo": {
+    "type": "lei-records",
+    "id": "HCHV7422L5HDJZCRFL38",
+    "attributes": {
+      "lei": "HCHV7422L5HDJZCRFL38",
+      "entity": {
+        "legalName": {
+          "name": "THERMO FISHER SCIENTIFIC INC.",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "Thermo Electron Corporation",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          },
+          {
+            "name": "Thermo Electron Engineering Corporation",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CAPITOL SERVICES, INC.",
+            "108 LAKELAND AVE."
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "DOVER",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19901"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "168 Third Avenue"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Waltham",
+          "region": "US-MA",
+          "country": "US",
+          "postalCode": "02451"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "558016",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1960-10-11T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "SUPPORTING_DOCUMENTS",
+                "effectiveDate": "2022-10-12T00:00:00Z",
+                "recordedDate": "2022-10-12T09:13:32Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:51:00Z",
+        "lastUpdateDate": "2026-01-06T11:01:29Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-02-05T20:58:39Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "558016",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/558016",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295905068",
+      "openSupplyHub": [
+        {
+          "osid": "US20261974RX5FG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197YE55D6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197YQVVEW",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "97023"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/HCHV7422L5HDJZCRFL38"
+    }
+  },
+  "wst": {
+    "type": "lei-records",
+    "id": "5493007NKRGM1RJQ1P16",
+    "attributes": {
+      "lei": "5493007NKRGM1RJQ1P16",
+      "entity": {
+        "legalName": {
+          "name": "WEST PHARMACEUTICAL SERVICES, INC.",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "THE WEST COMPANY INCORPORATED",
+            "language": "en",
+            "type": "TRADING_OR_OPERATING_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CORPORATION SERVICE COMPANY",
+            "530 HERMAN O. WEST DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "EXTON",
+          "region": "US-PA",
+          "country": "US",
+          "postalCode": "19341"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CORPORATION SERVICE COMPANY",
+            "530 HERMAN O. WEST DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "EXTON",
+          "region": "US-PA",
+          "country": "US",
+          "postalCode": "19341"
+        },
+        "registeredAt": {
+          "id": "RA000632",
+          "other": null
+        },
+        "registeredAs": "384659",
+        "jurisdiction": "US-PA",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "3JTE",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2013-04-09T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "ACCOUNTS_FILING",
+                "effectiveDate": "2026-01-12T00:00:00Z",
+                "recordedDate": "2026-02-12T11:56:49Z",
+                "type": "CHANGE_LEGAL_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          },
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "ACCOUNTS_FILING",
+                "effectiveDate": "2026-01-12T00:00:00Z",
+                "recordedDate": "2026-02-12T11:56:08Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2013-04-09T19:53:00Z",
+        "lastUpdateDate": "2026-10-26T17:28:30Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-04-13T00:00:00Z",
+        "managingLou": "213800WAVVOPS85N2205",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000632",
+          "other": null
+        },
+        "validatedAs": "384659",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_pa/384659",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295912317",
+      "openSupplyHub": [
+        {
+          "osid": "US2024286DGAY9E",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "313784"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/5493007NKRGM1RJQ1P16"
+    }
+  },
+  "mck": {
+    "type": "lei-records",
+    "id": "549300WZWOM80UCFSF54",
+    "attributes": {
+      "lei": "549300WZWOM80UCFSF54",
+      "entity": {
+        "legalName": {
+          "name": "MCKESSON CORPORATION",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CORPORATION SERVICE COMPANY",
+            "251 LITTLE FALLS DRIVE"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19808"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "6555 N. STATE HIGHWAY 161"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "IRVING",
+          "region": "US-TX",
+          "country": "US",
+          "postalCode": "75039"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2417015",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1994-07-07T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-12-11T02:20:00Z",
+        "lastUpdateDate": "2026-01-30T08:04:06Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-01-30T08:04:06Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2417015",
+        "otherValidationAuthorities": []
+      },
+      "bic": [
+        "MCCOUS66XXX"
+      ],
+      "mic": null,
+      "ocid": "us_de/2417015",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295912188",
+      "openSupplyHub": [
+        {
+          "osid": "US2024279HDB40F",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024279PNGMN6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202428041RS8R",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242804D1DKC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024280BK7Z1Z",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024280DEDPRG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024280FC2ZC2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024280RWY38Q",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242828ESXNX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283B817XN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283F44VN4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283WJD7XW",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284E2GKN6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284FFJVV4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284NEV6Y0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284YZ5DXA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202428650B5C1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113XG0S73",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113XRMCW7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197J1HPSP",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "288195"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300WZWOM80UCFSF54"
+    }
+  },
+  "adm": {
+    "type": "lei-records",
+    "id": "549300LO13MQ9HYSTR83",
+    "attributes": {
+      "lei": "549300LO13MQ9HYSTR83",
+      "entity": {
+        "legalName": {
+          "name": "ARCHER-DANIELS-MIDLAND COMPANY",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "77 W. Wacker Drive",
+            "Ste. 4600"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Chicago",
+          "region": "US-IL",
+          "country": "US",
+          "postalCode": "60601"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "152524",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1923-05-02T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-12-05T20:30:00Z",
+        "lastUpdateDate": "2026-09-21T07:25:59Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-10-03T18:01:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "152524",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/152524",
+      "qcc": null,
+      "gem": "E100001000641",
+      "permid": "4295903463",
+      "openSupplyHub": [
+        {
+          "osid": "US2023265DSQK6J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2023265WWQ4AS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202414905YJ3P",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490946SA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490F4G34",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490MVH97",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490Q8AHR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490VEY9E",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490X79AN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241491B9JFM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241491ZD6ZG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241492330Z5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149299MDK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241492GYQW1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241492Q5DW5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493BVBJ4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493HAJ7N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493HJF5R",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493RFYZ5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241494HD6RY",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241494NW31Q",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241494WVHQ1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241495P7WMG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241495XQH9H",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241496B052P",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241496DJGK6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241496HVX6K",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241496ZF8E8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202414977SFRC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241497K6D2D",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202414980N9QV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149843APD",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241498RYEP0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202414992SA9N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149A4G68A",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149A4XXKS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149AB8MDW",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149AR9H2W",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149BJE37K",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149BK10RN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149BVWRMC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149CBW86Z",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149CW20BK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149D4ZCD7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149DWQW3X",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149E2A51Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149E2FBBK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149E7PEE5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149FKCBSG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149G7YKBH",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149GESKJT",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149GRSPE3",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149GWJQE1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149GWQJF2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149H8JFH9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149J1SZCN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149J95CCP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149KDHG32",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149KZAE4C",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149M3CM9Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149M7D86M",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149MBVET0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149NKW1NR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149NMHF9G",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149P07F5F",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149P235MJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149PAFW7G",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149PCR4QK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149PE5D4R",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149PG4R99",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149QAX624",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149QZH0X2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149RFJMP1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149RJKKK1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149RK67A0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149RWF4GN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149SKH5PP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149T3C90G",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149T7WH4G",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149TH019K",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149WB466N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149WDMTXJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149WDYF0M",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149WVECXC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149XNE8Y4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149XZBD1K",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Y2A0T2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Y6Y459",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Z3XYVP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149ZCMQ4R",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149ZDWCWE",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149ZZS0M9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150K3N5FN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150WWS6DT",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150Z069JP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024213J1P4EH",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024279MJ3FPG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242804WPEZX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283SBWHQ5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283VMXGZR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242845VDAK8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284E22ZR7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284HHXXB5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284J344HC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284QJJRH2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285511VMN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242856VPFPV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285G66GMZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285MZ2J28",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285SDQ3DC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285ZT3HGW",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285ZX8DN5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024286YZS684",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113JP6XCD",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113JV3QA7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113K5C9Y1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113PQ3Q2Z",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113VMF28Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025339CVJ520",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025339EXHHGX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025339GV95G9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025339QZ65NP",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "251704"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300LO13MQ9HYSTR83"
+    }
+  },
+  "bg": {
+    "type": "lei-records",
+    "id": "254900IVXSV9K0B7PO26",
+    "attributes": {
+      "lei": "254900IVXSV9K0B7PO26",
+      "entity": {
+        "legalName": {
+          "name": "Bunge Global SA",
+          "language": "fr"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O Bunge SA",
+            "Route De Florissant 13"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Geneva",
+          "region": "CH-GE",
+          "country": "CH",
+          "postalCode": "1206"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "1391 Timberlake Manor Parkway"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Chesterfield",
+          "region": "US-MO",
+          "country": "US",
+          "postalCode": "63017"
+        },
+        "registeredAt": {
+          "id": "RA000549",
+          "other": null
+        },
+        "registeredAs": "CHE-318.451.510",
+        "jurisdiction": "CH",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "MVII",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2023-02-14T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2023-10-25T18:08:29Z",
+        "lastUpdateDate": "2026-09-28T18:44:52Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-10-25T20:23:16Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000549",
+          "other": null
+        },
+        "validatedAs": "CHE-318.451.510",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": null,
+      "qcc": "QCHS99H2V2",
+      "gem": "E100002024303",
+      "permid": "5086635324",
+      "openSupplyHub": null,
+      "spglobal": [
+        "687261"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/254900IVXSV9K0B7PO26"
+    }
+  },
+  "tsn": {
+    "type": "lei-records",
+    "id": "WD6L6041MNRW1JE49D58",
+    "attributes": {
+      "lei": "WD6L6041MNRW1JE49D58",
+      "entity": {
+        "legalName": {
+          "name": "TYSON FOODS, INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O UNITED AGENT GROUP INC.",
+            "1521 CONCORD PIKE",
+            "SUITE 201"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19803"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "2200 Don Tyson Parkway"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Springdale",
+          "region": "US-AR",
+          "country": "US",
+          "postalCode": "72762"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "2082418",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1986-01-31T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:53:00Z",
+        "lastUpdateDate": "2026-10-05T12:02:32Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-11-03T09:05:11Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "2082418",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/2082418",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295905141",
+      "openSupplyHub": [
+        {
+          "osid": "US2022297Z9RTYR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120017E2B",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241200F4CM6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241201BXNJ3",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241201HKQK2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241201VW4WB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241201Z2TM3",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241202CEVQ1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120393DR7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241205KW9DX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241205S19KE",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202412096V2GF",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241209EXEF4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241209Q1G15",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241209YC9K2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120BAK79B",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120CJQPB9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120CZ80NV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120DPXW3J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120E5P0C8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120F27EG9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120G8GRM7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120GBC3XT",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120GTZCDN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120JVYSQE",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120M2NAY6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120ME9YKF",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120MFKC9Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120NXSRNB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120PNVTJ5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120QMP91Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120S0MWC8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120SP53KX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120STP231",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120T1W45K",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120TN325C",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120V0ZWJV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120W9RW6J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120WE67Q1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120XHT2KG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120Z5FJSH",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120Z9G8QA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024120ZHGA63",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490KGR5Y",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241490VGFSH",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241492F6Z4R",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202414934936Q",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493756J5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493FR49N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493RP8XM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241493W2XKF",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241494TS391",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241495SMHJK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149CJD9SB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149E09ZPA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149FF10YV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149GA0BCF",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149GWDQFX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149HAGC0N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149HE3V83",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149J6XGWZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149JKWHG0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149KA8M0Q",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149KSNWWQ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149MGE2P8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149N1HA3J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149NF6T79",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149PZ4PDT",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Q1YR5H",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149SKXC9W",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149SSVV4A",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149T4GA7X",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149TGD492",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149VF1NB9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149W8YQB2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149XJKF3J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149XTKA0J",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Y911X4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149YCT26A",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149YDXPEA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149YNV6F1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149YWH6WB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Z24CAS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024149Z4Y5EJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150031GW6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150053DHW",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202415018J9SK",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150679VGQ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241507ZJ2FZ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150996X6H",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150AR6WGA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150DRT571",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150DY0PD4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150FDA2QN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150J1PGT9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150KZ22CR",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150M44PX5",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150M5HNF4",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150PG0SH6",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150SVN7T0",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150TC3QPC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150VJQ7PQ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150W9GHRM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150XN221D",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024150Y94R3W",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024184WDV73B",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024244NG9WY2",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024245CA4661",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024246VJF04W",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20242797HQ3AY",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024279QWQPGJ",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283PJX90B",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024284A9051Q",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202428528EK7H",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285JJWRA1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025106EK7QXM",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025106Z4Y889",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20251130SMAGX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025113P10EVP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202516011TFPS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025160G0PT91",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025160YH483P",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2025160ZNYH4Z",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "190636"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/ultimate-children"
+        }
+      },
+      "branches": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/branch-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/branches"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/WD6L6041MNRW1JE49D58"
+    }
+  },
+  "de": {
+    "type": "lei-records",
+    "id": "PWFTNG3EI0Y73OXWDH08",
+    "attributes": {
+      "lei": "PWFTNG3EI0Y73OXWDH08",
+      "entity": {
+        "legalName": {
+          "name": "DEERE & COMPANY",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER",
+            "1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "1 John Deere Place"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Moline",
+          "region": "US-IL",
+          "country": "US",
+          "postalCode": "61265"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "522909",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1958-04-25T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": [
+          {
+            "groupType": "STANDALONE",
+            "events": [
+              {
+                "validationDocuments": "REGULATORY_FILING",
+                "effectiveDate": "2026-06-03T00:00:00Z",
+                "recordedDate": "2026-06-03T19:55:14Z",
+                "type": "CHANGE_HQ_ADDRESS",
+                "status": "COMPLETED"
+              }
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-06-06T15:52:00Z",
+        "lastUpdateDate": "2026-09-15T14:04:39Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-10-05T02:38:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "522909",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/522909",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295903104",
+      "openSupplyHub": null,
+      "spglobal": [
+        "266112"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/PWFTNG3EI0Y73OXWDH08"
+    }
+  },
+  "ntr": {
+    "type": "lei-records",
+    "id": "5493002QQ7GD21OWF963",
+    "attributes": {
+      "lei": "5493002QQ7GD21OWF963",
+      "entity": {
+        "legalName": {
+          "name": "NUTRIEN LTD.",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "10263664 Canada Inc.",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "211 19th Street East"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Saskatoon",
+          "region": "CA-SK",
+          "country": "CA",
+          "postalCode": "S7K 5R6"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "211 19th Street East"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Saskatoon",
+          "region": "CA-SK",
+          "country": "CA",
+          "postalCode": "S7K 5R6"
+        },
+        "registeredAt": {
+          "id": "RA000072",
+          "other": null
+        },
+        "registeredAs": "1026366-4",
+        "jurisdiction": "CA-SK",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "UWMY",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "2016-12-31T05:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2018-03-09T15:32:00Z",
+        "lastUpdateDate": "2026-03-24T21:06:29Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-03-27T17:14:29Z",
+        "managingLou": "529900F6BNUR3RJ2WH29",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000072",
+          "other": null
+        },
+        "validatedAs": "1026366-4",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "ca_sk/10263664",
+      "qcc": "QCAW97G9NG",
+      "gem": "E100002018183",
+      "permid": "5059998878",
+      "openSupplyHub": null,
+      "spglobal": [
+        "297545"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/ultimate-parent-reporting-exception"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/5493002QQ7GD21OWF963"
+    }
+  },
+  "ctva": {
+    "type": "lei-records",
+    "id": "549300WZN9I2QKLS0O94",
+    "attributes": {
+      "lei": "549300WZN9I2QKLS0O94",
+      "entity": {
+        "legalName": {
+          "name": "CORTEVA, INC.",
+          "language": "en"
+        },
+        "otherNames": [],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O THE CORPORATION TRUST COMPANY",
+            "CORPORATION TRUST CENTER 1209 ORANGE ST"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "WILMINGTON",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19801"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "974 Centre Road"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Wilmington",
+          "region": "US-DE",
+          "country": "US",
+          "postalCode": "19805"
+        },
+        "registeredAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "registeredAs": "6801238",
+        "jurisdiction": "US-DE",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "XTIQ",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": null,
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2018-10-26T14:31:00Z",
+        "lastUpdateDate": "2023-08-04T17:31:50Z",
+        "status": "LAPSED",
+        "nextRenewalDate": "2019-10-25T20:35:00Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000602",
+          "other": null
+        },
+        "validatedAs": "6801238",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_de/6801238",
+      "qcc": null,
+      "gem": null,
+      "permid": "5066581979",
+      "openSupplyHub": [
+        {
+          "osid": "US2024212PGXHZ8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197HVF569",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2026197QM58MF",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "1948729408"
+      ],
+      "conformityFlag": "NON_CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/549300WZN9I2QKLS0O94"
+    }
+  },
+  "pep": {
+    "type": "lei-records",
+    "id": "FJSUNZKFNQ5YPJ5OT455",
+    "attributes": {
+      "lei": "FJSUNZKFNQ5YPJ5OT455",
+      "entity": {
+        "legalName": {
+          "name": "PepsiCo, Inc.",
+          "language": "en"
+        },
+        "otherNames": [
+          {
+            "name": "SliceCo, Inc.",
+            "language": "en",
+            "type": "PREVIOUS_LEGAL_NAME"
+          }
+        ],
+        "transliteratedOtherNames": [],
+        "legalAddress": {
+          "language": "en",
+          "addressLines": [
+            "C/O CT Corporation System",
+            "160 Mine Lake Ct",
+            "Ste 200"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Raleigh",
+          "region": "US-NC",
+          "country": "US",
+          "postalCode": "27615-6417"
+        },
+        "headquartersAddress": {
+          "language": "en",
+          "addressLines": [
+            "700 Anderson Hill Road"
+          ],
+          "addressNumber": null,
+          "addressNumberWithinBuilding": null,
+          "mailRouting": null,
+          "city": "Harrison",
+          "region": "US-NY",
+          "country": "US",
+          "postalCode": "10577"
+        },
+        "registeredAt": {
+          "id": "RA000621",
+          "other": null
+        },
+        "registeredAs": "0198463",
+        "jurisdiction": "US-NC",
+        "category": "GENERAL",
+        "legalForm": {
+          "id": "1QMT",
+          "other": null
+        },
+        "associatedEntity": {
+          "lei": null,
+          "name": null
+        },
+        "status": "ACTIVE",
+        "expiration": {
+          "date": null,
+          "reason": null
+        },
+        "successorEntity": {
+          "lei": null,
+          "name": null
+        },
+        "successorEntities": [],
+        "creationDate": "1986-11-13T00:00:00Z",
+        "subCategory": null,
+        "otherAddresses": [],
+        "eventGroups": []
+      },
+      "registration": {
+        "initialRegistrationDate": "2012-11-16T18:27:00Z",
+        "lastUpdateDate": "2026-06-03T11:41:14Z",
+        "status": "ISSUED",
+        "nextRenewalDate": "2027-06-09T10:45:27Z",
+        "managingLou": "5493001KJTIIGC8Y1R12",
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "validatedAt": {
+          "id": "RA000621",
+          "other": null
+        },
+        "validatedAs": "0198463",
+        "otherValidationAuthorities": []
+      },
+      "bic": null,
+      "mic": null,
+      "ocid": "us_nc/0198463",
+      "qcc": null,
+      "gem": null,
+      "permid": "4295904718",
+      "openSupplyHub": [
+        {
+          "osid": "US202412227EHDA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241222DMRR8",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241223DE760",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241224K6D43",
+          "entityLevel": null
+        },
+        {
+          "osid": "US20241229QFRMG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122A1JQDP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122AQCG4P",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122BDQSEB",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122C5P5XY",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122C7GV2N",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122CF82NF",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122F3FSJ1",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122FP3CCN",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122G6N5HP",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122GXN999",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122JB09YS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122JV0VHE",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122KMV955",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122N7D929",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122P4C8PS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122P7R2FV",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122Q347ZS",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122Q92H7F",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122RPVTMC",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122TCVJ2A",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122XPDMY7",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122YBX5AA",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024122ZNXGK9",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024184EHDEPD",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024244PHAWPX",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024279VC39VG",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024283TQ5GQT",
+          "entityLevel": null
+        },
+        {
+          "osid": "US202428541FV5K",
+          "entityLevel": null
+        },
+        {
+          "osid": "US2024285TNA664",
+          "entityLevel": null
+        }
+      ],
+      "spglobal": [
+        "32854"
+      ],
+      "conformityFlag": "CONFORMING"
+    },
+    "relationships": {
+      "managing-lou": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/managing-lou"
+        }
+      },
+      "lei-issuer": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/lei-issuer"
+        }
+      },
+      "field-modifications": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/field-modifications"
+        }
+      },
+      "direct-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/direct-parent-reporting-exception"
+        }
+      },
+      "ultimate-parent": {
+        "links": {
+          "reporting-exception": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/ultimate-parent-reporting-exception"
+        }
+      },
+      "direct-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/direct-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/direct-children"
+        }
+      },
+      "ultimate-children": {
+        "links": {
+          "relationship-records": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/ultimate-child-relationships",
+          "related": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/ultimate-children"
+        }
+      },
+      "isins": {
+        "links": {
+          "related": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455/isins"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.gleif.org/api/v1/lei-records/FJSUNZKFNQ5YPJ5OT455"
+    }
+  }
+}

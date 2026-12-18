@@ -1,0 +1,1784 @@
+{
+  "pfe": [
+    {
+      "product_ndc": "68724-1000",
+      "generic_name": "tofacitinib citrate",
+      "labeler_name": "Pfizer Asia Manufacturing Pte Ltd",
+      "active_ingredients": [
+        {
+          "name": "TOFACITINIB CITRATE",
+          "strength": "1 kg/kg"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "68724-1000-1",
+          "description": "20 kg in 1 DRUM (68724-1000-1)",
+          "marketing_start_date": "12-JAN-19"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "BULK INGREDIENT",
+      "dosage_form": "POWDER",
+      "spl_id": "34640941-a84a-4e06-80ce-5f838eda6537",
+      "product_type": "BULK INGREDIENT",
+      "marketing_start_date": "20190112",
+      "product_id": "68724-1000_34640941-a84a-4e06-80ce-5f838eda6537",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "0008-1179",
+      "generic_name": "temsirolimus",
+      "labeler_name": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "brand_name": "Torisel",
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0008-1179-01",
+          "description": "1 KIT in 1 CARTON (0008-1179-01)  *  25 mL in 1 VIAL, SINGLE-USE (0008-1279-01)  *  1.8 mL in 1 VIAL, SINGLE-USE (0008-1125-01)",
+          "marketing_start_date": "20070701",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc."
+        ],
+        "rxcui": [
+          "722289",
+          "725108"
+        ],
+        "spl_set_id": [
+          "95b7dc92-2180-42f1-8699-3c28f609e674"
+        ],
+        "is_original_packager": [
+          true
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "KIT",
+      "spl_id": "8731b3b1-29d9-46b1-a443-822d8057f773",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "marketing_start_date": "20070701",
+      "product_id": "0008-1179_8731b3b1-29d9-46b1-a443-822d8057f773",
+      "application_number": "NDA022088",
+      "brand_name_base": "Torisel"
+    },
+    {
+      "product_ndc": "60793-701",
+      "generic_name": "penicillin G benzathine",
+      "labeler_name": "Pfizer Laboratories Div Pfizer Inc",
+      "brand_name": "BICILLIN L-A",
+      "active_ingredients": [
+        {
+          "name": "PENICILLIN G BENZATHINE",
+          "strength": "1200000 [iU]/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "60793-701-10",
+          "description": "10 SYRINGE in 1 PACKAGE (60793-701-10)  / 2 mL in 1 SYRINGE (60793-701-02)",
+          "marketing_start_date": "19520627",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "rxcui": [
+          "731564",
+          "731566",
+          "731567",
+          "731568",
+          "731570",
+          "731571"
+        ],
+        "spl_set_id": [
+          "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "RIT82F58GK"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "spl_id": "526e051e-d0fc-4f5d-886a-d61947aa8a7f",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR"
+      ],
+      "marketing_start_date": "19520627",
+      "product_id": "60793-701_526e051e-d0fc-4f5d-886a-d61947aa8a7f",
+      "application_number": "NDA050141",
+      "brand_name_base": "BICILLIN L-A",
+      "pharm_class": [
+        "Penicillin-class Antibacterial [EPC]",
+        "Penicillins [CS]"
+      ]
+    },
+    {
+      "product_ndc": "0069-0334",
+      "generic_name": "ritlecitinib",
+      "labeler_name": "Pfizer Laboratories Div Pfizer Inc",
+      "brand_name": "Litfulo",
+      "active_ingredients": [
+        {
+          "name": "RITLECITINIB TOSYLATE",
+          "strength": "50 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0069-0334-28",
+          "description": "28 CAPSULE in 1 BOTTLE (0069-0334-28)",
+          "marketing_start_date": "20230706",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "rxcui": [
+          "2641601",
+          "2641607"
+        ],
+        "spl_set_id": [
+          "6b2f9446-fb23-4741-b73a-5a2f993733c3"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300690334288"
+        ],
+        "unii": [
+          "EAG4T1459K"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "CAPSULE",
+      "spl_id": "d428acbb-25ff-407a-bf82-167e29901f74",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20230706",
+      "product_id": "0069-0334_d428acbb-25ff-407a-bf82-167e29901f74",
+      "application_number": "NDA215830",
+      "brand_name_base": "Litfulo",
+      "pharm_class": [
+        "Cytochrome P450 1A2 Inhibitors [MoA]",
+        "Cytochrome P450 3A Inhibitors [MoA]",
+        "Janus Kinase 3 Inhibitors [MoA]",
+        "Kinase Inhibitor [EPC]",
+        "Tyrosine Kinase Inhibitors [MoA]"
+      ]
+    },
+    {
+      "product_ndc": "60793-601",
+      "generic_name": "penicillin G benzathine and penicillin G procaine",
+      "labeler_name": "Pfizer Laboratories Div Pfizer Inc",
+      "brand_name": "BICILLIN CR",
+      "active_ingredients": [
+        {
+          "name": "PENICILLIN G BENZATHINE",
+          "strength": "600000 [iU]/2mL"
+        },
+        {
+          "name": "PENICILLIN G PROCAINE",
+          "strength": "600000 [iU]/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "60793-601-10",
+          "description": "10 SYRINGE in 1 PACKAGE (60793-601-10)  / 2 mL in 1 SYRINGE (60793-601-02)",
+          "marketing_start_date": "19530518",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "rxcui": [
+          "731538",
+          "731541"
+        ],
+        "spl_set_id": [
+          "b5640fc6-76d8-428d-80e6-760d769af8bb"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "17R794ESYN",
+          "RIT82F58GK"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "spl_id": "bb0d9df4-0576-4e81-b1e0-d840782fdaff",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR"
+      ],
+      "marketing_start_date": "19530518",
+      "product_id": "60793-601_bb0d9df4-0576-4e81-b1e0-d840782fdaff",
+      "application_number": "NDA050138",
+      "brand_name_base": "BICILLIN CR",
+      "pharm_class": [
+        "Penicillin-class Antibacterial [EPC]",
+        "Penicillin-class Antibacterial [EPC]",
+        "Penicillins [CS]",
+        "Penicillins [CS]"
+      ]
+    },
+    {
+      "product_ndc": "60793-602",
+      "generic_name": "penicillin G benzathine and penicillin G procaine",
+      "labeler_name": "Pfizer Laboratories Div Pfizer Inc",
+      "brand_name": "BICILLIN C-R 900/300",
+      "active_ingredients": [
+        {
+          "name": "PENICILLIN G BENZATHINE",
+          "strength": "900000 [iU]/2mL"
+        },
+        {
+          "name": "PENICILLIN G PROCAINE",
+          "strength": "300000 [iU]/2mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "60793-602-10",
+          "description": "10 SYRINGE in 1 PACKAGE (60793-602-10)  / 2 mL in 1 SYRINGE (60793-602-02)",
+          "marketing_start_date": "19530518",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "rxcui": [
+          "836306",
+          "836307"
+        ],
+        "spl_set_id": [
+          "ba7b9199-4710-4189-a85d-77ed75befe4d"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "RIT82F58GK",
+          "17R794ESYN"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "spl_id": "18e5ae26-c3f5-4d22-8657-fd767cadc25f",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAMUSCULAR"
+      ],
+      "marketing_start_date": "19530518",
+      "product_id": "60793-602_18e5ae26-c3f5-4d22-8657-fd767cadc25f",
+      "application_number": "NDA050138",
+      "brand_name_base": "BICILLIN C-R 900/300",
+      "pharm_class": [
+        "Penicillin-class Antibacterial [EPC]",
+        "Penicillin-class Antibacterial [EPC]",
+        "Penicillins [CS]",
+        "Penicillins [CS]"
+      ]
+    },
+    {
+      "product_ndc": "0069-1501",
+      "marketing_end_date": "20270331",
+      "generic_name": "talazoparib",
+      "labeler_name": "Pfizer Laboratories Div Pfizer Inc",
+      "brand_name": "Talzenna",
+      "active_ingredients": [
+        {
+          "name": "TALAZOPARIB TOSYLATE",
+          "strength": ".5 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0069-1501-30",
+          "description": "1 BOTTLE in 1 CARTON (0069-1501-30)  / 30 CAPSULE in 1 BOTTLE",
+          "marketing_start_date": "20220131",
+          "marketing_end_date": "20270331",
+          "sample": false
+        }
+      ],
+      "openfda": {
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "rxcui": [
+          "2099946",
+          "2099952",
+          "2099954",
+          "2099956",
+          "2591510",
+          "2591512",
+          "2591520",
+          "2591521",
+          "2639960",
+          "2639962",
+          "2639964",
+          "2639966"
+        ],
+        "spl_set_id": [
+          "f2423edd-6d24-495c-aec1-c2f457f08d9a"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "02WK9U5NZC"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "CAPSULE",
+      "spl_id": "876ff42d-8d2e-4de9-909e-2aaa956b058c",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20220131",
+      "product_id": "0069-1501_876ff42d-8d2e-4de9-909e-2aaa956b058c",
+      "application_number": "NDA211651",
+      "brand_name_base": "Talzenna",
+      "pharm_class": [
+        "Poly(ADP-Ribose) Polymerase Inhibitor [EPC]",
+        "Poly(ADP-Ribose) Polymerase Inhibitors [MoA]"
+      ]
+    },
+    {
+      "product_ndc": "0069-6180",
+      "generic_name": "amlodipine and atorvastatin",
+      "labeler_name": "Pfizer Laboratories Div Pfizer Inc",
+      "brand_name": "Caduet",
+      "active_ingredients": [
+        {
+          "name": "AMLODIPINE BESYLATE",
+          "strength": "5 mg/1"
+        },
+        {
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "strength": "10 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0069-6180-30",
+          "description": "30 TABLET, FILM COATED in 1 BOTTLE (0069-6180-30)",
+          "marketing_start_date": "20220831",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Pfizer Laboratories Div Pfizer Inc"
+        ],
+        "rxcui": [
+          "404011",
+          "404013",
+          "597967",
+          "597977",
+          "597980",
+          "597984",
+          "597987",
+          "597990",
+          "750199",
+          "750203",
+          "750207",
+          "750211",
+          "750227",
+          "750231",
+          "750235",
+          "750239"
+        ],
+        "spl_set_id": [
+          "6f1a9bd8-ee30-4c7d-932f-3fa8c4e087b6"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300692150305",
+          "0300692250302",
+          "0300692170303",
+          "0300692160304",
+          "0300692190301",
+          "0300696565303",
+          "0300696747303",
+          "0300697810303",
+          "0300692270300",
+          "0300697232303",
+          "0300697476301",
+          "0300696180308",
+          "0300696323309",
+          "0300692260301",
+          "0300697654303"
+        ],
+        "unii": [
+          "48A5M73Z4Q",
+          "864V2Q084H"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "7df1ff98-e490-4df8-8631-b21dc94a396e",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20220831",
+      "product_id": "0069-6180_7df1ff98-e490-4df8-8631-b21dc94a396e",
+      "application_number": "NDA021540",
+      "brand_name_base": "Caduet",
+      "pharm_class": [
+        "Calcium Channel Antagonists [MoA]",
+        "Calcium Channel Blocker [EPC]",
+        "Cytochrome P450 3A Inhibitors [MoA]",
+        "Dihydropyridine Calcium Channel Blocker [EPC]",
+        "Dihydropyridines [CS]",
+        "HMG-CoA Reductase Inhibitor [EPC]",
+        "Hydroxymethylglutaryl-CoA Reductase Inhibitors [MoA]"
+      ]
+    }
+  ],
+  "jnj": [
+    {
+      "product_ndc": "17314-517",
+      "generic_name": "canagliflozin and metformin hydrochloride",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "CANAGLIFLOZIN",
+          "strength": "50 mg/1"
+        },
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "1000 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-517-00",
+          "description": "7506 TABLET, FILM COATED, EXTENDED RELEASE in 1 DRUM (17314-517-00)",
+          "marketing_start_date": "20-SEP-16"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED, EXTENDED RELEASE",
+      "spl_id": "1c820183-2b92-d8d9-e063-6294a90a2d25",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20160920",
+      "product_id": "17314-517_1c820183-2b92-d8d9-e063-6294a90a2d25",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-322",
+      "generic_name": "canagliflozin and metformin hydrochloride",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "CANAGLIFLOZIN",
+          "strength": "150 mg/1"
+        },
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "1000 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-322-00",
+          "description": "6562 TABLET, FILM COATED in 1 DRUM (17314-322-00)",
+          "marketing_start_date": "08-AUG-14"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "db986a6e-eb3b-6883-e053-2995a90a0903",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20140808",
+      "product_id": "17314-322_db986a6e-eb3b-6883-e053-2995a90a0903",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-515",
+      "generic_name": "canagliflozin and metformin hydrochloride",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "CANAGLIFLOZIN",
+          "strength": "50 mg/1"
+        },
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "500 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-515-00",
+          "description": "10687 TABLET, FILM COATED, EXTENDED RELEASE in 1 DRUM (17314-515-00)",
+          "marketing_start_date": "20-SEP-16"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED, EXTENDED RELEASE",
+      "spl_id": "1c820183-2b92-d8d9-e063-6294a90a2d25",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20160920",
+      "product_id": "17314-515_1c820183-2b92-d8d9-e063-6294a90a2d25",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-320",
+      "generic_name": "canagliflozin and metformin hydrochloride",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "CANAGLIFLOZIN",
+          "strength": "150 mg/1"
+        },
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "500 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-320-00",
+          "description": "11445 TABLET, FILM COATED in 1 DRUM (17314-320-00)",
+          "marketing_start_date": "08-AUG-14"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "dc179131-f8a7-1634-e053-2a95a90a40b3",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20140808",
+      "product_id": "17314-320_dc179131-f8a7-1634-e053-2a95a90a40b3",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-215",
+      "generic_name": "apalutamide",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "APALUTAMIDE",
+          "strength": "60 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-215-00",
+          "description": "15202 TABLET, FILM COATED in 1 DRUM (17314-215-00)",
+          "marketing_start_date": "14-FEB-18"
+        }
+      ],
+      "listing_expiration_date": "20261231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "db99d41c-69bc-41de-e053-2995a90a1775",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20180214",
+      "product_id": "17314-215_db99d41c-69bc-41de-e053-2995a90a1775",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-315",
+      "generic_name": "canagliflozin and metformin hydrochloride",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "CANAGLIFLOZIN",
+          "strength": "50 mg/1"
+        },
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "500 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-315-00",
+          "description": "10687 TABLET, FILM COATED in 1 DRUM (17314-315-00)",
+          "marketing_start_date": "08-AUG-14"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "2d11ed3c-b6a2-11ec-9737-f7fd86276253",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20140808",
+      "product_id": "17314-315_2d11ed3c-b6a2-11ec-9737-f7fd86276253",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-317",
+      "generic_name": "canagliflozin and metformin hydrochloride",
+      "labeler_name": "Janssen Ortho LLC",
+      "active_ingredients": [
+        {
+          "name": "CANAGLIFLOZIN",
+          "strength": "50 mg/1"
+        },
+        {
+          "name": "METFORMIN HYDROCHLORIDE",
+          "strength": "1000 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-317-00",
+          "description": "7506 TABLET, FILM COATED in 1 DRUM (17314-317-00)",
+          "marketing_start_date": "08-AUG-14"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "3796d2a4-b6a2-11ec-8acd-c18cd9780184",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20140808",
+      "product_id": "17314-317_3796d2a4-b6a2-11ec-8acd-c18cd9780184",
+      "brand_name_base": null
+    },
+    {
+      "product_ndc": "17314-603",
+      "generic_name": "darunavir ethanolate",
+      "labeler_name": "JANSSEN ORTHO LLC",
+      "active_ingredients": [
+        {
+          "name": "DARUNAVIR ETHANOLATE",
+          "strength": "150 mg/1"
+        }
+      ],
+      "finished": false,
+      "packaging": [
+        {
+          "package_ndc": "17314-603-00",
+          "description": "31199 TABLET, FILM COATED in 1 DRUM (17314-603-00)",
+          "marketing_start_date": "27-APR-09"
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "DRUG FOR FURTHER PROCESSING",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "dc8d5575-a821-6117-e053-2995a90a99b0",
+      "product_type": "DRUG FOR FURTHER PROCESSING",
+      "marketing_start_date": "20090427",
+      "product_id": "17314-603_dc8d5575-a821-6117-e053-2995a90a99b0",
+      "brand_name_base": null
+    }
+  ],
+  "mrk": [
+    {
+      "product_ndc": "0006-4121",
+      "generic_name": "Human Papillomavirus 9-valent Vaccine, Recombinant",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "GARDASIL 9",
+      "active_ingredients": [
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 6 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "30 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 11 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "40 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 16 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "60 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 18 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "40 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 31 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "20 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 33 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "20 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 45 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "20 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 52 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "20 ug/.5mL"
+        },
+        {
+          "name": "HUMAN PAPILLOMAVIRUS TYPE 58 L1 CAPSID PROTEIN ANTIGEN",
+          "strength": "20 ug/.5mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-4121-02",
+          "description": "10 SYRINGE, GLASS in 1 CARTON (0006-4121-02)  / .5 mL in 1 SYRINGE, GLASS (0006-4121-01)",
+          "marketing_start_date": "20141210",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "BLA",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "spl_id": "318ae380-736e-4519-b865-2f6b443d36ba",
+      "product_type": "VACCINE",
+      "route": [
+        "INTRAMUSCULAR"
+      ],
+      "marketing_start_date": "20141210",
+      "product_id": "0006-4121_318ae380-736e-4519-b865-2f6b443d36ba",
+      "application_number": "BLA125508",
+      "brand_name_base": "GARDASIL 9",
+      "pharm_class": [
+        "Actively Acquired Immunity [PE]",
+        "Actively Acquired Immunity [PE]",
+        "Actively Acquired Immunity [PE]",
+        "Actively Acquired Immunity [PE]",
+        "Inactivated Human Papillomavirus Vaccine [EPC]",
+        "Inactivated Human Papillomavirus Vaccine [EPC]",
+        "Inactivated Human Papillomavirus Vaccine [EPC]",
+        "Inactivated Human Papillomavirus Vaccine [EPC]",
+        "Papillomavirus Vaccines [CS]",
+        "Papillomavirus Vaccines [CS]",
+        "Papillomavirus Vaccines [CS]",
+        "Papillomavirus Vaccines [CS]",
+        "Vaccines",
+        "Inactivated [CS]",
+        "Vaccines",
+        "Inactivated [CS]",
+        "Vaccines",
+        "Inactivated [CS]",
+        "Vaccines",
+        "Inactivated [CS]"
+      ]
+    },
+    {
+      "product_ndc": "0006-0568",
+      "generic_name": "vorinostat",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "ZOLINZA",
+      "active_ingredients": [
+        {
+          "name": "VORINOSTAT",
+          "strength": "100 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-0568-40",
+          "description": "120 CAPSULE in 1 BOTTLE (0006-0568-40)",
+          "marketing_start_date": "20061006",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Merck Sharp & Dohme LLC"
+        ],
+        "rxcui": [
+          "668579",
+          "668606"
+        ],
+        "spl_set_id": [
+          "cd86ee78-2781-468b-930c-3c4677bcc092"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300060568404"
+        ],
+        "nui": [
+          "N0000175588",
+          "N0000175071"
+        ],
+        "pharm_class_epc": [
+          "Histone Deacetylase Inhibitor [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Histone Deacetylase Inhibitors [MoA]"
+        ],
+        "unii": [
+          "58IFB293JI"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "CAPSULE",
+      "spl_id": "282bf53e-60bb-4241-95fe-be81e81a1eb9",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20061006",
+      "product_id": "0006-0568_282bf53e-60bb-4241-95fe-be81e81a1eb9",
+      "application_number": "NDA021991",
+      "brand_name_base": "ZOLINZA",
+      "pharm_class": [
+        "Histone Deacetylase Inhibitor [EPC]",
+        "Histone Deacetylase Inhibitors [MoA]"
+      ]
+    },
+    {
+      "product_ndc": "0006-5083",
+      "generic_name": "pembrolizumab and berahyaluronidase alfa-pmph",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "KEYTRUDA QLEX",
+      "active_ingredients": [
+        {
+          "name": "PEMBROLIZUMAB",
+          "strength": "165 mg/mL"
+        },
+        {
+          "name": "BERAHYALURONIDASE ALFA",
+          "strength": "2000 U/mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-5083-01",
+          "description": "1 VIAL in 1 CARTON (0006-5083-01)  / 4.8 mL in 1 VIAL (0006-5083-99)",
+          "marketing_start_date": "20250919",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Merck Sharp & Dohme LLC"
+        ],
+        "rxcui": [
+          "2723762",
+          "2723769",
+          "2723771",
+          "2723772"
+        ],
+        "spl_set_id": [
+          "097d166f-b73b-41d3-9b37-7653cd2a0c41"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000191260",
+          "N0000191259",
+          "N0000175531",
+          "M0009499"
+        ],
+        "pharm_class_epc": [
+          "Programmed Death Receptor-1 Blocking Antibody [EPC]",
+          "Endoglycosidase [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+        ],
+        "pharm_class_cs": [
+          "Glycoside Hydrolases [CS]"
+        ],
+        "unii": [
+          "DPT0O3T46P",
+          "9X4R4A4HQQ"
+        ]
+      },
+      "marketing_category": "BLA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "199c024a-6b5f-44ad-839c-83de66a76d6b",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20250919",
+      "product_id": "0006-5083_199c024a-6b5f-44ad-839c-83de66a76d6b",
+      "application_number": "BLA761467",
+      "brand_name_base": "KEYTRUDA QLEX",
+      "pharm_class": [
+        "Endoglycosidase [EPC]",
+        "Glycoside Hydrolases [CS]",
+        "Programmed Death Receptor-1 Blocking Antibody [EPC]",
+        "Programmed Death Receptor-1-directed Antibody Interactions [MoA]"
+      ]
+    },
+    {
+      "product_ndc": "0006-4175",
+      "generic_name": "Sterile Water",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "STERILE DILUENT",
+      "active_ingredients": [
+        {
+          "name": "WATER",
+          "strength": ".7 mL/.7mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-4175-88",
+          "description": "10 SYRINGE in 1 CARTON (0006-4175-88)  / .7 mL in 1 SYRINGE (0006-4175-89)",
+          "marketing_start_date": "20230821",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "BLA",
+      "dosage_form": "INJECTION",
+      "spl_id": "4465cde1-be3b-4ad5-8c6c-7e9a8cce96c7",
+      "product_type": "VACCINE",
+      "route": [
+        "INTRAMUSCULAR",
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20230821",
+      "product_id": "0006-4175_4465cde1-be3b-4ad5-8c6c-7e9a8cce96c7",
+      "application_number": "BLA101069",
+      "brand_name_base": "STERILE DILUENT"
+    },
+    {
+      "product_ndc": "0006-3069",
+      "generic_name": "doravirine",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "PIFELTRO",
+      "active_ingredients": [
+        {
+          "name": "DORAVIRINE",
+          "strength": "100 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-3069-01",
+          "description": "30 TABLET, FILM COATED in 1 BOTTLE (0006-3069-01)",
+          "marketing_start_date": "20180720",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Merck Sharp & Dohme LLC"
+        ],
+        "rxcui": [
+          "2055760",
+          "2055766"
+        ],
+        "spl_set_id": [
+          "76ce1f00-28c0-4314-bd2c-d473fe3d0970"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300063069014"
+        ],
+        "nui": [
+          "N0000175463",
+          "N0000009948",
+          "N0000175460"
+        ],
+        "pharm_class_epc": [
+          "Human Immunodeficiency Virus 1 Non-Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]"
+        ],
+        "pharm_class_moa": [
+          "Non-Nucleoside Reverse Transcriptase Inhibitors [MoA]"
+        ],
+        "unii": [
+          "913P6LK81M"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "213c6c93-b2a7-43c1-a380-c3799a9343b0",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20180720",
+      "product_id": "0006-3069_213c6c93-b2a7-43c1-a380-c3799a9343b0",
+      "application_number": "NDA210806",
+      "brand_name_base": "PIFELTRO",
+      "pharm_class": [
+        "Human Immunodeficiency Virus 1 Non-Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]",
+        "Non-Nucleoside Analog [EXT]",
+        "Non-Nucleoside Reverse Transcriptase Inhibitors [MoA]"
+      ]
+    },
+    {
+      "product_ndc": "0006-5091",
+      "generic_name": "SOTATERCEPT-CSRK",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "WINREVAIR",
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-5091-01",
+          "description": "1 KIT in 1 CARTON (0006-5091-01)  *  1 mL in 1 VIAL, SINGLE-DOSE (0006-5069-99)  *  1.3 mL in 1 SYRINGE (0006-5080-89)",
+          "marketing_start_date": "20240326",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Merck Sharp & Dohme LLC"
+        ],
+        "rxcui": [
+          "2678937",
+          "2678943",
+          "2678945",
+          "2678947",
+          "2678948",
+          "2678949",
+          "2678950",
+          "2678951"
+        ],
+        "spl_set_id": [
+          "21693ee2-cd23-4137-ac67-066bb3a4a9b7"
+        ],
+        "is_original_packager": [
+          true
+        ]
+      },
+      "marketing_category": "BLA",
+      "dosage_form": "KIT",
+      "spl_id": "135cff28-13e1-4275-8a07-456a6da9388e",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "marketing_start_date": "20240326",
+      "product_id": "0006-5091_135cff28-13e1-4275-8a07-456a6da9388e",
+      "application_number": "BLA761363",
+      "brand_name_base": "WINREVAIR"
+    },
+    {
+      "product_ndc": "0052-0603",
+      "generic_name": "BACILLUS CALMETTE-GUERIN SUBSTRAIN TICE LIVE ANTIGEN",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "BCG VACCINE",
+      "active_ingredients": [
+        {
+          "name": "BACILLUS CALMETTE-GUERIN SUBSTRAIN TICE LIVE ANTIGEN",
+          "strength": "50 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0052-0603-02",
+          "description": "1 VIAL in 1 CARTON (0052-0603-02)  / 1 INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION in 1 VIAL (0052-0603-01)",
+          "marketing_start_date": "19890621",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {},
+      "marketing_category": "BLA",
+      "dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "spl_id": "21047763-7bec-49ab-8c4d-da474663c3ea",
+      "product_type": "VACCINE",
+      "route": [
+        "PERCUTANEOUS"
+      ],
+      "marketing_start_date": "19890621",
+      "product_id": "0052-0603_21047763-7bec-49ab-8c4d-da474663c3ea",
+      "application_number": "BLA103050",
+      "brand_name_base": "BCG VACCINE",
+      "pharm_class": [
+        "Actively Acquired Immunity [PE]",
+        "BCG Vaccine [CS]",
+        "Increased Immunologically Active Molecule Activity [PE]",
+        "Increased Macrophage Proliferation [PE]",
+        "Live Attenuated Bacillus Calmette-Guerin Immunotherapy [EPC]",
+        "Live Attenuated Bacillus Calmette-Guerin Vaccine [EPC]",
+        "Vaccines",
+        "Attenuated [CS]"
+      ]
+    },
+    {
+      "product_ndc": "0006-0032",
+      "generic_name": "ivermectin",
+      "labeler_name": "Merck Sharp & Dohme LLC",
+      "brand_name": "STROMECTOL",
+      "active_ingredients": [
+        {
+          "name": "IVERMECTIN",
+          "strength": "3 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0006-0032-01",
+          "description": "2 BLISTER PACK in 1 CARTON (0006-0032-01)  / 10 TABLET in 1 BLISTER PACK",
+          "marketing_start_date": "20240920",
+          "sample": false
+        },
+        {
+          "package_ndc": "0006-0032-20",
+          "description": "2 BLISTER PACK in 1 CARTON (0006-0032-20)  / 10 TABLET in 1 BLISTER PACK",
+          "marketing_start_date": "19961122",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Merck Sharp & Dohme LLC"
+        ],
+        "rxcui": [
+          "261314",
+          "311207"
+        ],
+        "spl_set_id": [
+          "681888c9-af79-4b7d-ae80-c3f4f6f1effd"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000175484",
+          "N0000181811"
+        ],
+        "pharm_class_epc": [
+          "Antiparasitic [EPC]",
+          "Pediculicide [EPC]"
+        ],
+        "unii": [
+          "8883YP2R6D"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET",
+      "spl_id": "21f446cf-c0bf-48a5-a535-9d376bc365a9",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "19961122",
+      "product_id": "0006-0032_21f446cf-c0bf-48a5-a535-9d376bc365a9",
+      "application_number": "NDA050742",
+      "brand_name_base": "STROMECTOL",
+      "pharm_class": [
+        "Antiparasitic [EPC]",
+        "Pediculicide [EPC]"
+      ]
+    }
+  ],
+  "lly": [
+    {
+      "product_ndc": "0002-9401",
+      "generic_name": "donanemab-azbt",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "Kisunla",
+      "active_ingredients": [
+        {
+          "name": "DONANEMAB",
+          "strength": "17.5 mg/mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-9401-01",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0002-9401-01)  / 20 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "20240702",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "rxcui": [
+          "2687972",
+          "2687979"
+        ],
+        "spl_set_id": [
+          "190352d4-ef62-4679-b4fa-e846e2766afa"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "1ADB65P1KK"
+        ]
+      },
+      "marketing_category": "BLA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "8ccd826f-ff3b-4b3a-a08d-d1ac54120f2c",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "marketing_start_date": "20240702",
+      "product_id": "0002-9401_8ccd826f-ff3b-4b3a-a08d-d1ac54120f2c",
+      "application_number": "BLA761248",
+      "brand_name_base": "Kisunla"
+    },
+    {
+      "product_ndc": "0002-7737",
+      "generic_name": "Insulin lispro",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "Insulin Lispro",
+      "active_ingredients": [
+        {
+          "name": "INSULIN LISPRO",
+          "strength": "100 [iU]/mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-7737-01",
+          "description": "1 VIAL in 1 CARTON (0002-7737-01)  / 10 mL in 1 VIAL",
+          "marketing_start_date": "20200212",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "rxcui": [
+          "242120",
+          "1652639",
+          "1926331"
+        ],
+        "spl_set_id": [
+          "97d5e596-aae1-42c9-ae89-c3780959c467"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "nui": [
+          "N0000004931",
+          "N0000175453"
+        ],
+        "pharm_class_cs": [
+          "Insulin [Chemical/Ingredient]"
+        ],
+        "pharm_class_epc": [
+          "Insulin Analog [EPC]"
+        ],
+        "unii": [
+          "GFX7QIS1II"
+        ]
+      },
+      "marketing_category": "BLA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "6329aa6b-3571-4196-83b0-fc99de56f3ab",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "INTRAVENOUS",
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20200212",
+      "product_id": "0002-7737_6329aa6b-3571-4196-83b0-fc99de56f3ab",
+      "application_number": "BLA020563",
+      "brand_name_base": "Insulin Lispro",
+      "pharm_class": [
+        "Insulin Analog [EPC]",
+        "Insulin [Chemical/Ingredient]"
+      ]
+    },
+    {
+      "product_ndc": "0002-6304",
+      "generic_name": "tirzepatide",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "Zepbound",
+      "active_ingredients": [
+        {
+          "name": "TIRZEPATIDE",
+          "strength": "16.7 mg/mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-6304-11",
+          "description": "1 VIAL, MULTI-DOSE in 1 CARTON (0002-6304-11)  / 2.4 mL in 1 VIAL, MULTI-DOSE (0002-6304-01)",
+          "marketing_start_date": "20260107",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "spl_set_id": [
+          "487cd7e7-434c-4925-99fa-aa80b1cc776b"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300026210118",
+          "0300026052114",
+          "0300026103113",
+          "0300026612110",
+          "0300026304114",
+          "0300026523119"
+        ],
+        "nui": [
+          "N0000194015",
+          "N0000000152",
+          "N0000178480",
+          "N0000020058"
+        ],
+        "pharm_class_epc": [
+          "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+          "GLP-1 Receptor Agonist [EPC]"
+        ],
+        "pharm_class_moa": [
+          "G-Protein-linked Receptor Interactions [MoA]",
+          "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+        ],
+        "unii": [
+          "OYN3CCI6QE"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "6ab8155f-fde5-4e7f-bc1b-08f1a4e17d4f",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20260107",
+      "product_id": "0002-6304_6ab8155f-fde5-4e7f-bc1b-08f1a4e17d4f",
+      "application_number": "NDA217806",
+      "brand_name_base": "Zepbound",
+      "pharm_class": [
+        "G-Protein-linked Receptor Interactions [MoA]",
+        "GLP-1 Receptor Agonist [EPC]",
+        "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]",
+        "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0002-2002",
+      "generic_name": "tirzepatide",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "Zepbound",
+      "active_ingredients": [
+        {
+          "name": "TIRZEPATIDE",
+          "strength": "15 mg/.5mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-2002-01",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0002-2002-01)  / .5 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "20240328",
+          "sample": false
+        },
+        {
+          "package_ndc": "0002-2002-04",
+          "description": "4 VIAL, SINGLE-DOSE in 1 CARTON (0002-2002-04)  / .5 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "20250707",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "spl_set_id": [
+          "487cd7e7-434c-4925-99fa-aa80b1cc776b"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300026210118",
+          "0300026052114",
+          "0300026103113",
+          "0300026612110",
+          "0300026304114",
+          "0300026523119"
+        ],
+        "nui": [
+          "N0000194015",
+          "N0000000152",
+          "N0000178480",
+          "N0000020058"
+        ],
+        "pharm_class_epc": [
+          "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+          "GLP-1 Receptor Agonist [EPC]"
+        ],
+        "pharm_class_moa": [
+          "G-Protein-linked Receptor Interactions [MoA]",
+          "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+        ],
+        "unii": [
+          "OYN3CCI6QE"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "6ab8155f-fde5-4e7f-bc1b-08f1a4e17d4f",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20240328",
+      "product_id": "0002-2002_6ab8155f-fde5-4e7f-bc1b-08f1a4e17d4f",
+      "application_number": "NDA217806",
+      "brand_name_base": "Zepbound",
+      "pharm_class": [
+        "G-Protein-linked Receptor Interactions [MoA]",
+        "GLP-1 Receptor Agonist [EPC]",
+        "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]",
+        "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0002-2340",
+      "generic_name": "tirzepatide",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "Mounjaro",
+      "active_ingredients": [
+        {
+          "name": "TIRZEPATIDE",
+          "strength": "10 mg/.5mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-2340-01",
+          "description": "1 VIAL, SINGLE-DOSE in 1 CARTON (0002-2340-01)  / .5 mL in 1 VIAL, SINGLE-DOSE",
+          "marketing_start_date": "20230728",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "spl_set_id": [
+          "d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "2312221340017",
+          "0300024612112",
+          "0300024052116",
+          "0300024304116",
+          "0300024523111"
+        ],
+        "nui": [
+          "N0000194015",
+          "N0000000152",
+          "N0000178480",
+          "N0000020058"
+        ],
+        "pharm_class_epc": [
+          "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+          "GLP-1 Receptor Agonist [EPC]"
+        ],
+        "pharm_class_moa": [
+          "G-Protein-linked Receptor Interactions [MoA]",
+          "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+        ],
+        "unii": [
+          "OYN3CCI6QE"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "a48cfc1c-864f-4aee-ba6f-de51ace4fa33",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20230728",
+      "product_id": "0002-2340_a48cfc1c-864f-4aee-ba6f-de51ace4fa33",
+      "application_number": "NDA215866",
+      "brand_name_base": "Mounjaro",
+      "pharm_class": [
+        "G-Protein-linked Receptor Interactions [MoA]",
+        "GLP-1 Receptor Agonist [EPC]",
+        "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]",
+        "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0002-4491",
+      "marketing_end_date": "20270221",
+      "generic_name": "lasmiditan",
+      "labeler_name": "Eli Lilly and Company",
+      "dea_schedule": "CV",
+      "brand_name": "Reyvow",
+      "active_ingredients": [
+        {
+          "name": "LASMIDITAN",
+          "strength": "100 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-4491-08",
+          "description": "2 BLISTER PACK in 1 CARTON (0002-4491-08)  / 4 TABLET in 1 BLISTER PACK",
+          "marketing_start_date": "20200131",
+          "marketing_end_date": "20270221",
+          "sample": false
+        },
+        {
+          "package_ndc": "0002-4491-62",
+          "description": "1 BLISTER PACK in 1 CARTON (0002-4491-62)  / 2 TABLET in 1 BLISTER PACK",
+          "marketing_start_date": "20220228",
+          "marketing_end_date": "20270221",
+          "sample": true
+        }
+      ],
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "rxcui": [
+          "2256937",
+          "2256943",
+          "2256945",
+          "2256947"
+        ],
+        "spl_set_id": [
+          "aea3358c-ff41-4490-9e6d-c7bf7b3de13f"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "0300024491083"
+        ],
+        "unii": [
+          "760I9WM792"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET",
+      "spl_id": "29f467c6-0365-4831-b4ce-9a0eefaf5896",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20191011",
+      "product_id": "0002-4491_29f467c6-0365-4831-b4ce-9a0eefaf5896",
+      "application_number": "NDA211280",
+      "brand_name_base": "Reyvow"
+    },
+    {
+      "product_ndc": "0002-4612",
+      "generic_name": "tirzepatide",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "Mounjaro",
+      "active_ingredients": [
+        {
+          "name": "TIRZEPATIDE",
+          "strength": "25 mg/mL"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-4612-11",
+          "description": "1 VIAL, MULTI-DOSE in 1 CARTON (0002-4612-11)  / 2.4 mL in 1 VIAL, MULTI-DOSE (0002-4612-01)",
+          "marketing_start_date": "20260107",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "spl_set_id": [
+          "d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "upc": [
+          "2312221340017",
+          "0300024612112",
+          "0300024052116",
+          "0300024304116",
+          "0300024523111"
+        ],
+        "nui": [
+          "N0000194015",
+          "N0000000152",
+          "N0000178480",
+          "N0000020058"
+        ],
+        "pharm_class_epc": [
+          "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+          "GLP-1 Receptor Agonist [EPC]"
+        ],
+        "pharm_class_moa": [
+          "G-Protein-linked Receptor Interactions [MoA]",
+          "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+        ],
+        "unii": [
+          "OYN3CCI6QE"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "INJECTION, SOLUTION",
+      "spl_id": "a48cfc1c-864f-4aee-ba6f-de51ace4fa33",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "marketing_start_date": "20260107",
+      "product_id": "0002-4612_a48cfc1c-864f-4aee-ba6f-de51ace4fa33",
+      "application_number": "NDA215866",
+      "brand_name_base": "Mounjaro",
+      "pharm_class": [
+        "G-Protein-linked Receptor Interactions [MoA]",
+        "GLP-1 Receptor Agonist [EPC]",
+        "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]",
+        "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]"
+      ]
+    },
+    {
+      "product_ndc": "0002-4803",
+      "generic_name": "orforglipron",
+      "labeler_name": "Eli Lilly and Company",
+      "brand_name": "FOUNDAYO",
+      "active_ingredients": [
+        {
+          "name": "ORFORGLIPRON CALCIUM",
+          "strength": "9 mg/1"
+        }
+      ],
+      "finished": true,
+      "packaging": [
+        {
+          "package_ndc": "0002-4803-31",
+          "description": "1 BOTTLE in 1 CARTON (0002-4803-31)  / 30 TABLET, FILM COATED in 1 BOTTLE (0002-4803-01)",
+          "marketing_start_date": "20260401",
+          "sample": false
+        }
+      ],
+      "listing_expiration_date": "20271231",
+      "openfda": {
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "rxcui": [
+          "2739844",
+          "2739850",
+          "2739852",
+          "2739854",
+          "2739856",
+          "2739858",
+          "2739860",
+          "2739862",
+          "2739864",
+          "2739866",
+          "2739868",
+          "2739870"
+        ],
+        "spl_set_id": [
+          "8ac446c5-feba-474f-a103-23facb9b5c62"
+        ],
+        "is_original_packager": [
+          true
+        ],
+        "unii": [
+          "VI5M9OZV2X"
+        ]
+      },
+      "marketing_category": "NDA",
+      "dosage_form": "TABLET, FILM COATED",
+      "spl_id": "ebe44919-a00d-4ea1-a511-18e6a87da34c",
+      "product_type": "HUMAN PRESCRIPTION DRUG",
+      "route": [
+        "ORAL"
+      ],
+      "marketing_start_date": "20260401",
+      "product_id": "0002-4803_ebe44919-a00d-4ea1-a511-18e6a87da34c",
+      "application_number": "NDA220934",
+      "brand_name_base": "FOUNDAYO",
+      "pharm_class": [
+        "Decreased Gastric Motility [PE]",
+        "GLP-1 Receptor Agonist [EPC]",
+        "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]",
+        "Increased Gastric Muscle Tone [PE]"
+      ]
+    }
+  ]
+}

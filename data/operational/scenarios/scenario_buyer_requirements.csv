@@ -1,0 +1,7 @@
+requirement_id,buyer_company_id,component_id,product_id,demand_value,unit,period,measurement_status,source_id,retrieval_date,provenance_note
+scen_req_nvda_euv,nvda,comp_semi_logic_wafer_euv,prod_nvda_gpu_platform,90000.0,wafer_300mm,2026,scenario,src_phase_o1_scenario,2026-12-17,Scenario-only annual wafer demand assumption
+scen_req_nvda_hbm,nvda,comp_semi_hbm_dram,prod_nvda_gpu_platform,60000.0,memory_stack,2026,scenario,src_phase_o1_scenario,2026-12-17,Scenario-only annual HBM memory demand assumption
+scen_req_f_inverter,f,comp_auto_inverter,prod_f_passenger_car,120000.0,inverter_unit,2026,scenario,src_phase_o1_scenario,2026-12-17,Scenario-only Ford EV/hybrid inverter demand assumption
+scen_req_gm_inverter,gm,comp_auto_inverter,prod_gm_passenger_car,180000.0,inverter_unit,2026,scenario,src_phase_o1_scenario,2026-12-17,Scenario-only GM EV/hybrid inverter demand assumption aligned to BWA pathway
+scen_req_lly_elastomer,lly,comp_pharma_elastomer_containment,prod_lly_0002_6304,45000000.0,closure_unit,2026,scenario,src_phase_o1_scenario,2026-12-17,Scenario-only injectable containment demand assumption
+scen_req_adm_grain,adm,comp_food_raw_oilseed_grain,prod_adm_soy_corn_ingredients,56000000.0,bushel,2026,scenario,src_phase_o1_scenario,2026-12-17,Scenario-only corn/oilseed grind demand assumption aligned to bg->adm pathway

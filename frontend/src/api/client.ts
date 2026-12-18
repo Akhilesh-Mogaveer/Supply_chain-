@@ -18,6 +18,29 @@ import type {
   VulnerabilityDetailData,
   VulnerabilityItem,
 } from "../types/sccs";
+import type {
+  IndustryType,
+  OperationalCatalogData,
+  OperationalCompaniesData,
+  OperationalCompatibilityData,
+  OperationalCompatibilityRequest,
+  OperationalOverviewData,
+  OperationalScenarioValidationData,
+  OperationalSimulationData,
+  OperationalSimulationRequest,
+} from "../types/operational";
+import type {
+  CombinedCompanyComparison,
+  CombinedCompareRequest,
+  CombinedCompareResponse,
+  CombinedComponentListData,
+  CombinedDataQualityReport,
+  CombinedExposureListData,
+  CombinedOverviewReport,
+  ComparisonClassification,
+  EvidenceProvenanceTier,
+  MappingStatus,
+} from "../types/combined";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 const API_V1 = `${API_BASE}/api/v1`;
@@ -227,4 +250,166 @@ export const sccsApi = {
   getSensitivity(signal?: AbortSignal) {
     return requestJson<SensitivitySchemeItem[]>("/validation/sensitivity", { signal });
   },
+
+  // --- Phase O4 Operational Intelligence endpoints ---
+
+  getOperationalOverview(params: { refresh?: boolean } = {}, signal?: AbortSignal) {
+    return requestJson<OperationalOverviewData>(
+      `/operational/overview${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  getOperationalCompanies(
+    params: {
+      industry?: IndustryType;
+      company_id?: string;
+      search?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) {
+    return requestJson<OperationalCompaniesData>(
+      `/operational/companies${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  getOperationalCatalog(
+    params: {
+      industry?: IndustryType;
+      product_id?: string;
+      component_id?: string;
+      include_scenario?: boolean;
+    } = {},
+    signal?: AbortSignal
+  ) {
+    return requestJson<OperationalCatalogData>(
+      `/operational/catalog${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  validateOperationalScenarios(params: { refresh?: boolean } = {}, signal?: AbortSignal) {
+    return requestJson<OperationalScenarioValidationData>(
+      `/operational/scenarios/validate${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  evaluateOperationalCompatibility(
+    payload: OperationalCompatibilityRequest,
+    signal?: AbortSignal
+  ) {
+    return requestJson<OperationalCompatibilityData>("/operational/compatibility", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  },
+
+  runOperationalSimulation(
+    payload: OperationalSimulationRequest,
+    signal?: AbortSignal
+  ) {
+    return requestJson<OperationalSimulationData>("/operational/simulate", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  },
+
+  // --- Phase O6 Combined Intelligence endpoints ---
+
+  getCombinedOverview(
+    params: { include_scenario?: boolean; refresh?: boolean } = {},
+    signal?: AbortSignal
+  ) {
+    return requestJson<CombinedOverviewReport>(
+      `/combined/overview${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  getCombinedCompany(
+    companyId: string,
+    params: { include_scenario?: boolean } = {},
+    signal?: AbortSignal
+  ) {
+    return requestJson<CombinedCompanyComparison>(
+      `/combined/company/${encodeURIComponent(companyId)}${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  getCombinedExposure(
+    params: {
+      industry?: IndustryType;
+      sector?: string;
+      classification?: ComparisonClassification;
+      mapping_status?: MappingStatus;
+      evidence_tier?: EvidenceProvenanceTier;
+      include_scenario?: boolean;
+      search?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) {
+    return requestJson<CombinedExposureListData>(
+      `/combined/exposure${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  getCombinedComponents(
+    params: {
+      industry?: IndustryType;
+      component_id?: string;
+      limited_alternatives_only?: boolean;
+      include_scenario?: boolean;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) {
+    return requestJson<CombinedComponentListData>(
+      `/combined/components${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  getCombinedDataQuality(params: { refresh?: boolean } = {}, signal?: AbortSignal) {
+    return requestJson<CombinedDataQualityReport>(
+      `/combined/data-quality${buildQuery(params)}`,
+      { signal }
+    );
+  },
+
+  compareCombinedCompanies(payload: CombinedCompareRequest, signal?: AbortSignal) {
+    return requestJson<CombinedCompareResponse>("/combined/compare", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  },
+};
+
+export const operationalApi = {
+  getOverview: sccsApi.getOperationalOverview,
+  getCompanies: sccsApi.getOperationalCompanies,
+  getCatalog: sccsApi.getOperationalCatalog,
+  validateScenarios: sccsApi.validateOperationalScenarios,
+  evaluateCompatibility: sccsApi.evaluateOperationalCompatibility,
+  runSimulation: sccsApi.runOperationalSimulation,
+};
+
+export const combinedApi = {
+  getOverview: sccsApi.getCombinedOverview,
+  getCompany: sccsApi.getCombinedCompany,
+  getExposure: sccsApi.getCombinedExposure,
+  getComponents: sccsApi.getCombinedComponents,
+  getDataQuality: sccsApi.getCombinedDataQuality,
+  compareCompanies: sccsApi.compareCombinedCompanies,
 };

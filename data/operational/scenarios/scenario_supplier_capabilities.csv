@@ -1,0 +1,6 @@
+capability_id,company_id,component_id,product_id,capability_type,annual_capacity_value,capacity_unit,period,measurement_status,lead_time_days,lead_time_status,source_id,retrieval_date,evidence_status
+scen_cap_tsm_euv,tsm,comp_semi_logic_wafer_euv,,Scenario wafer foundry capacity assumption,120000.0,wafer_300mm,2026,scenario,90.0,scenario,src_phase_o1_scenario,2026-12-17,scenario-only
+scen_cap_mu_hbm,mu,comp_semi_hbm_dram,,Scenario HBM / DRAM wafer capacity assumption,80000.0,memory_stack,2026,scenario,60.0,scenario,src_phase_o1_scenario,2026-12-17,scenario-only
+scen_cap_bwa_inverter,bwa,comp_auto_inverter,,Scenario e-propulsion inverter capacity assumption,450000.0,inverter_unit,2026,scenario,42.0,scenario,src_phase_o1_scenario,2026-12-17,scenario-only
+scen_cap_wst_elastomer,wst,comp_pharma_elastomer_containment,,Scenario elastomeric closure production assumption,80000000.0,closure_unit,2026,scenario,35.0,scenario,src_phase_o1_scenario,2026-12-17,scenario-only
+scen_cap_bg_grain,bg,comp_food_raw_oilseed_grain,,Scenario commodity oilseed & corn origination capacity assumption,70000000.0,bushel,2026,scenario,21.0,scenario,src_phase_o1_scenario,2026-12-17,scenario-only

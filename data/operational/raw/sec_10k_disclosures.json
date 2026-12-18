@@ -1,0 +1,398 @@
+{
+  "nvda": {
+    "form": "10-K",
+    "filing_date": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "hits": {
+      "TSMC": [
+        "g into the U.S. and Latin America. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractor"
+      ],
+      "Taiwan Semiconductor": [
+        "y chain is mainly concentrated in Asia, we are expanding into the U.S. and Latin America. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. W"
+      ],
+      "Samsung": [
+        "U.S. and Latin America. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contrac",
+        "e foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Pr"
+      ],
+      "Micron": [
+        "Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, t"
+      ],
+      "SK hynix": [
+        "d, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perfor"
+      ],
+      "properties": [
+        "rt I Item 1. Business 4 Item 1A. Risk Factors 12 Item 1B. Unresolved Staff Comments 32 Item 1C Cybersecurity 32 Item 2. Properties 33 Item 3. Legal Proceedings 33 Item 4. Mine Safety Disclosures 33 Part II Item 5. Market for Registrant&#8217;s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities 33 Item 6. [Reserved] 35 Item 7. Management&#8217;s Discussio",
+        "ty expertise includes over 18 years of combined government and private sector assignments. 32 Table of Contents Item 2. Properties Our headquarters is in Santa Clara, California. We own and lease approximately 3 million square feet of office and building space for our corporate headquarters. In addition, we lease data center space in Santa Clara, California. We also own and lease facilit"
+      ],
+      "Santa Clara": [
+        "r other jurisdiction of (I.R.S. Employer incorporation or organization) Identification No.) 2788 San Tomas Expressway , Santa Clara , California 95051 (Address of principal executive offices) (Zip Code) Registrant&#8217;s telephone number, including area code: ( 408 ) 486-2000 Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each ex",
+        "ass GPUs, as more enterprise customers develop and deploy AI applications with their data on-premises. Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998. Our Businesses We report our business results in two segments. The Compute Networking segment includes our Data Center accelerated computing and net"
+      ]
+    }
+  },
+  "amd": {
+    "form": "10-K",
+    "filing_date": "2026-02-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+    "hits": {
+      "TSMC": [
+        "and Test Facilities Third-Party Wafer Foundry Facilities We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corpo",
+        "with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices. Other Third-Party Manufacturers We outsource board-level graphics product manufacturing to third-party manufa"
+      ],
+      "Taiwan Semiconductor": [
+        "adquarters. Manufacturing Arrangements and Assembly and Test Facilities Third-Party Wafer Foundry Facilities We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize",
+        "ly affected. We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at p"
+      ],
+      "GLOBALFOUNDRIES": [
+        "uctor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of pr",
+        "uction of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programm"
+      ],
+      "Samsung": [
+        "s at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices. Other Third-Party Manufacturers We outsource board-level graphics product manufacturing to third-party manufacturers. Assembly, Test, Mark and Packaging Facilities",
+        "cts manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for pac"
+      ]
+    }
+  },
+  "tsm": {
+    "form": "20-F",
+    "filing_date": "2026-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "hits": {
+      "Arizona": [
+        "Member 2024-01-01 2024-12-31 0001046179 tsm:VisEraTechnologiesCompanyLtdMember 2025-01-01 2025-12-31 0001046179 tsm:TSMCArizonaCorporationMember 2024-01-01 2024-12-31 0001046179 tsm:TSMCArizonaCorporationMember 2025-01-01 2025-12-31 0001046179 tsm:JapanAdvancedSemiconductorManufacturingIncMember 2024-01-01 2024-12-31 0001046179 tsm:JapanAdvancedSemiconductorManufacturingIncMember 2025",
+        "anyLtdMember 2025-01-01 2025-12-31 0001046179 tsm:TSMCArizonaCorporationMember 2024-01-01 2024-12-31 0001046179 tsm:TSMCArizonaCorporationMember 2025-01-01 2025-12-31 0001046179 tsm:JapanAdvancedSemiconductorManufacturingIncMember 2024-01-01 2024-12-31 0001046179 tsm:JapanAdvancedSemiconductorManufacturingIncMember 2025-01-01 2025-12-31 0001046179 tsm:EuropeanSemiconductorManufacturin"
+      ],
+      "Fab ": [
+        "25 TO NOVEMBER 30, 2038) (ENGLISH SUMMARY). EX-4.57 LAND LEASE WITH HSINCHU SCIENCE PARK ADMINISTRATION RELATING TO THE FAB LOCATED IN LONGTAN SCIENCE PARK (EFFECTIVE AUGUST 1, 2025 TO DECEMBER 31, 2042) (ENGLISH SUMMARY). EX-4.62 LAND LEASE WITH SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION RELATING TO AP7 (EFFECTIVE SEPTEMBER 5, 2025 TO JUNE 30, 2043) (ENGLISH SUMMARY). EX-4.64 LAN",
+        "se, we obtained from the U.S. Department of Commerce a Validated End-User (the &#8220;VEU&#8221;) authorization for our fab located in Nanjing, China, which allowed our fab in Nanjing to receive exports of eligible items from the U.S. without separate licenses. Although the VEU authorization expired in December 2025, the U.S. Department of Commerce has granted TSMC Nanjing Company"
+      ],
+      "Hsinchu": [
+        "7;s Name Into English) (Jurisdiction of Incorporation or Organization) __________________________ No. 8, Li-Hsin Road 6 Hsinchu Science Park Hsinchu 300-096 , Taiwan Republic of China (Address of Principal Executive Offices) Wendell Huang , Senior Vice President Chief Financial Officer Spokesperson Telephone: 886-3 - 5055921 / Email: invest@tsmc.com No. 8, Li-Hsin Road 6 , Hsinchu Sci",
+        ") (Jurisdiction of Incorporation or Organization) __________________________ No. 8, Li-Hsin Road 6 Hsinchu Science Park Hsinchu 300-096 , Taiwan Republic of China (Address of Principal Executive Offices) Wendell Huang , Senior Vice President Chief Financial Officer Spokesperson Telephone: 886-3 - 5055921 / Email: invest@tsmc.com No. 8, Li-Hsin Road 6 , Hsinchu Science Park , Hsinchu 3"
+      ],
+      "Tainan": [
+        "amended and restated on May 7, 2002. (P). 4.1(3) Land Lease with Southern Taiwan Science Park Administration (formerly Tainan Science Park Administration) relating to the fabs located in Southern Taiwan Science Park (effective August 1, 2017 to July 31, 2037) (in Chinese with English summary). 4.2(4) Land Lease with Southern Taiwan Science Park Administration (formerly Tainan Scienc",
+        ", 2037) (in Chinese with English summary). 4.2(4) Land Lease with Southern Taiwan Science Park Administration (formerly Tainan Science Park Administration) relating to the fabs located in Southern Taiwan Science Park (effective May 1, 2018 to April 30, 2038) (English summary). 4.3(5) Land Lease with Southern Taiwan Science Park Administration relating to the fabs located in Southern"
+      ],
+      "Kumamoto": [
+        "continued to add capacity to meet market needs for our products and services, including in Taiwan, in Arizona, U.S., in Kumamoto, Japan and in Dresden, Germany. Implementing these capacity expansion plans will increase our costs, and the increases may be substantial. For example, we would need to build new facilities, purchase additional equipment and hire and train personnel to operat",
+        "zona where Fab 21 and related offices are located. JASM owns a parcel of land of approximately 476,290 square meters in Kumamoto Prefecture, Japan, where Fab 23 and related offices are located. ESMC owns a parcel of land of approximately 513,557 square meters in the City of Dresden in Germany, where Fab 24 and related facilities will be located. Other than certain equipment under lease"
+      ],
+      "Dresden": [
+        "ty to meet market needs for our products and services, including in Taiwan, in Arizona, U.S., in Kumamoto, Japan and in Dresden, Germany. Implementing these capacity expansion plans will increase our costs, and the increases may be substantial. For example, we would need to build new facilities, purchase additional equipment and hire and train personnel to operate the new equipment. I",
+        "ab 23 and related offices are located. ESMC owns a parcel of land of approximately 513,557 square meters in the City of Dresden in Germany, where Fab 24 and related facilities will be located. Other than certain equipment under leases located at testing areas, we own all of the buildings and equipment for our fabs. Semiconductor Manufacturing Capacity and Technology We manufacture sem"
+      ],
+      "wafer": [
+        "04-01 2025-06-30 0001046179 2025-07-01 2025-09-30 0001046179 2025-10-01 2025-12-31 0001046179 2024-06-05 0001046179 tsm:WaferMember 2023-01-01 2023-12-31 0001046179 tsm:WaferMember 2024-01-01 2024-12-31 0001046179 tsm:WaferMember 2025-01-01 2025-12-31 0001046179 tsm:OtherProductsMember 2023-01-01 2023-12-31 0001046179 tsm:OtherProductsMember 2024-01-01 2024-12-31 0001046179 tsm:Othe",
+        "0001046179 2025-10-01 2025-12-31 0001046179 2024-06-05 0001046179 tsm:WaferMember 2023-01-01 2023-12-31 0001046179 tsm:WaferMember 2024-01-01 2024-12-31 0001046179 tsm:WaferMember 2025-01-01 2025-12-31 0001046179 tsm:OtherProductsMember 2023-01-01 2023-12-31 0001046179 tsm:OtherProductsMember 2024-01-01 2024-12-31 0001046179 tsm:OtherProductsMember 2025-01-01 2025-12-31 0001046179"
+      ]
+    }
+  },
+  "intc": {
+    "form": "10-K",
+    "filing_date": "2026-01-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+    "hits": {
+      "Arizona": [
+        "01 2023-12-30 0000050863 intc:IrelandSCIPMember 2025-12-27 0000050863 intc:IrelandSCIPMember 2024-12-28 0000050863 intc:ArizonaSCIPMember 2025-12-27 0000050863 intc:ArizonaSCIPMember 2024-12-28 0000050863 intc:MobileyeMember 2025-12-27 0000050863 intc:MobileyeMember 2024-12-28 0000050863 intc:IMSNanofabricationGmbHIMSMember 2025-12-27 0000050863 intc:IMSNanofabricationGmbHIMSMember 20",
+        "er 2025-12-27 0000050863 intc:IrelandSCIPMember 2024-12-28 0000050863 intc:ArizonaSCIPMember 2025-12-27 0000050863 intc:ArizonaSCIPMember 2024-12-28 0000050863 intc:MobileyeMember 2025-12-27 0000050863 intc:MobileyeMember 2024-12-28 0000050863 intc:IMSNanofabricationGmbHIMSMember 2025-12-27 0000050863 intc:IMSNanofabricationGmbHIMSMember 2024-12-28 0000050863 intc:SubsidiariesIrelandS"
+      ],
+      "Oregon": [
+        "63Member 2025-12-27 0000050863 intc:FixedRateSeniorNotes5Point90PercentDueFebruary2063Member 2024-12-28 0000050863 intc:OregonAndArizonaBondsDue2035To2040Member 2025-12-27 0000050863 intc:OregonAndArizonaBondsDue2035To2040Member 2024-12-28 0000050863 intc:A500OregonAndArizonaBondsDueSeptember2042Member 2025-12-27 0000050863 intc:A500OregonAndArizonaBondsDueSeptember2042Member 2024-12",
+        "entDueFebruary2063Member 2024-12-28 0000050863 intc:OregonAndArizonaBondsDue2035To2040Member 2025-12-27 0000050863 intc:OregonAndArizonaBondsDue2035To2040Member 2024-12-28 0000050863 intc:A500OregonAndArizonaBondsDueSeptember2042Member 2025-12-27 0000050863 intc:A500OregonAndArizonaBondsDueSeptember2042Member 2024-12-28 0000050863 intc:A4.00PercentOregonAndArizonaBondsDueJune2049Memb"
+      ],
+      "Ohio": [
+        "o our other facilities, which we expect to be completed by the end of 2026, slowed the pace of construction for our new Ohio wafer fabrication facility, or fab, and discontinued planned expansions in Germany (fab) and Poland (assembly and test facility). Further, we announced that if we are unable to secure a significant external foundry customer for Intel 14A, we may pause or disc",
+        "n Vietnam and Malaysia, which we expect to be completed by the end of 2026, slowed the pace of construction for our new Ohio fab and discontinued planned expansions in Germany (fab) and Poland (assembly and test) to better align capital spending with market demand. These actions reflect our focus on deploying capital in coordination with tangible milestones and scaling capacity as"
+      ],
+      "Ireland": [
+        "c:OtherCountriesMember 2023-12-31 2024-12-28 0000050863 intc:OtherCountriesMember 2023-01-01 2023-12-30 0000050863 intc:IrelandSCIPMember 2025-12-27 0000050863 intc:IrelandSCIPMember 2024-12-28 0000050863 intc:ArizonaSCIPMember 2025-12-27 0000050863 intc:ArizonaSCIPMember 2024-12-28 0000050863 intc:MobileyeMember 2025-12-27 0000050863 intc:MobileyeMember 2024-12-28 0000050863 intc:IMS",
+        "0000050863 intc:OtherCountriesMember 2023-01-01 2023-12-30 0000050863 intc:IrelandSCIPMember 2025-12-27 0000050863 intc:IrelandSCIPMember 2024-12-28 0000050863 intc:ArizonaSCIPMember 2025-12-27 0000050863 intc:ArizonaSCIPMember 2024-12-28 0000050863 intc:MobileyeMember 2025-12-27 0000050863 intc:MobileyeMember 2024-12-28 0000050863 intc:IMSNanofabricationGmbHIMSMember 2025-12-27 00000"
+      ],
+      "Israel": [
+        "ns and conflicts, including geopolitical and trade tensions between the U.S. and China, tensions and conflict affecting Israel and the Middle East, rising tensions between mainland China and Taiwan and the impacts of Russia's war on Ukraine; &#9642; recently elevated geopolitical tensions, volatility and uncertainty with respect to international trade policies, including tariffs and",
+        "ion fabs were in Oregon (ramping Intel 18A), Arizona (Intel 7 and ramping Intel 18A), Ireland (Intel 4 and Intel 3) and Israel (Intel 7). Finished wafers from our production fabs are then sent to our assembly and test facilities where the individual die are packaged and the finished semiconductor is tested. In 2025, our key assembly and test facilities were in China, New Mexico, Viet"
+      ],
+      "New Mexico": [
+        "die are packaged and the finished semiconductor is tested. In 2025, our key assembly and test facilities were in China, New Mexico, Vietnam and Malaysia, with New Mexico being our key advanced packaging facility and a new advanced packaging facility being built in Malaysia. Maintaining reliable production capacity across these facilities is critical to meeting customer demand. Our Busine",
+        "onductor is tested. In 2025, our key assembly and test facilities were in China, New Mexico, Vietnam and Malaysia, with New Mexico being our key advanced packaging facility and a new advanced packaging facility being built in Malaysia. Maintaining reliable production capacity across these facilities is critical to meeting customer demand. Our Business 12 Table of Contents Semiconductor m"
+      ],
+      "wafer": [
+        "ate in the expanding market and increase in compute demand through our products and our foundry capabilities, including wafer manufacturing and advanced packaging. Our strategy is centered on four core priorities: &#9642; Transforming our culture t o become an engineering-focused, customer-centric organization that prioritizes decisive actions, disciplined execution and strong finan",
+        "other facilities, which we expect to be completed by the end of 2026, slowed the pace of construction for our new Ohio wafer fabrication facility, or fab, and discontinued planned expansions in Germany (fab) and Poland (assembly and test facility). Further, we announced that if we are unable to secure a significant external foundry customer for Intel 14A, we may pause or discontinu"
+      ]
+    }
+  },
+  "mu": {
+    "form": "10-K",
+    "filing_date": "2026-10-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+    "hits": {
+      "Boise": [
+        "5-08-28 0000723125 us-gaap:SellingGeneralAndAdministrativeExpense 2023-09-01 2024-08-29 0000723125 mu:CHIPSDirectFundingBoiseIDAndClayNYMember 2026-09-03 0000723125 mu:CHIPSDirectFundingManassasVAMember 2026-09-03 0000723125 mu:CHIPSDirectFundingMember 2026-09-03 0000723125 mu:CHIPSInvestmentTaxCreditMember 2025-07-03 0000723125 mu:CHIPSInvestmentTaxCreditMember 2025-07-04 000072312",
+        "(State or other jurisdiction of incorporation or organization) (IRS Employer Identification No.) 8000 S. Federal Way , Boise , Idaho 83716 -9632 ( 208 ) 368-4000 Address of principal executive offices, including zip code Registrant&#8217;s telephone number, including area code Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol Name of eac"
+      ],
+      "Manassas": [
+        "2023-09-01 2024-08-29 0000723125 mu:CHIPSDirectFundingBoiseIDAndClayNYMember 2026-09-03 0000723125 mu:CHIPSDirectFundingManassasVAMember 2026-09-03 0000723125 mu:CHIPSDirectFundingMember 2026-09-03 0000723125 mu:CHIPSInvestmentTaxCreditMember 2025-07-03 0000723125 mu:CHIPSInvestmentTaxCreditMember 2025-07-04 0000723125 mu:Project_NewYorkFabricationFacilityMember 2026-09-03 0000723125 m",
+        "ntaining stable bit share. In 2026, we launched first production starts of our 1&#945; (1-alpha) DDR4 technology in our Manassas, Virginia, fab, which will add to our capability to support the legacy product needs of our customers in auto, industrial, medical, aerospace and defense markets. In December 2024, we entered into direct funding agreements with the U.S. Department of Commerce"
+      ],
+      "Hiroshima": [
+        "ndingMember 2026-09-03 0000723125 mu:Project_GujaratIndiaAssemblyAndTestFacilityMember 2026-09-03 0000723125 mu:Project_HiroshimaJapanManufacturingFacilityMember 2026-09-03 0000723125 mu:DRAMProductsMember 2025-08-29 2026-09-03 0000723125 mu:DRAMProductsMember 2024-08-30 2025-08-28 0000723125 mu:DRAMProductsMember 2023-09-01 2024-08-29 0000723125 mu:NANDProductsMember 2025-08-29 2026-09",
+        "s and started ramping production in 2026; &#8226; Japan: We broke ground in July 2026 on a new cleanroom project at our Hiroshima manufacturing facility as part of our ongoing modernization efforts to support future DRAM technology transitions, including HBM and other AI-driven memory products. The project will expand available cleanroom space and we expect initial output in late calend"
+      ],
+      "Singapore": [
+        "ship with teams, such as R D, product development, human resources, procurement, and supply chain. For our locations in Singapore and Taiwan, this is also a combination of bringing fabrication and back-end manufacturing together. We continue to make significant investments to develop proprietary product and process technology, which generally increases bit density per wafer and reduces",
+        "advantages. 12 Table of Contents Manufacturing We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India and also utilize subcontractors to perform certain manufacturing processes. Our products are manufactured on 300mm wafers in facilities that generally operate 24 hours per day, seven days per week. Semicon"
+      ],
+      "HBM": [
+        "January 2031, repaid July 2026 EUV Extreme ultraviolet lithography 2032 Green Bonds 2.703% Senior Notes due April 2032 HBM High-bandwidth memory 2032 Notes 5.650% Senior Notes due November 2032 Micron Micron Technology, Inc. (Parent Company) 2033 A Notes 5.875% Senior Notes due February 2033 OEM Original equipment manufacturer 2033 B Notes 5.875% Senior Notes due September 2033 R",
+        "rth quarter of 2026 was on our leading-edge 1&#947; node. 7 | 2026 10-K Table of Contents High-Bandwidth Memory (&#8220;HBM&#8221;) : A 3D stacked DRAM architecture that utilizes through-silicon via connections for more efficient communication, giving it the ability to achieve a higher bandwidth while consuming less power compared to other memory types. This makes it ideal for app"
+      ]
+    }
+  },
+  "aptv": {
+    "form": "10-K",
+    "filing_date": "2026-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000009/aptv-20251231.htm",
+    "hits": {
+      "General Motors": [
+        "ting in certain traditional OEMs taking steps to reduce or restructure their operations in China. For example, in 2025, General Motors (&#8220;GM&#8221;) restructured their operations in China given challenges in the Chinese market. As GM, along with other traditional OEMs, are among our largest customers, our business and financial results may be adversely affected by decreases in their 17",
+        "ngs Inc., Faraday Future Intelligent Electric Inc., Ford Motor Company, Fox Factory Holding Corp., Garrett Motion Inc., General Motors Company, Gentex Corporation, Gentherm Incorporated, Genuine Parts Company, The Goodyear Tire Rubber Company, Holley Inc., Lear Corporation, LKQ Corporation, Lucid Group, Inc., Monro, Inc., Motorcar Parts of America, Inc., PHINIA Inc., QuantumScape Corporation"
+      ],
+      "Stellantis": [
+        "plement Workers of America (&#8220;UAW&#8221;) represented employees at GM, Ford Motor Company (&#8220;Ford&#8221;) and Stellantis N.V. (&#8220;Stellantis&#8221;) initiated labor strikes in September 2023, lasting more than six weeks in duration. As GM, Ford and Stellantis are among our largest customers, these labor strikes adversely impacted our financial condition, operating results 1",
+        "ca (&#8220;UAW&#8221;) represented employees at GM, Ford Motor Company (&#8220;Ford&#8221;) and Stellantis N.V. (&#8220;Stellantis&#8221;) initiated labor strikes in September 2023, lasting more than six weeks in duration. As GM, Ford and Stellantis are among our largest customers, these labor strikes adversely impacted our financial condition, operating results 19 Table of Contents and"
+      ],
+      "Ford": [
+        "ed Automobile, Aerospace and Agricultural Implement Workers of America (&#8220;UAW&#8221;) represented employees at GM, Ford Motor Company (&#8220;Ford&#8221;) and Stellantis N.V. (&#8220;Stellantis&#8221;) initiated labor strikes in September 2023, lasting more than six weeks in duration. As GM, Ford and Stellantis are among our largest customers, these labor strikes adversely imp",
+        "d Agricultural Implement Workers of America (&#8220;UAW&#8221;) represented employees at GM, Ford Motor Company (&#8220;Ford&#8221;) and Stellantis N.V. (&#8220;Stellantis&#8221;) initiated labor strikes in September 2023, lasting more than six weeks in duration. As GM, Ford and Stellantis are among our largest customers, these labor strikes adversely impacted our financial conditi"
+      ]
+    }
+  },
+  "bwa": {
+    "form": "10-K",
+    "filing_date": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000011/bwa-20251231.htm",
+    "hits": {
+      "Ford": [
+        "swagenMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2023-01-01 2023-12-31 0000908255 bwa:FordMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2025-01-01 2025-12-31 0000908255 bwa:FordMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2024-01-01 2024-12-31 0000908255 bwa:FordMember us-gaap:CustomerC",
+        "a:FordMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2025-01-01 2025-12-31 0000908255 bwa:FordMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2024-01-01 2024-12-31 0000908255 bwa:FordMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2023-01-01 2023-12-31 0000908255 bwa:TurbochargersMember us-gaap:"
+      ],
+      "General Motors": [
+        "of our major customers&#8217; labor relations. All three of our primary North American customers, Ford, Stellantis, and General Motors, have major union contracts with the International Union, United Automobile, Aerospace and Agricultural Implement Workers of America (or &#8220;UAW&#8221;). Because of domestic OEMs&#8217; dependence on a single union, we are affected by labor difficulties an"
+      ],
+      "Volkswagen": [
+        "ber 2025-12-31 0000908255 bwa:OtherForeignMember 2024-12-31 0000908255 bwa:OtherForeignMember 2023-12-31 0000908255 bwa:VolkswagenMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2025-01-01 2025-12-31 0000908255 bwa:VolkswagenMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2024-01-01 2024-12-31 0000908255 bwa:VolkswagenMember us-ga",
+        "swagenMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2025-01-01 2025-12-31 0000908255 bwa:VolkswagenMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2024-01-01 2024-12-31 0000908255 bwa:VolkswagenMember us-gaap:CustomerConcentrationRiskMember us-gaap:SalesRevenueNetMember 2023-01-01 2023-12-31 0000908255 bwa:FordMember us-gaap:Cus"
+      ],
+      "inverter": [
+        "next-generation electric and hybrid vehicles. PowerDrive Systems&#8217; technologies include power electronics such as inverters, onboard chargers, DC/DC converters and combination boxes (multiple combined power electronics components). Rotating electric machines are also part of the PowerDrive Systems&#8217; portfolio, including eMotors and generators as well as fully integrated driv",
+        "portfolio, including eMotors and generators as well as fully integrated drive modules (&#8220;iDM&#8221;) consisting of inverter, eMotor and gear reducer. Additionally, PowerDrive Systems&#8217; products include electronic controls such as engine control units, transmission control units, battery management systems, propulsion controllers and domain controllers. PowerDrive Systems&#821"
+      ]
+    }
+  },
+  "lea": {
+    "form": "10-K",
+    "filing_date": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/842162/000084216226000011/lear-20251231.htm",
+    "hits": {
+      "General Motors": [
+        "ability to competitively quote new and conquest business. Customers The top five customers of our Seating segment are: General Motors, Mercedes-Benz, Stellantis, Volkswagen and BMW. Competition Key competitors in the Seating segment globally include Adient plc, Forvia SE, Magna International Inc., Ningbo Jifeng Auto Parts Co., Ltd. / Grammer AG, Toyota Boshoku Corporation, TS Tech Co., Ltd.",
+        "ere awarded an Automotive News PACE Award for technological excellence in 2021. In addition, we partnered with BASF and General Motors to develop the BDU in the 2022 GMC Hummer EV and won the Society of Plastics Engineers Automotive Innovation Award for the electric and autonomous vehicle systems category in 2023. Our BDU capabilities enable the highest power large-format vehicles by utilizi"
+      ],
+      "Ford": [
+        "MotorsMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2023-01-01 2023-12-31 0000842162 lear:FordMotorCompanyMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2025-01-01 2025-12-31 0000842162 lear:FordMotorCompanyMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2024-01-01 2024-12-31 0000842162 lear:Ford",
+        "ompanyMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2025-01-01 2025-12-31 0000842162 lear:FordMotorCompanyMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2024-01-01 2024-12-31 0000842162 lear:FordMotorCompanyMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2023-01-01 2023-12-31 0000842162 lear:Merc"
+      ],
+      "Stellantis": [
+        "swagenMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2023-01-01 2023-12-31 0000842162 lear:StellantisMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2025-01-01 2025-12-31 0000842162 lear:StellantisMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2024-01-01 2024-12-31 0000842162 lear:StellantisMember us-ga",
+        "lantisMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2025-01-01 2025-12-31 0000842162 lear:StellantisMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2024-01-01 2024-12-31 0000842162 lear:StellantisMember us-gaap:RevenueFromRightsConcentrationRiskMember us-gaap:SalesMember 2023-01-01 2023-12-31 0000842162 us-gaap:EstimateOfFairValue"
+      ],
+      "seating": [
+        "us-gaap:NoncontrollingInterestMember 2025-12-31 0000842162 lear:IGBauerhinMember 2023-01-01 2023-12-31 0000842162 lear:SeatingSegmentMember 2025-01-01 2025-12-31 0000842162 lear:ESystemsSegmentMember 2025-01-01 2025-12-31 0000842162 us-gaap:CorporateNonSegmentMember 2025-01-01 2025-12-31 0000842162 us-gaap:OtherCurrentAssetsMember 2025-12-31 0000842162 us-gaap:OtherCurrentAssetsMembe",
+        "DiscontinuedOperationsMember 2024-12-31 0000842162 us-gaap:DisposalGroupHeldforsaleNotDiscontinuedOperationsMember lear:SeatingSegmentMember 2024-12-31 0000842162 us-gaap:DisposalGroupHeldforsaleNotDiscontinuedOperationsMember us-gaap:CarryingReportedAmountFairValueDisclosureMember 2024-12-31 0000842162 us-gaap:DisposalGroupHeldforsaleNotDiscontinuedOperationsMember 2024-01-01 2024-12"
+      ],
+      "E-Systems": [
+        "g Statements.\" BUSINESS OF THE COMPANY General Lear Corporation is a global automotive technology leader in Seating and E-Systems, enabling superior in-vehicle experiences for consumers around the world. We supply complete seat systems, key seat components, complete electrical distribution and connection systems, high-voltage power distribution products, including battery disconnect uni",
+        "g cash flow and return excess cash to shareholders. Our business is organized under two reporting segments: Seating and E-Systems. Each of these segments has a varied product and technology portfolio across a number of component categories. Further, we continuously evaluate this portfolio, aligning it with industry trends while balancing risk-adjusted returns, which allows us to offer v"
+      ]
+    }
+  },
+  "alv": {
+    "form": "10-K",
+    "filing_date": "2026-02-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1034670/000119312526058162/alv-20251231.htm",
+    "hits": {
+      "General Motors": [
+        ".8 % 5.8 % Toyota 9.6 % 12.3 % VW 9.0 % 9.6 % Honda 8.3 % 3.8 % Hyundai 7.0 % 8.1 % Ford 6.8 % 3.8 % Nissan 5.3 % 3.4 % General Motors 5.2 % 4.4 % Mercedes Benz 5.0 % 2.4 % BMW 4.0 % 2.7 % 1) Source: S P Global January 2026 Although business with every major customer is split into at least several contracts (usually one contract per vehicle platform) and although the customer base has become"
+      ],
+      "Ford": [
+        "f products involved in such trade has increased significantly as a result of the exemption such eligibility currently affords from additional tariffs imposed against Canada and Mexico by executive orders in 2025. The USMCA is undergoing a joint review in 2026. If the USMCA is terminated, or otherwise substantially amended, it could have a material adverse impact on our financial pe",
+        "Ms and in particular by increased exports, mainly to Asian markets. The LVP decline of 1.0% in Europe was impacted by affordability issues and technology uncertainties. The LVP decline of 0.5% in North America was impacted by the EV market development, U.S. tariffs and growing consumer uncertainty, Japan increased by 1.8%, mainly impacted by domestic demand and US exports, suppleme"
+      ],
+      "Toyota": [
+        "China, there are a number of local suppliers that have close ties with the domestic vehicle manufacturers. For example, Toyota uses &#8220;keiretsu&#8221; (in-house) suppliers Tokai Rika for seatbelts and Toyoda Gosei for airbags and steering wheels. These suppliers generally receive most of the Toyota business in Japan, in the same way, Mobis, a major supplier to Hyundai/Kia in Sout",
+        "okai Rika for seatbelts and Toyoda Gosei for airbags and steering wheels. These suppliers generally receive most of the Toyota business in Japan, in the same way, Mobis, a major supplier to Hyundai/Kia in South Korea, generally receives a significant part of their business. Also BYD Auto., Ltd. (BYD) has a high degree of vertical integration, with a large proportion of in-house sourc"
+      ],
+      "Stellantis": [
+        "estrictedStockUnitsRSUMember alv:LongTermIncentivePlanMember 2025-01-01 2025-12-31 0001034670 2024-12-31 0001034670 alv:StellantisMember us-gaap:DamagesFromProductDefectsMember 2025-04-01 2025-06-30 0001034670 us-gaap:RetainedEarningsMember 2024-01-01 2024-12-31 0001034670 srt:AmericasMember 2024-12-31 0001034670 alv:MikaelBrattMember 2025-10-01 2025-12-31 0001034670 country:US 2025-12-3",
+        "2-12-31 0001034670 us-gaap:PerformanceSharesMember alv:LongTermIncentivePlanMember 2025-01-01 2025-12-31 0001034670 alv:StellantisMember srt:MaximumMember 2025-12-31 0001034670 alv:AsiaExcludingChinaMember 2024-12-31 0001034670 us-gaap:LandAndLandImprovementsMember 2025-12-31 0001034670 alv:SeniorUnsecuredRevolvingCreditFacilityMember alv:StandardRatingBaa1MoodysMember 2022-05-01 2022-05"
+      ],
+      "airbag": [
+        "ap:AdditionalPaidInCapitalMember 2023-01-01 2023-12-31 0001034670 alv:OtherLongTermDebtMember 2025-12-31 0001034670 alv:AirbagProductsMember 2025-01-01 2025-12-31 0001034670 us-gaap:RestrictedStockUnitsRSUMember 2024-12-31 0001034670 us-gaap:DebtSecuritiesMember us-gaap:PensionPlansDefinedBenefitMember us-gaap:ForeignPlanMember 2024-12-31 0001034670 us-gaap:RestrictedStockUnitsRSUMem",
+        "tySecuritiesMember us-gaap:ForeignPlanMember 2024-12-31 0001034670 us-gaap:LineOfCreditMember 2025-12-31 0001034670 alv:AirbagProductsMember 2023-01-01 2023-12-31 0001034670 us-gaap:OtherCurrentLiabilitiesMember alv:LessThanSixMonthsMember us-gaap:NondesignatedMember us-gaap:ForeignExchangeContractMember us-gaap:FairValueMeasurementsRecurringMember 2024-12-31 0001034670 us-gaap:FairV"
+      ],
+      "seatbelt": [
+        "tBenefitPlansAdjustmentBeforeTax 1 0001034670 srt:StandardPoorsBBBPlusRatingMember 2025-01-01 2025-12-31 0001034670 alv:SeatbeltProductsMember 2023-01-01 2023-12-31 0001034670 us-gaap:AccumulatedOtherComprehensiveIncomeMember 2024-12-31 0001034670 alv:ShareRepurchaseProgramMember 2024-01-01 2024-12-31 0001034670 us-gaap:AccumulatedOtherComprehensiveIncomeMember 2024-01-01 2024-12-31 00",
+        "2025-12-31 0001034670 us-gaap:OtherPostretirementBenefitPlansDefinedBenefitMember 2023-01-01 2023-12-31 0001034670 alv:SeatbeltProductsMember 2024-01-01 2024-12-31 0001034670 us-gaap:PensionPlansDefinedBenefitMember us-gaap:ForeignPlanMember 2023-01-01 2023-12-31 0001034670 2025-12-31 0001034670 alv:GlobalMember alv:ZfInflatorRecallMember 2025-01-01 2025-12-31 0001034670 alv:AsiaExclu"
+      ]
+    }
+  },
+  "tsla": {
+    "form": "10-K",
+    "filing_date": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "hits": {
+      "Fremont": [
+        "itions, the long-term effects of climate change, power outages or other events outside of our control. For example, our Fremont Factory and Gigafactory Nevada are located in seismically active regions in Northern California and Nevada, and our Gigafactory Shanghai is located in a flood-prone area. Moreover, the area in which our Gigafactory Texas is located experienced severe winter s",
+        "nufacturing facilities. Primary Manufacturing Facilities Location Owned or Leased Gigafactory Texas Austin, Texas Owned Fremont Factory Fremont, California Owned Gigafactory Nevada Sparks, Nevada Owned Gigafactory Berlin-Brandenburg Grunheide, Germany Owned Gigafactory Shanghai Shanghai, China * Megafactory Shanghai Shanghai, China * Gigafactory New York Buffalo, New York Leased Megaf"
+      ],
+      "Gigafactory": [
+        "1 0001318605 srt:MinimumMember 2025-01-01 2025-12-31 0001318605 srt:MaximumMember 2025-01-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MinimumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MaximumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithDe",
+        "-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MinimumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MaximumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithDelValleIndependentSchoolMember 2025-01-01 2025-12-31 0001318605 srt:ScenarioPreviouslyRepo"
+      ],
+      "Nevada": [
+        "ble of Contents Manufacturing We currently have manufacturing facilities in the U.S. in California, New York, Texas and Nevada. At these facilities, we manufacture and assemble, among other things, vehicles, certain vehicle parts and components, such as our battery packs and battery cells, energy storage components and systems and solar products and components. Internationally, we al",
+        "climate change, power outages or other events outside of our control. For example, our Fremont Factory and Gigafactory Nevada are located in seismically active regions in Northern California and Nevada, and our Gigafactory Shanghai is located in a flood-prone area. Moreover, the area in which our Gigafactory Texas is located experienced severe winter storms in the first quarter of 2"
+      ],
+      "Texas": [
+        "5 srt:MinimumMember 2025-01-01 2025-12-31 0001318605 srt:MaximumMember 2025-01-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MinimumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MaximumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithDelVall",
+        "-31 0001318605 tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MinimumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 srt:MaximumMember tsla:GigafactoryTexasWithTravisMember 2025-01-01 2025-12-31 0001318605 tsla:GigafactoryTexasWithDelValleIndependentSchoolMember 2025-01-01 2025-12-31 0001318605 srt:ScenarioPreviouslyReportedM"
+      ],
+      "Shanghai": [
+        "le educational assistance programs support approximately 7,000 learners in fields like engineering and AI. Across Tesla Shanghai and APAC region, robust programming, including internships, trainee and apprenticeship programs created pathways for employees to develop. In partnership with educational partners, interns, apprentices and trainees are able to obtain skills necessary to grow",
+        "and Gigafactory Nevada are located in seismically active regions in Northern California and Nevada, and our Gigafactory Shanghai is located in a flood-prone area. Moreover, the area in which our Gigafactory Texas is located experienced severe winter storms in the first quarter of 2021 that had a widespread impact on utilities and transportation. If 22 Table of Contents major disasters"
+      ],
+      "Berlin-Brandenburg": [
+        "Texas Austin, Texas Owned Fremont Factory Fremont, California Owned Gigafactory Nevada Sparks, Nevada Owned Gigafactory Berlin-Brandenburg Grunheide, Germany Owned Gigafactory Shanghai Shanghai, China * Megafactory Shanghai Shanghai, China * Gigafactory New York Buffalo, New York Leased Megafactory Lathrop Lathrop, California Leased * We own the building and the land use rights with an initial t"
+      ],
+      "Panasonic": [
+        "l require substantially more cells to grow our business according to our plans. Currently, we rely on suppliers such as Panasonic and Contemporary Amperex Technology Co. Limited (CATL) for these cells. We have to date fully qualified only a very limited number of such suppliers and have limited flexibility in changing suppliers. Any disruption in the supply of battery cells from our sup"
+      ],
+      "CATL": [
+        "ording to our plans. Currently, we rely on suppliers such as Panasonic and Contemporary Amperex Technology Co. Limited (CATL) for these cells. We have to date fully qualified only a very limited number of such suppliers and have limited flexibility in changing suppliers. Any disruption in the supply of battery cells from our suppliers could limit production of our vehicles and ener"
+      ]
+    }
+  },
+  "mck": {
+    "form": "10-K",
+    "filing_date": "2026-05-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+    "hits": {
+      "CVS": [
+        "(&#8220;GPOs&#8221;) accounted for approximately 73% of our total consolidated revenues. Sales to our largest customer, CVS Health Corporation (&#8220;CVS&#8221;), accounted for approximately 24% of our total consolidated revenues in fiscal 2026. In fiscal 2023, we extended our pharmaceutical distribution partnership with CVS to June 2027. Sales to our next two largest customers a",
+        "for approximately 73% of our total consolidated revenues. Sales to our largest customer, CVS Health Corporation (&#8220;CVS&#8221;), accounted for approximately 24% of our total consolidated revenues in fiscal 2026. In fiscal 2023, we extended our pharmaceutical distribution partnership with CVS to June 2027. Sales to our next two largest customers accounted for 11% and 10% of tot"
+      ],
+      "Walmart": [
+        "nd patients. We also source generic pharmaceutical drugs through our ClarusONE Sourcing Services LLP joint venture with Walmart Inc. (&#8220;ClarusONE&#8221;). 4 Table of Contents Item 1 Index McKESSON CORPORATION U.S. Pharmaceutical Our U.S. Pharmaceutical business operates and serves customers through a network of 27 distribution centers in the U.S., including two strategic redistri",
+        "ice President, Talent Management and Development from 2021 to 2022. Chief People Leader, Global Corporate Functions for Walmart Inc. (retail) from 2018 to 2021. 29 Table of Contents McKESSON CORPORATION PART II Item 5. Market for Registrant&#8217;s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities. Market Information: The principal market on which o"
+      ],
+      "distribution center": [
+        "l brand medical-surgical products as well as its own line of more than 4,000 high-quality products through a network of distribution centers in the U.S. During fiscal 2026, we announced our intention to separate this segment into an independent company. As a part of the separation strategy, on April 20, 2026, we announced a definitive agreement under which funds managed by affiliates of Apollo Gl",
+        "CORPORATION U.S. Pharmaceutical Our U.S. Pharmaceutical business operates and serves customers through a network of 27 distribution centers in the U.S., including two strategic redistribution centers. We invest in technology and other systems at all of our distribution centers to enhance safety, reliability, and product availability. For example, we offer McKesson Connect SM , an internet-based"
+      ]
+    }
+  },
+  "wst": {
+    "form": "10-K",
+    "filing_date": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/105770/000010577026000010/wst-20251231.htm",
+    "hits": {
+      "Kinston": [
+        "Proprietary Products Greenfield, IN (2) Contract Manufactured Products Grand Rapids, MI Contract Manufactured Products Kinston, NC Proprietary Products Kearney, NE Proprietary Products Jersey Shore, PA Proprietary Products Williamsport, PA Proprietary Products and Contract Manufactured Products Cayey, Puerto Rico Proprietary Products and Contract Manufactured Products South America B"
+      ],
+      "Jersey Shore": [
+        "ducts Grand Rapids, MI Contract Manufactured Products Kinston, NC Proprietary Products Kearney, NE Proprietary Products Jersey Shore, PA Proprietary Products Williamsport, PA Proprietary Products and Contract Manufactured Products Cayey, Puerto Rico Proprietary Products and Contract Manufactured Products South America Brazil Sao Paulo Proprietary Products Europe Denmark Horsens Proprietary"
+      ],
+      "elastomeric": [
+        "our investments in improvements to our manufacturing processes, product enhancements, and additional investments in our elastomeric packaging components, formulation development, integrated drug containment systems, self-injection systems and drug administration consumables. We expense research and development costs as incurred. Our research and development expenses fluctuate from period",
+        "mer asset impairments also took place. Efforts remain focused on the continued investment in (1) primary injectables in elastomeric components, formulation development packaging and (2) drug containment systems, self-injection systems, and drug administration consumables. All of the R D costs incurred during 2025, 2024 and 2023 related to Proprietary Products. 32 Selling, General and Admi"
+      ]
+    }
+  },
+  "adm": {
+    "form": "10-K",
+    "filing_date": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
+    "hits": {
+      "Decatur": [
+        "d North America crush volumes driven by improved utilization after the restoration of operations at the Company&#8217;s Decatur, Illinois facility. The processed corn volumes were consistent year over year. Federal Clean Fuel Production Credits and Federal Blenders&#8217; and Producers&#8217; Credits Biodiesel tax incentives have been provided through various U.S. statutes. The Inflat",
+        "Other income - net of $150 million decreased $101 million, driven by lower third party insurance recoveries related to Decatur East and West. Income taxes of $182 million decreased $294 million. The Company&#8217;s effective tax rate for 2025 was 14.5% compared to 21.1% for 2024 . The change in the effective rate was driven primarily by tax treatment of non-recurring items and the Co"
+      ],
+      "crushing": [
+        "m:AgServicesMember adm:AgServicesandOilseedsMember 2025-01-01 2025-12-31 0000007084 us-gaap:OperatingSegmentsMember adm:CrushingMember adm:AgServicesandOilseedsMember us-gaap:TransferredAtPointInTimeMember 2025-01-01 2025-12-31 0000007084 us-gaap:OperatingSegmentsMember adm:CrushingMember adm:AgServicesandOilseedsMember us-gaap:TransferredOverTimeMember 2025-01-01 2025-12-31 0000007084",
+        "seedsMember us-gaap:TransferredAtPointInTimeMember 2025-01-01 2025-12-31 0000007084 us-gaap:OperatingSegmentsMember adm:CrushingMember adm:AgServicesandOilseedsMember us-gaap:TransferredOverTimeMember 2025-01-01 2025-12-31 0000007084 us-gaap:OperatingSegmentsMember adm:CrushingMember adm:AgServicesandOilseedsMember 2025-01-01 2025-12-31 0000007084 us-gaap:OperatingSegmentsMember adm:Re"
+      ],
+      "soybean": [
+        "r 2025-12-31 0000007084 adm:CornMember us-gaap:DesignatedAsHedgingInstrumentMember 2025-01-01 2025-12-31 0000007084 adm:SoybeanMember us-gaap:DesignatedAsHedgingInstrumentMember srt:MinimumMember 2025-12-31 0000007084 adm:SoybeanMember us-gaap:DesignatedAsHedgingInstrumentMember srt:MaximumMember 2025-12-31 0000007084 adm:SoybeanMember us-gaap:DesignatedAsHedgingInstrumentMember 2025-",
+        "31 0000007084 adm:SoybeanMember us-gaap:DesignatedAsHedgingInstrumentMember srt:MinimumMember 2025-12-31 0000007084 adm:SoybeanMember us-gaap:DesignatedAsHedgingInstrumentMember srt:MaximumMember 2025-12-31 0000007084 adm:SoybeanMember us-gaap:DesignatedAsHedgingInstrumentMember 2025-01-01 2025-12-31 0000007084 srt:NaturalGasReservesMember us-gaap:DesignatedAsHedgingInstrumentMember s"
+      ],
+      "corn processing": [
+        "uce the variability of cash flows associated with the Company&#8217;s forecasted purchases of corn. The Company&#8217;s corn processing plants normally grind approximately 56 million bushels per month. During the past 12 months, the Company hedged between 12 % and 30 % of its monthly grind. At December 31, 2025, the Company had designated hedges representing between 7 % to 26 % of its anticip"
+      ]
+    }
+  },
+  "de": {
+    "form": "10-K",
+    "filing_date": "2025-12-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm",
+    "hits": {
+      "Waterloo": [
+        "reuth, Germany &#8203; Hamm AG &#8203; CF Torr&#233;on, Mexico &#8203; Torr&#233;on Engine Factory &#8203; PPA, SAT, CF Waterloo, Iowa &#8203; John Deere Engine Works John Deere Waterloo Foundry John Deere Waterloo Works &#8203; PPA, CF Windhagen, Germany &#8203; Wirtgen GmbH &#8203; CF Zweibr&#252;cken, Germany &#8203; John Deere Werke Zweibr&#252;cken Factory &#8203; PPA, SAT &#8203;",
+        "xico &#8203; Torr&#233;on Engine Factory &#8203; PPA, SAT, CF Waterloo, Iowa &#8203; John Deere Engine Works John Deere Waterloo Foundry John Deere Waterloo Works &#8203; PPA, CF Windhagen, Germany &#8203; Wirtgen GmbH &#8203; CF Zweibr&#252;cken, Germany &#8203; John Deere Werke Zweibr&#252;cken Factory &#8203; PPA, SAT &#8203; ITEM 3. LEGAL PROCEEDINGS. On January 15, 2025, the Feder"
+      ],
+      "Moline": [
+        "ation) &#8203; (IRS Employer Identification No.) &#8203; &#8203; &#8203; &#8203; &#8203; &#8203; One John Deere Place , Moline , Illinois &#8203; 61265 &#8203; ( 309 ) 765-8000 (Address of principal executive offices) &#8203; (Zip Code) &#8203; (Registrant&#8217;s telephone number, including area code) &#8203; SECURITIES REGISTERED PURSUANT TO SECTION 12(b) OF THE ACT &#8203; &#8203;",
+        "John Deere Des Moines Works Factory &#8203; PPA Dubuque, Iowa &#8203; John Deere Dubuque Works Factory &#8203; CF East Moline, Illinois &#8203; John Deere Harvester Works Factory &#8203; PPA Joensuu, Finland &#8203; Finland Forestry Factory &#8203; CF Fuquay, North Carolina &#8203; John Deere Turf Care Factory &#8203; SAT Getafae, Spain &#8203; John Deere Iberica, S.A. &#8203; PPA,"
+      ],
+      "East Moline": [
+        "8203; John Deere Des Moines Works Factory &#8203; PPA Dubuque, Iowa &#8203; John Deere Dubuque Works Factory &#8203; CF East Moline, Illinois &#8203; John Deere Harvester Works Factory &#8203; PPA Joensuu, Finland &#8203; Finland Forestry Factory &#8203; CF Fuquay, North Carolina &#8203; John Deere Turf Care Factory &#8203; SAT Getafae, Spain &#8203; John Deere Iberica, S.A. &#8203; PPA,"
+      ],
+      "Davenport": [
+        "ugusta Works Factory &#8203; SAT Catal&#227;o, Brazil &#8203; John Deere Brasil Ltda (Catal&#227;o) Factory &#8203; PPA Davenport, Iowa &#8203; John Deere Davenport Works Factory &#8203; CF Des Moines, Iowa &#8203; John Deere Des Moines Works Factory &#8203; PPA Dubuque, Iowa &#8203; John Deere Dubuque Works Factory &#8203; CF East Moline, Illinois &#8203; John Deere Harvester Works Fac",
+        "tal&#227;o, Brazil &#8203; John Deere Brasil Ltda (Catal&#227;o) Factory &#8203; PPA Davenport, Iowa &#8203; John Deere Davenport Works Factory &#8203; CF Des Moines, Iowa &#8203; John Deere Des Moines Works Factory &#8203; PPA Dubuque, Iowa &#8203; John Deere Dubuque Works Factory &#8203; CF East Moline, Illinois &#8203; John Deere Harvester Works Factory &#8203; PPA Joensuu, Finland &"
+      ],
+      "tractor": [
+        "RICULTURE TURF &#8203; CONSTRUCTION FORESTRY &#8203; FINANCIAL SERVICES PRODUCTS &#8203; &#9679; 4WD/track and row crop tractors &#9679; Harvesters &#9679; Cotton Pickers and Cotton Strippers &#9679; Sugarcane Harvesters &#9679; Sugarcane Loaders &#9679; Soil Preparation, Tillage, Seeding, Application, and Crop Care Equipment &#8203; &#9679; Specialty, Utility, and Compact Tractors &#",
+        "oil Preparation, Tillage, Seeding, Application, and Crop Care Equipment &#8203; &#9679; Specialty, Utility, and Compact Tractors &#9679; Self-Propelled Forage Harvesters and Attachments &#9679; Hay and Forage Equipment &#9679; Rotary Mowers &#9679; Utility Vehicles &#9679; Riding Lawn Equipment and Commercial Mowing Equipment &#9679; Golf Course Equipment &#8203; &#9679; Backhoe Loade"
+      ]
+    }
+  },
+  "tsn": {
+    "form": "10-K",
+    "filing_date": "2026-11-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm",
+    "hits": {
+      "Springdale": [
+        "other jurisdiction of incorporation or organization) (I.R.S. Employer Identification No.) 2200 West Don Tyson Parkway, Springdale, Arkansas 72762-6999 (Address of principal executive offices) (Zip Code) (479) 290-4000 (Registrant&#8217;s telephone number, including area code) Securities Registered Pursuant to Section 12(b) of the Act: Title of Each Class Trading Symbol Name of Each Exch",
+        "high-quality food to every table in the world, safely and affordably, now and for future generations. Headquartered in Springdale, Arkansas, the Company had approximately 124,000 employees (&#8220;team members&#8221;) on October 3, 2026. Through its core values, Tyson Foods strives to operate with integrity, create value for its shareholders, customers, communities and team members, be"
+      ],
+      "chicken": [
+        "ferredConsiderationMember tsn:VerticallyIntegratedBrazilianPoultryProducerMember 2026-10-03 0000100493 tsn:ViennaGeorgiaChickenFacilityMember 2024-09-28 0000100493 tsn:ViennaGeorgiaChickenFacilityMember 2023-10-01 2024-09-28 0000100493 us-gaap:LandMember 2026-10-03 0000100493 us-gaap:LandMember 2025-09-27 0000100493 tsn:BuildingsAndLeaseholdImprovementsMember 2026-10-03 0000100493 tsn",
+        "ultryProducerMember 2026-10-03 0000100493 tsn:ViennaGeorgiaChickenFacilityMember 2024-09-28 0000100493 tsn:ViennaGeorgiaChickenFacilityMember 2023-10-01 2024-09-28 0000100493 us-gaap:LandMember 2026-10-03 0000100493 us-gaap:LandMember 2025-09-27 0000100493 tsn:BuildingsAndLeaseholdImprovementsMember 2026-10-03 0000100493 tsn:BuildingsAndLeaseholdImprovementsMember 2025-09-27 000010049"
+      ],
+      "beef": [
+        "lationshipsMember 2026-10-03 0000100493 srt:MaximumMember us-gaap:CustomerRelationshipsMember 2026-10-03 0000100493 tsn:BeefMember 2024-09-29 2025-09-27 0000100493 tsn:VerticallyIntegratedBrazilianPoultryProducerMember 2026-07-06 0000100493 tsn:VerticallyIntegratedBrazilianPoultryProducerMember 2026-07-06 2026-07-06 0000100493 tsn:DeferredConsiderationMember tsn:VerticallyIntegrate",
+        "-gaap:ConstructionInProgressMember 2026-10-03 0000100493 us-gaap:ConstructionInProgressMember 2025-09-27 0000100493 tsn:BeefMember 2024-09-28 0000100493 tsn:PorkMember 2024-09-28 0000100493 tsn:ChickenMember 2024-09-28 0000100493 tsn:PreparedFoodsMember 2024-09-28 0000100493 tsn:InternationalMember 2024-09-28 0000100493 tsn:PorkMember 2024-09-29 2025-09-27 0000100493 tsn:ChickenMem"
+      ],
+      "pork": [
+        "26-10-03 0000100493 us-gaap:ConstructionInProgressMember 2025-09-27 0000100493 tsn:BeefMember 2024-09-28 0000100493 tsn:PorkMember 2024-09-28 0000100493 tsn:ChickenMember 2024-09-28 0000100493 tsn:PreparedFoodsMember 2024-09-28 0000100493 tsn:InternationalMember 2024-09-28 0000100493 tsn:PorkMember 2024-09-29 2025-09-27 0000100493 tsn:ChickenMember 2024-09-29 2025-09-27 0000100493",
+        "r 2024-09-28 0000100493 tsn:PreparedFoodsMember 2024-09-28 0000100493 tsn:InternationalMember 2024-09-28 0000100493 tsn:PorkMember 2024-09-29 2025-09-27 0000100493 tsn:ChickenMember 2024-09-29 2025-09-27 0000100493 tsn:PreparedFoodsMember 2024-09-29 2025-09-27 0000100493 tsn:InternationalMember 2024-09-29 2025-09-27 0000100493 tsn:BeefMember 2025-09-27 0000100493 tsn:PorkMember 202"
+      ],
+      "processing plants": [
+        "atters Poultry. On August 30, 2019, a putative class of non-supervisory production and maintenance employees at chicken processing plants in the continental United States filed class action complaints against us and certain of our subsidiaries, as well as several other poultry processing companies, in the United States District Court for the District of Maryland. The plaintiffs allege that the",
+        "ions were consolidated, including an amended consolidated complaint containing additional allegations concerning turkey processing plants and naming additional defendants. Following mediation, on June 14, 2024, the Company reached an agreement in principle with the putative class plaintiffs to settle all claims in the case for an aggregate amount of $ 115.5 million. On February 11, 2025, the Co"
+      ]
+    }
+  }
+}

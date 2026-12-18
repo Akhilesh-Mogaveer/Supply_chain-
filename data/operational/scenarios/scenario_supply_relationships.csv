@@ -1,0 +1,2 @@
+relationship_id,supplier_id,customer_id,component_id,product_id,relationship_type,evidence_status,relationship_scope,evidence_url,supporting_excerpt,evidence_date,source_id,retrieval_date,period,provenance_note
+scen_rel_bg_adm_grain,bg,adm,comp_food_raw_oilseed_grain,prod_adm_soy_corn_ingredients,scenario_commodity_supply,scenario-only,Scenario-only raw corn & soybean oilseed origination commodity pathway (not contracted disclosure),,,,src_phase_o1_scenario,2026-12-17,2026,Scenario-only assumption (not contracted supply disclosure)

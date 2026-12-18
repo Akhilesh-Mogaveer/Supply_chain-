@@ -6,6 +6,7 @@ import type {
   ValidationSummaryData,
 } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
+import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { MetricReadout } from "../common/KpiCard";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
@@ -62,17 +63,16 @@ export function ValidationView({ onInspectCompany }: ValidationViewProps) {
   }, [top10Only, page]);
 
   if (loading && !summary) {
-    return <div className="h-60 animate-pulse rounded-xl border border-seam bg-carbon" />;
+    return <LoadingSkeleton rows={5} label="Loading Phase 6 validation robustness metrics..." />;
   }
 
   if (error) {
     return (
-      <div
-        role="alert"
-        className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
-      >
-        {error}
-      </div>
+      <ErrorState
+        title="Model validation telemetry unavailable"
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
     );
   }
 
@@ -139,29 +139,38 @@ export function ValidationView({ onInspectCompany }: ValidationViewProps) {
           </div>
           <div className="overflow-x-auto rounded-lg border border-seam">
             <table className="w-full border-collapse text-left text-xs">
+              <caption className="sr-only">Weighting configuration sensitivity summary</caption>
               <thead>
-                <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
-                  <th className="px-3 py-2.5 font-medium">Scheme</th>
-                  <th className="px-3 py-2.5 font-medium">Rho</th>
-                  <th className="px-3 py-2.5 font-medium">Top-10</th>
-                  <th className="px-3 py-2.5 font-medium">Top-20</th>
-                  <th className="px-3 py-2.5 font-medium">Max shift</th>
-                  <th className="px-3 py-2.5 font-medium">Flips</th>
+                <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+                  <th className="px-3.5 py-2.5 font-medium">Scheme</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Rho</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Top-10</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Top-20</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Max shift</th>
+                  <th className="px-3.5 py-2.5 text-right font-medium">Flips</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-seam/60">
                 {sensitivity.map((s) => (
-                  <tr key={s.weighting_scheme} className="hover:bg-white/[0.02]">
-                    <td className="px-3 py-2.5 font-mono font-medium text-slate-100">
+                  <tr key={s.weighting_scheme} className="transition-colors hover:bg-white/[0.025]">
+                    <td className="px-3.5 py-2.5 font-mono font-medium text-slate-100">
                       {s.weighting_scheme}
                     </td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums">
                       {s.spearman_rho_active_suppliers.toFixed(4)}
                     </td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">{s.top_10_overlap_pct.toFixed(0)}%</td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">{s.top_20_overlap_pct.toFixed(0)}%</td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">{s.max_abs_rank_shift_all}</td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">{s.category_changes_vs_baseline}</td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums">
+                      {s.top_10_overlap_pct.toFixed(0)}%
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums">
+                      {s.top_20_overlap_pct.toFixed(0)}%
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums">
+                      {s.max_abs_rank_shift_all}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums">
+                      {s.category_changes_vs_baseline}
+                    </td>
                   </tr>
                 ))}
               </tbody>

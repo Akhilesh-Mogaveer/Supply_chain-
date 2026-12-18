@@ -1,0 +1,47 @@
+component_id,component_name,component_category,industry,standard_code,technical_specs,unit_of_measure,source_id,retrieval_date,evidence_status
+comp_api_tofacitinib_citrate,Tofacitinib Citrate,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_penicillin_g_benzathine,Penicillin G Benzathine,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_ritlecitinib_tosylate,Ritlecitinib Tosylate,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_penicillin_g_procaine,Penicillin G Procaine,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_talazoparib_tosylate,Talazoparib Tosylate,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_amlodipine_besylate,Amlodipine Besylate,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_atorvastatin_calcium_trihydrate,Atorvastatin Calcium Trihydrate,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_canagliflozin,Canagliflozin,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_metformin_hydrochloride,Metformin Hydrochloride,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_apalutamide,Apalutamide,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_darunavir_ethanolate,Darunavir Ethanolate,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_6_l1_capsi,Human Papillomavirus Type 6 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_11_l1_caps,Human Papillomavirus Type 11 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_16_l1_caps,Human Papillomavirus Type 16 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_18_l1_caps,Human Papillomavirus Type 18 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_31_l1_caps,Human Papillomavirus Type 31 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_33_l1_caps,Human Papillomavirus Type 33 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_45_l1_caps,Human Papillomavirus Type 45 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_52_l1_caps,Human Papillomavirus Type 52 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_human_papillomavirus_type_58_l1_caps,Human Papillomavirus Type 58 L1 Capsid Protein Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_vorinostat,Vorinostat,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_pembrolizumab,Pembrolizumab,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_berahyaluronidase_alfa,Berahyaluronidase Alfa,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_water,Water,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_doravirine,Doravirine,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_bacillus_calmette_guerin_substrain_t,Bacillus Calmette-Guerin Substrain Tice Live Antigen,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_ivermectin,Ivermectin,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_donanemab,Donanemab,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_insulin_lispro,Insulin Lispro,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_tirzepatide,Tirzepatide,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_lasmiditan,Lasmiditan,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_api_orforglipron_calcium,Orforglipron Calcium,Active Pharmaceutical Ingredient,pharmaceuticals,,,mg_or_mL_dosage_strength,src_openfda_ndc,2026-12-17,verified
+comp_hs_8542,Electronic integrated circuits (HS 8542),HS Harmonized Trade Commodity Benchmark,electronics,HS-8542,,kg_or_USD_trade,src_un_comtrade_preview,2026-12-17,verified
+comp_hs_8708,Motor vehicle parts and accessories (HS 8708),HS Harmonized Trade Commodity Benchmark,automotive,HS-8708,,kg_or_USD_trade,src_un_comtrade_preview,2026-12-17,verified
+comp_hs_3004,Packaged medicaments (HS 3004),HS Harmonized Trade Commodity Benchmark,pharmaceuticals,HS-3004,,kg_or_USD_trade,src_un_comtrade_preview,2026-12-17,verified
+comp_hs_1001,Wheat and meslin grain (HS 1001),HS Harmonized Trade Commodity Benchmark,food_agriculture,HS-1001,,kg_or_USD_trade,src_un_comtrade_preview,2026-12-17,verified
+comp_hs_1201,Soybeans oilseeds (HS 1201),HS Harmonized Trade Commodity Benchmark,food_agriculture,HS-1201,,kg_or_USD_trade,src_un_comtrade_preview,2026-12-17,verified
+comp_hs_3102,Mineral or chemical nitrogenous fertilizers (HS 3102),HS Harmonized Trade Commodity Benchmark,food_agriculture,HS-3102,,kg_or_USD_trade,src_un_comtrade_preview,2026-12-17,verified
+comp_semi_logic_wafer_euv,Leading-Edge Foundry Logic Silicon Wafer (EUV / CoWoS),Semiconductor Wafer Fabrication & Advanced Packaging,electronics,HS-8542,"Leading-edge FinFET/GAA logic wafer <=5nm, EUV lithography, CoWoS interposer packaging",wafer_300mm,src_sec_edgar,2026-12-17,disclosed
+comp_semi_hbm_dram,High-Bandwidth Memory (HBM / DRAM Memory Die),Semiconductor Memory,electronics,HS-8542,Stacked HBM3/HBM3E high-bandwidth memory and server DRAM,memory_stack,src_sec_edgar,2026-12-17,disclosed
+comp_auto_ev_battery_cell,Automotive Lithium-Ion Battery Cell Pack,EV Battery & Energy Storage,automotive,HS-8507,High-voltage lithium-ion traction battery cells (Panasonic/CATL external qualification noted in TSLA 10-K),kwh_pack,src_sec_edgar,2026-12-17,disclosed
+comp_auto_inverter,Automotive High-Voltage Power Electronics Inverter,e-Propulsion Power Electronics,automotive,HS-8504,"EV/hybrid traction inverter, DC/DC converter, onboard charger assembly",inverter_unit,src_sec_edgar,2026-12-17,disclosed
+comp_auto_seating,Complete Automotive Seating & E-Systems Assembly,Automotive Interior & Wiring Systems,automotive,HS-9401,"OEM seat frames, trim, and low/high-voltage wiring E-Systems",seat_set,src_sec_edgar,2026-12-17,disclosed
+comp_auto_safety_airbag,Automotive Airbag & Seatbelt Passive Safety Assembly,Passive Vehicle Safety Systems,automotive,HS-8708,OEM driver/passenger/curtain airbag modules and pretensioner seatbelts,safety_module,src_sec_edgar,2026-12-17,disclosed
+comp_pharma_elastomer_containment,Elastomeric Parenteral Vial Containment & Plungers,Primary Pharmaceutical Packaging,pharmaceuticals,USP-381,Sterile fluoropolymer-coated elastomeric closures for injectable biologics,closure_unit,src_sec_edgar,2026-12-17,disclosed
+comp_food_raw_oilseed_grain,Raw Corn & Soybean Oilseed Agricultural Input,Agricultural Raw Material,food_agriculture,HS-1201,Bulk yellow corn and soybeans for crushing and wet milling (~56M bushels/mo ADM network disclosure),bushel,src_sec_edgar,2026-12-17,disclosed

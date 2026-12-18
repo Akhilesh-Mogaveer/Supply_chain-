@@ -7,6 +7,7 @@ import type {
   VulnerabilityItem,
 } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
+import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
 
@@ -178,14 +179,9 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
       </section>
 
       {error ? (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
-        >
-          {error}
-        </div>
+        <ErrorState title="Risk intelligence unavailable" message={error} />
       ) : loading ? (
-        <div className="h-56 animate-pulse rounded-xl border border-seam bg-carbon" />
+        <LoadingSkeleton rows={5} label="Loading Phase 5 criticality and vulnerability indices..." />
       ) : subTab === "criticality" ? (
         <>
           <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">

@@ -47,21 +47,37 @@ export function HorizontalBarChart({
     ? 2
     : 0;
 
+  const unitTrimmed = unit.trim();
+  const isCompactUnit = !unitTrimmed || unitTrimmed === "%" || unitTrimmed.length <= 2;
+  const formatVal = (val: number, decimals: number) =>
+    val.toLocaleString(undefined, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  const formatInlineUnit = () => {
+    if (!unitTrimmed) return "";
+    return unitTrimmed === "%" ? "%" : ` ${unitTrimmed}`;
+  };
+
   return (
     <section
       aria-label={title}
       className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="font-display text-sm font-medium text-slate-100">{title}</h3>
-          {subtitle ? <p className="mt-1 text-xs text-[#7C8CA4]">{subtitle}</p> : null}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+          <h3 className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
+            {title}
+          </h3>
+          {subtitle ? (
+            <p className="mt-1 mb-0 text-xs leading-relaxed text-[#8B9BB4]">{subtitle}</p>
+          ) : null}
         </div>
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
         >
           <Table size={15} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
           <span>{showTable ? "Bar view" : "Table view"}</span>
@@ -74,12 +90,18 @@ export function HorizontalBarChart({
         <div className="overflow-x-auto rounded-lg border border-seam">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
-                <th className="px-3 py-2.5 font-medium">Entity</th>
-                <th className="px-3 py-2.5 font-medium">Value{unit ? ` (${unit})` : ""}</th>
-                {secondaryLabel ? <th className="px-3 py-2.5 font-medium">{secondaryLabel}</th> : null}
+              <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+                <th className="px-3.5 py-2.5 font-medium">Entity</th>
+                <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
+                  Value{unit ? ` (${unit})` : ""}
+                </th>
+                {secondaryLabel ? (
+                  <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
+                    {secondaryLabel}
+                  </th>
+                ) : null}
                 {items.some((i) => i.category) ? (
-                  <th className="px-3 py-2.5 font-medium">Category</th>
+                  <th className="px-3.5 py-2.5 font-medium">Category</th>
                 ) : null}
               </tr>
             </thead>
@@ -104,14 +126,14 @@ export function HorizontalBarChart({
                       item.label
                     )}
                   </td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-100">
-                    {item.value.toFixed(valueDecimals)}
-                    {unit}
+                  <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-slate-100">
+                    {formatVal(item.value, valueDecimals)}
+                    {formatInlineUnit()}
                   </td>
                   {secondaryLabel ? (
-                    <td className="px-3 py-2.5 font-mono tabular-nums text-indigo-300">
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-indigo-300">
                       {item.secondaryValue !== undefined
-                        ? `${item.secondaryValue.toFixed(secondaryDecimals)}${unit}`
+                        ? `${formatVal(item.secondaryValue, secondaryDecimals)}${formatInlineUnit()}`
                         : "—"}
                     </td>
                   ) : null}
@@ -137,7 +159,7 @@ export function HorizontalBarChart({
             return (
               <div
                 key={item.id}
-                className={`grid grid-cols-[minmax(96px,130px)_minmax(0,1fr)_52px] items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-150 sm:grid-cols-[minmax(120px,210px)_minmax(0,1fr)_64px] sm:gap-3 sm:px-2.5 ${
+                className={`grid grid-cols-[minmax(88px,120px)_minmax(0,1fr)_auto] items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-150 sm:grid-cols-[minmax(120px,200px)_minmax(0,1fr)_auto] sm:gap-3 sm:px-2.5 ${
                   isSelected ? "bg-white/[0.06] ring-1 ring-white/20" : "hover:bg-white/[0.03]"
                 }`}
               >
@@ -182,9 +204,18 @@ export function HorizontalBarChart({
                   ) : null}
                 </div>
 
-                <div className="text-right font-mono text-xs font-medium tabular-nums text-slate-100">
-                  {item.value.toFixed(valueDecimals)}
-                  {unit}
+                <div className="min-w-[52px] shrink-0 text-right font-mono text-xs font-medium tabular-nums text-slate-100 sm:min-w-[64px]">
+                  {isCompactUnit ? (
+                    <>
+                      {formatVal(item.value, valueDecimals)}
+                      {formatInlineUnit()}
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-end leading-tight">
+                      <span>{formatVal(item.value, valueDecimals)}</span>
+                      <span className="text-[10px] font-normal text-[#7C8CA4]">{unitTrimmed}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             );
