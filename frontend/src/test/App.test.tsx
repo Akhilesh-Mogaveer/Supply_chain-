@@ -916,8 +916,12 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     expect(screen.getAllByText(/Manufacturing/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Shipping/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Warehousing/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/How SCCS models disruption propagation/i)).toBeInTheDocument();
-    expect(screen.getByText(/Eight integrated intelligence modules/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /How SCCS models disruption propagation/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Eight integrated intelligence modules/i })
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 

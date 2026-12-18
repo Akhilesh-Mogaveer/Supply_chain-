@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   Activity,
   AlertCircle,
@@ -6,7 +6,6 @@ import {
   BarChart3,
   Boxes,
   Factory,
-  GitBranch,
   Layers,
   Menu,
   Network,
@@ -14,14 +13,10 @@ import {
   RefreshCw,
   Scale,
   Share2,
-  ShieldAlert,
-  ShieldCheck,
-  Target,
   X,
   Zap,
 } from "lucide-react";
 import type { ConsoleTab, HealthData, NetworkSummaryData } from "../../types/sccs";
-import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
 import {
   CursorEffectsOverlay,
@@ -29,6 +24,7 @@ import {
 } from "../landing/CursorEffects";
 import { useMotionCapabilities } from "../landing/useMotionCapabilities";
 import { LandingGlobeStage } from "../landing/LandingGlobeStage";
+import { MethodologySection } from "../landing/MethodologySection";
 
 interface LandingPageProps {
   health: HealthData | null;
@@ -81,40 +77,12 @@ const CAPABILITY_BLOCKS: Array<{
   },
 ];
 
-const PIPELINE_STEPS = [
-  {
-    step: "01",
-    title: "Isolate disrupted supplier",
-    detail:
-      "Clones the 250-company, 445-edge directed master graph and removes selected target suppliers inside an independent scenario copy.",
-  },
-  {
-    step: "02",
-    title: "Traverse direct Tier 1 links",
-    detail:
-      "Identifies immediate customers (supplier_id to customer_id) directly exposed at shortest BFS hop distance d = 1.",
-  },
-  {
-    step: "03",
-    title: "Propagate indirect Tier 2+ cascades",
-    detail:
-      "Traces transitive downstream reachability across deeper tiers while avoiding multi-source double counting via union reachability.",
-  },
-  {
-    step: "04",
-    title: "Audit unaffected recorded suppliers",
-    detail:
-      "Separates suppliers inside the full affected set from strictly unaffected recorded suppliers outside it without claiming operational failure.",
-  },
-];
-
 const ENGINE_PILLARS: Array<{
   name: string;
   tag: string;
   summary: string;
   tab: ConsoleTab;
   cta: string;
-  accentClass: string;
   icon: typeof Network;
 }> = [
   {
@@ -124,7 +92,6 @@ const ENGINE_PILLARS: Array<{
       "Phases 1–6 topological centrality, single & multi-source BFS cascades, Tier-by-tier redundancy, and weight sensitivity validation.",
     tab: "executive",
     cta: "Open Structural Console",
-    accentClass: "text-sky-400",
     icon: Network,
   },
   {
@@ -134,7 +101,6 @@ const ENGINE_PILLARS: Array<{
       "Product-aware component dependencies, SEC EDGAR & GLEIF provenance, facility readiness, and segregated scenario stress testing.",
     tab: "op_overview",
     cta: "Open Operational Workbench",
-    accentClass: "text-teal-300",
     icon: Factory,
   },
   {
@@ -144,7 +110,6 @@ const ENGINE_PILLARS: Array<{
       "Side-by-side structural vs. operational exposure comparison and component alternative scarcity without inventing composite scores.",
     tab: "comb_overview",
     cta: "Open Combined Explorer",
-    accentClass: "text-indigo-300",
     icon: Scale,
   },
 ];
@@ -153,98 +118,56 @@ const MODULE_DIRECTORY: Array<{
   tab: ConsoleTab;
   name: string;
   description: string;
-  icon: typeof Network;
 }> = [
   {
     tab: "executive",
     name: "Executive Intelligence Dashboard",
     description:
       "Master graph baseline KPIs, top critical suppliers, risk scatter landscape, and compound disruption overview.",
-    icon: Activity,
   },
   {
     tab: "network",
     name: "Supply Chain Network Explorer",
     description:
       "Interactive HTML5 Canvas directed graph with pan/zoom, sector filtering, search highlight, and adjacency index.",
-    icon: Network,
   },
   {
     tab: "simulator",
     name: "Disruption Simulation Workbench",
     description:
       "Run live single-supplier BFS or simultaneous multi-supplier disruption scenarios with cascade overlay.",
-    icon: Zap,
   },
   {
     tab: "risk",
     name: "Risk Intelligence Center",
     description:
       "Explore Phase 5 criticality rankings, weighted component contributions, and structural vulnerability scores.",
-    icon: ShieldAlert,
   },
   {
     tab: "scenarios",
     name: "Scenario Intelligence",
     description:
       "Compare Phase 5 curated scenarios side-by-side: unique exposure vs. individual sum, overlap, and resilience.",
-    icon: Layers,
   },
   {
     tab: "resilience",
     name: "Structural Resilience Analysis",
     description:
       "Evaluate Phase 3 tier-by-tier supplier redundancy across Amazon, Microsoft, Nvidia, Intel, or any firm.",
-    icon: GitBranch,
   },
   {
     tab: "validation",
     name: "Model Validation & Stability",
     description:
       "Audit Phase 6 Spearman rank correlations across 6 weight schemes, category flips, and 10 synthetic topologies.",
-    icon: ShieldCheck,
   },
   {
     tab: "company",
     name: "Company Intelligence Inspector",
     description:
       "Inspect any company's upstream suppliers, downstream customers, betweenness centrality, and risk profile.",
-    icon: Target,
   },
 ];
-
-function useScrollReveal() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const root = containerRef.current;
-    if (!root) return;
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(".scroll-reveal"));
-    if (targets.length === 0) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      for (const el of targets) el.classList.add("is-visible");
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12 }
-    );
-
-    for (const el of targets) observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return containerRef;
-}
 
 export function LandingPage({
   health,
@@ -254,9 +177,7 @@ export function LandingPage({
   onRetryStats,
   onEnterConsole,
 }: LandingPageProps) {
-  const revealRootRef = useScrollReveal();
   const { reducedMotion, isTouchDevice } = useMotionCapabilities();
-  const [activeWaveStep, setActiveWaveStep] = useState(0);
   const [activeSection, setActiveSection] = useState<string>("hero-landing");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pointerOffset, setPointerOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -323,10 +244,7 @@ export function LandingPage({
   ];
 
   return (
-    <div
-      ref={revealRootRef}
-      className="relative min-h-screen overflow-x-hidden bg-[#040B16] text-slate-100"
-    >
+    <div className="relative min-h-screen overflow-x-hidden bg-[#06111F] text-slate-100">
       {/* Subtle Desktop Cyan Cursor Effects (disabled on touch & reduced motion) */}
       <CursorEffectsOverlay />
 
@@ -639,21 +557,21 @@ export function LandingPage({
         </div>
       </section>
 
-      {/* Key Capabilities Section */}
+      {/* Key Capabilities Section (#features) */}
       <section
         id="features"
-        className="border-t border-sky-400/12 bg-gradient-to-b from-[#040B16] to-[#061020] py-16 sm:py-20"
+        className="border-t border-slate-800 bg-[#06111F] py-16 text-slate-100 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="scroll-reveal grid items-center gap-8 lg:grid-cols-[0.9fr_2.1fr]">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_2.1fr]">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300/85">
+              <span className="inline-block rounded-md border border-slate-700 bg-[#0B192C] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">
                 KEY CAPABILITIES
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              </span>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 From Network to <span className="text-sky-400">Systemic Insight</span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300/85">
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 Select any analytical capability below to jump directly into the live SCCS workspace powered by FastAPI and NetworkX.
               </p>
             </div>
@@ -666,23 +584,20 @@ export function LandingPage({
                     key={cap.title}
                     type="button"
                     onClick={() => onEnterConsole(cap.tab)}
-                    className="group flex flex-col justify-between rounded-xl border border-sky-400/16 bg-[#081529]/85 p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-sky-400/45 hover:bg-[#0B1D38]"
+                    className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0B192C] p-5 text-left transition-colors duration-150 hover:border-slate-600 hover:bg-[#10223A]"
                   >
                     <div>
-                      <Icon
-                        size={20}
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                        className="text-sky-400 transition-transform duration-150 group-hover:scale-105"
-                      />
-                      <h3 className="mt-4 font-display text-sm font-semibold text-white">
+                      <div className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-700 bg-[#0F2138] text-sky-300">
+                        <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-3.5 font-display text-base font-semibold text-white">
                         {cap.title}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-300/80">
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                         {cap.description}
                       </p>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-medium text-sky-300 group-hover:text-sky-200">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 group-hover:text-sky-200">
                       <span>Launch module</span>
                       <ArrowRight size={13} aria-hidden="true" />
                     </span>
@@ -694,140 +609,25 @@ export function LandingPage({
         </div>
       </section>
 
-      {/* Interactive Cascade Demo / Methodology Walkthrough (#methodology) */}
-      <section
-        id="methodology"
-        className="border-t border-sky-400/10 bg-[#050D1A] py-20"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="scroll-reveal flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300/85">
-                INTERACTIVE CASCADE WALKTHROUGH
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                How SCCS models disruption propagation
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300/85 sm:text-base">
-                Every simulation preserves the immutable master network and executes a four-stage graph audit from initial supplier removal to downstream redundancy classification.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onEnterConsole("simulator")}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-sky-400/35 bg-[#081931] px-4 text-xs font-medium text-sky-200 transition-colors hover:border-sky-400/70 hover:text-white"
-            >
-              <span>Run Live Simulation Workbench</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </button>
-          </div>
+      {/* Four-Stage SCCS Methodology Section (#methodology) */}
+      <MethodologySection onEnterConsole={onEnterConsole} />
 
-          <div className="scroll-reveal mt-10 grid gap-6 lg:grid-cols-[1.05fr_1.15fr]">
-            <div className="flex flex-col gap-3">
-              {PIPELINE_STEPS.map((item, idx) => {
-                const active = activeWaveStep === idx;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => setActiveWaveStep(idx)}
-                    aria-pressed={active}
-                    className={`flex flex-col gap-1.5 rounded-xl border p-4 text-left transition-colors duration-150 ${
-                      active
-                        ? "border-sky-400/50 bg-[#0B1C35]"
-                        : "border-sky-400/12 bg-[#071325] hover:border-sky-400/30"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-medium text-slate-100">
-                        {item.title}
-                      </span>
-                      <span
-                        className={`font-mono text-xs tabular-nums ${
-                          active ? "text-sky-300" : "text-slate-400"
-                        }`}
-                      >
-                        {item.step}
-                      </span>
-                    </div>
-                    <p className="m-0 text-xs leading-relaxed text-slate-300/80">{item.detail}</p>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Interactive SVG Topology Step Diagram */}
-            <div className="flex flex-col justify-between rounded-xl border border-sky-400/16 bg-[#071426] p-5">
-              <div>
-                <h3 className="font-display text-sm font-semibold text-white">
-                  Stage {PIPELINE_STEPS[activeWaveStep].step}: {PIPELINE_STEPS[activeWaveStep].title}
-                </h3>
-                <p className="mt-1 text-xs text-slate-400">
-                  Directed supplier-to-customer graph evaluation on isolated scenario clones
-                </p>
-              </div>
-
-              <svg
-                viewBox="0 0 460 230"
-                className="my-4 h-auto w-full"
-                role="img"
-                aria-label="Four-stage cascade propagation topology diagram"
-              >
-                <line x1="70" y1="115" x2="185" y2="65" stroke={activeWaveStep >= 1 ? "#E5A03D" : "#334155"} strokeWidth="2" />
-                <line x1="70" y1="115" x2="185" y2="165" stroke={activeWaveStep >= 1 ? "#E5A03D" : "#334155"} strokeWidth="2" />
-                <line x1="185" y1="65" x2="310" y2="65" stroke={activeWaveStep >= 2 ? "#38BDF8" : "#334155"} strokeWidth="2" />
-                <line x1="185" y1="165" x2="310" y2="155" stroke={activeWaveStep >= 2 ? "#38BDF8" : "#334155"} strokeWidth="2" />
-                <line x1="395" y1="45" x2="310" y2="65" stroke={activeWaveStep >= 3 ? "#3DD68C" : "#334155"} strokeWidth="2" strokeDasharray="4 4" />
-
-                <circle cx="70" cy="115" r="22" fill="#E5484D" fillOpacity="0.18" stroke="#E5484D" strokeWidth="2" />
-                <text x="70" y="119" textAnchor="middle" fill="#F1F5F9" fontSize="12" fontWeight="500" fontFamily="JetBrains Mono, monospace">
-                  S
-                </text>
-                <text x="70" y="154" textAnchor="middle" fill="#94A3B8" fontSize="10">
-                  Disrupted Target
-                </text>
-
-                <circle cx="185" cy="65" r="17" fill={activeWaveStep >= 1 ? "#E5A03D" : "#0F223D"} fillOpacity="0.24" stroke={activeWaveStep >= 1 ? "#E5A03D" : "#475569"} strokeWidth="1.6" />
-                <text x="185" y="69" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontFamily="JetBrains Mono, monospace">T1a</text>
-
-                <circle cx="185" cy="165" r="17" fill={activeWaveStep >= 1 ? "#E5A03D" : "#0F223D"} fillOpacity="0.24" stroke={activeWaveStep >= 1 ? "#E5A03D" : "#475569"} strokeWidth="1.6" />
-                <text x="185" y="169" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontFamily="JetBrains Mono, monospace">T1b</text>
-
-                <circle cx="310" cy="65" r="17" fill={activeWaveStep >= 2 ? "#38BDF8" : "#0F223D"} fillOpacity="0.24" stroke={activeWaveStep >= 3 ? "#3DD68C" : activeWaveStep >= 2 ? "#38BDF8" : "#475569"} strokeWidth="1.8" />
-                <text x="310" y="69" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontFamily="JetBrains Mono, monospace">T2a</text>
-
-                <circle cx="310" cy="155" r="17" fill={activeWaveStep >= 2 ? "#38BDF8" : "#0F223D"} fillOpacity="0.24" stroke={activeWaveStep >= 3 ? "#E5484D" : activeWaveStep >= 2 ? "#38BDF8" : "#475569"} strokeWidth="1.8" />
-                <text x="310" y="159" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontFamily="JetBrains Mono, monospace">T2b</text>
-
-                <circle cx="395" cy="45" r="15" fill={activeWaveStep >= 3 ? "#3DD68C" : "#0F223D"} fillOpacity="0.24" stroke={activeWaveStep >= 3 ? "#3DD68C" : "#475569"} strokeWidth="1.6" />
-                <text x="395" y="49" textAnchor="middle" fill="#F1F5F9" fontSize="10" fontFamily="JetBrains Mono, monospace">Ext</text>
-                <text x="395" y="76" textAnchor="middle" fill="#3DD68C" fontSize="9.5">Unaffected Alt</text>
-              </svg>
-
-              <div className="flex flex-col gap-1.5 border-t border-sky-400/12 pt-3 text-xs text-slate-300/85 sm:flex-row sm:items-center sm:justify-between">
-                <span>T2a: Has Unaffected Recorded Supplier (Ext)</span>
-                <span className="font-mono text-rose-400">T2b: Zero outside suppliers</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Three Intelligence Engines & Eight Integrated Structural Modules (#insights) */}
+      {/* Three Analytical Systems + Eight Integrated Intelligence Modules (#insights) */}
       <section
         id="insights"
-        className="border-t border-sky-400/12 bg-[#040B16] py-20"
+        className="border-t border-slate-800 bg-[#06111F] py-16 text-slate-100 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {/* Structural · Operational · Combined Architecture Pillars */}
-          <div className="scroll-reveal">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300/85">
+          <div>
+            <span className="inline-block rounded-md border border-slate-700 bg-[#0B192C] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">
               THREE ANALYTICAL SYSTEMS
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Structural, Operational &amp; Combined Intelligence
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Structural, Operational &amp;{" "}
+              <span className="text-sky-400">Combined Intelligence</span>
             </h2>
-            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            <div className="mt-7 grid gap-5 lg:grid-cols-3">
               {ENGINE_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
@@ -835,21 +635,25 @@ export function LandingPage({
                     key={pillar.name}
                     type="button"
                     onClick={() => onEnterConsole(pillar.tab)}
-                    className="group flex flex-col justify-between rounded-xl border border-sky-400/16 bg-[#071426] p-6 text-left transition-all duration-150 hover:border-sky-400/45 hover:bg-[#0A1B33]"
+                    className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0B192C] p-5 text-left transition-colors duration-150 hover:border-slate-600 hover:bg-[#10223A]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <Icon size={18} className={pillar.accentClass} aria-hidden="true" />
-                        <span className="font-mono text-[11px] text-slate-400">{pillar.tag}</span>
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-700 bg-[#0F2138] text-sky-300">
+                          <Icon size={16} aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[11px] font-medium text-slate-400">
+                          {pillar.tag}
+                        </span>
                       </div>
                       <h3 className="mt-3 font-display text-base font-semibold text-white">
                         {pillar.name}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-300/80">
+                      <p className="mt-2 text-xs leading-relaxed text-slate-300">
                         {pillar.summary}
                       </p>
                     </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-sky-300 group-hover:text-sky-200">
+                    <span className="mt-5 inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-[#10233D] px-3 py-1.5 text-xs font-semibold text-sky-200 transition-colors group-hover:border-sky-400 group-hover:text-white">
                       <span>{pillar.cta}</span>
                       <ArrowRight size={13} aria-hidden="true" />
                     </span>
@@ -859,116 +663,127 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Preserved 8-Module Structural Console Directory */}
-          <div className="scroll-reveal mt-16 border-t border-sky-400/10 pt-14">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  Eight integrated intelligence modules
+          {/* Eight Integrated Intelligence Modules */}
+          <div className="mt-16 border-t border-slate-800 pt-14">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <span className="inline-block rounded-sm border-2 border-black bg-[#0F2038] px-2.5 py-0.5 font-mono text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#DDD6FE] shadow-[3px_3px_0px_#8B5CF6]">
+                  SCCS PLATFORM
+                </span>
+                <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+                  Eight Integrated{" "}
+                  <span className="inline-block rounded-sm border-2 border-black bg-[#DDD6FE] px-2 py-0.5 text-[#06111F] shadow-[4px_4px_0px_#8B5CF6]">
+                    Intelligence Modules
+                  </span>
                 </h2>
-                <p className="mt-2 text-sm text-slate-300/85">
-                  Direct connection to FastAPI{" "}
-                  <code className="rounded border border-sky-400/20 bg-[#081529] px-1.5 py-0.5 font-mono text-xs text-sky-200">
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium text-slate-200">
+                  <span>Direct connection to FastAPI</span>
+                  <code className="rounded-sm border-2 border-black bg-[#0F2038] px-2 py-0.5 font-mono text-xs font-bold text-[#DDD6FE] shadow-[2px_2px_0px_#8B5CF6]">
                     /api/v1
-                  </code>{" "}
-                  endpoints
+                  </code>
+                  <span>endpoints</span>
                 </p>
               </div>
+
               <button
                 type="button"
                 onClick={() => onEnterConsole("executive")}
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-sky-400/30 bg-[#081529] px-4 text-xs font-medium text-slate-100 transition-colors hover:border-sky-400/65"
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-black bg-[#C4B5FD] px-5 py-3 text-sm font-extrabold text-[#06111F] shadow-[4px_4px_0px_#7C3AED] transition-colors hover:bg-[#DDD6FE]"
               >
-                <span>Launch full console</span>
-                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span>Launch Full Console</span>
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-sky-400/16 bg-sky-400/10 sm:grid-cols-2 lg:grid-cols-4">
-              {MODULE_DIRECTORY.map((mod) => {
-                const Icon = mod.icon;
-                return (
-                  <button
-                    key={mod.tab}
-                    type="button"
-                    onClick={() => onEnterConsole(mod.tab)}
-                    className="group flex flex-col justify-between gap-4 bg-[#071324] p-5 text-left transition-colors duration-150 hover:bg-[#0B1B33]"
-                  >
-                    <div>
-                      <Icon
-                        size={18}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                        className="text-sky-400/85 transition-colors group-hover:text-sky-300"
-                      />
-                      <h3 className="mt-3 font-display text-sm font-medium text-white">
-                        {mod.name}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                        {mod.description}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 group-hover:text-sky-300">
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {MODULE_DIRECTORY.map((mod) => (
+                <article
+                  key={mod.tab}
+                  className="flex h-full flex-col justify-between rounded-xl border-2 border-black bg-[#0F2038] p-5 shadow-[5px_5px_0px_#8B5CF6]"
+                >
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold leading-snug text-white">
+                      {mod.name}
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-slate-200 sm:text-[13px]">
+                      {mod.description}
+                    </p>
+                  </div>
+                  <div className="mt-5">
+                    <button
+                      type="button"
+                      onClick={() => onEnterConsole(mod.tab)}
+                      aria-label={`Open workspace: ${mod.name}`}
+                      className="inline-flex items-center gap-2 rounded-md border-2 border-black bg-[#DDD6FE] px-3.5 py-2 text-xs font-extrabold text-[#06111F] shadow-[3px_3px_0px_#7C3AED] transition-colors hover:bg-[#C4B5FD]"
+                    >
                       <span>Open workspace</span>
-                      <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                  </button>
-                );
-              })}
+                      <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
+
+            {/* Structural Scope Boundary Full-Width Strip */}
+            <aside
+              aria-label="Structural scope boundary"
+              className="mt-10 rounded-xl border-2 border-black bg-[#17163B] px-5 py-4 text-sm leading-relaxed text-slate-100 shadow-[5px_5px_0px_#8B5CF6]"
+            >
+              <strong className="font-extrabold text-[#DDD6FE]">Structural scope boundary:</strong>{" "}
+              SCCS models real-world binary recorded supplier-to-customer links only (no transaction
+              volumes, capacities, inventory buffers, or failure probabilities). Metrics reflect
+              topological exposure and structural interdependency — not financial or operational
+              outcomes.
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* Data Sources, Provenance & Scientific Scope (#about) */}
+      {/* Data Sources, Provenance & Footer (#about) */}
       <section
         id="about"
-        className="border-t border-sky-400/12 bg-[#050E1D] py-16"
+        className="border-t border-slate-800 bg-[#06111F] py-14 text-slate-100"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="scroll-reveal grid gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-sky-400/15 bg-[#071426] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+          <div className="grid gap-5 md:grid-cols-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0B192C] p-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-300">
                 Data Sources &amp; Provenance
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300/85">
+              <p className="mt-2 text-xs leading-relaxed text-slate-300">
                 Structural graph curated from Sectivia baseline records (250 firms, 445 directed links). Operational pilot integrates GLEIF LEI, SEC EDGAR Form 10-K/20-F XBRL, openFDA NDC, NHTSA vPIC, and UN Comtrade preview registries.
               </p>
             </div>
-            <div className="rounded-xl border border-sky-400/15 bg-[#071426] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+            <div className="rounded-xl border border-slate-800 bg-[#0B192C] p-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-300">
                 Evidence &amp; Scenario Separation
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300/85">
-                USD financial inventory balances (`29` records) never enter physical unit calculations, OpenFDA drug composition BOMs stay separate from B2B procurement links, and synthetic scenario assumptions never mix into evidence-only metrics.
+              <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                USD financial inventory balances (29 records) never enter physical unit calculations, OpenFDA drug composition BOMs stay separate from B2B procurement links, and synthetic scenario assumptions never mix into evidence-only metrics.
               </p>
             </div>
-            <div className="rounded-xl border border-sky-400/15 bg-[#071426] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+            <div className="rounded-xl border border-slate-800 bg-[#0B192C] p-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-300">
                 Geographic Visualization Policy
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300/85">
+              <p className="mt-2 text-xs leading-relaxed text-slate-300">
                 Globe markers depict verified pilot facilities and recorded international structural hubs; directional arcs correspond strictly to disclosed SEC links or recorded graph relations while orbital rings remain visual telemetry frames.
               </p>
             </div>
           </div>
 
-          <div className="scroll-reveal mt-6">
-            <ScientificDisclaimer />
-          </div>
-
           {/* Footer */}
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-sky-400/15 pt-6 text-xs text-slate-400">
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-display font-medium text-slate-200">
+              <span className="font-display font-semibold text-slate-200">
                 SCCS · Systemic Contagion Atlas
               </span>
-              <span>FastAPI `/api/v1` (29 endpoints)</span>
+              <span className="font-mono">FastAPI /api/v1 (29 endpoints)</span>
               <a
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sky-300 transition-colors hover:text-sky-200"
+                className="font-medium text-sky-300 underline underline-offset-2 hover:text-white"
               >
                 GitHub Repository
               </a>
@@ -976,9 +791,10 @@ export function LandingPage({
             <button
               type="button"
               onClick={() => onEnterConsole("executive")}
-              className="font-medium text-sky-300 transition-colors hover:text-sky-200"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-[#0B192C] px-3.5 py-2 font-semibold text-sky-200 transition-colors hover:border-sky-400 hover:text-white"
             >
-              Proceed to Executive Intelligence Dashboard &rarr;
+              <span>Proceed to Executive Intelligence Dashboard</span>
+              <ArrowRight size={14} aria-hidden="true" />
             </button>
           </footer>
         </div>

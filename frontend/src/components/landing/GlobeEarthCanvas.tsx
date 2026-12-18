@@ -6,6 +6,12 @@ import {
   type GlobeCategory,
 } from "../../data/verifiedGlobeNodes";
 import { useMotionCapabilities } from "./useMotionCapabilities";
+import {
+  INITIAL_GLOBE_ROTATION_X,
+  INITIAL_GLOBE_ROTATION_Y,
+  createInitialGlobeMotionState,
+  stepGlobeMotion,
+} from "./globeMotion";
 
 interface GlobeEarthCanvasProps {
   activeCategory: GlobeCategory | null;
@@ -55,14 +61,23 @@ export default function GlobeEarthCanvas({
 
   const activeCatRef = useRef<GlobeCategory | null>(activeCategory);
   const pointerTargetRef = useRef(pointerOffset);
+  const onHoverNodeRef = useRef(onHoverNode);
+  const triggerStaticRenderRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     activeCatRef.current = activeCategory;
-  }, [activeCategory]);
+    if (reducedMotion) {
+      triggerStaticRenderRef.current?.();
+    }
+  }, [activeCategory, reducedMotion]);
 
   useEffect(() => {
     pointerTargetRef.current = pointerOffset;
   }, [pointerOffset]);
+
+  useEffect(() => {
+    onHoverNodeRef.current = onHoverNode;
+  }, [onHoverNode]);
 
   useEffect(() => {
     const host = containerRef.current;
@@ -108,8 +123,8 @@ export default function GlobeEarthCanvas({
 
     // Root globe group (centered facing Atlantic + Americas + Europe/Africa on initial load)
     const globeGroup = new THREE.Group();
-    globeGroup.rotation.y = 1.82;
-    globeGroup.rotation.x = 0.24;
+    globeGroup.rotation.y = INITIAL_GLOBE_ROTATION_Y;
+    globeGroup.rotation.x = INITIAL_GLOBE_ROTATION_X;
     scene.add(globeGroup);
 
     const disposables: Array<{ dispose: () => void }> = [];
@@ -182,10 +197,11 @@ export default function GlobeEarthCanvas({
       `,
     });
     const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat);
-    globeGroup.add(atmosMesh);
+    // Keep atmospheric glow centered in scene space so it stays visually stable
+    scene.add(atmosMesh);
     disposables.push(atmosGeo, atmosMat);
 
-    // 4. Orbital Telemetry Rings around & beneath the Globe
+    // 4. Orbital Telemetry Rings around & beneath the Globe (kept visually stable)
     const orbitGroup = new THREE.Group();
     scene.add(orbitGroup);
 
@@ -336,66 +352,40 @@ export default function GlobeEarthCanvas({
       });
     });
 
-    // Drag & Pointer interaction
+    // Drag & Pointer interaction + continuous automatic spin state
+    const motionState = createInitialGlobeMotionState();
     let isDragging = false;
+    let activePointerId: number | null = null;
     let prevDragX = 0;
     let prevDragY = 0;
-    let manualRotOffsetY = 0;
-    let manualRotOffsetX = 0;
-    let autoSpinAngle = 0;
-
-    const canvasEl = renderer.domElement;
-    const onPointerDown = (e: PointerEvent) => {
-      isDragging = true;
-      prevDragX = e.clientX;
-      prevDragY = e.clientY;
-    };
-    const onPointerMove = (e: PointerEvent) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevDragX;
-      const dy = e.clientY - prevDragY;
-      prevDragX = e.clientX;
-      prevDragY = e.clientY;
-      manualRotOffsetY += dx * 0.006;
-      manualRotOffsetX = Math.max(-0.45, Math.min(0.45, manualRotOffsetX + dy * 0.004));
-    };
-    const onPointerUp = () => {
-      isDragging = false;
-    };
-
-    canvasEl.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerup", onPointerUp);
-
-    const onResize = () => {
-      if (!host || !renderer) return;
-      const w = Math.max(host.clientWidth, 280);
-      const h = Math.max(host.clientHeight, 280);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    };
-    window.addEventListener("resize", onResize);
-
-    // Frame Loop
     let rafId = 0;
+    let disposed = false;
     let lastTime = performance.now();
 
-    const renderFrame = (now: number) => {
-      const dt = Math.min(now - lastTime, 50);
+    const canvasEl = renderer.domElement;
+    canvasEl.style.touchAction = "pan-y";
+
+    const renderSingleFrame = () => {
+      if (disposed || !renderer) return;
+      const now = performance.now();
+      const dt = Math.max(0, Math.min(now - lastTime, 50));
       lastTime = now;
 
-      if (!reducedMotion && !isDragging) {
-        autoSpinAngle += dt * 0.00016;
-        cloudMesh.rotation.y += dt * 0.000045;
+      const { targetRotationX, targetRotationY, blendFactor } = stepGlobeMotion(motionState, {
+        dtMs: dt,
+        isDragging,
+        reducedMotion,
+        pointerOffset: pointerTargetRef.current,
+      });
+
+      globeGroup.rotation.y += (targetRotationY - globeGroup.rotation.y) * blendFactor;
+      globeGroup.rotation.x += (targetRotationX - globeGroup.rotation.x) * blendFactor;
+      cloudMesh.rotation.y = motionState.cloudDriftAngle;
+
+      if (!reducedMotion) {
         tiltedRingA.rotation.z += dt * 0.00008;
         tiltedRingB.rotation.z -= dt * 0.00006;
       }
-
-      const targetY = 1.82 + autoSpinAngle + manualRotOffsetY + pointerTargetRef.current.x * 0.24;
-      const targetX = 0.24 + manualRotOffsetX + pointerTargetRef.current.y * 0.16;
-      globeGroup.rotation.y += (targetY - globeGroup.rotation.y) * 0.08;
-      globeGroup.rotation.x += (targetX - globeGroup.rotation.x) * 0.08;
 
       const selectedCat = activeCatRef.current;
 
@@ -413,7 +403,7 @@ export default function GlobeEarthCanvas({
       // Advance signal pulses along verified supply arcs
       for (const ap of arcPulses) {
         if (!reducedMotion) {
-          ap.progress = (ap.progress + ap.speed * (dt / 16.6)) % 1;
+          ap.progress = (ap.progress + ap.speed * (dt / 16.6667)) % 1;
         }
         ap.pulse.position.copy(ap.curve.getPointAt(ap.progress));
         const highlighted =
@@ -421,43 +411,132 @@ export default function GlobeEarthCanvas({
         (ap.pulse.material as THREE.MeshBasicMaterial).opacity = highlighted ? 0.96 : 0.22;
       }
 
-      renderer?.render(scene, camera);
+      renderer.render(scene, camera);
+    };
 
-      if (!reducedMotion) {
-        rafId = window.requestAnimationFrame(renderFrame);
+    triggerStaticRenderRef.current = () => {
+      renderSingleFrame();
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      activePointerId = e.pointerId;
+      prevDragX = e.clientX;
+      prevDragY = e.clientY;
+      motionState.dragVelocityX = 0;
+      motionState.dragVelocityY = 0;
+      try {
+        canvasEl.setPointerCapture?.(e.pointerId);
+      } catch {
+        // Ignore pointer capture errors on synthetic events
       }
     };
 
-    if (reducedMotion) {
-      renderFrame(performance.now());
-    } else {
-      rafId = window.requestAnimationFrame(renderFrame);
+    const onPointerMove = (e: PointerEvent) => {
+      if (!isDragging) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      const dx = e.clientX - prevDragX;
+      const dy = e.clientY - prevDragY;
+      prevDragX = e.clientX;
+      prevDragY = e.clientY;
+      const deltaY = dx * 0.006;
+      const deltaX = dy * 0.004;
+      motionState.manualRotOffsetY += deltaY;
+      motionState.manualRotOffsetX = Math.max(
+        -0.45,
+        Math.min(0.45, motionState.manualRotOffsetX + deltaX)
+      );
+      motionState.dragVelocityY = Math.max(-0.08, Math.min(0.08, deltaY));
+      motionState.dragVelocityX = Math.max(-0.04, Math.min(0.04, deltaX));
+
+      if (reducedMotion) {
+        renderSingleFrame();
+      }
+    };
+
+    const endDrag = (e?: PointerEvent) => {
+      if (!isDragging) return;
+      if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+      if (activePointerId !== null) {
+        try {
+          if (canvasEl.hasPointerCapture?.(activePointerId)) {
+            canvasEl.releasePointerCapture(activePointerId);
+          }
+        } catch {
+          // Ignore pointer capture release errors
+        }
+      }
+      isDragging = false;
+      activePointerId = null;
+    };
+
+    const onWindowBlur = () => endDrag();
+
+    canvasEl.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("blur", onWindowBlur);
+
+    const onResize = () => {
+      if (disposed || !host || !renderer) return;
+      const w = Math.max(host.clientWidth, 280);
+      const h = Math.max(host.clientHeight, 280);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      if (reducedMotion) {
+        renderSingleFrame();
+      }
+    };
+    window.addEventListener("resize", onResize);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(onResize);
+      resizeObserver.observe(host);
     }
 
-    // Re-render single frame on pointer change under reduced motion
-    const reducedSync = () => {
-      if (reducedMotion && renderer) renderFrame(performance.now());
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        lastTime = performance.now();
+      }
     };
-    window.addEventListener("pointermove", reducedSync, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    const animate = () => {
+      if (disposed) return;
+      renderSingleFrame();
+      rafId = window.requestAnimationFrame(animate);
+    };
+
+    renderSingleFrame();
+    rafId = window.requestAnimationFrame(animate);
 
     return () => {
+      disposed = true;
+      triggerStaticRenderRef.current = null;
       if (rafId) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       canvasEl.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointermove", reducedSync);
-      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+      window.removeEventListener("blur", onWindowBlur);
       window.removeEventListener("resize", onResize);
-      onHoverNode?.(null);
+      onHoverNodeRef.current?.(null);
 
       for (const item of disposables) {
         item.dispose();
       }
+      renderer?.renderLists?.dispose?.();
       renderer?.dispose();
       if (renderer?.domElement && renderer.domElement.parentNode === host) {
         host.removeChild(renderer.domElement);
       }
     };
-  }, [reducedMotion, webglFailed, onHoverNode]);
+  }, [reducedMotion, webglFailed]);
 
   if (webglFailed) {
     return (
