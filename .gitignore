@@ -36,3 +36,5 @@ frontend/.env.*
 
 # Frontend build & dependencies
 node_modules/
+
+data/operational/raw/sec_edgar_inventory_facts.json

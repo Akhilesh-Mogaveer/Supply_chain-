@@ -72,6 +72,7 @@ export default function App() {
   );
   const [health, setHealth] = useState<HealthData | null>(null);
   const [summary, setSummary] = useState<NetworkSummaryData | null>(null);
+  const [healthLoading, setHealthLoading] = useState(true);
   const [healthError, setHealthError] = useState(false);
 
   const [drawerCompanyId, setDrawerCompanyId] = useState<string | null>(null);
@@ -105,21 +106,32 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    Promise.all([
-      sccsApi.getHealth(controller.signal),
-      sccsApi.getNetworkSummary(controller.signal),
+  const fetchOverviewStats = (signal?: AbortSignal) => {
+    return Promise.all([
+      sccsApi.getHealth(signal),
+      sccsApi.getNetworkSummary(signal),
     ])
       .then(([healthRes, sumRes]) => {
         setHealth(healthRes.data);
         setSummary(sumRes.data);
         setHealthError(false);
+        setHealthLoading(false);
       })
       .catch((err: unknown) => {
         if ((err as { name?: string })?.name === "AbortError") return;
         setHealthError(true);
+        setHealthLoading(false);
       });
+  };
+
+  const handleRetryOverviewStats = () => {
+    setHealthLoading(true);
+    void fetchOverviewStats();
+  };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchOverviewStats(controller.signal);
     return () => controller.abort();
   }, []);
 
@@ -158,6 +170,9 @@ export default function App() {
       <LandingPage
         health={health}
         summary={summary}
+        loading={healthLoading}
+        error={healthError}
+        onRetryStats={handleRetryOverviewStats}
         onEnterConsole={handleEnterConsole}
       />
     );

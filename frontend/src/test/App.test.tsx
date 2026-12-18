@@ -44,7 +44,7 @@ function mockFetchRouter(urlInput: RequestInfo | URL, init?: RequestInit) {
             total_edges: 445,
             is_directed: true,
             relationship_direction: "supplier_id -> customer_id",
-            network_density: 0.0071,
+            network_density: 0.00714859437751004,
             average_in_degree: 1.78,
             average_out_degree: 1.78,
             is_dag: true,
@@ -901,18 +901,25 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     vi.stubGlobal("fetch", vi.fn(mockFetchRouter));
   });
 
-  it("renders unique Supply Chain Landing first with real backend counts and interactive mechanics", async () => {
+  it("renders unique Supply Chain Landing first with real backend counts, 3D Earth labels, and interactive mechanics", async () => {
     render(<App />);
 
     await waitFor(() => {
       expect(screen.getByText("250")).toBeInTheDocument();
       expect(screen.getByText("445")).toBeInTheDocument();
+      expect(screen.getByText("16")).toBeInTheDocument();
+      expect(screen.getByText("0.007149")).toBeInTheDocument();
+      expect(screen.getByText("184")).toBeInTheDocument();
     });
 
+    expect(screen.getByText(/SUPPLY CHAIN INTELLIGENCE/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Manufacturing/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Shipping/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Warehousing/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/How SCCS models disruption propagation/i)).toBeInTheDocument();
     expect(screen.getByText(/Eight integrated intelligence modules/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Open Intelligence Dashboard/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: /Executive Intelligence/i })).toBeInTheDocument();
@@ -924,7 +931,7 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     render(<App />);
 
     await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: /Open Intelligence Dashboard/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
     fireEvent.click(screen.getAllByRole("button", { name: /Network Explorer/i })[0]);
     await waitFor(() => {
@@ -966,7 +973,7 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     render(<App />);
 
     await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: /Open Intelligence Dashboard/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
     fireEvent.click(screen.getAllByRole("button", { name: /Operational Overview/i })[0]);
     await waitFor(() => {
@@ -1057,5 +1064,31 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
         expect(separated).toBe(true);
       }
     }
+  });
+
+  it("shows honest API error state on landing stats strip without fabricating numbers and routes capability cards", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((urlInput: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(urlInput);
+        if (url.endsWith("/api/v1/health") || url.endsWith("/api/v1/network/summary")) {
+          return Promise.resolve(
+            new Response(JSON.stringify({ detail: "Backend offline" }), { status: 503 })
+          );
+        }
+        return mockFetchRouter(urlInput, init);
+      })
+    );
+
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByText(/Metrics are not fabricated when the API is offline/i)).toBeInTheDocument();
+    });
+
+    // Clicking Key Capability navigates straight to Simulation Workbench
+    fireEvent.click(screen.getByRole("button", { name: /Cascade Simulation/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /Simulation Workbench/i })).toBeInTheDocument();
+    });
   });
 });
