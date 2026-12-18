@@ -27,6 +27,7 @@ interface NetworkGraphCanvasProps {
   simulationOverlay?: SimulationOverlay | null;
   highlightIds?: Set<string> | null;
   height?: number;
+  variant?: "default" | "cosmic";
 }
 
 function categoryColor(cat: string | null): string {
@@ -152,6 +153,7 @@ export function NetworkGraphCanvas({
   simulationOverlay,
   highlightIds,
   height = 540,
+  variant = "default",
 }: NetworkGraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -181,6 +183,18 @@ export function NetworkGraphCanvas({
     });
     observer.observe(el);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onWheelNative = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 1.12 : 0.9;
+      setZoom((prev) => Math.min(3.5, Math.max(0.45, prev * delta)));
+    };
+    canvas.addEventListener("wheel", onWheelNative, { passive: false });
+    return () => canvas.removeEventListener("wheel", onWheelNative);
   }, []);
 
   const layoutMap = useMemo(() => computeGraphLayout(nodes, edges), [nodes, edges]);
@@ -225,8 +239,9 @@ export function NetworkGraphCanvas({
       const x2 = cx + dst.x * zoom;
       const y2 = cy + dst.y * zoom;
 
-      let stroke = "rgba(139, 155, 180, 0.22)";
-      let lineWidth = 0.85;
+      let stroke =
+        variant === "cosmic" ? "rgba(56, 189, 248, 0.28)" : "rgba(139, 155, 180, 0.22)";
+      let lineWidth = variant === "cosmic" ? 0.95 : 0.85;
 
       if (simulationOverlay) {
         const srcIn =
@@ -414,6 +429,7 @@ export function NetworkGraphCanvas({
     highlightIds,
     height,
     viewportWidth,
+    variant,
   ]);
 
   const findNodeAt = (clientX: number, clientY: number) => {
@@ -442,12 +458,67 @@ export function NetworkGraphCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden rounded-lg border border-seam bg-abyss"
+      className={`relative w-full overflow-hidden rounded-xl border ${
+        variant === "cosmic"
+          ? "border-cyan-300/26 bg-[#041024]/48 backdrop-blur-md shadow-[inset_0_1px_0_rgba(165,243,252,0.12),inset_0_0_32px_rgba(14,165,233,0.06)]"
+          : "border-seam bg-abyss"
+      }`}
       style={{ height }}
     >
+      {variant === "cosmic" ? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 600 400"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+        >
+          <defs>
+            <radialGradient id="sccs-radar-glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="rgba(56, 189, 248, 0.22)" />
+              <stop offset="65%" stopColor="rgba(56, 189, 248, 0.04)" />
+              <stop offset="100%" stopColor="rgba(2, 8, 22, 0)" />
+            </radialGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#sccs-radar-glow)" />
+          <circle
+            cx="300"
+            cy="200"
+            r="96"
+            fill="none"
+            stroke="rgba(125, 211, 252, 0.28)"
+            strokeWidth="0.8"
+            strokeDasharray="3 5"
+          />
+          <circle
+            cx="300"
+            cy="200"
+            r="164"
+            fill="none"
+            stroke="rgba(56, 189, 248, 0.22)"
+            strokeWidth="0.8"
+          />
+          <line
+            x1="40"
+            y1="200"
+            x2="560"
+            y2="200"
+            stroke="rgba(56, 189, 248, 0.14)"
+            strokeWidth="0.7"
+          />
+          <line
+            x1="300"
+            y1="24"
+            x2="300"
+            y2="376"
+            stroke="rgba(56, 189, 248, 0.14)"
+            strokeWidth="0.7"
+          />
+        </svg>
+      ) : null}
+
       <canvas
         ref={canvasRef}
-        className="block h-full w-full cursor-grab active:cursor-grabbing"
+        className="relative z-10 block h-full w-full cursor-grab active:cursor-grabbing"
         aria-label="Interactive supply chain directed network graph canvas. Drag to pan, scroll or use zoom buttons, click a node to inspect."
         onMouseDown={(e) => {
           setDragging(true);
@@ -480,19 +551,18 @@ export function NetworkGraphCanvas({
           setDragging(false);
           setHoveredNode(null);
         }}
-        onWheel={(e) => {
-          e.preventDefault();
-          const delta = e.deltaY < 0 ? 1.12 : 0.9;
-          setZoom((prev) => Math.min(3.5, Math.max(0.45, prev * delta)));
-        }}
       />
 
-      <div className="absolute right-3 top-3 flex flex-col gap-1.5">
+      <div className="absolute right-3 top-3 z-20 flex flex-col gap-1.5">
         <button
           type="button"
           aria-label="Zoom in network graph"
           onClick={() => setZoom((z) => Math.min(3.5, z * 1.2))}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt/95 text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
+          className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors duration-150 ${
+            variant === "cosmic"
+              ? "border-cyan-300/28 bg-[#071936]/72 text-cyan-200 backdrop-blur-md hover:border-cyan-300/60 hover:text-white"
+              : "border-seam-strong bg-basalt/95 text-[#A8B5C8] hover:border-white/25 hover:text-slate-100"
+          }`}
         >
           <ZoomIn size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -500,7 +570,11 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom out network graph"
           onClick={() => setZoom((z) => Math.max(0.45, z * 0.85))}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt/95 text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
+          className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors duration-150 ${
+            variant === "cosmic"
+              ? "border-cyan-300/28 bg-[#071936]/72 text-cyan-200 backdrop-blur-md hover:border-cyan-300/60 hover:text-white"
+              : "border-seam-strong bg-basalt/95 text-[#A8B5C8] hover:border-white/25 hover:text-slate-100"
+          }`}
         >
           <ZoomOut size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -511,7 +585,11 @@ export function NetworkGraphCanvas({
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-seam-strong bg-basalt/95 text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
+          className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors duration-150 ${
+            variant === "cosmic"
+              ? "border-cyan-300/28 bg-[#071936]/72 text-cyan-200 backdrop-blur-md hover:border-cyan-300/60 hover:text-white"
+              : "border-seam-strong bg-basalt/95 text-[#A8B5C8] hover:border-white/25 hover:text-slate-100"
+          }`}
         >
           <LocateFixed size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>

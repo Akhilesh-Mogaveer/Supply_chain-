@@ -931,43 +931,50 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     });
   });
 
-  it("navigates across all 8 intelligence modules cleanly", async () => {
+  it("navigates across all 8 intelligence modules cleanly via the 7-destination sidebar and Structural hub", async () => {
     render(<App />);
 
     await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Network Explorer/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Network Explorer$/i }));
     await waitFor(() => {
       expect(screen.getByText(/Company Directory & Adjacency Index/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Simulation Workbench/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Simulation Workbench$/i }));
     await waitFor(() => {
       expect(screen.getByText("44.07%")).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Risk Intelligence Center/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Risk Intelligence Center$/i }));
     await waitFor(() => {
       expect(screen.getByText(/Score Contributions: Nvidia/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Scenario Intelligence/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Scenario Intelligence$/i }));
     await waitFor(() => {
       expect(screen.getByText(/Full Scenario Comparison Ledger/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Structural Resilience/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Structural Resilience$/i }));
     await waitFor(() => {
       expect(screen.getByText(/Resilience by Cascade Tier: Nvidia/i)).toBeInTheDocument();
     });
 
+    // Model Validation is directly accessible in the 7-destination sidebar
     fireEvent.click(screen.getAllByRole("button", { name: /Model Validation/i })[0]);
     await waitFor(() => {
       expect(screen.getByText("10 / 10")).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Company Inspector/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Company Inspector$/i }));
     await waitFor(() => {
       expect(screen.getByText(/Recorded Direct Suppliers/i)).toBeInTheDocument();
     });
@@ -979,19 +986,22 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Operational Overview/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Operational Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Operational Overview$/i }));
     await waitFor(() => {
       expect(screen.getByText("30 / 30")).toBeInTheDocument();
       expect(screen.getByText(/Four-Industry Pilot Coverage/i)).toBeInTheDocument();
       expect(screen.getAllByText(/Unknown \/ Unavailable/i).length).toBeGreaterThanOrEqual(1);
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Company & Facility Explorer/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Operational Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Company & Facility Explorer$/i }));
     await waitFor(() => {
       expect(screen.getByText("NVIDIA CORP")).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Combined Intelligence Overview/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Combined Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Combined Intelligence Overview$/i }));
     await waitFor(() => {
       expect(screen.getByText("265")).toBeInTheDocument();
       expect(screen.getByText("7 / 46")).toBeInTheDocument();
@@ -1004,7 +1014,10 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
       expect(screen.getByText(/SCENARIO_ONLY outcomes shown/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Structural vs Operational Exposure/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Combined Intelligence/i })[0]);
+    fireEvent.click(
+      screen.getByRole("button", { name: /^Open Structural vs Operational Exposure$/i })
+    );
     await waitFor(() => {
       expect(screen.getByText(/Structural \+ Operational Exposure/i)).toBeInTheDocument();
     });

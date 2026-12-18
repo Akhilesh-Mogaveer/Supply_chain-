@@ -845,8 +845,8 @@ describe("Phase O7.3B — Operational Impact Dashboard", () => {
     fireEvent.click(screen.getByRole("button", { name: /Run Scenario Stress Test/i }));
     await screen.findByText(/MODE: SCENARIO STRESS TEST/i);
 
-    const impactNavBtns = screen.getAllByRole("button", { name: /Operational Impact Dashboard/i });
-    fireEvent.click(impactNavBtns[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Operational Intelligence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /^Open Operational Impact Dashboard$/i }));
     await screen.findByText(/Session Simulation Fulfillment Breakdown/i);
     expect(screen.getAllByText(/300,000 inverter_unit/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/267,500 inverter_unit/i).length).toBeGreaterThanOrEqual(1);

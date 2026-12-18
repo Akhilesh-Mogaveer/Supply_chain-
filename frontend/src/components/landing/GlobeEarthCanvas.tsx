@@ -545,7 +545,7 @@ export default function GlobeEarthCanvas({
         aria-label="Global supply-chain globe telemetry visualizer (WebGL fallback)"
         className="relative grid h-full w-full place-items-center"
       >
-        <div className="relative h-72 w-72 rounded-full border border-sky-400/35 bg-radial from-sky-500/20 via-[#081A33] to-[#040B16] shadow-[0_0_80px_rgba(56,189,248,0.28)] sm:h-88 sm:w-88">
+        <div className="relative aspect-square h-[min(88%,18rem)] max-w-[88%] rounded-full border border-sky-400/35 bg-radial from-sky-500/20 via-[#081A33] to-[#040B16] shadow-[0_0_80px_rgba(56,189,248,0.28)]">
           <div className="absolute inset-6 rounded-full border border-dashed border-sky-300/30" />
           <div className="absolute inset-12 rounded-full border border-sky-400/20" />
           <div className="grid h-full w-full place-items-center px-6 text-center">

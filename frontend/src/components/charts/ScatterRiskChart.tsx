@@ -19,6 +19,7 @@ interface ScatterRiskChartProps {
   xMax?: number;
   yMax?: number;
   onSelect?: (point: ScatterPoint) => void;
+  variant?: "default" | "cosmic";
 }
 
 export function ScatterRiskChart({
@@ -30,6 +31,7 @@ export function ScatterRiskChart({
   xMax = 100,
   yMax = 100,
   onSelect,
+  variant = "default",
 }: ScatterRiskChartProps) {
   const [hovered, setHovered] = useState<ScatterPoint | null>(null);
 
@@ -48,7 +50,11 @@ export function ScatterRiskChart({
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+      className={
+        variant === "cosmic"
+          ? "flex flex-col gap-2.5"
+          : "flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+      }
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
@@ -86,7 +92,7 @@ export function ScatterRiskChart({
                 y1={y}
                 x2={width - padR}
                 y2={y}
-                stroke="#1E293B"
+                stroke={variant === "cosmic" ? "rgba(56, 189, 248, 0.16)" : "#1E293B"}
                 strokeDasharray="3 3"
               />
               <line
@@ -94,7 +100,7 @@ export function ScatterRiskChart({
                 y1={padT}
                 x2={x}
                 y2={height - padB}
-                stroke="#1E293B"
+                stroke={variant === "cosmic" ? "rgba(56, 189, 248, 0.16)" : "#1E293B"}
                 strokeDasharray="3 3"
               />
               <text
@@ -199,7 +205,13 @@ export function ScatterRiskChart({
         })}
       </svg>
 
-      <div className="flex flex-wrap gap-4 border-t border-seam pt-2 text-xs text-[#8B9BB4]">
+      <div
+        className={`flex flex-wrap gap-4 border-t pt-2.5 text-xs ${
+          variant === "cosmic"
+            ? "border-sky-300/14 text-slate-300"
+            : "border-seam text-[#8B9BB4]"
+        }`}
+      >
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
           Critical (&ge;60)

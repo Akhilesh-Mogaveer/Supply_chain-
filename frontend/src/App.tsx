@@ -1,21 +1,26 @@
 import { useEffect, useState } from "react";
-import { Activity, ArrowLeft } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import { sccsApi } from "./api/client";
 import { CompanyInspectorDrawer } from "./components/common/CompanyInspectorDrawer";
 import { OperationalSimulationProvider } from "./components/common/OperationalSimulationProvider";
 import { StatusBadge } from "./components/common/StatusBadge";
+import { CommandSearchModal } from "./components/navigation/CommandSearchModal";
+import { CommandSidebar } from "./components/navigation/CommandSidebar";
 import { CompanyInspectorView } from "./components/views/CompanyInspectorView";
 import { CombinedCompareView } from "./components/views/CombinedCompareView";
 import { CombinedComponentScarcityView } from "./components/views/CombinedComponentScarcityView";
 import { CombinedExposureExplorerView } from "./components/views/CombinedExposureExplorerView";
 import { CombinedMappingTraceabilityView } from "./components/views/CombinedMappingTraceabilityView";
 import { CombinedOverviewView } from "./components/views/CombinedOverviewView";
+import { DataEvidenceHubView } from "./components/views/DataEvidenceHubView";
 import { AlternativeWorkbenchView } from "./components/views/AlternativeWorkbenchView";
 import {
   OperationalCatalogFoundationView,
   OperationalCompaniesFoundationView,
   OperationalQualityFoundationView,
 } from "./components/views/FoundationExplorers";
+import { GlobalSearchView } from "./components/views/GlobalSearchView";
+import { IntelligenceHubView } from "./components/views/IntelligenceHubView";
 import { LandingPage } from "./components/views/LandingPage";
 import { NetworkExplorerView } from "./components/views/NetworkExplorerView";
 import { OperationalImpactView } from "./components/views/OperationalImpactView";
@@ -29,30 +34,21 @@ import { ScenarioIntelligenceView } from "./components/views/ScenarioIntelligenc
 import { SimulationWorkbenchView } from "./components/views/SimulationWorkbenchView";
 import { ValidationView } from "./components/views/ValidationView";
 import {
-  NAV_ROUTES,
+  SIDEBAR_DESTINATIONS,
   SECTION_META,
   findRouteByPath,
+  getParentHubForTab,
   getRouteById,
+  getSidebarDestinationForTab,
 } from "./navigation/routes";
 import type {
+  ActiveTab,
   AppMode,
   ConsoleTab,
   HealthData,
   IntelligenceSection,
   NetworkSummaryData,
 } from "./types/sccs";
-
-const SECTION_ORDER: IntelligenceSection[] = [
-  "structural",
-  "operational",
-  "combined",
-];
-
-const SECTION_DEFAULT_TAB: Record<IntelligenceSection, ConsoleTab> = {
-  structural: "executive",
-  operational: "op_overview",
-  combined: "comb_overview",
-};
 
 const SECTION_BADGE_VARIANT: Record<
   IntelligenceSection,
@@ -67,7 +63,7 @@ export default function App() {
   const initialRoute =
     typeof window !== "undefined" ? findRouteByPath(window.location.hash) : undefined;
   const [appMode, setAppMode] = useState<AppMode>(initialRoute ? "console" : "landing");
-  const [activeTab, setActiveTab] = useState<ConsoleTab>(
+  const [activeTab, setActiveTab] = useState<ActiveTab>(
     initialRoute ? initialRoute.id : "executive"
   );
   const [health, setHealth] = useState<HealthData | null>(null);
@@ -80,31 +76,51 @@ export default function App() {
   const [simTargets, setSimTargets] = useState<string[]>(["nvda"]);
   const [simScenarioId, setSimScenarioId] = useState<string | undefined>(undefined);
   const [compareCompanyIds, setCompareCompanyIds] = useState<string[]>(["nvda", "tsm", "mu"]);
+  const [sidebarCompact, setSidebarCompact] = useState(false);
+  const [commandSearchOpen, setCommandSearchOpen] = useState(false);
 
-  const selectConsoleTab = (tab: ConsoleTab) => {
+  const selectConsoleTab = (tab: ActiveTab) => {
     const route = getRouteById(tab);
     setActiveTab(route.id);
     setAppMode("console");
     if (typeof window !== "undefined") {
       const targetHash = `#${route.path}`;
       if (window.location.hash !== targetHash) {
-        window.history.replaceState(null, "", targetHash);
+        window.history.pushState(null, "", targetHash);
       }
     }
   };
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const onHashChange = () => {
+    const syncFromHash = () => {
       const matched = findRouteByPath(window.location.hash);
       if (matched) {
         setActiveTab(matched.id);
         setAppMode("console");
+      } else if (!window.location.hash) {
+        setAppMode("landing");
       }
     };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
+    };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || appMode !== "console") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [appMode]);
 
   const fetchOverviewStats = (signal?: AbortSignal) => {
     return Promise.all([
@@ -137,13 +153,6 @@ export default function App() {
 
   const handleEnterConsole = (targetTab: ConsoleTab = "executive") => {
     selectConsoleTab(targetTab);
-  };
-
-  const handleReturnLanding = () => {
-    setAppMode("landing");
-    if (typeof window !== "undefined" && window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
   };
 
   const handleInspectCompany = (companyId: string) => {
@@ -180,13 +189,45 @@ export default function App() {
 
   const currentNav = getRouteById(activeTab);
   const currentSection = currentNav.section;
-  const activeSectionRoutes = NAV_ROUTES.filter((r) => r.section === currentSection);
+  const activeSidebarId = getSidebarDestinationForTab(activeTab);
+  const parentHub = getParentHubForTab(activeTab);
   const showSideDrawer = Boolean(
     drawerCompanyId && activeTab !== "network" && activeTab !== "company"
   );
 
   const renderMainView = () => {
     switch (activeTab) {
+      case "hub_structural":
+        return (
+          <IntelligenceHubView
+            section="structural"
+            health={health}
+            summary={summary}
+            onNavigateTab={selectConsoleTab}
+          />
+        );
+      case "hub_operational":
+        return (
+          <IntelligenceHubView
+            section="operational"
+            health={health}
+            summary={summary}
+            onNavigateTab={selectConsoleTab}
+          />
+        );
+      case "hub_combined":
+        return (
+          <IntelligenceHubView
+            section="combined"
+            health={health}
+            summary={summary}
+            onNavigateTab={selectConsoleTab}
+          />
+        );
+      case "hub_search":
+        return <GlobalSearchView onNavigateTab={selectConsoleTab} />;
+      case "hub_data_evidence":
+        return <DataEvidenceHubView onNavigateTab={selectConsoleTab} />;
       case "executive":
         return (
           <OverviewView
@@ -299,146 +340,136 @@ export default function App() {
     }
   };
 
+  const isExecutive = activeTab === "executive";
+
   return (
     <OperationalSimulationProvider>
-    <div className="grid min-h-screen bg-abyss text-slate-100 md:grid-cols-[296px_minmax(0,1fr)]">
-      {/* Desktop Clearinghouse Sidebar with 3 Intelligence Groups */}
-      <aside
-        aria-label="Primary Console Navigation"
-        className="sticky top-0 hidden h-screen flex-col justify-between border-r border-seam bg-basalt px-3 py-3 md:flex"
+    <div
+      className={`relative isolate grid min-h-screen bg-[#020816] text-slate-100 transition-[grid-template-columns] duration-200 ${
+        sidebarCompact
+          ? "md:grid-cols-[68px_minmax(0,1fr)]"
+          : "md:grid-cols-[250px_minmax(0,1fr)]"
+      }`}
+    >
+      {/* Persistent Cosmic Deep-Space Backdrop behind Sidebar, Header & Glass Panels */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-20 overflow-hidden"
       >
-        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-0.5">
-          <div className="flex items-center gap-2.5 border-b border-seam px-2 pb-2.5">
-            <div
-              aria-hidden="true"
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-seam-strong bg-carbon text-teal-300"
-            >
-              <Activity size={15} strokeWidth={1.5} />
-            </div>
-            <div>
-              <p className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
-                SCCS Console
-              </p>
-              <p className="m-0 text-[11px] text-[#7C8CA4]">Systemic Contagion Atlas</p>
-            </div>
-          </div>
+        <img
+          src="/assets/sccs/backgrounds/sccs-cosmic-bg.png"
+          alt=""
+          className={`h-full w-full object-cover object-bottom transition-opacity duration-300 ${
+            isExecutive ? "opacity-42" : "opacity-18"
+          }`}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 58% at 62% 24%, rgba(14, 116, 144, 0.09) 0%, rgba(2, 7, 19, 0.72) 66%, rgba(2, 6, 16, 0.88) 100%)",
+          }}
+        />
+      </div>
 
-          <nav aria-label="Intelligence Modules" className="flex flex-col gap-3">
-            {SECTION_ORDER.map((sectionKey) => {
-              const meta = SECTION_META[sectionKey];
-              const items = NAV_ROUTES.filter((r) => r.section === sectionKey);
-              return (
-                <div key={sectionKey} className="flex flex-col gap-0.5">
-                  <div className="flex items-center justify-between px-2 pb-0.5">
-                    <span className="text-[10px] font-semibold tracking-wider text-[#7C8CA4] uppercase">
-                      {meta.label}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#64748B]">
-                      {items.length}
-                    </span>
-                  </div>
-                  {items.map((item) => {
-                    const Icon = item.icon;
-                    const current = activeTab === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        title={item.label}
-                        aria-current={current ? "page" : undefined}
-                        onClick={() => selectConsoleTab(item.id)}
-                        className={`flex h-7 w-full items-center justify-between gap-1.5 rounded-md px-2 text-left text-xs font-medium transition-colors duration-150 ${
-                          current
-                            ? "bg-graphite text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                            : "text-[#A8B5C8] hover:bg-carbon hover:text-slate-100"
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <Icon
-                            size={14}
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                            className={current ? "shrink-0 text-teal-300" : "shrink-0 text-[#7C8CA4]"}
-                          />
-                          <span className="truncate">{item.label}</span>
-                        </span>
-                        {item.badge === "Live" ? (
-                          <span className="shrink-0 rounded bg-teal-400/10 px-1.5 py-0.5 font-mono text-[9px] text-teal-300">
-                            Live
-                          </span>
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="flex flex-col gap-2 border-t border-seam px-1 pt-2.5">
-          <button
-            type="button"
-            onClick={handleReturnLanding}
-            className="inline-flex h-8 items-center gap-2 rounded-lg border border-seam-strong bg-carbon px-2.5 text-xs font-medium text-[#A8B5C8] transition-colors duration-150 hover:border-white/25 hover:text-slate-100"
-          >
-            <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
-            <span>Overview landing</span>
-          </button>
-
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs text-[#7C8CA4]">FastAPI status</span>
-            {health ? (
-              <StatusBadge label={health.status} />
-            ) : healthError ? (
-              <StatusBadge label="Offline" variant="crimson" />
-            ) : (
-              <StatusBadge label="Connecting" variant="teal" />
-            )}
-          </div>
-          {health ? (
-            <div className="px-1 font-mono text-xs tabular-nums text-[#7C8CA4]">
-              {health.master_graph_nodes ?? "—"} nodes · {health.master_graph_edges ?? "—"} edges
-              <br />
-              v{health.app_version} · {health.environment}
-            </div>
-          ) : null}
-        </div>
-      </aside>
+      {/* Command-Style Intelligence Sidebar (250px full / 68px icon-only) */}
+      <CommandSidebar
+        activeTab={activeTab}
+        compact={sidebarCompact}
+        onToggleCompact={() => setSidebarCompact((v) => !v)}
+        onSelectTab={selectConsoleTab}
+        onOpenCommandSearch={() => setCommandSearchOpen(true)}
+        health={health}
+        healthError={healthError}
+      />
 
       {/* Main Content Workspace */}
       <div className="flex min-w-0 max-w-full flex-col overflow-x-clip">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-seam bg-abyss/95 px-4 py-2.5 backdrop-blur-sm sm:px-6 sm:py-3">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 overflow-hidden border-b border-cyan-300/16 bg-[#040D1E]/62 px-4 py-3 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(56,189,248,0.08)] sm:px-7 sm:py-3.5">
+          {/* Subtle Earth Horizon Backdrop inside Dashboard Header */}
+          <img
+            src="/assets/sccs/overlays/header-earth-overlay.jpg"
+            alt=""
+            aria-hidden="true"
+            className={`cosmic-horizon-mask pointer-events-none absolute -top-6 right-0 -z-10 h-36 w-[780px] max-w-full object-cover object-center mix-blend-screen transition-opacity duration-300 ${
+              isExecutive ? "opacity-40" : "opacity-18"
+            }`}
+          />
+
           <div className="min-w-0">
-            <div className="mb-0.5 flex flex-wrap items-center gap-2">
-              <StatusBadge
-                label={SECTION_META[currentSection].label}
-                variant={SECTION_BADGE_VARIANT[currentSection]}
-                showIcon={false}
-              />
-              <span className="hidden font-mono text-[11px] text-[#7C8CA4] sm:inline">
+            {/* Breadcrumb Navigation */}
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400"
+            >
+              <button
+                type="button"
+                onClick={() => selectConsoleTab("executive")}
+                className="font-medium text-cyan-200/80 transition-colors hover:text-white"
+              >
+                Executive Dashboard
+              </button>
+              {parentHub ? (
+                <>
+                  <ChevronRight size={12} aria-hidden="true" className="text-slate-500" />
+                  <button
+                    type="button"
+                    onClick={() => selectConsoleTab(parentHub.id)}
+                    className="font-medium text-cyan-200/80 transition-colors hover:text-white"
+                  >
+                    {parentHub.label}
+                  </button>
+                </>
+              ) : null}
+              {activeTab !== "executive" ? (
+                <>
+                  <ChevronRight size={12} aria-hidden="true" className="text-slate-500" />
+                  <span className="font-medium text-slate-100">{currentNav.label}</span>
+                </>
+              ) : null}
+            </nav>
+
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              {currentSection ? (
+                <StatusBadge
+                  label={SECTION_META[currentSection].label}
+                  variant={SECTION_BADGE_VARIANT[currentSection]}
+                  showIcon={false}
+                />
+              ) : (
+                <StatusBadge
+                  label={activeTab === "hub_search" ? "Module Directory" : "Governance & Provenance"}
+                  variant={activeTab === "hub_search" ? "teal" : "emerald"}
+                  showIcon={false}
+                />
+              )}
+              <span className="hidden font-mono text-[11px] text-cyan-200/60 sm:inline">
                 {currentNav.path}
               </span>
             </div>
-            <h1 className="m-0 font-display text-base font-medium tracking-tight text-slate-100 sm:text-lg">
+            <h1 className="m-0 font-display text-base font-semibold tracking-tight text-slate-50 sm:text-lg">
               {currentNav.label}
             </h1>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-slate-300/80">
               {currentNav.subtitle}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={handleReturnLanding}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-[#A8B5C8] md:hidden"
+              onClick={() => setCommandSearchOpen(true)}
+              aria-label="Open global command search (Ctrl+K)"
+              className="inline-flex h-8 items-center gap-2 rounded-lg border border-cyan-300/24 bg-[#071730]/70 px-2.5 text-xs text-slate-200 backdrop-blur-md transition-colors hover:border-cyan-300/55 hover:text-white"
             >
-              <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span>Landing</span>
+              <Search size={13} className="text-cyan-300" aria-hidden="true" />
+              <span className="hidden sm:inline">Quick Search</span>
+              <span className="rounded border border-sky-300/20 bg-[#040E22] px-1 py-0.5 font-mono text-[9px] text-cyan-200/85">
+                Ctrl+K
+              </span>
             </button>
             {health ? (
-              <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+              <span className="rounded-lg border border-cyan-300/22 bg-[#071730]/60 px-2.5 py-1 font-mono text-xs tabular-nums text-cyan-100/85 backdrop-blur-md">
                 Master graph {health.master_graph_nodes} firms · {health.master_graph_edges} links
               </span>
             ) : null}
@@ -446,7 +477,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setDrawerCompanyId(null)}
-                className="h-8 rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25"
+                className="h-8 rounded-lg border border-cyan-300/30 bg-[#081934]/80 px-3 text-xs font-medium text-cyan-100 transition-colors hover:border-cyan-300/60"
               >
                 Close inspector ({drawerCompanyId})
               </button>
@@ -454,68 +485,46 @@ export default function App() {
           </div>
         </header>
 
-        {/* Mobile Domain Switcher + Scrollable Module Strip (zero overflow at 390px) */}
-        <div className="flex flex-col border-b border-seam bg-basalt md:hidden">
-          <div
-            role="tablist"
-            aria-label="Intelligence Systems"
-            className="flex gap-1.5 overflow-x-auto border-b border-seam/60 px-4 py-2"
-          >
-            {SECTION_ORDER.map((sectionKey) => {
-              const meta = SECTION_META[sectionKey];
-              const isCurrentSection = currentSection === sectionKey;
-              return (
-                <button
-                  key={sectionKey}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrentSection}
-                  onClick={() => selectConsoleTab(SECTION_DEFAULT_TAB[sectionKey])}
-                  className={`inline-flex h-7 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium transition-colors ${
-                    isCurrentSection
-                      ? "border-teal-400/40 bg-teal-400/10 text-teal-200"
-                      : "border-seam-strong bg-carbon text-[#A8B5C8]"
-                  }`}
-                >
-                  {meta.shortLabel}
-                </button>
-              );
-            })}
-          </div>
-
+        {/* Responsive Mobile 7-Destination Switcher (zero overflow at 390px) */}
+        <div className="border-b border-cyan-300/14 bg-[#040E21]/82 backdrop-blur-md md:hidden">
           <nav
             aria-label="Mobile Console Navigation"
             className="flex gap-1.5 overflow-x-auto px-4 py-2"
           >
-            {activeSectionRoutes.map((item) => {
-              const Icon = item.icon;
-              const current = activeTab === item.id;
+            {SIDEBAR_DESTINATIONS.map((dest) => {
+              const Icon = dest.icon;
+              const isActive = activeSidebarId === dest.navId;
               return (
                 <button
-                  key={item.id}
+                  key={dest.navId}
                   type="button"
-                  aria-current={current ? "page" : undefined}
-                  onClick={() => selectConsoleTab(item.id)}
+                  aria-current={activeTab === dest.targetTab ? "page" : undefined}
+                  onClick={() => selectConsoleTab(dest.targetTab)}
                   className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
-                    current
-                      ? "border-white/20 bg-graphite text-slate-100"
+                    isActive
+                      ? "border-cyan-300/40 bg-cyan-400/15 text-slate-100"
                       : "border-transparent text-[#A8B5C8] hover:text-slate-100"
                   }`}
                 >
                   <Icon
-                    size={15}
+                    size={14}
                     strokeWidth={1.5}
                     aria-hidden="true"
-                    className={current ? "text-teal-300" : "text-[#7C8CA4]"}
+                    className={isActive ? "text-cyan-300" : "text-slate-400"}
                   />
-                  <span>{item.label}</span>
+                  <span>{dest.label}</span>
+                  {dest.badge === "Live" ? (
+                    <span className="rounded border border-emerald-400/25 bg-emerald-400/10 px-1 py-0.5 font-mono text-[9px] text-emerald-300">
+                      Live
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
           </nav>
         </div>
 
-        <main className="mx-auto w-full max-w-[1520px] px-4 py-6 sm:px-8">
+        <main className="mx-auto w-full max-w-[1640px] px-4 py-5 sm:px-6">
           <div className={showSideDrawer ? "grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]" : ""}>
             <div className="min-w-0">{renderMainView()}</div>
 
@@ -531,6 +540,13 @@ export default function App() {
         </main>
       </div>
     </div>
+    {commandSearchOpen ? (
+      <CommandSearchModal
+        open={commandSearchOpen}
+        onClose={() => setCommandSearchOpen(false)}
+        onSelectTab={selectConsoleTab}
+      />
+    ) : null}
     </OperationalSimulationProvider>
   );
 }

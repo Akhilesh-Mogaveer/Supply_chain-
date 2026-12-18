@@ -668,8 +668,9 @@ describe("Phase O7.4 — Combined Intelligence Frontend Modules", () => {
     expect(screen.getAllByText("29").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/235 of 250 structural companies lie outside/i)).toBeInTheDocument();
 
-    // Switch to Evidence Traceability tab
-    fireEvent.click(screen.getAllByRole("button", { name: /Evidence Traceability/i })[0]);
+    // Switch to Evidence Traceability tab via Data & Evidence destination
+    fireEvent.click(screen.getAllByRole("button", { name: /Data & Evidence/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /Open Evidence Traceability/i }));
     await screen.findByRole("heading", { name: /Evidence Traceability, USD Exclusions & Provenance Audit/i });
     fireEvent.click(screen.getAllByRole("button", { name: /^Trace$/i })[0]);
     await screen.findByRole("region", { name: /Combined Company Inspector: Nvidia/i });

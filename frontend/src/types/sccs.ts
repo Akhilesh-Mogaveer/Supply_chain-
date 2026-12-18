@@ -487,4 +487,20 @@ export type CombinedTab =
 
 export type ConsoleTab = StructuralTab | OperationalTab | CombinedTab;
 
-export type ActiveTab = ConsoleTab;
+export type HubTab =
+  | "hub_structural"
+  | "hub_operational"
+  | "hub_combined"
+  | "hub_search"
+  | "hub_data_evidence";
+
+export type ActiveTab = ConsoleTab | HubTab;
+
+export type SidebarDestinationId =
+  | "nav_executive"
+  | "nav_structural"
+  | "nav_operational"
+  | "nav_combined"
+  | "nav_search"
+  | "nav_data_evidence"
+  | "nav_validation";
