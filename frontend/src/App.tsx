@@ -133,6 +133,15 @@ export default function App() {
     selectConsoleTab(targetTab);
   };
 
+  const handleReturnHome = () => {
+    setAppMode("landing");
+    setCommandSearchOpen(false);
+    setDrawerCompanyId(null);
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.pushState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+  };
+
   const handleInspectCompany = (companyId: string) => {
     setInspectorCompanyId(companyId);
     if (activeTab !== "company") {
@@ -330,8 +339,7 @@ export default function App() {
         compact={sidebarCompact}
         onToggleCompact={() => setSidebarCompact((v) => !v)}
         onSelectTab={selectConsoleTab}
-        health={health}
-        healthError={healthError}
+        onGoHome={handleReturnHome}
       />
 
       {/* Main Content Workspace */}

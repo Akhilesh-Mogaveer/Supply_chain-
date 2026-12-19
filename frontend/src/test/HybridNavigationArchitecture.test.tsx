@@ -292,10 +292,19 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
       "page"
     );
 
-    // Fixed compact System Status footer, no redundant Overview landing button
-    const statusFooter = screen.getByRole("contentinfo", { name: /System Status/i });
-    expect(within(statusFooter).getByText(/System Status/i)).toBeInTheDocument();
+    // Bottom Home button replaces removed System Status card and returns to landing page
+    expect(screen.queryByText(/System Status/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/250 nodes · 445 edges/i)).not.toBeInTheDocument();
+    const sidebarFooter = screen.getByRole("contentinfo", { name: /Sidebar Footer/i });
+    const homeBtn = within(sidebarFooter).getByRole("button", { name: /^Home$/i });
+    expect(homeBtn).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Overview landing/i })).not.toBeInTheDocument();
+
+    fireEvent.click(homeBtn);
+    await waitFor(() => {
+      expect(window.location.hash).toBe("");
+      expect(screen.getByRole("button", { name: /Explore the Platform/i })).toBeInTheDocument();
+    });
   });
 
   it("supports compact icon-only mode (~68px) with tooltips and Ctrl+K / Cmd+K quick module search", async () => {

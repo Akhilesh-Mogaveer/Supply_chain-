@@ -3,6 +3,7 @@ import {
   Activity,
   ChevronDown,
   ChevronRight,
+  Home,
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
@@ -13,15 +14,14 @@ import {
   getSidebarModulesForSection,
   type SidebarGroup,
 } from "../../navigation/routes";
-import type { ActiveTab, HealthData, IntelligenceSection } from "../../types/sccs";
+import type { ActiveTab, IntelligenceSection } from "../../types/sccs";
 
 interface CommandSidebarProps {
   activeTab: ActiveTab;
   compact: boolean;
   onToggleCompact: () => void;
   onSelectTab: (tab: ActiveTab) => void;
-  health: HealthData | null;
-  healthError: boolean;
+  onGoHome: () => void;
 }
 
 const GROUPS: Array<{ id: SidebarGroup; label: string }> = [
@@ -39,15 +39,14 @@ interface TooltipState {
  * Command-Style Intelligence Navigation sidebar supporting full (~250px) and
  * compact icon-only (~68px) modes, two-level grouping (HOME / INTELLIGENCE),
  * auto-expanding active intelligence categories, tooltips in compact mode,
- * and a fixed compact System Status footer.
+ * and a fixed bottom Home button returning to the landing page.
  */
 export function CommandSidebar({
   activeTab,
   compact,
   onToggleCompact,
   onSelectTab,
-  health,
-  healthError,
+  onGoHome,
 }: CommandSidebarProps) {
   const asideRef = useRef<HTMLElement | null>(null);
   const activeSidebarId = getSidebarDestinationForTab(activeTab);
@@ -331,78 +330,32 @@ export function CommandSidebar({
         </nav>
       </div>
 
-      {/* Fixed Compact System Status Footer (Not a Navigation Destination) */}
+      {/* Fixed Bottom Home Navigation */}
       <footer
-        aria-label="System Status"
+        aria-label="Sidebar Footer"
         className="border-t border-cyan-300/14 pt-2.5"
       >
-        {compact ? (
-          <div
-            tabIndex={0}
-            aria-label={`System Status: ${health?.status ?? (healthError ? "Offline" : "Connecting")}`}
-            onMouseEnter={(e) =>
-              showCompactTooltip(
-                e.currentTarget,
-                `System ${health?.status ?? (healthError ? "Offline" : "Connecting")}${
-                  health ? ` · ${health.master_graph_nodes}n/${health.master_graph_edges}e` : ""
-                }`
-              )
-            }
-            onMouseLeave={() => setTooltip(null)}
-            onFocus={(e) =>
-              showCompactTooltip(
-                e.currentTarget,
-                `System ${health?.status ?? (healthError ? "Offline" : "Connecting")}`
-              )
-            }
-            onBlur={() => setTooltip(null)}
-            className="cosmic-glass-tile mx-auto flex h-9 w-10 items-center justify-center rounded-lg border border-sky-300/16"
-          >
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${
-                health
-                  ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"
-                  : healthError
-                    ? "bg-rose-400"
-                    : "bg-cyan-400"
-              }`}
-            />
-          </div>
-        ) : (
-          <div className="cosmic-glass-tile flex flex-col gap-1 rounded-xl border border-sky-300/16 px-2.5 py-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                System Status
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-medium ${
-                  health
-                    ? "text-emerald-300"
-                    : healthError
-                      ? "text-rose-300"
-                      : "text-cyan-300"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    health
-                      ? "bg-emerald-400"
-                      : healthError
-                        ? "bg-rose-400"
-                        : "bg-cyan-400"
-                  }`}
-                />
-                {health ? health.status : healthError ? "Offline" : "Connecting"}
-              </span>
-            </div>
-            <div className="font-mono text-[10px] tabular-nums text-slate-400">
-              {health
-                ? `${health.master_graph_nodes ?? "—"} nodes · ${health.master_graph_edges ?? "—"} edges · v${health.app_version}`
-                : "FastAPI /api/v1 telemetry"}
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={onGoHome}
+          aria-label="Home"
+          title="Home"
+          onMouseEnter={(e) => showCompactTooltip(e.currentTarget, "Home")}
+          onMouseLeave={() => setTooltip(null)}
+          onFocus={(e) => showCompactTooltip(e.currentTarget, "Home")}
+          onBlur={() => setTooltip(null)}
+          className={`cosmic-glass-tile flex h-9 w-full items-center gap-2 rounded-xl border border-cyan-300/24 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-300/55 hover:bg-cyan-400/12 hover:text-white ${
+            compact ? "justify-center px-0" : "px-3"
+          }`}
+        >
+          <Home
+            size={15}
+            strokeWidth={1.6}
+            aria-hidden="true"
+            className="shrink-0 text-cyan-300"
+          />
+          {!compact ? <span>Home</span> : null}
+        </button>
       </footer>
     </aside>
   );
