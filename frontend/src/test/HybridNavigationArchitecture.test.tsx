@@ -1,9 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
-import { DataEvidenceHubView } from "../components/views/DataEvidenceHubView";
-import { GlobalSearchView } from "../components/views/GlobalSearchView";
 import { IntelligenceHubView } from "../components/views/IntelligenceHubView";
+import { NetworkExplorerView } from "../components/views/NetworkExplorerView";
 import {
   ALL_ROUTES,
   HUB_ROUTES,
@@ -231,11 +230,11 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
     vi.stubGlobal("fetch", vi.fn(mockMinimalApi));
   });
 
-  it("preserves all 23 existing module routes alongside 5 hub routes", () => {
-    expect(NAV_ROUTES).toHaveLength(23);
-    expect(HUB_ROUTES).toHaveLength(5);
-    expect(ALL_ROUTES).toHaveLength(28);
-    expect(SIDEBAR_DESTINATIONS).toHaveLength(7);
+  it("preserves all 16 streamlined intelligence module routes alongside 3 hub routes", () => {
+    expect(NAV_ROUTES).toHaveLength(16);
+    expect(HUB_ROUTES).toHaveLength(3);
+    expect(ALL_ROUTES).toHaveLength(19);
+    expect(SIDEBAR_DESTINATIONS).toHaveLength(4);
 
     for (const route of NAV_ROUTES) {
       const matched = findRouteByPath(`#${route.path}`);
@@ -249,32 +248,39 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
     expect(getSidebarDestinationForTab("network")).toBe("nav_structural");
     expect(getSidebarDestinationForTab("op_simulation")).toBe("nav_operational");
     expect(getSidebarDestinationForTab("comb_compare")).toBe("nav_combined");
-    expect(getSidebarDestinationForTab("validation")).toBe("nav_validation");
-    expect(getSidebarDestinationForTab("op_quality")).toBe("nav_operational");
-    expect(getSidebarDestinationForTab("comb_traceability")).toBe("nav_combined");
-    expect(getSidebarDestinationForTab("hub_data_evidence")).toBe("nav_data_evidence");
+    expect(findRouteByPath("#/operational/quality")).toBeUndefined();
+    expect(findRouteByPath("#/operational/industries")?.id).toBe("op_overview");
+    expect(findRouteByPath("#/operational/companies")?.id).toBe("op_overview");
+    expect(findRouteByPath("#/operational/catalog")?.id).toBe("op_overview");
+    expect(findRouteByPath("#/operational/impact")?.id).toBe("op_simulation");
+    expect(findRouteByPath("#/combined/traceability")).toBeUndefined();
+    expect(findRouteByPath("#/search")).toBeUndefined();
+    expect(findRouteByPath("#/data-evidence")).toBeUndefined();
+    expect(findRouteByPath("#/structural/validation")).toBeUndefined();
   });
 
-  it("renders three-level Command Sidebar (HOME / INTELLIGENCE / TOOLS), auto-expands active route, and removes Overview landing button", async () => {
+  it("renders streamlined two-level Command Sidebar (HOME / INTELLIGENCE), auto-expands active route, and omits TOOLS destinations", async () => {
     window.history.replaceState(null, "", "#/structural/resilience");
     render(<App />);
 
     const primaryNav = await screen.findByRole("navigation", { name: /Primary Destinations/i });
     expect(within(primaryNav).getByRole("group", { name: "HOME" })).toBeInTheDocument();
     expect(within(primaryNav).getByRole("group", { name: "INTELLIGENCE" })).toBeInTheDocument();
-    expect(within(primaryNav).getByRole("group", { name: "TOOLS" })).toBeInTheDocument();
+    expect(within(primaryNav).queryByRole("group", { name: "TOOLS" })).not.toBeInTheDocument();
 
-    // All 7 core destinations exist
+    // All 4 focused destinations exist
     for (const label of [
       "Executive Dashboard",
       "Structural Intelligence",
       "Operational Intelligence",
       "Combined Intelligence",
-      "Global Search",
-      "Data & Evidence",
-      "Model Validation",
     ]) {
       expect(within(primaryNav).getByRole("button", { name: label })).toBeInTheDocument();
+    }
+
+    // Removed TOOLS destinations do not exist
+    for (const removed of ["Global Search", "Data & Evidence", "Model Validation"]) {
+      expect(within(primaryNav).queryByRole("button", { name: removed })).not.toBeInTheDocument();
     }
 
     // Active route category is auto-expanded and active item marked
@@ -307,8 +313,8 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
 
     // Focusing an icon shows HUD tooltip in compact mode
     const primaryNav = within(aside).getByRole("navigation", { name: /Primary Destinations/i });
-    fireEvent.focus(within(primaryNav).getByRole("button", { name: "Model Validation" }));
-    expect(screen.getByRole("tooltip")).toHaveTextContent("Model Validation");
+    fireEvent.focus(within(primaryNav).getByRole("button", { name: "Combined Intelligence" }));
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Combined Intelligence");
 
     // Press Ctrl+K to open global quick search modal
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
@@ -353,12 +359,11 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
       />
     );
     const opHeadings = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(opHeadings).toHaveLength(9);
-    expect(opHeadings.slice(0, 4)).toEqual([
+    expect(opHeadings).toEqual([
       "Operational Overview",
       "Supplier Relationship Explorer",
       "Operational Simulation",
-      "Operational Impact Dashboard",
+      "Alternative Supplier Workbench",
     ]);
 
     rerender(
@@ -376,51 +381,10 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
       "Company Comparison",
       "Component Alternative Scarcity",
       "Entity Mapping Explorer",
-      "Evidence Traceability",
     ]);
   });
 
-  it("searches all 23 modules client-side in Global Search without unsupported API calls and navigates on click", () => {
-    const fetchSpy = vi.fn();
-    vi.stubGlobal("fetch", fetchSpy);
-    const onNavigateTab = vi.fn();
-
-    render(<GlobalSearchView onNavigateTab={onNavigateTab} />);
-
-    expect(screen.getByText(/23 of 23 modules/i)).toBeInTheDocument();
-    const input = screen.getByLabelText(/Search all 23 SCCS modules/i);
-
-    fireEvent.change(input, { target: { value: "scarcity" } });
-    expect(screen.getByText(/1 of 23 modules/i)).toBeInTheDocument();
-    expect(screen.getByText("Component Alternative Scarcity")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Open Component Alternative Scarcity/i }));
-    expect(onNavigateTab).toHaveBeenCalledWith("comb_components");
-
-    fireEvent.click(screen.getByRole("button", { name: /Clear search query/i }));
-    expect(screen.getByText(/23 of 23 modules/i)).toBeInTheDocument();
-
-    fireEvent.change(input, { target: { value: "zzzz-no-module" } });
-    expect(screen.getByText(/No SCCS modules match/i)).toBeInTheDocument();
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  it("provides direct navigation from Data & Evidence hub to Evidence & Data Quality and Evidence Traceability", async () => {
-    const onNavigateTab = vi.fn();
-    render(<DataEvidenceHubView onNavigateTab={onNavigateTab} />);
-
-    await waitFor(() => {
-      expect(screen.getByText("265")).toBeInTheDocument();
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: /Open Evidence & Data Quality/i }));
-    expect(onNavigateTab).toHaveBeenCalledWith("op_quality");
-
-    fireEvent.click(screen.getByRole("button", { name: /Open Evidence Traceability/i }));
-    expect(onNavigateTab).toHaveBeenCalledWith("comb_traceability");
-  });
-
-  it("supports direct URL hash loading, breadcrumb navigation, and browser back/forward history", async () => {
-    // Simulate direct URL load / browser refresh onto a child route
+  it("supports direct URL hash loading, consistent minimal header across routes, and browser back/forward history", async () => {
     window.history.replaceState(null, "", "#/structural/scenarios");
     render(<App />);
 
@@ -428,18 +392,27 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
       expect(screen.getByRole("heading", { name: "Scenario Intelligence" })).toBeInTheDocument();
     });
 
-    const breadcrumb = screen.getByRole("navigation", { name: /Breadcrumb/i });
-    expect(within(breadcrumb).getByRole("button", { name: "Executive Dashboard" })).toBeInTheDocument();
-    expect(within(breadcrumb).getByRole("button", { name: "Structural Intelligence" })).toBeInTheDocument();
-    expect(within(breadcrumb).getByText("Scenario Intelligence")).toBeInTheDocument();
+    const header = screen.getByRole("banner");
+    expect(within(header).queryByRole("navigation", { name: /Breadcrumb/i })).not.toBeInTheDocument();
+    expect(within(header).queryByText(/\/structural\/scenarios/i)).not.toBeInTheDocument();
+    expect(within(header).queryByText(/Master graph/i)).not.toBeInTheDocument();
+    expect(
+      within(header).getByText(/Phase 5 curated multi-disruption strategies & consistent comparison/i)
+    ).toBeInTheDocument();
+    expect(
+      within(header).getByRole("button", { name: /Open global command search/i })
+    ).toBeInTheDocument();
 
-    // Navigate via Global Search sidebar destination -> /search
+    // Navigate via Operational Intelligence sidebar destination -> /operational
     const primaryNav = screen.getByRole("navigation", { name: /Primary Destinations/i });
-    fireEvent.click(within(primaryNav).getByRole("button", { name: "Global Search" }));
+    fireEvent.click(within(primaryNav).getByRole("button", { name: "Operational Intelligence" }));
 
     await waitFor(() => {
-      expect(window.location.hash).toBe("#/search");
-      expect(screen.getByRole("heading", { name: "Global Search" })).toBeInTheDocument();
+      expect(window.location.hash).toBe("#/operational");
+      expect(within(header).getByRole("heading", { name: "Operational Intelligence" })).toBeInTheDocument();
+      expect(
+        within(header).getByText(/Four-industry pilot registries/i)
+      ).toBeInTheDocument();
     });
 
     // Simulate browser Back event back to #/structural/scenarios
@@ -447,7 +420,120 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
     fireEvent(window, new Event("hashchange"));
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Scenario Intelligence" })).toBeInTheDocument();
+      expect(
+        within(header).getByRole("heading", { name: "Scenario Intelligence" })
+      ).toBeInTheDocument();
+    });
+  });
+
+  it("paginates Network Explorer Company Directory at 10 entries per page and resets to page 1 on sort/filter", async () => {
+    const requestedUrls: string[] = [];
+    const allCompanies = Array.from({ length: 25 }, (_, i) => ({
+      company_id: `comp_${i + 1}`,
+      company_name: `Firm ${i + 1}`,
+      country: "USA",
+      sector: "ai",
+      segment: "Semiconductors",
+      structural_role: "Supplier",
+      in_degree: 1,
+      out_degree: 25 - i,
+      supplier_criticality_score: 80 - i,
+      criticality_category: "High",
+      structural_vulnerability_score: 20,
+      vulnerability_category: "Moderate",
+      betweenness_centrality: 0.01,
+    }));
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((urlInput: RequestInfo | URL) => {
+        const url = String(urlInput);
+        requestedUrls.push(url);
+        if (url.includes("/api/v1/network/graph")) {
+          return Promise.resolve(
+            new Response(
+              JSON.stringify({
+                success: true,
+                message: "ok",
+                data: {
+                  nodes: [{ company_id: "comp_1", company_name: "Firm 1", country: "USA", sector: "ai", segment: "Semis", in_degree: 1, out_degree: 25, total_degree: 26, betweenness_centrality: 0.01, criticality_score: 80, criticality_category: "High", vulnerability_score: 20, vulnerability_category: "Moderate" }],
+                  edges: [],
+                  total_graph_nodes: 250,
+                  total_graph_edges: 445,
+                  returned_nodes: 1,
+                  returned_edges: 0,
+                },
+                meta: {},
+              }),
+              { status: 200 }
+            )
+          );
+        }
+        if (url.includes("/api/v1/companies")) {
+          const parsed = new URL(url, "http://127.0.0.1");
+          const p = Number(parsed.searchParams.get("page") ?? "1");
+          const ps = Number(parsed.searchParams.get("page_size") ?? "10");
+          const slice = allCompanies.slice((p - 1) * ps, p * ps);
+          return Promise.resolve(
+            new Response(
+              JSON.stringify({
+                success: true,
+                message: "ok",
+                data: slice,
+                meta: {
+                  pagination: {
+                    page: p,
+                    page_size: ps,
+                    total_items: allCompanies.length,
+                    total_pages: Math.ceil(allCompanies.length / ps),
+                    has_next: p * ps < allCompanies.length,
+                    has_prev: p > 1,
+                  },
+                },
+              }),
+              { status: 200 }
+            )
+          );
+        }
+        return mockMinimalApi(urlInput);
+      })
+    );
+
+    render(
+      <NetworkExplorerView
+        selectedCompanyId={null}
+        onSelectCompany={vi.fn()}
+        onSimulateCompany={vi.fn()}
+      />
+    );
+
+    const directory = screen.getByRole("region", { name: /Company Directory & Adjacency Index/i });
+    await waitFor(() => {
+      expect(within(directory).getByText("Showing 1–10 of 25 companies")).toBeInTheDocument();
+      expect(within(directory).getByText("Page 1 / 3")).toBeInTheDocument();
+    });
+    expect(within(directory).getAllByRole("row")).toHaveLength(11); // 1 header + 10 companies
+    expect(within(directory).getByText("Firm 1")).toBeInTheDocument();
+    expect(within(directory).getByText("Firm 10")).toBeInTheDocument();
+    expect(within(directory).queryByText("Firm 11")).not.toBeInTheDocument();
+    expect(requestedUrls.some((u) => u.includes("page_size=10"))).toBe(true);
+
+    // Next -> Page 2 (entries 11-20)
+    fireEvent.click(within(directory).getByRole("button", { name: "Next" }));
+    await waitFor(() => {
+      expect(within(directory).getByText("Showing 11–20 of 25 companies")).toBeInTheDocument();
+      expect(within(directory).getByText("Page 2 / 3")).toBeInTheDocument();
+    });
+    expect(within(directory).getByText("Firm 11")).toBeInTheDocument();
+    expect(within(directory).getByText("Firm 20")).toBeInTheDocument();
+    expect(within(directory).queryByText("Firm 1")).not.toBeInTheDocument();
+
+    // Sort resets page back to 1
+    fireEvent.change(screen.getByLabelText(/Sort company directory/i), {
+      target: { value: "company_name" },
+    });
+    await waitFor(() => {
+      expect(within(directory).getByText("Page 1 / 3")).toBeInTheDocument();
     });
   });
 });

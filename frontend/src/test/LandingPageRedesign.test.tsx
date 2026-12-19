@@ -192,7 +192,6 @@ describe("Redesigned SCCS Landing Page lower sections", () => {
       ["Risk Intelligence Center", "risk"],
       ["Scenario Intelligence", "scenarios"],
       ["Structural Resilience Analysis", "resilience"],
-      ["Model Validation & Stability", "validation"],
       ["Company Intelligence Inspector", "company"],
     ];
 

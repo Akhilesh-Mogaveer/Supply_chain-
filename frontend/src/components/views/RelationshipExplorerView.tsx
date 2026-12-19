@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ExternalLink, FilterX, Network, Table2 } from "lucide-react";
+import { ExternalLink, FilterX, Network, SlidersHorizontal, Table2 } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type { CombinedCompanyComparison, OperationalAvailabilityState } from "../../types/combined";
 import type {
@@ -12,7 +12,6 @@ import type {
 } from "../../types/operational";
 import { ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
 import { DataTable, FilterBar, type DataTableColumn } from "../common/DataTable";
-import { MetricReadout } from "../common/KpiCard";
 import {
   EvidenceStatusBadge,
   IndustryBadge,
@@ -21,6 +20,7 @@ import {
 import { INDUSTRY_LABELS } from "../common/badgeLabels";
 import { ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 
 export interface ExploredRelationshipRow {
   relationshipId: string;
@@ -127,19 +127,18 @@ function buildRelationshipRows(
     }
   }
 
-  // Strictly add scenario-only pathways ONLY when explicitly enabled by user toggle
   if (includeScenario) {
     for (const p of scenarioPathways) {
       for (const supId of p.supplier_ids) {
         for (const buyId of p.buyer_ids) {
-          const syntheticKey = p.relationship_ids.length > 0
-            ? `${p.relationship_ids.join("+")}:${supId}->${buyId}`
-            : `scenario:${supId}->${buyId}:${p.component_id}`;
+          const syntheticKey =
+            p.relationship_ids.length > 0
+              ? `${p.relationship_ids.join("+")}:${supId}->${buyId}`
+              : `scenario:${supId}->${buyId}:${p.component_id}`;
           if (byRelId.has(syntheticKey)) continue;
           const supCo = companyMap.get(supId);
           const buyCo = companyMap.get(buyId);
           const linkedLinkId = p.relationship_ids[0] ?? syntheticKey;
-          // Skip if linkedLinkId is actually an already recorded real relationship
           if (byRelId.has(linkedLinkId)) continue;
 
           byRelId.set(syntheticKey, {
@@ -228,15 +227,15 @@ function RelationshipFlowSvg({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-0.5 w-5 border-t-2 border-dashed border-amber-400" />
-            <span>Candidate (Unverified)</span>
+            <span>Candidate</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-0.5 w-5 border-t-2 border-dotted border-indigo-400" />
-            <span>Scenario-Only (Assumed)</span>
+            <span>Scenario-Only</span>
           </span>
         </div>
         <span className="text-[11px] text-[#7C8CA4]">
-          Showing {cappedRows.length} of {rows.length} recorded edge(s); click an edge to inspect
+          Showing {cappedRows.length} of {rows.length} edge(s); click an edge to inspect
         </span>
       </div>
 
@@ -355,8 +354,10 @@ export function RelationshipExplorerView() {
   const [productFilter, setProductFilter] = useState("");
   const [componentFilter, setComponentFilter] = useState("");
   const [search, setSearch] = useState("");
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"table" | "diagram">("table");
   const [selectedRelKey, setSelectedRelKey] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -456,13 +457,17 @@ export function RelationshipExplorerView() {
     search,
   ]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / 10));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pagedRows = filteredRows.slice((safePage - 1) * 10, safePage * 10);
+
   const selectedRow = useMemo(() => {
     if (selectedRelKey) {
       const exact = filteredRows.find((r) => r.relationshipId === selectedRelKey);
       if (exact) return exact;
     }
-    return filteredRows[0] ?? null;
-  }, [filteredRows, selectedRelKey]);
+    return pagedRows[0] ?? filteredRows[0] ?? null;
+  }, [filteredRows, pagedRows, selectedRelKey]);
 
   const resetFilters = () => {
     setIndustry("");
@@ -472,6 +477,7 @@ export function RelationshipExplorerView() {
     setProductFilter("");
     setComponentFilter("");
     setSearch("");
+    setPage(1);
   };
 
   if (loading && allRows.length === 0) {
@@ -541,7 +547,7 @@ export function RelationshipExplorerView() {
       header: "Component / Product",
       render: (r) =>
         r.componentName || r.productName ? (
-          <div className="max-w-[230px]">
+          <div className="max-w-[220px]">
             {r.componentName ? (
               <div className="truncate text-xs text-slate-200">{r.componentName}</div>
             ) : null}
@@ -582,188 +588,206 @@ export function RelationshipExplorerView() {
     },
   ];
 
+  const primarySelects = [
+    {
+      id: "rel-ind",
+      label: "Industry",
+      value: industry,
+      onChange: (val: string) => {
+        setIndustry(val);
+        setPage(1);
+      },
+      options: [
+        { label: "All industries", value: "" },
+        ...Object.entries(INDUSTRY_LABELS).map(([k, v]) => ({ value: k, label: v })),
+      ],
+    },
+    {
+      id: "rel-ev",
+      label: "Evidence Status",
+      value: evidenceFilter,
+      onChange: (val: string) => {
+        setEvidenceFilter(val);
+        setPage(1);
+      },
+      options: [
+        { label: "All active statuses", value: "" },
+        { label: "Disclosed", value: "disclosed" },
+        { label: "Verified", value: "verified" },
+        { label: "Candidate", value: "candidate" },
+        ...(includeScenario ? [{ label: "Scenario-Only", value: "scenario-only" }] : []),
+      ],
+    },
+    {
+      id: "rel-sup",
+      label: "Supplier",
+      value: supplierFilter,
+      onChange: (val: string) => {
+        setSupplierFilter(val);
+        setPage(1);
+      },
+      options: [
+        { label: "All suppliers", value: "" },
+        ...supplierOptions.map(([id, label]) => ({ value: id, label })),
+      ],
+    },
+    {
+      id: "rel-buy",
+      label: "Buyer",
+      value: buyerFilter,
+      onChange: (val: string) => {
+        setBuyerFilter(val);
+        setPage(1);
+      },
+      options: [
+        { label: "All buyers", value: "" },
+        ...buyerOptions.map(([id, label]) => ({ value: id, label })),
+      ],
+    },
+  ];
+
+  const advancedSelects = [
+    {
+      id: "rel-comp",
+      label: "Component",
+      value: componentFilter,
+      onChange: (val: string) => {
+        setComponentFilter(val);
+        setPage(1);
+      },
+      options: [
+        { label: "All components", value: "" },
+        ...componentOptions.map(([id, label]) => ({ value: id, label })),
+      ],
+    },
+    {
+      id: "rel-prod",
+      label: "Product",
+      value: productFilter,
+      onChange: (val: string) => {
+        setProductFilter(val);
+        setPage(1);
+      },
+      options: [
+        { label: "All products", value: "" },
+        ...productOptions.map(([id, label]) => ({ value: id, label })),
+      ],
+    },
+  ];
+
   return (
-    <div className="flex flex-col gap-5">
-      <ScenarioWarningBanner
-        title="Evidence vs. Candidate vs. Scenario Boundary"
-        message="Disclosed SEC filing links reflect public disclosures, Candidate links come strictly from baseline structural topology (unverified B2B contracts), and Scenario-Only assumptions remain excluded unless explicitly toggled below."
-        compact
-      />
+    <div className="flex flex-col gap-4">
+      {includeScenario ? (
+        <ScenarioWarningBanner
+          title="Scenario-Only Pathways Included"
+          message="Synthetic SCENARIO_ONLY simulation pathways are visible alongside real records for exploration only — never confirmed B2B supply evidence."
+          compact
+        />
+      ) : null}
 
-      {/* Evidence Status Summary Strip */}
-      <section
-        aria-label="Relationship Evidence Breakdown"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        <MetricReadout
-          label="Verified Registry Links"
-          value={countsByStatus.verified}
-          tone="emerald"
-          badge={<EvidenceStatusBadge status="verified" />}
-        />
-        <MetricReadout
-          label="Disclosed Links (SEC)"
-          value={countsByStatus.disclosed}
-          tone="teal"
-          badge={<EvidenceStatusBadge status="disclosed" />}
-        />
-        <MetricReadout
-          label="Candidate (Unverified)"
-          value={countsByStatus.candidate}
-          tone="amber"
-          badge={<EvidenceStatusBadge status="candidate" />}
-        />
-        <MetricReadout
-          label="Scenario-Only Included"
-          value={includeScenario ? countsByStatus.scenarioOnly : "Hidden"}
-          tone="iris"
-          badge={<EvidenceStatusBadge status="scenario-only" />}
-          hint={
-            includeScenario
-              ? "Explicitly included via filter toggle"
-              : "Excluded from real evidence view"
-          }
-        />
-      </section>
+      {/* Compact Filter Bar */}
+      <FilterBar
+        searchValue={search}
+        onSearchChange={(val) => {
+          setSearch(val);
+          setPage(1);
+        }}
+        searchPlaceholder="Supplier, buyer, component, ID..."
+        selects={showAdvancedFilters ? [...primarySelects, ...advancedSelects] : primarySelects}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-400/30 bg-indigo-400/[0.06] px-2.5 text-xs text-indigo-200">
+              <input
+                type="checkbox"
+                checked={includeScenario}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setLoading(true);
+                  if (!checked && evidenceFilter === "scenario-only") {
+                    setEvidenceFilter("");
+                  }
+                  setPage(1);
+                  setIncludeScenario(checked);
+                }}
+                className="accent-indigo-400"
+              />
+              <span>Include scenario-only</span>
+            </label>
 
-      {/* Interactive Filter Controls */}
-      <div className="flex flex-col gap-3">
-        <FilterBar
-          searchValue={search}
-          onSearchChange={setSearch}
-          searchPlaceholder="Supplier, buyer, component, ID..."
-          selects={[
-            {
-              id: "rel-ind",
-              label: "Industry",
-              value: industry,
-              onChange: setIndustry,
-              options: [
-                { label: "All industries", value: "" },
-                ...Object.entries(INDUSTRY_LABELS).map(([k, v]) => ({ value: k, label: v })),
-              ],
-            },
-            {
-              id: "rel-ev",
-              label: "Evidence Status",
-              value: evidenceFilter,
-              onChange: setEvidenceFilter,
-              options: [
-                { label: "All active statuses", value: "" },
-                { label: "Disclosed", value: "disclosed" },
-                { label: "Verified", value: "verified" },
-                { label: "Candidate", value: "candidate" },
-                ...(includeScenario ? [{ label: "Scenario-Only", value: "scenario-only" }] : []),
-              ],
-            },
-            {
-              id: "rel-sup",
-              label: "Supplier",
-              value: supplierFilter,
-              onChange: setSupplierFilter,
-              options: [
-                { label: "All suppliers", value: "" },
-                ...supplierOptions.map(([id, label]) => ({ value: id, label })),
-              ],
-            },
-            {
-              id: "rel-buy",
-              label: "Buyer",
-              value: buyerFilter,
-              onChange: setBuyerFilter,
-              options: [
-                { label: "All buyers", value: "" },
-                ...buyerOptions.map(([id, label]) => ({ value: id, label })),
-              ],
-            },
-            {
-              id: "rel-comp",
-              label: "Component",
-              value: componentFilter,
-              onChange: setComponentFilter,
-              options: [
-                { label: "All components", value: "" },
-                ...componentOptions.map(([id, label]) => ({ value: id, label })),
-              ],
-            },
-            {
-              id: "rel-prod",
-              label: "Product",
-              value: productFilter,
-              onChange: setProductFilter,
-              options: [
-                { label: "All products", value: "" },
-                ...productOptions.map(([id, label]) => ({ value: id, label })),
-              ],
-            },
-          ]}
-          actions={
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-indigo-400/30 bg-indigo-400/[0.06] px-2.5 text-xs text-indigo-200">
-                <input
-                  type="checkbox"
-                  checked={includeScenario}
-                  onChange={(e) => {
-                    const checked = e.target.checked;
-                    setLoading(true);
-                    if (!checked && evidenceFilter === "scenario-only") {
-                      setEvidenceFilter("");
-                    }
-                    setIncludeScenario(checked);
-                  }}
-                  className="accent-indigo-400"
-                />
-                <span>Include scenario-only</span>
-              </label>
+            <button
+              type="button"
+              aria-expanded={showAdvancedFilters}
+              onClick={() => setShowAdvancedFilters((v) => !v)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-300 hover:border-white/25 hover:text-white"
+            >
+              <SlidersHorizontal size={12} aria-hidden="true" />
+              <span>{showAdvancedFilters ? "Fewer filters" : "More filters"}</span>
+            </button>
 
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 hover:border-white/25"
+            >
+              <FilterX size={13} strokeWidth={1.5} aria-hidden="true" />
+              <span>Reset filters</span>
+            </button>
+
+            <div className="inline-flex rounded-lg border border-seam-strong bg-basalt p-0.5">
               <button
                 type="button"
-                onClick={resetFilters}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 hover:border-white/25"
+                onClick={() => setViewMode("table")}
+                aria-pressed={viewMode === "table"}
+                className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
+                  viewMode === "table" ? "bg-graphite text-slate-100" : "text-[#7C8CA4]"
+                }`}
               >
-                <FilterX size={13} strokeWidth={1.5} aria-hidden="true" />
-                <span>Reset filters</span>
+                <Table2 size={13} aria-hidden="true" />
+                <span>Table</span>
               </button>
-
-              <div className="inline-flex rounded-lg border border-seam-strong bg-basalt p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setViewMode("table")}
-                  aria-pressed={viewMode === "table"}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
-                    viewMode === "table" ? "bg-graphite text-slate-100" : "text-[#7C8CA4]"
-                  }`}
-                >
-                  <Table2 size={13} aria-hidden="true" />
-                  <span>Table</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode("diagram")}
-                  aria-pressed={viewMode === "diagram"}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
-                    viewMode === "diagram" ? "bg-graphite text-slate-100" : "text-[#7C8CA4]"
-                  }`}
-                >
-                  <Network size={13} aria-hidden="true" />
-                  <span>Flow map</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setViewMode("diagram")}
+                aria-pressed={viewMode === "diagram"}
+                className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
+                  viewMode === "diagram" ? "bg-graphite text-slate-100" : "text-[#7C8CA4]"
+                }`}
+              >
+                <Network size={13} aria-hidden="true" />
+                <span>Flow map</span>
+              </button>
             </div>
-          }
-        />
+          </div>
+        }
+      />
+
+      {/* Compact inline evidence counts strip (replaces 4 redundant KPI cards) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-seam bg-carbon px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-[#A8B5C8]">
+            Verified: <strong className="font-mono text-emerald-300">{countsByStatus.verified}</strong>
+          </span>
+          <span className="text-[#A8B5C8]">
+            Disclosed: <strong className="font-mono text-teal-300">{countsByStatus.disclosed}</strong>
+          </span>
+          <span className="text-[#A8B5C8]">
+            Candidate: <strong className="font-mono text-amber-300">{countsByStatus.candidate}</strong>
+          </span>
+          <span className="text-[#A8B5C8]">
+            Scenario-Only:{" "}
+            <strong className="font-mono text-indigo-300">
+              {includeScenario ? countsByStatus.scenarioOnly : "Hidden"}
+            </strong>
+          </span>
+        </div>
+        <span className="text-[11px] text-[#7C8CA4]">
+          Select any row to inspect provenance &amp; source link
+        </span>
       </div>
 
-      {/* Main Grid: Table/Diagram + Relationship Detail Inspector */}
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,1fr)]">
-        <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex items-center justify-between text-xs text-[#7C8CA4]">
-            <span>
-              Displaying <strong className="text-slate-200">{filteredRows.length}</strong> relationship record(s)
-            </span>
-            <span>Click any row or diagram edge to inspect evidence provenance</span>
-          </div>
-
+      {/* Main Grid: Paginated Table / Diagram + Compact Evidence Inspector */}
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,1fr)]">
+        <section aria-label="Operational Supply Relationships" className="flex min-w-0 flex-col gap-3">
           {viewMode === "diagram" && filteredRows.length > 0 ? (
             <RelationshipFlowSvg
               rows={filteredRows}
@@ -775,17 +799,25 @@ export function RelationshipExplorerView() {
           <DataTable
             caption="Operational Supply Relationships"
             columns={columns}
-            rows={filteredRows}
+            rows={pagedRows}
             rowKey={(r) => r.relationshipId}
             emptyTitle="No relationships match active filters"
             emptyMessage="Reset filters or toggle scenario-only pathways if exploring hypothetical commodity assumptions."
           />
-        </div>
 
-        {/* Detail Inspector */}
+          <TablePagination
+            page={safePage}
+            pageSize={10}
+            totalItems={filteredRows.length}
+            onPageChange={setPage}
+            entityLabel="relationships"
+          />
+        </section>
+
+        {/* Compact Evidence Inspector */}
         <aside
           aria-label="Relationship Detail Inspector"
-          className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
+          className="flex flex-col gap-3.5 rounded-xl border border-seam bg-carbon p-4"
         >
           {selectedRow ? (
             <>
@@ -811,19 +843,19 @@ export function RelationshipExplorerView() {
                 }`}
               >
                 {selectedRow.evidenceStatus === "candidate"
-                  ? "Unverified Candidate: Inherited from baseline unweighted SCCS graph links; never confirmed as an active procurement contract."
+                  ? "Unverified Candidate: Inherited from baseline structural graph links; unconfirmed B2B contract."
                   : selectedRow.isScenarioOnly
-                    ? "Scenario-Only Pathway: Synthetic stress-test assumption stored under data/operational/scenarios/; excluded from real evidence."
+                    ? "Scenario-Only Pathway: Synthetic stress-test assumption excluded from real evidence."
                     : "Disclosed / Verified Link: Supported by cited public filing or registry provenance."}
               </div>
 
-              <dl className="m-0 flex flex-col gap-2.5 text-xs">
+              <dl className="m-0 flex flex-col gap-2 text-xs">
                 <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Relationship Type</dt>
+                  <dt className="text-[#7C8CA4]">Classification</dt>
                   <dd className="m-0 font-mono text-slate-200">{selectedRow.relationshipType}</dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Product / Component</dt>
+                  <dt className="text-[#7C8CA4]">Component / Product</dt>
                   <dd className="m-0 text-right text-slate-200">
                     {selectedRow.componentName ?? selectedRow.productName ? (
                       <>
@@ -835,7 +867,7 @@ export function RelationshipExplorerView() {
                         ) : null}
                       </>
                     ) : (
-                      <UnavailableState label="Unknown / Not Component-Specific" />
+                      <UnavailableState label="Not Component-Specific" />
                     )}
                   </dd>
                 </div>
@@ -844,22 +876,12 @@ export function RelationshipExplorerView() {
                   <dd className="m-0 text-right font-mono text-slate-200">
                     <div>{selectedRow.sourceId}</div>
                     <div className="text-[11px] text-[#7C8CA4]">
-                      {selectedRow.evidenceDate ?? "Date unavailable"}
+                      {selectedRow.evidenceDate ?? (selectedRow.period ?? "Date unavailable")}
                     </div>
                   </dd>
                 </div>
-                <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Reporting Period</dt>
-                  <dd className="m-0">
-                    {selectedRow.period ? (
-                      <span className="font-mono text-slate-200">{selectedRow.period}</span>
-                    ) : (
-                      <UnavailableState label="Unknown / Unavailable" />
-                    )}
-                  </dd>
-                </div>
                 <div className="flex flex-col gap-1 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Provenance &amp; Evidence URL</dt>
+                  <dt className="text-[#7C8CA4]">Provenance &amp; Source Link</dt>
                   <dd className="m-0 text-slate-200">
                     {selectedRow.provenanceNote ?? "No provenance note available."}
                   </dd>
@@ -883,38 +905,37 @@ export function RelationshipExplorerView() {
                     <span className="mt-1 text-[11px] text-[#7C8CA4]">Evidence URL unavailable</span>
                   )}
                 </div>
-                <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Supplier Facilities</dt>
-                  <dd className="m-0 text-right font-mono text-slate-200">
-                    {selectedRow.supplierManufacturingCount !== null ? (
-                      <span>
-                        {selectedRow.supplierManufacturingCount} mfg · {selectedRow.supplierHqCount ?? 0} HQ
-                      </span>
-                    ) : (
-                      <UnavailableState />
-                    )}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Supplier Capacity</dt>
-                  <dd className="m-0">
-                    {selectedRow.supplierCapacityAvailability ? (
-                      <MeasurementStatusBadge status={selectedRow.supplierCapacityAvailability} />
-                    ) : (
-                      <UnavailableState />
-                    )}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-[#7C8CA4]">Lead Time &amp; Full Excerpt</dt>
-                  <dd className="m-0">
-                    <UnavailableState
-                      label="Unknown / Unavailable"
-                      reason="Relationship API payload does not disclose real lead times or full filing excerpts."
-                    />
-                  </dd>
-                </div>
               </dl>
+
+              <details className="rounded-lg border border-seam bg-basalt/70 px-3 py-2 text-xs">
+                <summary className="cursor-pointer font-medium text-[#A8B5C8] hover:text-slate-100">
+                  Supplier facility &amp; capacity context
+                </summary>
+                <dl className="m-0 mt-2 flex flex-col gap-1.5 border-t border-seam/60 pt-2">
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-[#7C8CA4]">Supplier Facilities</dt>
+                    <dd className="m-0 font-mono text-slate-200">
+                      {selectedRow.supplierManufacturingCount !== null ? (
+                        <span>
+                          {selectedRow.supplierManufacturingCount} mfg · {selectedRow.supplierHqCount ?? 0} HQ
+                        </span>
+                      ) : (
+                        <UnavailableState />
+                      )}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-[#7C8CA4]">Supplier Capacity</dt>
+                    <dd className="m-0">
+                      {selectedRow.supplierCapacityAvailability ? (
+                        <MeasurementStatusBadge status={selectedRow.supplierCapacityAvailability} />
+                      ) : (
+                        <UnavailableState />
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+              </details>
             </>
           ) : (
             <UnavailableState label="Select a relationship record to inspect provenance details" />

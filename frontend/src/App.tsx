@@ -1,29 +1,20 @@
 import { useEffect, useState } from "react";
-import { ChevronRight, Search } from "lucide-react";
 import { sccsApi } from "./api/client";
 import { CompanyInspectorDrawer } from "./components/common/CompanyInspectorDrawer";
 import { OperationalSimulationProvider } from "./components/common/OperationalSimulationProvider";
-import { StatusBadge } from "./components/common/StatusBadge";
 import { CommandSearchModal } from "./components/navigation/CommandSearchModal";
 import { CommandSidebar } from "./components/navigation/CommandSidebar";
+import { ConsolePageHeader } from "./components/navigation/ConsolePageHeader";
 import { CompanyInspectorView } from "./components/views/CompanyInspectorView";
 import { CombinedCompareView } from "./components/views/CombinedCompareView";
 import { CombinedComponentScarcityView } from "./components/views/CombinedComponentScarcityView";
 import { CombinedExposureExplorerView } from "./components/views/CombinedExposureExplorerView";
-import { CombinedMappingTraceabilityView } from "./components/views/CombinedMappingTraceabilityView";
+import { CombinedMappingExplorerView } from "./components/views/CombinedMappingExplorerView";
 import { CombinedOverviewView } from "./components/views/CombinedOverviewView";
-import { DataEvidenceHubView } from "./components/views/DataEvidenceHubView";
 import { AlternativeWorkbenchView } from "./components/views/AlternativeWorkbenchView";
-import {
-  OperationalCatalogFoundationView,
-  OperationalCompaniesFoundationView,
-  OperationalQualityFoundationView,
-} from "./components/views/FoundationExplorers";
-import { GlobalSearchView } from "./components/views/GlobalSearchView";
 import { IntelligenceHubView } from "./components/views/IntelligenceHubView";
 import { LandingPage } from "./components/views/LandingPage";
 import { NetworkExplorerView } from "./components/views/NetworkExplorerView";
-import { OperationalImpactView } from "./components/views/OperationalImpactView";
 import { OperationalOverviewView } from "./components/views/OperationalOverviewView";
 import { OperationalSimulationView } from "./components/views/OperationalSimulationView";
 import { OverviewView } from "./components/views/OverviewView";
@@ -32,12 +23,9 @@ import { ResilienceAnalysisView } from "./components/views/ResilienceAnalysisVie
 import { RiskIntelligenceView } from "./components/views/RiskIntelligenceView";
 import { ScenarioIntelligenceView } from "./components/views/ScenarioIntelligenceView";
 import { SimulationWorkbenchView } from "./components/views/SimulationWorkbenchView";
-import { ValidationView } from "./components/views/ValidationView";
 import {
   SIDEBAR_DESTINATIONS,
-  SECTION_META,
   findRouteByPath,
-  getParentHubForTab,
   getRouteById,
   getSidebarDestinationForTab,
 } from "./navigation/routes";
@@ -46,18 +34,8 @@ import type {
   AppMode,
   ConsoleTab,
   HealthData,
-  IntelligenceSection,
   NetworkSummaryData,
 } from "./types/sccs";
-
-const SECTION_BADGE_VARIANT: Record<
-  IntelligenceSection,
-  "teal" | "emerald" | "iris"
-> = {
-  structural: "teal",
-  operational: "emerald",
-  combined: "iris",
-};
 
 export default function App() {
   const initialRoute =
@@ -188,9 +166,7 @@ export default function App() {
   }
 
   const currentNav = getRouteById(activeTab);
-  const currentSection = currentNav.section;
   const activeSidebarId = getSidebarDestinationForTab(activeTab);
-  const parentHub = getParentHubForTab(activeTab);
   const showSideDrawer = Boolean(
     drawerCompanyId && activeTab !== "network" && activeTab !== "company"
   );
@@ -224,10 +200,6 @@ export default function App() {
             onNavigateTab={selectConsoleTab}
           />
         );
-      case "hub_search":
-        return <GlobalSearchView onNavigateTab={selectConsoleTab} />;
-      case "hub_data_evidence":
-        return <DataEvidenceHubView onNavigateTab={selectConsoleTab} />;
       case "executive":
         return (
           <OverviewView
@@ -263,8 +235,6 @@ export default function App() {
         );
       case "resilience":
         return <ResilienceAnalysisView onInspectCompany={handleInspectCompany} />;
-      case "validation":
-        return <ValidationView onInspectCompany={handleInspectCompany} />;
       case "company":
         return (
           <CompanyInspectorView
@@ -275,22 +245,12 @@ export default function App() {
         );
       case "op_overview":
         return <OperationalOverviewView onNavigateTab={selectConsoleTab} />;
-      case "op_industries":
-        return <OperationalOverviewView onNavigateTab={selectConsoleTab} />;
-      case "op_companies":
-        return <OperationalCompaniesFoundationView />;
-      case "op_catalog":
-        return <OperationalCatalogFoundationView />;
-      case "op_quality":
-        return <OperationalQualityFoundationView />;
       case "op_relationships":
         return <RelationshipExplorerView />;
       case "op_alternatives":
         return <AlternativeWorkbenchView />;
       case "op_simulation":
         return <OperationalSimulationView />;
-      case "op_impact":
-        return <OperationalImpactView onNavigateTab={selectConsoleTab} />;
       case "comb_overview":
         return (
           <CombinedOverviewView
@@ -311,15 +271,7 @@ export default function App() {
         );
       case "comb_mapping":
         return (
-          <CombinedMappingTraceabilityView
-            mode="mapping"
-            onInspectStructural={handleInspectCompany}
-          />
-        );
-      case "comb_traceability":
-        return (
-          <CombinedMappingTraceabilityView
-            mode="traceability"
+          <CombinedMappingExplorerView
             onInspectStructural={handleInspectCompany}
           />
         );
@@ -372,120 +324,25 @@ export default function App() {
         />
       </div>
 
-      {/* Command-Style Intelligence Sidebar (250px full / 68px icon-only) */}
+      {/* Command-Style Intelligence Navigation Sidebar (250px full / 68px icon-only) */}
       <CommandSidebar
         activeTab={activeTab}
         compact={sidebarCompact}
         onToggleCompact={() => setSidebarCompact((v) => !v)}
         onSelectTab={selectConsoleTab}
-        onOpenCommandSearch={() => setCommandSearchOpen(true)}
         health={health}
         healthError={healthError}
       />
 
       {/* Main Content Workspace */}
       <div className="flex min-w-0 max-w-full flex-col overflow-x-clip">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 overflow-hidden border-b border-cyan-300/16 bg-[#040D1E]/62 px-4 py-3 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(56,189,248,0.08)] sm:px-7 sm:py-3.5">
-          {/* Subtle Earth Horizon Backdrop inside Dashboard Header */}
-          <img
-            src="/assets/sccs/overlays/header-earth-overlay.jpg"
-            alt=""
-            aria-hidden="true"
-            className={`cosmic-horizon-mask pointer-events-none absolute -top-6 right-0 -z-10 h-36 w-[780px] max-w-full object-cover object-center mix-blend-screen transition-opacity duration-300 ${
-              isExecutive ? "opacity-40" : "opacity-18"
-            }`}
-          />
+        <ConsolePageHeader
+          title={currentNav.label}
+          subtitle={currentNav.subtitle}
+          onOpenQuickSearch={() => setCommandSearchOpen(true)}
+        />
 
-          <div className="min-w-0">
-            {/* Breadcrumb Navigation */}
-            <nav
-              aria-label="Breadcrumb"
-              className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400"
-            >
-              <button
-                type="button"
-                onClick={() => selectConsoleTab("executive")}
-                className="font-medium text-cyan-200/80 transition-colors hover:text-white"
-              >
-                Executive Dashboard
-              </button>
-              {parentHub ? (
-                <>
-                  <ChevronRight size={12} aria-hidden="true" className="text-slate-500" />
-                  <button
-                    type="button"
-                    onClick={() => selectConsoleTab(parentHub.id)}
-                    className="font-medium text-cyan-200/80 transition-colors hover:text-white"
-                  >
-                    {parentHub.label}
-                  </button>
-                </>
-              ) : null}
-              {activeTab !== "executive" ? (
-                <>
-                  <ChevronRight size={12} aria-hidden="true" className="text-slate-500" />
-                  <span className="font-medium text-slate-100">{currentNav.label}</span>
-                </>
-              ) : null}
-            </nav>
-
-            <div className="mb-1 flex flex-wrap items-center gap-2">
-              {currentSection ? (
-                <StatusBadge
-                  label={SECTION_META[currentSection].label}
-                  variant={SECTION_BADGE_VARIANT[currentSection]}
-                  showIcon={false}
-                />
-              ) : (
-                <StatusBadge
-                  label={activeTab === "hub_search" ? "Module Directory" : "Governance & Provenance"}
-                  variant={activeTab === "hub_search" ? "teal" : "emerald"}
-                  showIcon={false}
-                />
-              )}
-              <span className="hidden font-mono text-[11px] text-cyan-200/60 sm:inline">
-                {currentNav.path}
-              </span>
-            </div>
-            <h1 className="m-0 font-display text-base font-semibold tracking-tight text-slate-50 sm:text-lg">
-              {currentNav.label}
-            </h1>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-slate-300/80">
-              {currentNav.subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setCommandSearchOpen(true)}
-              aria-label="Open global command search (Ctrl+K)"
-              className="inline-flex h-8 items-center gap-2 rounded-lg border border-cyan-300/24 bg-[#071730]/70 px-2.5 text-xs text-slate-200 backdrop-blur-md transition-colors hover:border-cyan-300/55 hover:text-white"
-            >
-              <Search size={13} className="text-cyan-300" aria-hidden="true" />
-              <span className="hidden sm:inline">Quick Search</span>
-              <span className="rounded border border-sky-300/20 bg-[#040E22] px-1 py-0.5 font-mono text-[9px] text-cyan-200/85">
-                Ctrl+K
-              </span>
-            </button>
-            {health ? (
-              <span className="rounded-lg border border-cyan-300/22 bg-[#071730]/60 px-2.5 py-1 font-mono text-xs tabular-nums text-cyan-100/85 backdrop-blur-md">
-                Master graph {health.master_graph_nodes} firms · {health.master_graph_edges} links
-              </span>
-            ) : null}
-            {showSideDrawer ? (
-              <button
-                type="button"
-                onClick={() => setDrawerCompanyId(null)}
-                className="h-8 rounded-lg border border-cyan-300/30 bg-[#081934]/80 px-3 text-xs font-medium text-cyan-100 transition-colors hover:border-cyan-300/60"
-              >
-                Close inspector ({drawerCompanyId})
-              </button>
-            ) : null}
-          </div>
-        </header>
-
-        {/* Responsive Mobile 7-Destination Switcher (zero overflow at 390px) */}
+        {/* Responsive Mobile Switcher (zero overflow at 390px) */}
         <div className="border-b border-cyan-300/14 bg-[#040E21]/82 backdrop-blur-md md:hidden">
           <nav
             aria-label="Mobile Console Navigation"

@@ -328,7 +328,7 @@ export function OperationalQualityFoundationView() {
 export function CombinedExposureFoundationView({
   mode = "exposure",
 }: {
-  mode?: "exposure" | "mapping" | "traceability";
+  mode?: "exposure" | "mapping";
 }) {
   const [rows, setRows] = useState<CombinedCompanyComparison[]>([]);
   const [totalCount, setTotalCount] = useState(0);

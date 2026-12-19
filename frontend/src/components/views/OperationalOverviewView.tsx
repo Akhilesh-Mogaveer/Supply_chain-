@@ -1,23 +1,26 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { sccsApi } from "../../api/client";
-import type { OperationalOverviewData } from "../../types/operational";
+import type {
+  IndustryType,
+  OperationalCompanyItem,
+  OperationalOverviewData,
+} from "../../types/operational";
 import type { ConsoleTab } from "../../types/sccs";
-import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart";
 import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
-import { DataTable, type DataTableColumn } from "../common/DataTable";
+import { DataTable, FilterBar, type DataTableColumn } from "../common/DataTable";
 import { MetricReadout } from "../common/KpiCard";
 import {
   EvidenceStatusBadge,
   IndustryBadge,
   MeasurementStatusBadge,
 } from "../common/OperationalBadges";
-import { INDUSTRY_LABELS } from "../common/badgeLabels";
 import { ProvenancePanel, ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 
 interface OperationalOverviewViewProps {
-  onNavigateTab: (tab: ConsoleTab) => void;
+  onNavigateTab?: (tab: ConsoleTab) => void;
 }
 
 interface IndustryTableRow {
@@ -28,11 +31,26 @@ interface IndustryTableRow {
   components: number;
 }
 
+const INDUSTRY_FILTER_OPTIONS = [
+  { label: "All 4 industries", value: "" },
+  { label: "Electronics", value: "electronics" },
+  { label: "Automotive", value: "automotive" },
+  { label: "Pharmaceuticals", value: "pharmaceuticals" },
+  { label: "Food & Agriculture", value: "food_agriculture" },
+];
+
 export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewViewProps) {
   const [data, setData] = useState<OperationalOverviewData | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Integrated Pilot Company & Facility Directory state
+  const [companies, setCompanies] = useState<OperationalCompanyItem[]>([]);
+  const [companiesLoading, setCompaniesLoading] = useState(true);
+  const [companySearch, setCompanySearch] = useState("");
+  const [companyIndustry, setCompanyIndustry] = useState("");
+  const [companyPage, setCompanyPage] = useState(1);
 
   const fetchOverview = useCallback((forceRefresh: boolean, signal?: AbortSignal) => {
     return sccsApi
@@ -53,6 +71,20 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
       });
   }, []);
 
+  const fetchCompanies = useCallback((signal?: AbortSignal) => {
+    return sccsApi
+      .getOperationalCompanies({ limit: 250, offset: 0 }, signal)
+      .then((res) => {
+        const items = res.data?.items;
+        setCompanies(Array.isArray(items) ? items : []);
+      })
+      .catch((err: unknown) => {
+        if ((err as { name?: string })?.name === "AbortError") return;
+        setCompanies([]);
+      })
+      .finally(() => setCompaniesLoading(false));
+  }, []);
+
   const handleRefresh = (forceRefresh = true) => {
     if (forceRefresh) {
       setRefreshing(true);
@@ -61,13 +93,34 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
     }
     setError(null);
     void fetchOverview(forceRefresh);
+    void fetchCompanies();
   };
 
   useEffect(() => {
     const controller = new AbortController();
     void fetchOverview(false, controller.signal);
+    void fetchCompanies(controller.signal);
     return () => controller.abort();
-  }, [fetchOverview]);
+  }, [fetchOverview, fetchCompanies]);
+
+  const filteredCompanies = useMemo(() => {
+    const q = companySearch.trim().toLowerCase();
+    return companies.filter((c) => {
+      if (companyIndustry && c.industry !== (companyIndustry as IndustryType)) return false;
+      if (q) {
+        const hay = `${c.company_id} ${c.official_name} ${c.country} ${c.business_role}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [companies, companyIndustry, companySearch]);
+
+  const companyTotalPages = Math.max(1, Math.ceil(filteredCompanies.length / 10));
+  const safeCompanyPage = Math.min(Math.max(1, companyPage), companyTotalPages);
+  const pagedCompanies = filteredCompanies.slice(
+    (safeCompanyPage - 1) * 10,
+    safeCompanyPage * 10
+  );
 
   if (loading && !data) {
     return <LoadingSkeleton rows={4} label="Loading Phase O4 operational overview..." />;
@@ -95,43 +148,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
     components: data.component_coverage.by_industry[ind] ?? 0,
   }));
 
-  const industryBarItems: BarDatum[] = industryRows.map((row) => ({
-    id: row.industry,
-    label: INDUSTRY_LABELS[row.industry as keyof typeof INDUSTRY_LABELS] ?? row.industry,
-    value: row.actualCompanies,
-    secondaryValue: row.components,
-    subLabel: `${row.products} product(s)`,
-    color: "#2DD4BF",
-  }));
-
-  const relationshipChartItems: BarDatum[] = [
-    {
-      id: "disclosed",
-      label: "Disclosed (SEC EDGAR)",
-      value: data.relationship_evidence_counts.disclosed_count,
-      color: "#2DD4BF",
-    },
-    {
-      id: "verified",
-      label: "Verified Registry",
-      value: data.relationship_evidence_counts.verified_count,
-      color: "#10B981",
-    },
-    {
-      id: "candidate",
-      label: "Candidate (Structural Unverified)",
-      value: data.relationship_evidence_counts.candidate_count,
-      color: "#F59E0B",
-    },
-    {
-      id: "scenario-only",
-      label: "Scenario-Only (Segregated)",
-      value: data.relationship_evidence_counts.scenario_only_count,
-      color: "#818CF8",
-    },
-  ];
-
-  const columns: DataTableColumn<IndustryTableRow>[] = [
+  const industryColumns: DataTableColumn<IndustryTableRow>[] = [
     {
       key: "industry",
       header: "Industry",
@@ -161,15 +178,65 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
     },
   ];
 
+  const companyColumns: DataTableColumn<OperationalCompanyItem>[] = [
+    {
+      key: "name",
+      header: "Company",
+      render: (r) => (
+        <div>
+          <div className="font-medium text-slate-100">{r.official_name}</div>
+          <div className="font-mono text-[11px] text-[#7C8CA4]">
+            {r.company_id} · {r.country}
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "industry",
+      header: "Industry",
+      render: (r) => <IndustryBadge industry={r.industry} />,
+    },
+    {
+      key: "mapping",
+      header: "Structural Link",
+      render: (r) =>
+        r.structural_company_id ? (
+          <StatusBadge label={`Matched: ${r.structural_company_id}`} variant="emerald" />
+        ) : (
+          <StatusBadge label="Operational Only" variant="neutral" />
+        ),
+    },
+    {
+      key: "facilities",
+      header: "Facilities (Mfg / HQ / Dist)",
+      align: "right",
+      render: (r) => (
+        <span className="font-mono tabular-nums">
+          <span className="text-emerald-300">{r.manufacturing_facility_count} mfg</span>
+          {" · "}
+          <span className="text-slate-300">{r.headquarters_facility_count} HQ</span>
+          {r.distribution_facility_count > 0 ? ` · ${r.distribution_facility_count} dist` : ""}
+        </span>
+      ),
+    },
+    {
+      key: "rels",
+      header: "Real Links (Disc / Cand)",
+      align: "right",
+      render: (r) => (
+        <span className="font-mono tabular-nums">
+          {r.disclosed_outgoing_relationships} disc · {r.candidate_outgoing_relationships} cand
+        </span>
+      ),
+    },
+  ];
+
   return (
-    <div className="flex flex-col gap-6">
-      {/* Header action bar + Provenance separation notice */}
+    <div className="flex flex-col gap-5">
+      {/* Header status & refresh strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge
-            label={`Phase ${data.phase} Operational Engine`}
-            variant="teal"
-          />
+          <StatusBadge label={`Phase ${data.phase} Operational Engine`} variant="teal" />
           <StatusBadge
             label={`Scenario validation: ${data.scenario_consistency.validation_status}`}
             variant={data.scenario_consistency.is_valid ? "emerald" : "crimson"}
@@ -183,20 +250,15 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigateTab("op_companies")}
-            className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
-          >
-            Browse 30 companies
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateTab("op_catalog")}
-            className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
-          >
-            Inspect product &amp; component catalog
-          </button>
+          {onNavigateTab ? (
+            <button
+              type="button"
+              onClick={() => onNavigateTab("op_relationships")}
+              className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
+            >
+              Explore supply relationships
+            </button>
+          ) : null}
           <button
             type="button"
             disabled={refreshing}
@@ -217,6 +279,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
       <ScenarioWarningBanner
         title="Operational Evidence vs. Scenario Boundary"
         message="Real disclosed, verified, and candidate supply records remain strictly separated from scenario-only stress-test inputs. Missing physical inventory, capacity, and buyer demand measurements stay explicitly marked unavailable rather than being defaulted to zero."
+        compact
       />
 
       {/* Core Coverage KPIs */}
@@ -246,9 +309,9 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
         />
       </section>
 
-      {/* Industry Coverage Matrix + Relationship Evidence Distribution */}
+      {/* Industry Coverage Matrix & Provenance / Facility Summary */}
       <section className="grid gap-5 lg:grid-cols-2">
-        <div className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5">
+        <div className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
               Four-Industry Pilot Coverage
@@ -259,22 +322,16 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
           </div>
           <DataTable
             caption="Industry Coverage Summary"
-            columns={columns}
+            columns={industryColumns}
             rows={industryRows}
             rowKey={(r) => r.industry}
           />
-          <HorizontalBarChart
-            title="Companies & Components by Industry"
-            subtitle="Primary bar = actual pilot companies; secondary = components"
-            items={industryBarItems}
-            secondaryLabel="Components"
-          />
         </div>
 
-        <div className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5">
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-seam bg-carbon p-5">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              Supplier Relationship Evidence &amp; Facility Audit
+              Relationship Provenance &amp; Facility Audit
             </h2>
             <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
               {data.relationship_evidence_counts.evidence_backed_total} real evidence-backed links
@@ -309,12 +366,6 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
             </div>
           </div>
 
-          <HorizontalBarChart
-            title="Relationship Provenance Distribution"
-            subtitle="Recorded links by provenance class"
-            items={relationshipChartItems}
-          />
-
           <div className="grid gap-2.5 rounded-lg border border-seam bg-basalt p-3.5 text-xs sm:grid-cols-3">
             <div>
               <div className="text-[#7C8CA4]">Manufacturing sites</div>
@@ -336,6 +387,66 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Integrated Pilot Company & Facility Directory (consolidated from standalone Company & Facility Explorer) */}
+      <section
+        aria-label="Pilot Company & Facility Directory"
+        className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="m-0 font-display text-sm font-medium text-slate-100">
+              Pilot Company &amp; Facility Registry
+            </h2>
+            <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
+              Separates verified manufacturing capacity locations from legal headquarters across the pilot cohort
+            </p>
+          </div>
+        </div>
+
+        <FilterBar
+          searchValue={companySearch}
+          onSearchChange={(val) => {
+            setCompanySearch(val);
+            setCompanyPage(1);
+          }}
+          searchPlaceholder="Company ID, name, or country..."
+          selects={[
+            {
+              id: "op-co-ind",
+              label: "Industry",
+              value: companyIndustry,
+              onChange: (val) => {
+                setCompanyIndustry(val);
+                setCompanyPage(1);
+              },
+              options: INDUSTRY_FILTER_OPTIONS,
+            },
+          ]}
+        />
+
+        {companiesLoading ? (
+          <LoadingSkeleton rows={3} label="Loading pilot companies..." />
+        ) : (
+          <>
+            <DataTable
+              caption="Operational Pilot Companies"
+              columns={companyColumns}
+              rows={pagedCompanies}
+              rowKey={(r) => r.company_id}
+              emptyTitle="No matching pilot companies"
+              emptyMessage="Adjust industry or search filter to inspect pilot firm facility separation."
+            />
+            <TablePagination
+              page={safeCompanyPage}
+              pageSize={10}
+              totalItems={filteredCompanies.length}
+              onPageChange={setCompanyPage}
+              entityLabel="companies"
+            />
+          </>
+        )}
       </section>
 
       {/* Real Operational Measurement Availability & Scenario Validation */}

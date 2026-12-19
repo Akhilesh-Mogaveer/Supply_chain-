@@ -141,6 +141,69 @@ function makeFullMockFetch() {
                 criticality_category: "Critical",
                 criticality_explanation: "Supplies 15 direct customers.",
               },
+              {
+                criticality_rank: 2,
+                company_id: "tsm",
+                company_name: "TSMC",
+                sector: "semis",
+                country: "Taiwan",
+                out_degree: 10,
+                in_degree: 1,
+                betweenness_centrality: 0.02,
+                pagerank_upstream_influence: 0.015,
+                pagerank_downstream_dependency: 0.002,
+                downstream_reachable_count: 42,
+                downstream_reachability_pct: 16.8,
+                max_cascade_depth: 3,
+                non_resilient_downstream_count: 20,
+                resilient_downstream_count: 22,
+                downstream_resilience_pct: 52.38,
+                supplier_criticality_score: 68.5,
+                criticality_category: "Critical",
+                criticality_explanation: "Foundry chokepoint.",
+              },
+              {
+                criticality_rank: 3,
+                company_id: "cdns",
+                company_name: "Cadence Design Systems",
+                sector: "ai",
+                country: "USA",
+                out_degree: 12,
+                in_degree: 2,
+                betweenness_centrality: 0.011,
+                pagerank_upstream_influence: 0.014,
+                pagerank_downstream_dependency: 0.003,
+                downstream_reachable_count: 35,
+                downstream_reachability_pct: 14.0,
+                max_cascade_depth: 3,
+                non_resilient_downstream_count: 15,
+                resilient_downstream_count: 20,
+                downstream_resilience_pct: 57.14,
+                supplier_criticality_score: 65.1,
+                criticality_category: "Critical",
+                criticality_explanation: "EDA supplier.",
+              },
+              {
+                criticality_rank: 4,
+                company_id: "mu",
+                company_name: "Micron",
+                sector: "ai",
+                country: "USA",
+                out_degree: 8,
+                in_degree: 2,
+                betweenness_centrality: 0.009,
+                pagerank_upstream_influence: 0.01,
+                pagerank_downstream_dependency: 0.002,
+                downstream_reachable_count: 28,
+                downstream_reachability_pct: 11.2,
+                max_cascade_depth: 2,
+                non_resilient_downstream_count: 11,
+                resilient_downstream_count: 17,
+                downstream_resilience_pct: 60.71,
+                supplier_criticality_score: 59.0,
+                criticality_category: "High",
+                criticality_explanation: "Memory supplier.",
+              },
             ])
           ),
           { status: 200 }
@@ -382,12 +445,12 @@ function makeFullMockFetch() {
   });
 }
 
-describe("Executive Intelligence Cosmic Command Center", () => {
+describe("Executive Intelligence Focused 5-Section Dashboard", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("renders Left status, Center 250/445 interactive graph, Right risk/resilience, and Lower analytics/geo panels from real APIs", async () => {
+  it("renders the focused Executive Dashboard sections (Network Snapshot, Structural Exposure, Risk Landscape, Intelligence Highlights)", async () => {
     vi.stubGlobal("fetch", makeFullMockFetch());
     const onNavigateTab = vi.fn();
     const onInspectCompany = vi.fn();
@@ -402,40 +465,51 @@ describe("Executive Intelligence Cosmic Command Center", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/System & Engine Health/i)).toBeInTheDocument();
+      expect(screen.getByRole("region", { name: "Network Snapshot" })).toBeInTheDocument();
       expect(screen.getByText(/250 companies · 445 directed links/i)).toBeInTheDocument();
     });
 
-    // Left panel real engine health & honest data boundaries
-    expect(screen.getByText(/10\/10/i)).toBeInTheDocument();
-    expect(screen.getByText(/30\/30 pilot/i)).toBeInTheDocument();
-    expect(screen.getByText(/15 matched \/ 265 entities/i)).toBeInTheDocument();
-    expect(screen.getByText(/unavailable_in_real_data/i)).toBeInTheDocument();
+    // Removed legacy sections are absent from the focused overview
+    expect(screen.queryByText(/Command Center · Executive Telemetry/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Structural scope boundary/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/System & Engine Health/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Vulnerability Leaders/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Network Topology Statistics/i)).not.toBeInTheDocument();
 
-    // Center panel interactive graph search highlight
+    // Section 1: Interactive network search highlight
     const searchInput = screen.getByPlaceholderText(/Search companies/i);
     fireEvent.change(searchInput, { target: { value: "Nvidia" } });
     expect(screen.getByText(/1 highlighted/i)).toBeInTheDocument();
 
-    // Right panel rankings, vulnerability & resilience
-    expect(screen.getByText(/1\. Nvidia/i)).toBeInTheDocument();
-    expect(screen.getByText(/#1 Adobe/i)).toBeInTheDocument();
+    // Section 2: Structural Exposure (4 KPIs + Top 3 critical suppliers)
+    expect(screen.getByText(/^Critical Suppliers$/i)).toBeInTheDocument();
+    expect(screen.getByText(/Resilience Rate/i)).toBeInTheDocument();
+    expect(screen.getByText(/Downstream Reach/i)).toBeInTheDocument();
+    expect(screen.getByText(/Cascade Depth/i)).toBeInTheDocument();
     expect(screen.getByText(/44\.1%/i)).toBeInTheDocument();
+    expect(screen.getByText(/1\. Nvidia/i)).toBeInTheDocument();
+    expect(screen.getByText(/2\. TSMC/i)).toBeInTheDocument();
+    expect(screen.getByText(/3\. Cadence Design Systems/i)).toBeInTheDocument();
+    expect(screen.queryByText(/4\. Micron/i)).not.toBeInTheDocument();
 
-    // Lower panels: preserved scatter chart, curated scenarios, topology stats, verified geo
+    // Section 3: Compact Risk Landscape scatter plot
     expect(
       screen.getByRole("img", { name: /Criticality vs\. structural vulnerability landscape/i })
     ).toBeInTheDocument();
+
+    // Section 4: Intelligence Highlights (max 2 scenarios, compact geo preview, data-quality status)
     expect(screen.getByText(/Benchmark Pair/i)).toBeInTheDocument();
-    expect(screen.getByText(/Geographic Intelligence/i)).toBeInTheDocument();
-    expect(screen.getByText(/No synthetic coordinates/i)).toBeInTheDocument();
+    expect(screen.getByText(/Geographic Intelligence Preview/i)).toBeInTheDocument();
+    expect(screen.getByText(/15\/265 matched/i)).toBeInTheDocument();
+    expect(screen.getByText(/Data Quality Status/i)).toBeInTheDocument();
+    expect(screen.getByText(/unavailable_in_real_data/i)).toBeInTheDocument();
 
     // Interactions
     fireEvent.click(screen.getByRole("button", { name: /Run/i }));
     expect(onRunRecommendedScenario).toHaveBeenCalledWith(["amzn", "msft"], "amzn_msft");
 
-    fireEvent.click(screen.getByRole("button", { name: /#1 Adobe/i }));
-    expect(onInspectCompany).toHaveBeenCalledWith("adbe");
+    fireEvent.click(screen.getByRole("button", { name: /1\. Nvidia/i }));
+    expect(onInspectCompany).toHaveBeenCalledWith("nvda");
   });
 
   it("degrades gracefully when secondary subsystem APIs fail without inventing metrics", async () => {
@@ -466,7 +540,7 @@ describe("Executive Intelligence Cosmic Command Center", () => {
     await waitFor(() => {
       expect(screen.getByText(/1\. Nvidia/i)).toBeInTheDocument();
       expect(screen.getByText(/Graph nodes are not fabricated offline/i)).toBeInTheDocument();
-      expect(screen.getByText(/Operational quality telemetry unavailable/i)).toBeInTheDocument();
+      expect(screen.getByText(/Operational telemetry unavailable/i)).toBeInTheDocument();
     });
   });
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, CheckCircle2, Play, ShieldAlert } from "lucide-react";
+import { AlertCircle, CheckCircle2, HelpCircle, Play, ShieldAlert, XCircle } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   CatalogBomMappingItem,
@@ -12,7 +12,6 @@ import type {
 } from "../../types/operational";
 import { EmptyState, ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
 import { DataTable, type DataTableColumn } from "../common/DataTable";
-import { MetricReadout } from "../common/KpiCard";
 import {
   CompatibilityStatusBadge,
   IndustryBadge,
@@ -20,6 +19,7 @@ import {
 } from "../common/OperationalBadges";
 import { ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 
 function parseSpecKeywords(raw: string): string[] {
   return raw
@@ -45,6 +45,7 @@ export function AlternativeWorkbenchView() {
   const [hideIneligibleUnlessSelected, setHideIneligibleUnlessSelected] = useState(false);
   const [candidateSearch, setCandidateSearch] = useState("");
   const [selectedCandidateId, setSelectedCandidateId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState<string | null>(null);
@@ -78,6 +79,7 @@ export function AlternativeWorkbenchView() {
           if (res.data) {
             setResult(res.data);
             setSelectedCandidateId(res.data.candidates[0]?.candidate_supplier_id ?? null);
+            setPage(1);
             setApiError(null);
             setValidationError(null);
           }
@@ -187,11 +189,6 @@ export function AlternativeWorkbenchView() {
     return () => controller.abort();
   }, [loadCatalogInputs]);
 
-  const selectedComponent = useMemo(
-    () => components.find((c) => c.component_id === componentId) ?? null,
-    [components, componentId]
-  );
-
   const selectedProductBomInfo = useMemo(() => {
     if (!productId) return null;
     const links = bomLinks.filter((b) => b.product_id === productId);
@@ -240,14 +237,18 @@ export function AlternativeWorkbenchView() {
     });
   }, [result, statusFilter, hideIneligibleUnlessSelected, candidateSearch]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredCandidates.length / 10));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pagedCandidates = filteredCandidates.slice((safePage - 1) * 10, safePage * 10);
+
   const selectedCandidate = useMemo(() => {
     if (filteredCandidates.length === 0) return null;
     if (selectedCandidateId) {
       const match = filteredCandidates.find((c) => c.candidate_supplier_id === selectedCandidateId);
       if (match) return match;
     }
-    return filteredCandidates[0];
-  }, [filteredCandidates, selectedCandidateId]);
+    return pagedCandidates[0] ?? filteredCandidates[0];
+  }, [filteredCandidates, pagedCandidates, selectedCandidateId]);
 
   if (catalogLoading) {
     return <LoadingSkeleton rows={4} label="Loading catalog and compatibility parameters..." />;
@@ -364,19 +365,15 @@ export function AlternativeWorkbenchView() {
   ];
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Allocation boundary notice */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-4 py-3 text-xs">
-        <div className="flex items-start gap-2.5 text-[#A8B5C8]">
-          <ShieldAlert size={16} strokeWidth={1.5} aria-hidden="true" className="mt-0.5 shrink-0 text-teal-300" />
-          <div>
-            <span className="font-medium text-slate-100">
-              Read-only compatibility assessment (not supply allocation):{" "}
-            </span>
-            <span>
-              <code className="font-mono text-teal-300">POST /api/v1/operational/compatibility</code> checks category, specification keywords, verified manufacturing sites, and buyer qualification. Quantity allocation requires Operational Simulation (O7.3); unknown capacity never equals available capacity.
-            </span>
-          </div>
+    <div className="flex flex-col gap-4">
+      {/* Compact Non-Allocation Safeguard Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2 text-[#A8B5C8]">
+          <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-teal-300" />
+          <span>
+            <strong className="text-slate-100">Read-only compatibility screening:</strong>{" "}
+            Passing compatibility does not guarantee physical supply availability or quantity allocation.
+          </span>
         </div>
         {result ? (
           <StatusBadge
@@ -390,19 +387,16 @@ export function AlternativeWorkbenchView() {
         ) : null}
       </div>
 
-      {/* Request Form */}
+      {/* Streamlined Evaluation Workflow Form */}
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
+        className="flex flex-col gap-3.5 rounded-xl border border-seam bg-carbon p-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              Compatibility Evaluation Parameters
+              1. Configure Buyer, Component &amp; Exclusions
             </h2>
-            <p className="mt-0.5 mb-0 text-xs text-[#7C8CA4]">
-              Dropdowns populated live from operational companies and component catalogs
-            </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {canPresetNvdaEuv ? (
@@ -456,7 +450,7 @@ export function AlternativeWorkbenchView() {
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex min-w-0 flex-col gap-1">
             <label htmlFor="compat-buyer" className="text-xs font-medium text-[#A8B5C8]">
               Buyer Company
@@ -504,7 +498,7 @@ export function AlternativeWorkbenchView() {
 
           <div className="flex min-w-0 flex-col gap-1">
             <label htmlFor="compat-supplier" className="text-xs font-medium text-[#A8B5C8]">
-              Disrupted Supplier (Optional Exclusion)
+              Disrupted Supplier (Optional)
             </label>
             <select
               id="compat-supplier"
@@ -525,14 +519,33 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-product" className="text-xs font-medium text-[#A8B5C8]">
-              Buyer Product Helper (Optional Component Lookup)
+            <label htmlFor="compat-specs" className="text-xs font-medium text-[#A8B5C8]">
+              Tech Spec Keywords
+            </label>
+            <input
+              id="compat-specs"
+              type="text"
+              value={specKeywordsText}
+              onChange={(e) => setSpecKeywordsText(e.target.value)}
+              placeholder="e.g. EUV, CoWoS (optional)"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
+            />
+          </div>
+        </div>
+
+        <details className="rounded-lg border border-seam bg-basalt/60 px-3 py-2 text-xs">
+          <summary className="cursor-pointer font-medium text-[#A8B5C8] hover:text-slate-100">
+            Optional buyer product lookup
+          </summary>
+          <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-seam/60 pt-2">
+            <label htmlFor="compat-product" className="text-xs text-[#A8B5C8]">
+              Buyer Product Helper:
             </label>
             <select
               id="compat-product"
               value={productId}
               onChange={(e) => handleProductSelect(e.target.value)}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100"
+              className="h-8 min-w-[220px] rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100"
             >
               <option value="">Direct component selection</option>
               {buyerProducts.map((p) => (
@@ -542,33 +555,7 @@ export function AlternativeWorkbenchView() {
               ))}
             </select>
           </div>
-
-          <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-specs" className="text-xs font-medium text-[#A8B5C8]">
-              Required Tech Spec Keywords (comma-separated)
-            </label>
-            <input
-              id="compat-specs"
-              type="text"
-              value={specKeywordsText}
-              onChange={(e) => setSpecKeywordsText(e.target.value)}
-              placeholder="e.g. EUV, CoWoS (leave blank to skip)"
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
-            />
-          </div>
-
-          <div className="flex min-w-0 flex-col gap-1">
-            <span className="text-xs font-medium text-[#A8B5C8]">
-              Catalog Unit &amp; Contract Mode
-            </span>
-            <div className="flex h-9 items-center justify-between rounded-lg border border-seam bg-basalt px-3 text-xs">
-              <span className="font-mono text-[#A8B5C8]">
-                Unit: {selectedComponent?.unit_of_measure ?? "Unknown"}
-              </span>
-              <span className="text-[11px] text-[#7C8CA4]">No quantity allocation</span>
-            </div>
-          </div>
-        </div>
+        </details>
 
         {selectedProductBomInfo?.hasFormulationOnly ? (
           <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-xs text-amber-200">
@@ -576,7 +563,7 @@ export function AlternativeWorkbenchView() {
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
           <div className="flex flex-wrap items-center gap-3">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-indigo-200">
               <input
@@ -592,7 +579,10 @@ export function AlternativeWorkbenchView() {
               <input
                 type="checkbox"
                 checked={hideIneligibleUnlessSelected}
-                onChange={(e) => setHideIneligibleUnlessSelected(e.target.checked)}
+                onChange={(e) => {
+                  setHideIneligibleUnlessSelected(e.target.checked);
+                  setPage(1);
+                }}
                 className="accent-amber-400"
               />
               <span>Hide rejected candidates</span>
@@ -615,7 +605,7 @@ export function AlternativeWorkbenchView() {
       {includeScenario ? (
         <ScenarioWarningBanner
           title="Scenario Capabilities Active in Compatibility Check"
-          message="Synthetic scenario-only capabilities are included alongside real disclosed records. Scenario capacities remain tagged explicitly and never represent verified supplier capacity."
+          message="Synthetic scenario-only capabilities are included alongside real disclosed records and never represent verified supplier capacity."
           compact
         />
       ) : null}
@@ -642,63 +632,30 @@ export function AlternativeWorkbenchView() {
 
       {result ? (
         <>
-          {/* Exact 4 Backend Compatibility Status Cards */}
-          <section
-            aria-label="Compatibility Status Summary"
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            <MetricReadout
-              label="Qualified (eligible)"
-              value={result.status_counts.eligible ?? 0}
-              tone="emerald"
-              badge={<CompatibilityStatusBadge status="eligible" />}
-              hint="eligible: Category, specs, facility, qual & known/scenario capacity"
-            />
-            <MetricReadout
-              label="Conditional (conditionally_eligible)"
-              value={result.status_counts.conditionally_eligible ?? 0}
-              tone="amber"
-              badge={<CompatibilityStatusBadge status="conditionally_eligible" />}
-              hint="conditionally_eligible: Compatible specs, missing qual/capacity"
-            />
-            <MetricReadout
-              label="Rejected (ineligible)"
-              value={result.status_counts.ineligible ?? 0}
-              tone="crimson"
-              badge={<CompatibilityStatusBadge status="ineligible" />}
-              hint="ineligible: Category/spec mismatch or headquarters-only"
-            />
-            <MetricReadout
-              label="Unknown (unknown)"
-              value={result.status_counts.unknown ?? 0}
-              badge={<CompatibilityStatusBadge status="unknown" />}
-              hint="unknown: Producer claim without verified facility record"
-            />
-          </section>
-
-          {/* Filter & Search over Compatibility Candidates */}
+          {/* Step 2: Single Unified Status Filter Strip (replaces 4 redundant KPI cards) */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-4 py-3 text-xs">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter compatibility by status">
               {(
                 [
-                  ["", `All (${result.total_candidates})`],
-                  ["eligible", `Qualified (${result.status_counts.eligible ?? 0})`],
-                  [
-                    "conditionally_eligible",
-                    `Conditional (${result.status_counts.conditionally_eligible ?? 0})`,
-                  ],
-                  ["ineligible", `Rejected (${result.status_counts.ineligible ?? 0})`],
-                  ["unknown", `Unknown (${result.status_counts.unknown ?? 0})`],
+                  ["", `All (${result.total_candidates})`, "border-teal-400/50 bg-teal-400/12 text-teal-200"],
+                  ["eligible", `Qualified (${result.status_counts.eligible ?? 0})`, "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"],
+                  ["conditionally_eligible", `Conditional (${result.status_counts.conditionally_eligible ?? 0})`, "border-amber-400/50 bg-amber-500/15 text-amber-200"],
+                  ["ineligible", `Rejected (${result.status_counts.ineligible ?? 0})`, "border-rose-400/50 bg-rose-500/15 text-rose-200"],
+                  ["unknown", `Unknown (${result.status_counts.unknown ?? 0})`, "border-slate-400/50 bg-slate-500/15 text-slate-200"],
                 ] as const
-              ).map(([val, label]) => (
+              ).map(([val, label, activeCls]) => (
                 <button
                   key={label}
                   type="button"
-                  onClick={() => setStatusFilter(val)}
-                  className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium ${
+                  aria-pressed={statusFilter === val}
+                  onClick={() => {
+                    setStatusFilter(val);
+                    setPage(1);
+                  }}
+                  className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors ${
                     statusFilter === val
-                      ? "border-teal-400/50 bg-teal-400/10 text-teal-200"
-                      : "border-seam-strong bg-basalt text-[#A8B5C8]"
+                      ? activeCls
+                      : "border-seam-strong bg-basalt text-[#A8B5C8] hover:text-slate-100"
                   }`}
                 >
                   {label}
@@ -711,7 +668,10 @@ export function AlternativeWorkbenchView() {
               <input
                 type="search"
                 value={candidateSearch}
-                onChange={(e) => setCandidateSearch(e.target.value)}
+                onChange={(e) => {
+                  setCandidateSearch(e.target.value);
+                  setPage(1);
+                }}
                 placeholder="Filter candidates or reasons..."
                 aria-label="Filter compatibility candidates"
                 className="h-8 w-52 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
@@ -719,20 +679,30 @@ export function AlternativeWorkbenchView() {
             </div>
           </div>
 
-          {/* Results Table + Selected Candidate Reasoning Panel */}
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,1fr)]">
-            <DataTable
-              caption="Alternative Supplier Compatibility Results"
-              columns={columns}
-              rows={filteredCandidates}
-              rowKey={(r) => r.candidate_supplier_id}
-              emptyTitle="No matching candidates for active status filter"
-              emptyMessage="Try clearing the status filter or inspect rejected reasons to see why suppliers were disqualified."
-            />
+          {/* Step 2 Results Table (10/page) + Step 3 Selected Supplier Detail */}
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,1fr)]">
+            <section aria-label="Alternative Supplier Compatibility Results" className="flex min-w-0 flex-col gap-3">
+              <DataTable
+                caption="Alternative Supplier Compatibility Results"
+                columns={columns}
+                rows={pagedCandidates}
+                rowKey={(r) => r.candidate_supplier_id}
+                emptyTitle="No matching candidates for active status filter"
+                emptyMessage="Clear the status filter or inspect Rejected candidates to see why suppliers did not qualify."
+              />
+
+              <TablePagination
+                page={safePage}
+                pageSize={10}
+                totalItems={filteredCandidates.length}
+                onPageChange={setPage}
+                entityLabel="candidates"
+              />
+            </section>
 
             <aside
               aria-label="Candidate Compatibility Detail"
-              className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
+              className="flex flex-col gap-3.5 rounded-xl border border-seam bg-carbon p-4"
             >
               {selectedCandidate ? (
                 <>
@@ -749,8 +719,15 @@ export function AlternativeWorkbenchView() {
                     <CompatibilityStatusBadge status={selectedCandidate.eligibility} />
                   </div>
 
-                  {/* Highlight conditions blocking definitive qualification on conditional candidates */}
-                  {selectedCandidate.eligibility === "conditionally_eligible" ? (
+                  {selectedCandidate.eligibility === "eligible" ? (
+                    <div className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
+                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-300" />
+                      <div>
+                        <strong>Qualified candidate:</strong> Compatibility &amp; qualification checks
+                        passed ({result.allocation_performed ? "allocated" : "0 units allocated; no supply availability assumed"}).
+                      </div>
+                    </div>
+                  ) : selectedCandidate.eligibility === "conditionally_eligible" ? (
                     <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
                       <AlertCircle size={15} className="mt-0.5 shrink-0 text-amber-300" />
                       <div>
@@ -759,15 +736,21 @@ export function AlternativeWorkbenchView() {
                         automatic allocation.
                       </div>
                     </div>
-                  ) : selectedCandidate.eligibility === "eligible" ? (
-                    <div className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
-                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-300" />
+                  ) : selectedCandidate.eligibility === "ineligible" ? (
+                    <div className="flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                      <XCircle size={15} className="mt-0.5 shrink-0 text-rose-300" />
                       <div>
-                        <strong>Qualified candidate:</strong> Compatibility &amp; qualification checks
-                        passed ({result.allocation_performed ? "allocated" : "0 units allocated in compatibility mode"}).
+                        <strong>Rejected:</strong> Disqualified by category/specification mismatch or headquarters-only record.
                       </div>
                     </div>
-                  ) : null}
+                  ) : (
+                    <div className="flex items-start gap-2 rounded-lg border border-slate-500/30 bg-slate-500/10 px-3 py-2 text-xs text-slate-200">
+                      <HelpCircle size={15} className="mt-0.5 shrink-0 text-slate-300" />
+                      <div>
+                        <strong>Unknown status:</strong> Missing verified facility evidence; cannot be treated as available capacity.
+                      </div>
+                    </div>
+                  )}
 
                   <dl className="m-0 flex flex-col gap-2 text-xs">
                     <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
@@ -812,22 +795,13 @@ export function AlternativeWorkbenchView() {
                         )}
                       </dd>
                     </div>
-                    <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-[#7C8CA4]">Lead Time Availability</dt>
-                      <dd className="m-0">
-                        <UnavailableState
-                          label="Unknown / Unavailable"
-                          reason="Lead time is not included in /operational/compatibility output."
-                        />
-                      </dd>
-                    </div>
                   </dl>
 
                   <div>
-                    <h4 className="m-0 mb-2 text-xs font-medium text-slate-200">
-                      Backend Compatibility &amp; Eligibility Reasons
+                    <h4 className="m-0 mb-1.5 text-xs font-medium text-slate-200">
+                      Eligibility Reasons
                     </h4>
-                    <ul className="m-0 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#A8B5C8]">
+                    <ul className="m-0 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#A8B5C8]">
                       {selectedCandidate.reasons.map((reason, idx) => (
                         <li key={idx}>{reason}</li>
                       ))}
@@ -835,7 +809,7 @@ export function AlternativeWorkbenchView() {
                   </div>
                 </>
               ) : (
-                <UnavailableState label="Select a candidate row to view full compatibility reasoning" />
+                <UnavailableState label="Select a candidate row to inspect compatibility reasoning" />
               )}
             </aside>
           </div>

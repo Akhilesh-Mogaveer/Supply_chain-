@@ -12,6 +12,8 @@ interface NetworkExplorerViewProps {
   onSimulateCompany: (companyId: string) => void;
 }
 
+const DIRECTORY_PAGE_SIZE = 10;
+
 export function NetworkExplorerView({
   selectedCompanyId,
   onSelectCompany,
@@ -33,35 +35,57 @@ export function NetworkExplorerView({
     const controller = new AbortController();
     let active = true;
 
-    Promise.all([
-      sccsApi.getNetworkGraph({ include_scores: true }, controller.signal),
-      sccsApi.getCompanies(
-        {
-          search: search.trim() || undefined,
-          sector: sector || undefined,
-          sort_by: sortBy,
-          sort_order: sortBy === "company_name" ? "asc" : "desc",
-          page,
-          page_size: 20,
-        },
-        controller.signal
-      ),
-    ])
-      .then(([graphRes, compRes]) => {
+    sccsApi
+      .getNetworkGraph({ include_scores: true }, controller.signal)
+      .then((graphRes) => {
         if (!active) return;
         setNodes(graphRes.data?.nodes ?? []);
         setEdges(graphRes.data?.edges ?? []);
-        setCompanies(compRes.data ?? []);
-        const pag = compRes.meta.pagination;
-        setTotalItems(pag?.total_items ?? 0);
-        setTotalPages(pag?.total_pages ?? 1);
-        setError(null);
         setLoading(false);
       })
       .catch((err: unknown) => {
         if (!active || (err as { name?: string })?.name === "AbortError") return;
         setError(err instanceof Error ? err.message : "Failed to load network graph.");
         setLoading(false);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+
+    sccsApi
+      .getCompanies(
+        {
+          search: search.trim() || undefined,
+          sector: sector || undefined,
+          sort_by: sortBy,
+          sort_order: sortBy === "company_name" ? "asc" : "desc",
+          page,
+          page_size: DIRECTORY_PAGE_SIZE,
+        },
+        controller.signal
+      )
+      .then((compRes) => {
+        if (!active) return;
+        const rows = (compRes.data ?? []).slice(0, DIRECTORY_PAGE_SIZE);
+        setCompanies(rows);
+        const pag = compRes.meta.pagination;
+        const nextTotal = pag?.total_items ?? rows.length;
+        const nextTotalPages =
+          pag?.total_pages ?? Math.max(1, Math.ceil(nextTotal / DIRECTORY_PAGE_SIZE));
+        setTotalItems(nextTotal);
+        setTotalPages(nextTotalPages);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (!active || (err as { name?: string })?.name === "AbortError") return;
+        setError(err instanceof Error ? err.message : "Failed to load company directory.");
       });
 
     return () => {
@@ -244,7 +268,12 @@ export function NetworkExplorerView({
               Company Directory &amp; Adjacency Index
             </h3>
             <p className="mt-1 text-xs text-[#7C8CA4]">
-              {totalItems} matching companies
+              {totalItems > 0
+                ? `Showing ${(page - 1) * DIRECTORY_PAGE_SIZE + 1}–${Math.min(
+                    page * DIRECTORY_PAGE_SIZE,
+                    totalItems
+                  )} of ${totalItems} companies`
+                : "0 matching companies"}
             </p>
           </div>
           <div className="flex items-center gap-2">

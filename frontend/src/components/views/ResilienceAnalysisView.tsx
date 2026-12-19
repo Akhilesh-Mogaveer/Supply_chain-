@@ -6,6 +6,7 @@ import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { MetricReadout } from "../common/KpiCard";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 
 interface ResilienceAnalysisViewProps {
   onInspectCompany: (companyId: string) => void;
@@ -20,6 +21,7 @@ const BENCHMARKS = [
 
 export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisViewProps) {
   const [targetId, setTargetId] = useState("nvda");
+  const [auditPage, setAuditPage] = useState(1);
   const [companies, setCompanies] = useState<CompanySummaryItem[]>([]);
   const [data, setData] = useState<ResilienceSummaryData | null>(null);
   const [loadedId, setLoadedId] = useState<string>("");
@@ -67,13 +69,19 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
         return {
           id: `res-tier-${tier}`,
           label: `Tier ${tier}`,
-          subLabel: `${withUnaff} buffered • ${noUnaff} without unaffected recorded supplier`,
+          subLabel: `${withUnaff} buffered · ${noUnaff} without unaffected recorded supplier`,
           value: withUnaff,
           secondaryValue: noUnaff,
           color: total > 0 ? "#10B981" : "#64748B",
         };
       })
     : [];
+
+  const exposedCompanies = data?.exposed_companies ?? [];
+  const totalExposed = exposedCompanies.length;
+  const totalPages = Math.max(1, Math.ceil(totalExposed / 10));
+  const safeAuditPage = Math.min(Math.max(1, auditPage), totalPages);
+  const pagedExposed = exposedCompanies.slice((safeAuditPage - 1) * 10, safeAuditPage * 10);
 
   return (
     <div className="flex flex-col gap-5">
@@ -88,7 +96,10 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                 key={b.id}
                 type="button"
                 aria-pressed={targetId === b.id}
-                onClick={() => setTargetId(b.id)}
+                onClick={() => {
+                  setTargetId(b.id);
+                  setAuditPage(1);
+                }}
                 className={`h-8 rounded-lg border px-3 text-xs font-medium transition-colors ${
                   targetId === b.id
                     ? "border-teal-400/50 bg-teal-400 text-abyss"
@@ -107,7 +118,10 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
             <select
               id="res-company-select"
               value={targetId}
-              onChange={(e) => setTargetId(e.target.value)}
+              onChange={(e) => {
+                setTargetId(e.target.value);
+                setAuditPage(1);
+              }}
               className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-56"
             >
               {companies.map((c) => (
@@ -157,65 +171,81 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
             secondaryLabel="No unaffected supplier"
           />
 
-          <section className="rounded-xl border border-seam bg-carbon p-5">
-            <div className="mb-3">
+          <section
+            aria-label="Exposed Companies & Unaffected Supplier Audit"
+            className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-sm font-medium text-slate-100">
-                Exposed companies &amp; unaffected supplier audit ({data.exposed_companies.length})
+                Exposed companies &amp; unaffected supplier audit
               </h3>
+              <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+                {totalExposed} recorded downstream
+              </span>
             </div>
-            {data.exposed_companies.length === 0 ? (
+            {totalExposed === 0 ? (
               <p className="text-xs text-[#7C8CA4]">
                 No downstream customers recorded for {data.target_name} (downstream sink node)
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-seam">
-                <table className="w-full border-collapse text-left text-xs">
-                  <caption className="sr-only">Exposed companies and unaffected supplier audit</caption>
-                  <thead>
-                    <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
-                      <th className="px-3.5 py-2.5 font-medium">Company</th>
-                      <th className="px-3.5 py-2.5 font-medium">Depth</th>
-                      <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
-                        Rec / Aff / Unaff
-                      </th>
-                      <th className="px-3.5 py-2.5 font-medium">Classification</th>
-                      <th className="px-3.5 py-2.5 font-medium">Unaffected suppliers</th>
-                      <th className="px-3.5 py-2.5 font-medium">Propagation path</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-seam/60">
-                    {data.exposed_companies.map((row) => (
-                      <tr key={row.company_id} className="transition-colors hover:bg-white/[0.025]">
-                        <td className="px-3.5 py-2.5">
-                          <button
-                            type="button"
-                            onClick={() => onInspectCompany(row.company_id)}
-                            className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
-                          >
-                            {row.company_name}
-                          </button>
-                        </td>
-                        <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
-                          Tier {row.cascade_depth}
-                        </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-slate-200">
-                          {row.total_recorded_suppliers} / {row.suppliers_in_affected_set_count} /{" "}
-                          <span className="text-emerald-300">{row.unaffected_suppliers_count}</span>
-                        </td>
-                        <td className="px-3.5 py-2.5">
-                          <StatusBadge label={row.resilience_classification} />
-                        </td>
-                        <td className="max-w-xs px-3.5 py-2.5 text-[#A8B5C8]">
-                          {row.unaffected_suppliers_list}
-                        </td>
-                        <td className="max-w-xs px-3.5 py-2.5 font-mono text-xs text-[#8B9BB4]">
-                          {row.propagation_path}
-                        </td>
+              <>
+                <div className="overflow-x-auto rounded-lg border border-seam">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <caption className="sr-only">Exposed companies and unaffected supplier audit</caption>
+                    <thead>
+                      <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+                        <th className="px-3 py-2 font-medium">Company</th>
+                        <th className="px-3 py-2 font-medium">Depth</th>
+                        <th className="px-3 py-2 text-right font-medium whitespace-nowrap">
+                          Rec / Aff / Unaff
+                        </th>
+                        <th className="px-3 py-2 font-medium">Classification</th>
+                        <th className="px-3 py-2 font-medium">Unaffected suppliers</th>
+                        <th className="px-3 py-2 font-medium">Propagation path</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-seam/60">
+                      {pagedExposed.map((row) => (
+                        <tr key={row.company_id} className="transition-colors hover:bg-white/[0.025]">
+                          <td className="px-3 py-2">
+                            <button
+                              type="button"
+                              onClick={() => onInspectCompany(row.company_id)}
+                              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
+                            >
+                              {row.company_name}
+                            </button>
+                          </td>
+                          <td className="px-3 py-2 font-mono tabular-nums text-[#A8B5C8] whitespace-nowrap">
+                            Tier {row.cascade_depth}
+                          </td>
+                          <td className="px-3 py-2 text-right font-mono tabular-nums text-slate-200 whitespace-nowrap">
+                            {row.total_recorded_suppliers} / {row.suppliers_in_affected_set_count} /{" "}
+                            <span className="text-emerald-300">{row.unaffected_suppliers_count}</span>
+                          </td>
+                          <td className="px-3 py-2">
+                            <StatusBadge label={row.resilience_classification} />
+                          </td>
+                          <td className="max-w-xs px-3 py-2 text-[#A8B5C8]">
+                            {row.unaffected_suppliers_list || "—"}
+                          </td>
+                          <td className="max-w-xs px-3 py-2 font-mono text-[11px] text-[#8B9BB4]">
+                            {row.propagation_path}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <TablePagination
+                  page={safeAuditPage}
+                  pageSize={10}
+                  totalItems={totalExposed}
+                  onPageChange={setAuditPage}
+                  entityLabel="companies"
+                />
+              </>
             )}
           </section>
         </>

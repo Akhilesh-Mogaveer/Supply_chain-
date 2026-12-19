@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Dict, Iterable, List
 
+import pandas as pd
 from pydantic import ValidationError
 
 from sccs_operational.schemas import SourceRegistryEntry
@@ -40,7 +42,14 @@ class SourceRegistry:
 
         for idx, row in enumerate(rows):
             cleaned = {
-                k: (None if v is None or (isinstance(v, str) and not v.strip()) else v)
+                k: (
+                    None
+                    if v is None
+                    or (isinstance(v, float) and math.isnan(v))
+                    or pd.isna(v)
+                    or (isinstance(v, str) and not v.strip())
+                    else v
+                )
                 for k, v in row.items()
             }
             try:

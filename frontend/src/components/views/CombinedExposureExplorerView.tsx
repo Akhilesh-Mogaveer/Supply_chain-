@@ -12,7 +12,7 @@ import type { ConsoleTab } from "../../types/sccs";
 import { ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
 import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
 import { DataTable, type DataTableColumn } from "../common/DataTable";
-import { MetricReadout } from "../common/KpiCard";
+import { TablePagination } from "../common/TablePagination";
 import {
   ComparisonClassificationBadge,
   IndustryBadge,
@@ -30,7 +30,7 @@ interface CombinedExposureExplorerViewProps {
   onSendToCompare?: (companyIds: string[]) => void;
 }
 
-const PAGE_LIMIT = 50;
+const PAGE_LIMIT = 10;
 
 export function CombinedExposureExplorerView({
   onNavigateTab,
@@ -158,20 +158,6 @@ export function CombinedExposureExplorerView({
     return Array.from(set).sort();
   }, [rows]);
 
-  const pageStats = useMemo(() => {
-    let matched = 0;
-    let both = 0;
-    let opOnly = 0;
-    let strOnly = 0;
-    for (const r of rows) {
-      if (r.entity_mapping.mapping_status === "matched") matched += 1;
-      if (r.comparison_classification === "structural_and_operational_exposure") both += 1;
-      if (r.comparison_classification === "operational_exposure_only") opOnly += 1;
-      if (r.comparison_classification === "structural_exposure_only") strOnly += 1;
-    }
-    return { matched, both, opOnly, strOnly };
-  }, [rows]);
-
   const columns: DataTableColumn<CombinedCompanyComparison>[] = [
     {
       key: "entity",
@@ -284,19 +270,19 @@ export function CombinedExposureExplorerView({
   ];
 
   const currentPage = Math.floor(offset / PAGE_LIMIT) + 1;
-  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_LIMIT));
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Top Action & Boundary Strip */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-5 py-4">
+      {/* Top Action Strip */}
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge label="Combined Exposure Matrix" variant="teal" />
           <StatusBadge
             label={includeScenario ? "Scenario Overlay Enabled (SCENARIO_ONLY)" : "Real Evidence Default"}
             variant={includeScenario ? "iris" : "emerald"}
           />
-          <StatusBadge label="Independent Dimensions · No Merged Score" variant="neutral" />
+          <span className="text-xs text-[#8B9BB4]">
+            Independent structural &amp; operational dimensions (no merged score)
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -494,34 +480,6 @@ export function CombinedExposureExplorerView({
         ) : null}
       </section>
 
-      {/* Active Result Summary Cards */}
-      <section aria-label="Filtered Exposure Summary" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricReadout
-          label="Matching Reconciled Entities"
-          value={totalCount}
-          tone="teal"
-          hint={`Showing ${rows.length} on page ${currentPage} of ${totalPages}`}
-        />
-        <MetricReadout
-          label="Cross-Engine Matched (Page)"
-          value={pageStats.matched}
-          tone="emerald"
-          hint="Present in both structural graph & operational pilot"
-        />
-        <MetricReadout
-          label="Structural + Operational (Page)"
-          value={pageStats.both}
-          tone="teal"
-          hint="Real dependencies alongside topological graph node"
-        />
-        <MetricReadout
-          label="Engine-Exclusive (Page)"
-          value={pageStats.opOnly + pageStats.strOnly}
-          tone="amber"
-          hint={`${pageStats.opOnly} operational-only · ${pageStats.strOnly} structural-only`}
-        />
-      </section>
-
       {/* Main Table */}
       {loading && rows.length === 0 ? (
         <LoadingSkeleton rows={5} label="Loading Structural vs Operational Exposure explorer..." />
@@ -552,35 +510,8 @@ export function CombinedExposureExplorerView({
                 Reconciled Entities ({totalCount})
               </h2>
               <p className="mt-0.5 mb-0 text-xs text-[#8B9BB4]">
-                Click Inspect on any row to fetch its complete `GET /api/v1/combined/company/{'{id}'}` dossier.
+                Select Inspect on any entity row to review its structural and operational profile.
               </p>
-            </div>
-            <div className="flex items-center gap-2 text-xs">
-              <button
-                type="button"
-                disabled={offset === 0 || loading}
-                onClick={() => {
-                  setLoading(true);
-                  setOffset((prev) => Math.max(0, prev - PAGE_LIMIT));
-                }}
-                className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-slate-200 disabled:opacity-45"
-              >
-                Previous
-              </button>
-              <span className="font-mono text-[#8B9BB4] tabular-nums">
-                Page {currentPage} / {totalPages}
-              </span>
-              <button
-                type="button"
-                disabled={offset + rows.length >= totalCount || loading}
-                onClick={() => {
-                  setLoading(true);
-                  setOffset((prev) => prev + PAGE_LIMIT);
-                }}
-                className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-slate-200 disabled:opacity-45"
-              >
-                Next
-              </button>
             </div>
           </div>
 
@@ -591,6 +522,17 @@ export function CombinedExposureExplorerView({
             rowKey={(r) => r.canonical_entity_id}
             emptyTitle="No reconciled entities match filters"
             emptyMessage="Try resetting one or more classification, industry, or mapping status filters."
+          />
+
+          <TablePagination
+            page={currentPage}
+            pageSize={PAGE_LIMIT}
+            totalItems={totalCount}
+            onPageChange={(nextPage) => {
+              setLoading(true);
+              setOffset((nextPage - 1) * PAGE_LIMIT);
+            }}
+            entityLabel="entities"
           />
         </section>
       )}

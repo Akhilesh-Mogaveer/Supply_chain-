@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
@@ -10,6 +10,7 @@ import { HorizontalBarChart } from "../charts/HorizontalBarChart";
 import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 
 interface RiskIntelligenceViewProps {
   onInspectCompany: (companyId: string) => void;
@@ -21,6 +22,10 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
   const [riskCategory, setRiskCategory] = useState("");
   const [activeOnly, setActiveOnly] = useState(true);
   const [singleSupplierOnly, setSingleSupplierOnly] = useState(false);
+
+  const [sortOrder, setSortOrder] = useState<"desc" | "asc">("desc");
+  const [critPage, setCritPage] = useState(1);
+  const [vulnPage, setVulnPage] = useState(1);
 
   const [critItems, setCritItems] = useState<CriticalityItem[]>([]);
   const [selectedCritDetail, setSelectedCritDetail] = useState<CriticalityDetailData | null>(null);
@@ -39,7 +44,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
           risk_category: riskCategory || undefined,
           active_suppliers_only: activeOnly,
           page: 1,
-          page_size: 45,
+          page_size: 250,
         },
         controller.signal
       ),
@@ -49,7 +54,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
           risk_category: riskCategory || undefined,
           single_supplier_only: singleSupplierOnly ? true : undefined,
           page: 1,
-          page_size: 45,
+          page_size: 250,
         },
         controller.signal
       ),
@@ -89,6 +94,23 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
       .then((res) => setSelectedCritDetail(res.data))
       .catch(() => {});
   };
+
+  const sortedCritItems = useMemo(
+    () => (sortOrder === "asc" ? [...critItems].reverse() : critItems),
+    [critItems, sortOrder]
+  );
+  const sortedVulnItems = useMemo(
+    () => (sortOrder === "asc" ? [...vulnItems].reverse() : vulnItems),
+    [vulnItems, sortOrder]
+  );
+
+  const critTotalPages = Math.max(1, Math.ceil(sortedCritItems.length / 10));
+  const safeCritPage = Math.min(Math.max(1, critPage), critTotalPages);
+  const pagedCritItems = sortedCritItems.slice((safeCritPage - 1) * 10, safeCritPage * 10);
+
+  const vulnTotalPages = Math.max(1, Math.ceil(sortedVulnItems.length / 10));
+  const safeVulnPage = Math.min(Math.max(1, vulnPage), vulnTotalPages);
+  const pagedVulnItems = sortedVulnItems.slice((safeVulnPage - 1) * 10, safeVulnPage * 10);
 
   return (
     <div className="flex flex-col gap-5">
@@ -137,7 +159,11 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                 aria-label="Search suppliers"
                 placeholder="Search companies"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setCritPage(1);
+                  setVulnPage(1);
+                }}
                 className="h-9 rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
               />
             </div>
@@ -145,7 +171,11 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
             <select
               aria-label="Filter by risk category"
               value={riskCategory}
-              onChange={(e) => setRiskCategory(e.target.value)}
+              onChange={(e) => {
+                setRiskCategory(e.target.value);
+                setCritPage(1);
+                setVulnPage(1);
+              }}
               className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
             >
               <option value="">All categories</option>
@@ -155,12 +185,29 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
               <option value="Low">Low (&gt;0–20)</option>
             </select>
 
+            <select
+              aria-label="Sort rankings"
+              value={sortOrder}
+              onChange={(e) => {
+                setSortOrder(e.target.value as "desc" | "asc");
+                setCritPage(1);
+                setVulnPage(1);
+              }}
+              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+            >
+              <option value="desc">Rank: Highest first</option>
+              <option value="asc">Rank: Lowest first</option>
+            </select>
+
             {subTab === "criticality" ? (
               <label className="inline-flex items-center gap-2 text-xs text-[#A8B5C8]">
                 <input
                   type="checkbox"
                   checked={activeOnly}
-                  onChange={(e) => setActiveOnly(e.target.checked)}
+                  onChange={(e) => {
+                    setActiveOnly(e.target.checked);
+                    setCritPage(1);
+                  }}
                 />
                 Active suppliers only
               </label>
@@ -169,7 +216,10 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                 <input
                   type="checkbox"
                   checked={singleSupplierOnly}
-                  onChange={(e) => setSingleSupplierOnly(e.target.checked)}
+                  onChange={(e) => {
+                    setSingleSupplierOnly(e.target.checked);
+                    setVulnPage(1);
+                  }}
                 />
                 Single recorded supplier only
               </label>
@@ -247,7 +297,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
             ) : null}
           </div>
 
-          <section className="rounded-xl border border-seam bg-carbon p-5">
+          <section aria-label="Supplier Criticality Ranking Table" className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
             <div className="overflow-x-auto rounded-lg border border-seam">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
@@ -264,7 +314,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-seam/60">
-                  {critItems.map((c) => (
+                  {pagedCritItems.map((c) => (
                     <tr
                       key={c.company_id}
                       className={
@@ -308,11 +358,19 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                 </tbody>
               </table>
             </div>
+
+            <TablePagination
+              page={safeCritPage}
+              pageSize={10}
+              totalItems={sortedCritItems.length}
+              onPageChange={setCritPage}
+              entityLabel="suppliers"
+            />
           </section>
         </>
       ) : (
-        <section className="rounded-xl border border-seam bg-carbon p-5">
-          <div className="mb-3">
+        <section aria-label="Structural Vulnerability Ranking Table" className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+          <div>
             <h3 className="font-display text-sm font-medium text-slate-100">
               Structural vulnerability ranking
             </h3>
@@ -336,7 +394,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                 </tr>
               </thead>
               <tbody className="divide-y divide-seam/60">
-                {vulnItems.map((v) => (
+                {pagedVulnItems.map((v) => (
                   <tr key={v.company_id} className="hover:bg-white/[0.02]">
                     <td className="px-3 py-2.5 font-mono tabular-nums text-[#7C8CA4]">
                       #{v.vulnerability_rank}
@@ -370,6 +428,14 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
               </tbody>
             </table>
           </div>
+
+          <TablePagination
+            page={safeVulnPage}
+            pageSize={10}
+            totalItems={sortedVulnItems.length}
+            onPageChange={setVulnPage}
+            entityLabel="companies"
+          />
         </section>
       )}
     </div>

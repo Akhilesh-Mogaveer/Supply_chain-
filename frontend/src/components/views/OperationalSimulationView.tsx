@@ -1463,7 +1463,7 @@ export function OperationalSimulationView() {
                           ? "crimson"
                           : "emerald"
                       }
-                      hint={`Period ${result.totals_scenario_stress_test.period}`}
+                      hint={`${result.totals_scenario_stress_test.total_scenario_demand > 0 ? `${((result.totals_scenario_stress_test.total_residual_unmet_demand / result.totals_scenario_stress_test.total_scenario_demand) * 100).toFixed(1)}% unmet · ` : ""}Period ${result.totals_scenario_stress_test.period}`}
                     />
                   </div>
 

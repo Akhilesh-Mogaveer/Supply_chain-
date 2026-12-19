@@ -11,7 +11,7 @@ import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart"
 import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
 import { DataTable, type DataTableColumn } from "../common/DataTable";
-import { MetricReadout } from "../common/KpiCard";
+import { TablePagination } from "../common/TablePagination";
 import {
   EvidenceStatusBadge,
   IndustryBadge,
@@ -31,17 +31,20 @@ function formatNumber(value: number | null | undefined, digits = 2): string {
   return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(digits);
 }
 
+const FIRST_INDUSTRY = (Object.keys(INDUSTRY_LABELS) as IndustryType[])[0];
+const SCARCITY_PAGE_SIZE = 10;
+
 export function CombinedComponentScarcityView({
   onNavigateTab,
   onInspectStructural,
 }: CombinedComponentScarcityViewProps) {
   const [items, setItems] = useState<ComponentCombinedExposureItem[]>([]);
-  const [totalCount, setTotalCount] = useState(0);
 
-  const [industry, setIndustry] = useState<"" | IndustryType>("");
+  const [industry, setIndustry] = useState<IndustryType>(FIRST_INDUSTRY);
   const [limitedOnly, setLimitedOnly] = useState(false);
   const [includeScenario, setIncludeScenario] = useState(false);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
 
@@ -50,7 +53,7 @@ export function CombinedComponentScarcityView({
 
   const fetchComponents = useCallback(
     (
-      ind: "" | IndustryType,
+      ind: IndustryType,
       limOnly: boolean,
       scenFlag: boolean,
       signal?: AbortSignal
@@ -58,7 +61,7 @@ export function CombinedComponentScarcityView({
       return sccsApi
         .getCombinedComponents(
           {
-            industry: ind || undefined,
+            industry: ind,
             limited_alternatives_only: limOnly,
             include_scenario: scenFlag,
             limit: 200,
@@ -69,7 +72,6 @@ export function CombinedComponentScarcityView({
         .then((res) => {
           if (res.data) {
             setItems(res.data.items);
-            setTotalCount(res.data.total_count);
             setError(null);
             setSelectedComponentId((prev) =>
               prev && res.data?.items.some((i) => i.component_id === prev)
@@ -115,10 +117,15 @@ export function CombinedComponentScarcityView({
   const summary = useMemo(() => {
     const limited = filteredItems.filter((c) => c.has_limited_qualified_alternatives).length;
     const formulationOnly = filteredItems.filter((c) => c.is_formulation_ingredient_only).length;
-    const procurementLinked = filteredItems.filter((c) => c.procurement_bom_count > 0).length;
-    const scenarioShortages = filteredItems.filter((c) => c.scenario_shortage_observed).length;
-    return { limited, formulationOnly, procurementLinked, scenarioShortages };
+    return { limited, formulationOnly };
   }, [filteredItems]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / SCARCITY_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pagedItems = useMemo(() => {
+    const start = (safePage - 1) * SCARCITY_PAGE_SIZE;
+    return filteredItems.slice(start, start + SCARCITY_PAGE_SIZE);
+  }, [filteredItems, safePage]);
 
   const chartItems: BarDatum[] = useMemo(() => {
     const priority = filteredItems.filter(
@@ -293,7 +300,7 @@ export function CombinedComponentScarcityView({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge label="GET /api/v1/combined/components" variant="teal" />
+              <StatusBadge label={INDUSTRY_LABELS[industry]} variant="teal" />
               <StatusBadge
                 label={includeScenario ? "Scenario Shortages Shown (SCENARIO_ONLY)" : "Real Evidence Default"}
                 variant={includeScenario ? "iris" : "emerald"}
@@ -303,8 +310,7 @@ export function CombinedComponentScarcityView({
               Component Alternative Scarcity &amp; Structural Exposure
             </h2>
             <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
-              Evaluates verified manufacturing alternatives per component paired with linked buyer and
-              supplier positions from the 250-node structural network.
+              Qualified manufacturing alternatives paired with linked buyers and suppliers from the 250-node graph.
             </p>
           </div>
           <button
@@ -327,7 +333,10 @@ export function CombinedComponentScarcityView({
               id="comp-scarcity-search"
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
               placeholder="Search wafer, HBM, inverter, elast..."
               className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] focus:border-teal-400 focus:outline-none"
             />
@@ -342,11 +351,11 @@ export function CombinedComponentScarcityView({
               value={industry}
               onChange={(e) => {
                 setLoading(true);
-                setIndustry(e.target.value as "" | IndustryType);
+                setIndustry(e.target.value as IndustryType);
+                setPage(1);
               }}
               className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
             >
-              <option value="">All 4 industries</option>
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
                 <option key={ind} value={ind}>
                   {INDUSTRY_LABELS[ind]}
@@ -363,6 +372,7 @@ export function CombinedComponentScarcityView({
                 onChange={(e) => {
                   setLoading(true);
                   setLimitedOnly(e.target.checked);
+                  setPage(1);
                 }}
                 className="accent-teal-400"
               />
@@ -375,6 +385,7 @@ export function CombinedComponentScarcityView({
                 onChange={(e) => {
                   setLoading(true);
                   setIncludeScenario(e.target.checked);
+                  setPage(1);
                 }}
                 className="accent-indigo-400"
               />
@@ -387,10 +398,11 @@ export function CombinedComponentScarcityView({
               type="button"
               onClick={() => {
                 setLoading(true);
-                setIndustry("");
+                setIndustry(FIRST_INDUSTRY);
                 setLimitedOnly(false);
                 setIncludeScenario(false);
                 setSearch("");
+                setPage(1);
               }}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-seam bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-seam-strong"
             >
@@ -410,43 +422,13 @@ export function CombinedComponentScarcityView({
       </section>
 
       {/* Formulation Warning */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-xs text-amber-200">
-        <Info size={15} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-2.5 text-xs text-amber-200">
+        <Info size={14} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
         <span>
-          <strong>Formulation Ingredient Distinction:</strong> Active Pharmaceutical Ingredients marked
-          with <em>Formulation BOM</em> come from OpenFDA / DailyMed regulatory composition filings and
-          are never classified as procurement sourcing bottlenecks unless backed by commercial supply
-          relationships.
+          <strong>Formulation Ingredient Distinction:</strong> Active ingredients marked{" "}
+          <em>Formulation BOM</em> come from regulatory filings and are not classified as procurement bottlenecks without disclosed supply links.
         </span>
       </div>
-
-      {/* KPIs */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricReadout
-          label="Components in View"
-          value={filteredItems.length}
-          tone="teal"
-          hint={`of ${totalCount} backend components`}
-        />
-        <MetricReadout
-          label="Limited Qualified Alternatives"
-          value={summary.limited}
-          tone="crimson"
-          hint="Zero qualified real alternatives disclosed"
-        />
-        <MetricReadout
-          label="Procurement-Linked BOMs"
-          value={summary.procurementLinked}
-          tone="emerald"
-          hint={`${summary.formulationOnly} formulation-only ingredient(s)`}
-        />
-        <MetricReadout
-          label={includeScenario ? "Scenario Shortages Observed" : "Scenario Overlay"}
-          value={includeScenario ? summary.scenarioShortages : "Excluded"}
-          tone={includeScenario ? "iris" : "default"}
-          hint={includeScenario ? "SCENARIO_ONLY pathway runs" : "Enable toggle to view stress gaps"}
-        />
-      </section>
 
       {loading ? (
         <LoadingSkeleton rows={5} label="Loading component alternative scarcity explorer..." />
@@ -475,16 +457,28 @@ export function CombinedComponentScarcityView({
           ) : null}
 
           <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
-            <h3 className="m-0 font-display text-sm font-medium text-slate-100">
-              Component Scarcity Matrix ({filteredItems.length})
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="m-0 font-display text-sm font-medium text-slate-100">
+                Component Scarcity Matrix ({filteredItems.length})
+              </h3>
+              <span className="text-xs text-[#8B9BB4]">
+                Limited alternatives: {summary.limited} · Formulation-only: {summary.formulationOnly}
+              </span>
+            </div>
             <DataTable
               caption="Component alternative scarcity explorer"
               columns={columns}
-              rows={filteredItems}
+              rows={pagedItems}
               rowKey={(r) => r.component_id}
               emptyTitle="No matching components"
-              emptyMessage="Adjust active filters or reset filters to view all operational components."
+              emptyMessage="Adjust active filters or reset filters to view components for this industry."
+            />
+            <TablePagination
+              page={safePage}
+              pageSize={SCARCITY_PAGE_SIZE}
+              totalItems={filteredItems.length}
+              onPageChange={setPage}
+              entityLabel="components"
             />
           </section>
 

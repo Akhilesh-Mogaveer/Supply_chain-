@@ -8,7 +8,6 @@ import type {
 import type { ConsoleTab } from "../../types/sccs";
 import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart";
 import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
-import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
 import { DataTable, type DataTableColumn } from "../common/DataTable";
 import { MetricReadout } from "../common/KpiCard";
 import {
@@ -19,8 +18,6 @@ import {
   CLASSIFICATION_DESCRIPTIONS,
   CLASSIFICATION_LABELS,
 } from "../common/badgeLabels";
-import { ProvenancePanel, ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
-import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
 
 interface CombinedOverviewViewProps {
@@ -34,13 +31,9 @@ interface ClassificationRow {
   description: string;
 }
 
-export function CombinedOverviewView({
-  onNavigateTab,
-  onInspectCompany,
-}: CombinedOverviewViewProps) {
+export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
   const [data, setData] = useState<CombinedOverviewReport | null>(null);
   const [includeScenario, setIncludeScenario] = useState(false);
-  const [selectedCombinedId, setSelectedCombinedId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -154,25 +147,18 @@ export function CombinedOverviewView({
     },
     {
       key: "meaning",
-      header: "Meaning & Evidence Criteria",
+      header: "Evidence Criteria",
       render: (r) => <span className="text-xs leading-relaxed text-[#A8B5C8]">{r.description}</span>,
     },
   ];
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Header controls */}
+    <div className="flex flex-col gap-5">
+      {/* Compact Header Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge label={`Phase ${data.phase} Combined Integration`} variant="teal" />
-          <StatusBadge
-            label={`${data.structural_network_nodes} structural · ${data.operational_pilot_companies} pilot`}
-            variant="neutral"
-          />
-          <StatusBadge
-            label="No artificial composite score"
-            variant="iris"
-          />
+          <StatusBadge label={`Phase ${data.phase} Combined Reconciliation`} variant="teal" />
+          <StatusBadge label="No synthetic composite score" variant="iris" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -185,34 +171,7 @@ export function CombinedOverviewView({
             />
             <span>Include SCENARIO_ONLY highlights</span>
           </label>
-          <button
-            type="button"
-            onClick={() => onNavigateTab("comb_exposure")}
-            className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
-          >
-            Filter exposure matrix
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateTab("comb_compare")}
-            className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
-          >
-            Compare entities
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateTab("comb_components")}
-            className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
-          >
-            Component alternatives
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateTab("comb_mapping")}
-            className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
-          >
-            Mapping &amp; traceability
-          </button>
+
           <button
             type="button"
             disabled={refreshing}
@@ -230,36 +189,26 @@ export function CombinedOverviewView({
         </div>
       </div>
 
-      <ScenarioWarningBanner
-        title={includeScenario ? "Scenario Highlights Active (SCENARIO_ONLY)" : "Real-Evidence View Only"}
-        message={
-          includeScenario
-            ? "Scenario-demonstrated chokepoint shortages (Q5) are now shown with explicit SCENARIO_ONLY boundaries. Underlying real evidence counts and structural topology remain unchanged."
-            : "Scenario-only stress-test highlights (Q5) are suppressed by default. Toggle 'Include SCENARIO_ONLY highlights' above to inspect hypothetical chokepoint shortages separately."
-        }
-        compact
-      />
-
-      {/* Reconciliation KPIs */}
+      {/* Entity Reconciliation KPIs */}
       <section aria-label="Reconciliation Coverage KPIs" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <MetricReadout
           label="Total Reconciled Entities"
           value={data.total_reconciled_entities}
           tone="teal"
-          hint={`${data.structural_network_nodes} structural + ${data.operational_pilot_companies} pilot`}
+          hint={`${data.structural_network_nodes} structural · ${data.operational_pilot_companies} pilot`}
         />
         <MetricReadout
           label="Matched Entities"
           value={matched}
           tone="emerald"
           badge={<MappingStatusBadge status="matched" />}
-          hint="Verified LEI / CIK & structural ID links"
+          hint="LEI / CIK & structural ID"
         />
         <MetricReadout
           label="Unmatched Entities"
           value={unmatched}
           badge={<MappingStatusBadge status="unmatched" />}
-          hint="Structural-only or operational-only"
+          hint="Single-domain only"
         />
         <MetricReadout
           label="Ambiguous / Review"
@@ -272,19 +221,19 @@ export function CombinedOverviewView({
           label="Limited-Alternative Components"
           value={`${data.components_with_limited_qualified_alternatives} / ${data.components_total}`}
           tone="amber"
-          hint="Zero qualified alternatives in real evidence"
+          hint="0 qualified alternatives"
         />
       </section>
 
-      {/* Classifications Breakdown + Chart */}
+      {/* Structural vs. Operational Exposure Classification + Compact Distribution Chart */}
       <section className="grid gap-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5 lg:col-span-7">
+        <div className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5 lg:col-span-7">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
               Structural vs. Operational Exposure Classifications
             </h2>
             <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
-              Transparent evidence-describing classes across all {data.total_reconciled_entities} reconciled entities (never collapsed into a composite number)
+              Evidence-based categories across {data.total_reconciled_entities} reconciled entities
             </p>
           </div>
           <DataTable
@@ -295,130 +244,14 @@ export function CombinedOverviewView({
           />
         </div>
 
-        <div className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5 lg:col-span-5">
+        <div className="flex flex-col gap-4 lg:col-span-5">
           <HorizontalBarChart
             title="Classification Count Distribution"
-            subtitle="Entity count across combined exposure categories"
+            subtitle="Reconciled entity distribution across exposure categories"
             items={classificationChartData}
           />
-          <div className="rounded-lg border border-seam bg-basalt p-4 text-xs">
-            <h3 className="m-0 font-display text-xs font-medium uppercase tracking-wide text-[#7C8CA4]">
-              Structural vs Operational Coverage Overlap
-            </h3>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div>
-                <div className="text-[#7C8CA4]">Structural Graph Nodes</div>
-                <div className="mt-0.5 font-mono text-base font-medium text-slate-100 tabular-nums">
-                  {data.structural_network_nodes}
-                </div>
-              </div>
-              <div>
-                <div className="text-[#7C8CA4]">Structural Directed Edges</div>
-                <div className="mt-0.5 font-mono text-base font-medium text-slate-100 tabular-nums">
-                  {data.structural_network_edges}
-                </div>
-              </div>
-              <div>
-                <div className="text-[#7C8CA4]">Operational Pilot Firms</div>
-                <div className="mt-0.5 font-mono text-base font-medium text-teal-300 tabular-nums">
-                  {data.operational_pilot_companies}
-                </div>
-              </div>
-              <div>
-                <div className="text-[#7C8CA4]">Cross-Engine Matched</div>
-                <div className="mt-0.5 font-mono text-base font-medium text-emerald-300 tabular-nums">
-                  {matched}
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
-
-      {/* Six Core Analytical Question Highlights */}
-      <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
-        <div>
-          <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-            Six Cross-Engine Analytical Highlights (Q1–Q6)
-          </h2>
-          <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
-            Direct diagnostic queries answered by combining Phase 1–6 graph topology and O1–O5 operational records
-          </p>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {data.question_highlights.map((q) => (
-            <article
-              key={q.question_id}
-              className="flex flex-col justify-between gap-3 rounded-lg border border-seam bg-basalt p-4"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <span className="rounded bg-graphite px-1.5 py-0.5 font-mono text-[11px] font-medium text-teal-300">
-                  {q.question_id}
-                </span>
-                <span className="font-mono text-lg font-medium text-slate-100 tabular-nums">
-                  {q.count}
-                </span>
-              </div>
-              <div>
-                <h3 className="m-0 text-xs font-medium leading-snug text-slate-100">
-                  {q.question}
-                </h3>
-                <p className="mt-1.5 mb-0 text-xs leading-relaxed text-[#7C8CA4]">{q.notes}</p>
-              </div>
-              {q.sample_entity_ids.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {q.sample_entity_ids.slice(0, 6).map((eid) =>
-                    q.question_id !== "Q4" ? (
-                      <button
-                        key={eid}
-                        type="button"
-                        onClick={() => setSelectedCombinedId(eid)}
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] transition-colors ${
-                          selectedCombinedId === eid
-                            ? "border-teal-400/60 bg-teal-400/15 text-teal-200"
-                            : "border-seam-strong bg-carbon text-teal-300 hover:border-teal-400/50"
-                        }`}
-                      >
-                        {eid}
-                      </button>
-                    ) : (
-                      <span
-                        key={eid}
-                        className="rounded border border-seam-strong bg-carbon px-1.5 py-0.5 font-mono text-[11px] text-slate-200"
-                      >
-                        {eid}
-                      </span>
-                    )
-                  )}
-                </div>
-              ) : (
-                <span className="text-[11px] text-[#7C8CA4]">No entities currently flagged for active mode.</span>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {selectedCombinedId ? (
-        <CombinedCompanyInspector
-          companyId={selectedCombinedId}
-          includeScenario={includeScenario}
-          onClose={() => setSelectedCombinedId(null)}
-          onSwitchCompany={(nextId) => setSelectedCombinedId(nextId)}
-          onInspectStructural={onInspectCompany}
-        />
-      ) : null}
-
-      <ProvenancePanel
-        title="Data Sufficiency & Scientific Boundaries"
-        rows={data.assumptions_and_limitations.map((item, idx) => ({
-          label: `Boundary Note ${idx + 1}`,
-          detail: item,
-        }))}
-      />
-
-      <ScientificDisclaimer note={data.scientific_disclaimer} />
     </div>
   );
 }

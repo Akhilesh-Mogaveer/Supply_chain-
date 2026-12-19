@@ -13,6 +13,7 @@ import { HorizontalBarChart } from "../charts/HorizontalBarChart";
 import { MetricReadout } from "../common/KpiCard";
 import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 import {
   NetworkGraphCanvas,
   type SimulationOverlay,
@@ -49,6 +50,7 @@ export function SimulationWorkbenchView({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [exposedPage, setExposedPage] = useState(1);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -83,6 +85,7 @@ export function SimulationWorkbenchView({
               if (!active) return;
               setSingleResult(res.data);
               setMultiResult(null);
+              setExposedPage(1);
               setSelectedNodeId(res.data?.target_company_id ?? null);
               setError(null);
             })
@@ -95,6 +98,7 @@ export function SimulationWorkbenchView({
               if (!active) return;
               setMultiResult(res.data);
               setSingleResult(null);
+              setExposedPage(1);
               setSelectedNodeId(res.data?.target_company_ids[0] ?? null);
               setError(null);
             });
@@ -128,6 +132,7 @@ export function SimulationWorkbenchView({
         scenario_id: scenId?.trim() || undefined,
       });
       setSingleResult(res.data);
+      setExposedPage(1);
       setSelectedNodeId(res.data?.target_company_id ?? null);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Single disruption simulation failed.");
@@ -150,6 +155,7 @@ export function SimulationWorkbenchView({
         scenario_id: scenId?.trim() || undefined,
       });
       setMultiResult(res.data);
+      setExposedPage(1);
       setSelectedNodeId(res.data?.target_company_ids[0] ?? null);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Multi-supplier simulation failed.");
@@ -211,6 +217,40 @@ export function SimulationWorkbenchView({
       };
     });
   }, [singleResult, multiResult]);
+
+  const singleExposedRows = useMemo(
+    () =>
+      singleResult
+        ? [
+            ...singleResult.directly_exposed_companies,
+            ...singleResult.indirectly_exposed_companies,
+          ]
+        : [],
+    [singleResult]
+  );
+
+  const multiExposedRows = useMemo(
+    () =>
+      multiResult
+        ? [
+            ...multiResult.direct_exposed_companies,
+            ...multiResult.indirect_exposed_companies,
+          ]
+        : [],
+    [multiResult]
+  );
+
+  const exposedTotal = singleResult ? singleExposedRows.length : multiExposedRows.length;
+  const exposedTotalPages = Math.max(1, Math.ceil(exposedTotal / 10));
+  const safeExposedPage = Math.min(Math.max(1, exposedPage), exposedTotalPages);
+  const pagedSingleExposed = singleExposedRows.slice(
+    (safeExposedPage - 1) * 10,
+    safeExposedPage * 10
+  );
+  const pagedMultiExposed = multiExposedRows.slice(
+    (safeExposedPage - 1) * 10,
+    safeExposedPage * 10
+  );
 
   return (
     <div className="flex flex-col gap-5">
@@ -390,7 +430,7 @@ export function SimulationWorkbenchView({
                     .split(";")
                     .map((s) => s.trim())
                     .filter(Boolean);
-                  return (
+    return (
                     <button
                       key={rec.scenario_id}
                       type="button"
@@ -536,10 +576,7 @@ export function SimulationWorkbenchView({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-seam/60">
-                    {[
-                      ...singleResult.directly_exposed_companies,
-                      ...singleResult.indirectly_exposed_companies,
-                    ].map((row) => (
+                    {pagedSingleExposed.map((row) => (
                       <tr key={row.company_id} className="hover:bg-white/[0.02]">
                         <td className="px-3 py-2.5">
                           <button
@@ -579,10 +616,7 @@ export function SimulationWorkbenchView({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-seam/60">
-                    {[
-                      ...multiResult.direct_exposed_companies,
-                      ...multiResult.indirect_exposed_companies,
-                    ].map((row) => (
+                    {pagedMultiExposed.map((row) => (
                       <tr key={row.company_id} className="hover:bg-white/[0.02]">
                         <td className="px-3 py-2.5">
                           <button
@@ -613,6 +647,14 @@ export function SimulationWorkbenchView({
                 </table>
               ) : null}
             </div>
+
+            <TablePagination
+              page={safeExposedPage}
+              pageSize={10}
+              totalItems={exposedTotal}
+              onPageChange={setExposedPage}
+              entityLabel="companies"
+            />
           </section>
         </>
       ) : null}

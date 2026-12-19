@@ -156,12 +156,6 @@ const MODULE_DIRECTORY: Array<{
       "Evaluate Phase 3 tier-by-tier supplier redundancy across Amazon, Microsoft, Nvidia, Intel, or any firm.",
   },
   {
-    tab: "validation",
-    name: "Model Validation & Stability",
-    description:
-      "Audit Phase 6 Spearman rank correlations across 6 weight schemes, category flips, and 10 synthetic topologies.",
-  },
-  {
     tab: "company",
     name: "Company Intelligence Inspector",
     description:
@@ -671,7 +665,7 @@ export function LandingPage({
                   SCCS PLATFORM
                 </span>
                 <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-                  Eight Integrated{" "}
+                  Integrated{" "}
                   <span className="inline-block rounded-sm border-2 border-black bg-[#DDD6FE] px-2 py-0.5 text-[#06111F] shadow-[4px_4px_0px_#8B5CF6]">
                     Intelligence Modules
                   </span>

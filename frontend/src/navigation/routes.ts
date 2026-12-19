@@ -1,11 +1,6 @@
 import {
-  Activity,
-  Building2,
   Boxes,
-  Compass,
-  Database,
   Factory,
-  FileSearch,
   FlaskConical,
   GitBranch,
   GitCompare,
@@ -13,11 +8,8 @@ import {
   LayoutDashboard,
   Link2,
   Network,
-  Package,
   Scale,
-  Search,
   ShieldAlert,
-  ShieldCheck,
   Sparkles,
   Target,
   Wrench,
@@ -63,7 +55,7 @@ export interface AnyRouteDef {
   isHub?: boolean;
 }
 
-export type SidebarGroup = "home" | "intelligence" | "tools";
+export type SidebarGroup = "home" | "intelligence";
 
 export interface SidebarDestinationDef {
   navId: SidebarDestinationId;
@@ -72,7 +64,6 @@ export interface SidebarDestinationDef {
   section?: IntelligenceSection;
   label: string;
   badge?: string;
-  shortcut?: string;
   icon: typeof LayoutDashboard;
 }
 
@@ -157,15 +148,6 @@ export const NAV_ROUTES: NavRouteDef[] = [
     icon: GitBranch,
   },
   {
-    id: "validation",
-    section: "structural",
-    path: "/structural/validation",
-    label: "Model Validation",
-    subtitle: "Phase 6 weight sensitivity, rank stability & synthetic checks",
-    tier: "specialized",
-    icon: ShieldCheck,
-  },
-  {
     id: "company",
     section: "structural",
     path: "/structural/company",
@@ -175,46 +157,16 @@ export const NAV_ROUTES: NavRouteDef[] = [
     icon: Target,
   },
 
-  // --- B. Operational Intelligence (9 Phase O7 routes) ---
+  // --- B. Operational Intelligence (5 consolidated workspaces) ---
   {
     id: "op_overview",
     section: "operational",
     path: "/operational/overview",
     label: "Operational Overview",
-    subtitle: "4-industry coverage, evidence vs. scenario boundaries & data availability",
+    subtitle: "4-industry coverage, pilot company & facility registry & data availability",
     badge: "Live",
     tier: "essential",
     icon: Factory,
-  },
-  {
-    id: "op_industries",
-    section: "operational",
-    path: "/operational/industries",
-    label: "Industry Explorer",
-    subtitle: "Electronics, Automotive, Pharmaceuticals & Food/Agriculture pilot coverage",
-    badge: "Foundation",
-    tier: "specialized",
-    icon: Compass,
-  },
-  {
-    id: "op_companies",
-    section: "operational",
-    path: "/operational/companies",
-    label: "Company & Facility Explorer",
-    subtitle: "30 pilot firms separating manufacturing capacity sites from legal HQs",
-    badge: "Foundation",
-    tier: "specialized",
-    icon: Building2,
-  },
-  {
-    id: "op_catalog",
-    section: "operational",
-    path: "/operational/catalog",
-    label: "Product & Component Explorer",
-    subtitle: "Finished products, components & procurement vs. formulation BOMs",
-    badge: "Foundation",
-    tier: "specialized",
-    icon: Package,
   },
   {
     id: "op_relationships",
@@ -227,16 +179,6 @@ export const NAV_ROUTES: NavRouteDef[] = [
     icon: Link2,
   },
   {
-    id: "op_alternatives",
-    section: "operational",
-    path: "/operational/alternatives",
-    label: "Alternative Supplier Workbench",
-    subtitle: "Read-only qualification, capability & compatibility audit (no false capacity)",
-    badge: "Live",
-    tier: "specialized",
-    icon: Wrench,
-  },
-  {
     id: "op_simulation",
     section: "operational",
     path: "/operational/simulation",
@@ -247,24 +189,14 @@ export const NAV_ROUTES: NavRouteDef[] = [
     icon: FlaskConical,
   },
   {
-    id: "op_impact",
+    id: "op_alternatives",
     section: "operational",
-    path: "/operational/impact",
-    label: "Operational Impact Dashboard",
-    subtitle: "Residual unmet demand, buffer drawdowns & allocation accounting",
+    path: "/operational/alternatives",
+    label: "Alternative Supplier Workbench",
+    subtitle: "Read-only qualification, capability & compatibility audit (no false capacity)",
     badge: "Live",
-    tier: "essential",
-    icon: Activity,
-  },
-  {
-    id: "op_quality",
-    section: "operational",
-    path: "/operational/quality",
-    label: "Evidence & Data Quality",
-    subtitle: "Scenario pathway consistency validation & availability diagnostics",
-    badge: "Foundation",
     tier: "specialized",
-    icon: Database,
+    icon: Wrench,
   },
 
   // --- C. Combined Intelligence (6 Phase O7 routes) ---
@@ -318,16 +250,6 @@ export const NAV_ROUTES: NavRouteDef[] = [
     tier: "specialized",
     icon: Target,
   },
-  {
-    id: "comb_traceability",
-    section: "combined",
-    path: "/combined/traceability",
-    label: "Evidence Traceability",
-    subtitle: "Source tables, USD exclusions & scenario-only isolation audit",
-    badge: "Live",
-    tier: "specialized",
-    icon: FileSearch,
-  },
 ];
 
 export const HUB_ROUTES: HubRouteDef[] = [
@@ -359,21 +281,6 @@ export const HUB_ROUTES: HubRouteDef[] = [
       "Cross-domain reconciliation between the 250-company structural graph and 30 operational pilot firms.",
     badge: "Live",
     icon: Scale,
-  },
-  {
-    id: "hub_search",
-    path: "/search",
-    label: "Global Search",
-    subtitle: "Client-side searchable directory across all 23 existing SCCS intelligence modules.",
-    icon: Search,
-  },
-  {
-    id: "hub_data_evidence",
-    path: "/data-evidence",
-    label: "Data & Evidence",
-    subtitle:
-      "Audit provenance separation, real data availability limits, scenario consistency & USD exclusions.",
-    icon: Database,
   },
 ];
 
@@ -411,34 +318,19 @@ export const SIDEBAR_DESTINATIONS: SidebarDestinationDef[] = [
     badge: "Live",
     icon: Scale,
   },
-  {
-    navId: "nav_search",
-    group: "tools",
-    targetTab: "hub_search",
-    label: "Global Search",
-    shortcut: "Ctrl+K",
-    icon: Search,
-  },
-  {
-    navId: "nav_data_evidence",
-    group: "tools",
-    targetTab: "hub_data_evidence",
-    label: "Data & Evidence",
-    icon: Database,
-  },
-  {
-    navId: "nav_validation",
-    group: "tools",
-    targetTab: "validation",
-    label: "Model Validation",
-    icon: ShieldCheck,
-  },
 ];
 
 export const ALL_ROUTES: AnyRouteDef[] = [
   ...NAV_ROUTES,
   ...HUB_ROUTES.map((h) => ({ ...h, isHub: true })),
 ];
+
+const LEGACY_PATH_REDIRECTS: Record<string, ActiveTab> = {
+  "/operational/industries": "op_overview",
+  "/operational/companies": "op_overview",
+  "/operational/catalog": "op_overview",
+  "/operational/impact": "op_simulation",
+};
 
 export function findRouteByPath(hashValue: string): AnyRouteDef | undefined {
   const normalized = hashValue
@@ -447,7 +339,10 @@ export function findRouteByPath(hashValue: string): AnyRouteDef | undefined {
     .replace(/\/+$/, "")
     .toLowerCase();
   if (!normalized) return undefined;
-  return ALL_ROUTES.find((r) => r.path.toLowerCase() === normalized);
+  const direct = ALL_ROUTES.find((r) => r.path.toLowerCase() === normalized);
+  if (direct) return direct;
+  const legacyTarget = LEGACY_PATH_REDIRECTS[normalized];
+  return legacyTarget ? getRouteById(legacyTarget) : undefined;
 }
 
 export function getRouteById(tab: ActiveTab): AnyRouteDef {
@@ -456,20 +351,13 @@ export function getRouteById(tab: ActiveTab): AnyRouteDef {
 
 export function getSidebarModulesForSection(section: IntelligenceSection): NavRouteDef[] {
   if (section === "structural") {
-    return NAV_ROUTES.filter(
-      (r) => r.section === "structural" && r.id !== "executive" && r.id !== "validation"
-    );
+    return NAV_ROUTES.filter((r) => r.section === "structural" && r.id !== "executive");
   }
   return NAV_ROUTES.filter((r) => r.section === section);
 }
 
 export function getExpandedSectionForTab(tab: ActiveTab): IntelligenceSection | null {
-  if (
-    tab === "executive" ||
-    tab === "validation" ||
-    tab === "hub_search" ||
-    tab === "hub_data_evidence"
-  ) {
+  if (tab === "executive") {
     return null;
   }
   const route = getRouteById(tab);
@@ -478,9 +366,6 @@ export function getExpandedSectionForTab(tab: ActiveTab): IntelligenceSection | 
 
 export function getSidebarDestinationForTab(tab: ActiveTab): SidebarDestinationId {
   if (tab === "executive") return "nav_executive";
-  if (tab === "validation") return "nav_validation";
-  if (tab === "hub_search") return "nav_search";
-  if (tab === "hub_data_evidence") return "nav_data_evidence";
   if (
     tab === "hub_structural" ||
     tab === "network" ||
@@ -503,10 +388,7 @@ export function getParentHubForTab(tab: ActiveTab): HubRouteDef | null {
     tab === "executive" ||
     tab === "hub_structural" ||
     tab === "hub_operational" ||
-    tab === "hub_combined" ||
-    tab === "hub_search" ||
-    tab === "hub_data_evidence" ||
-    tab === "validation"
+    tab === "hub_combined"
   ) {
     return null;
   }

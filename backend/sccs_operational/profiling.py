@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from sccs_operational.ingestion import (
     TableIngestionReport,
+    _clean_cell,
     ingest_operational_table,
     load_tabular_dataframe,
 )
@@ -91,7 +92,10 @@ def profile_operational_datasets(base_dir: Optional[Path] = None) -> Operational
 
     reg_path = proc_dir / "source_registry.csv"
     reg_df = load_tabular_dataframe(reg_path)
-    reg_rows = reg_df.where(reg_df.notna(), None).to_dict(orient="records")
+    reg_rows = [
+        {str(col): _clean_cell(val) for col, val in row.items()}
+        for row in reg_df.to_dict(orient="records")
+    ]
     reg_result = SourceRegistry.from_raw_records(reg_rows)
     registry = SourceRegistry(reg_result.valid_entries.values())
 

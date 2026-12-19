@@ -463,36 +463,27 @@ export type StructuralTab =
   | "risk"
   | "scenarios"
   | "resilience"
-  | "validation"
   | "company";
 
 export type OperationalTab =
   | "op_overview"
-  | "op_industries"
-  | "op_companies"
-  | "op_catalog"
   | "op_relationships"
   | "op_alternatives"
-  | "op_simulation"
-  | "op_impact"
-  | "op_quality";
+  | "op_simulation";
 
 export type CombinedTab =
   | "comb_overview"
   | "comb_exposure"
   | "comb_compare"
   | "comb_components"
-  | "comb_mapping"
-  | "comb_traceability";
+  | "comb_mapping";
 
 export type ConsoleTab = StructuralTab | OperationalTab | CombinedTab;
 
 export type HubTab =
   | "hub_structural"
   | "hub_operational"
-  | "hub_combined"
-  | "hub_search"
-  | "hub_data_evidence";
+  | "hub_combined";
 
 export type ActiveTab = ConsoleTab | HubTab;
 
@@ -500,7 +491,4 @@ export type SidebarDestinationId =
   | "nav_executive"
   | "nav_structural"
   | "nav_operational"
-  | "nav_combined"
-  | "nav_search"
-  | "nav_data_evidence"
-  | "nav_validation";
+  | "nav_combined";

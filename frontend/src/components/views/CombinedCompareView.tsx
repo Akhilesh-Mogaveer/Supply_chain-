@@ -9,7 +9,6 @@ import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart"
 import { EmptyState, ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
 import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
 import { DataTable, type DataTableColumn } from "../common/DataTable";
-import { MetricReadout } from "../common/KpiCard";
 import {
   ComparisonClassificationBadge,
   EvidenceStatusBadge,
@@ -332,17 +331,11 @@ export function CombinedCompareView({
       <section className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge label="POST /api/v1/combined/compare" variant="teal" />
-              <StatusBadge label="No Merged Score · Side-by-Side" variant="iris" />
-            </div>
-            <h2 className="mt-2 mb-1 font-display text-base font-medium text-slate-100">
+            <h2 className="m-0 mb-1 font-display text-base font-medium text-slate-100">
               Multi-Company Comparison Builder ({selectedIds.length} / 25 selected)
             </h2>
             <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
-              Compare structural topology and operational component relationships side-by-side
-              without inventing blended scores. Unknown capacity and USD financial inventory stay
-              explicitly segregated.
+              Compare structural centrality and operational component dependencies side-by-side without blended scores.
             </p>
           </div>
         </div>
@@ -516,34 +509,6 @@ export function CombinedCompareView({
         />
       ) : (
         <div className="flex flex-col gap-5">
-          {/* KPIs + Breakdown */}
-          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <MetricReadout
-              label="Compared Entities"
-              value={result.compared_entities.length}
-              tone="teal"
-              hint={`Matched: ${result.mapping_status_breakdown.matched ?? 0} · Unmatched: ${result.mapping_status_breakdown.unmatched ?? 0}`}
-            />
-            <MetricReadout
-              label="Shared Operational Components"
-              value={result.shared_operational_components.length}
-              tone="emerald"
-              hint="Common component dependencies across set"
-            />
-            <MetricReadout
-              label="Direct Structural Edges"
-              value={result.direct_structural_edges_between_selected.length}
-              tone="iris"
-              hint="Directed graph links within selected companies"
-            />
-            <MetricReadout
-              label="Direct Operational Relationships"
-              value={result.direct_operational_relationships_between_selected.length}
-              tone="amber"
-              hint="Product/component disclosed or candidate links"
-            />
-          </section>
-
           <div className="grid gap-5 lg:grid-cols-2">
             <HorizontalBarChart
               title="Selected Set Classification Breakdown"

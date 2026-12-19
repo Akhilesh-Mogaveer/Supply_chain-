@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import type { CombinedCompanyComparison } from "../types/combined";
@@ -563,26 +563,30 @@ describe("Phase O7.4 — Combined Intelligence Frontend Modules", () => {
     vi.restoreAllMocks();
   });
 
-  it("1 & 4. Combined Overview opens Combined Company Detail Inspector on Q1 entity click", async () => {
+  it("1 & 4. Combined Overview renders compact executive reconciliation summary without Q1-Q6, boundary panels, or bottom workspace links", async () => {
     vi.stubGlobal("fetch", buildCombinedMockFetch());
     window.location.hash = "#/combined/overview";
     render(<App />);
 
-    await screen.findByText(/Six Cross-Engine Analytical Highlights/i);
-    fireEvent.click(screen.getByRole("button", { name: "nvda" }));
-
-    await screen.findByRole("region", { name: /Combined Company Inspector: Nvidia/i });
-    expect(screen.getByText(/Structural Exposure \(250-Node Graph\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Operational Exposure \(30-Company Pilot\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/1 USD balance\(s\) excluded/i)).toBeInTheDocument();
+    await screen.findByText(/Structural vs\. Operational Exposure Classifications/i);
+    expect(screen.getByText("Classification Count Distribution")).toBeInTheDocument();
+    expect(screen.queryByText(/Six Cross-Engine Analytical Highlights/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Data Sufficiency & Scientific Boundaries/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Combined Analysis Workspaces/i)).not.toBeInTheDocument();
   });
 
-  it("2. Structural vs Operational Exposure Explorer filters, inspects, and queues into Compare", async () => {
-    vi.stubGlobal("fetch", buildCombinedMockFetch());
+  it("2. Structural vs Operational Exposure Explorer uses 10-per-page pagination, filters, inspects, and queues into Compare", async () => {
+    const fetchMock = buildCombinedMockFetch();
+    vi.stubGlobal("fetch", fetchMock);
     window.location.hash = "#/combined/exposure";
     render(<App />);
 
     await screen.findByRole("heading", { name: /Reconciled Entities \(2\)/i });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("limit=10"),
+      expect.anything()
+    );
+    expect(screen.getByText(/Showing 1–2 of 2 entities/i)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: /^Inspect$/i })[0]);
     await screen.findByRole("region", { name: /Combined Company Inspector: Nvidia/i });
 
@@ -638,7 +642,7 @@ describe("Phase O7.4 — Combined Intelligence Frontend Modules", () => {
     await screen.findByText(/Combined company lookup failed/i);
   });
 
-  it("5. Component Alternative Scarcity Explorer distinguishes Formulation vs Procurement and opens linked company", async () => {
+  it("5. Component Alternative Scarcity Explorer defaults to Electronics without All option, distinguishes Formulation vs Procurement, and opens linked company", async () => {
     vi.stubGlobal("fetch", buildCombinedMockFetch());
     window.location.hash = "#/combined/components";
     render(<App />);
@@ -647,6 +651,9 @@ describe("Phase O7.4 — Combined Intelligence Frontend Modules", () => {
       level: 2,
       name: /Component Alternative Scarcity & Structural Exposure/i,
     });
+    const industrySelect = screen.getByLabelText(/Industry Filter/i) as HTMLSelectElement;
+    expect(industrySelect.value).toBe("electronics");
+    expect(within(industrySelect).queryByRole("option", { name: /All/i })).not.toBeInTheDocument();
     expect(screen.getByText(/Formulation Ingredient Distinction/i)).toBeInTheDocument();
     expect(screen.getByText(/Formulation \(1\)/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Zero qualified direct wafer alternatives disclosed/i).length).toBeGreaterThanOrEqual(1);
@@ -657,22 +664,20 @@ describe("Phase O7.4 — Combined Intelligence Frontend Modules", () => {
     await screen.findByRole("region", { name: /Combined Company Inspector: Nvidia/i });
   });
 
-  it("6. Entity Mapping & Evidence Traceability explorers surface reconciliation counts, gaps, and provenance", async () => {
+  it("6. Entity Mapping Explorer keeps lightweight matching table, drops duplicated KPIs/charts, and preserves evidence inspection", async () => {
     vi.stubGlobal("fetch", buildCombinedMockFetch());
     window.location.hash = "#/combined/mapping";
     render(<App />);
 
-    await screen.findByRole("heading", { name: /Cross-Engine Entity Reconciliation Explorer/i });
-    expect(screen.getByText("265")).toBeInTheDocument();
-    expect(screen.getAllByText("15").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("29").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/235 of 250 structural companies lie outside/i)).toBeInTheDocument();
+    await screen.findByRole("heading", { name: /Reconciled Entities \(2\)/i });
+    expect(screen.getByText(/^Nvidia$/i)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 1–2 of 2 entities/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Excluded USD Balances/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Operational Evidence & Measurement Gaps/i)).not.toBeInTheDocument();
 
-    // Switch to Evidence Traceability tab via Data & Evidence destination
-    fireEvent.click(screen.getAllByRole("button", { name: /Data & Evidence/i })[0]);
-    fireEvent.click(screen.getByRole("button", { name: /Open Evidence Traceability/i }));
-    await screen.findByRole("heading", { name: /Evidence Traceability, USD Exclusions & Provenance Audit/i });
-    fireEvent.click(screen.getAllByRole("button", { name: /^Trace$/i })[0]);
+    // Evidence inspection action opens Combined Company Inspector with full traceability details
+    fireEvent.click(screen.getAllByRole("button", { name: /^Inspect$/i })[0]);
     await screen.findByRole("region", { name: /Combined Company Inspector: Nvidia/i });
+    expect(screen.getByText(/Evidence Traceability Summary/i)).toBeInTheDocument();
   });
 });

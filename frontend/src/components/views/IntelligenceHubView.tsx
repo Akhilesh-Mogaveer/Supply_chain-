@@ -36,16 +36,16 @@ const SECTION_HUB_COPY: Record<
     specializedSubtitle:
       "Curated multi-disruption comparison, tier-by-tier redundancy audits, and single-company deep inspection.",
     scopeNote:
-      "Structural Intelligence models unweighted binary recorded supplier-to-customer links (250 firms, 445 directed links). Metrics quantify topological exposure—not operational capacities or financial loss. Executive Dashboard and Model Validation remain pinned in the primary sidebar.",
+      "Structural Intelligence models unweighted binary recorded supplier-to-customer links (250 firms, 445 directed links). Metrics quantify topological exposure—not operational capacities or financial loss. Executive Dashboard stays pinned in the primary sidebar.",
   },
   operational: {
     accent: "cyan",
     essentialTitle: "Essential Operational Workspaces",
     essentialSubtitle:
-      "Core four-industry pilot posture, SEC-disclosed supplier linkages, disruption simulation, and impact accounting.",
+      "Four-industry pilot posture & company/facility registry, SEC-disclosed linkages, and product-aware disruption simulation.",
     specializedTitle: "Foundation Registries & Governance Tools",
     specializedSubtitle:
-      "Pilot industry directories, legal HQ vs. capacity facility separation, BOM catalogs, qualification audits, and data quality diagnostics.",
+      "Read-only qualification, manufacturing capability & compatibility screening across candidate suppliers.",
     scopeNote:
       "Operational Intelligence tracks 4 pilot industries and 30 companies with strict provenance separation between disclosed facts, unverified structural candidates, and scenario-only stress-test pathways.",
   },
@@ -56,7 +56,7 @@ const SECTION_HUB_COPY: Record<
       "Unified structural-operational entity alignment, cross-domain exposure filtering, and side-by-side firm comparison.",
     specializedTitle: "Specialized Provenance & Scarcity Audits",
     specializedSubtitle:
-      "Alternative supplier scarcity analysis, reconciliation mapping diagnostics, and end-to-end evidence traceability.",
+      "Alternative supplier scarcity analysis and cross-engine entity mapping diagnostics.",
     scopeNote:
       "Combined Intelligence reconciles the 250-company structural graph against 30 operational pilot firms cleanly without fabricating synthetic composite risk scores.",
   },
@@ -66,13 +66,10 @@ function getHubModules(section: IntelligenceSection): {
   essential: NavRouteDef[];
   specialized: NavRouteDef[];
 } {
-  // Structural Hub presents the 6 dedicated structural modules (Executive & Model Validation stay top-level sidebar destinations)
+  // Structural Hub presents the 6 dedicated structural modules (Executive stays top-level in sidebar)
   const pool =
     section === "structural"
-      ? NAV_ROUTES.filter(
-          (r) =>
-            r.section === "structural" && r.id !== "executive" && r.id !== "validation"
-        )
+      ? NAV_ROUTES.filter((r) => r.section === "structural" && r.id !== "executive")
       : NAV_ROUTES.filter((r) => r.section === section);
 
   return {

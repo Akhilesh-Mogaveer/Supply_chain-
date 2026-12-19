@@ -20,7 +20,6 @@ interface CommandSidebarProps {
   compact: boolean;
   onToggleCompact: () => void;
   onSelectTab: (tab: ActiveTab) => void;
-  onOpenCommandSearch: () => void;
   health: HealthData | null;
   healthError: boolean;
 }
@@ -28,7 +27,6 @@ interface CommandSidebarProps {
 const GROUPS: Array<{ id: SidebarGroup; label: string }> = [
   { id: "home", label: "HOME" },
   { id: "intelligence", label: "INTELLIGENCE" },
-  { id: "tools", label: "TOOLS" },
 ];
 
 interface TooltipState {
@@ -39,7 +37,7 @@ interface TooltipState {
 
 /**
  * Command-Style Intelligence Navigation sidebar supporting full (~250px) and
- * compact icon-only (~68px) modes, three-level grouping (HOME / INTELLIGENCE / TOOLS),
+ * compact icon-only (~68px) modes, two-level grouping (HOME / INTELLIGENCE),
  * auto-expanding active intelligence categories, tooltips in compact mode,
  * and a fixed compact System Status footer.
  */
@@ -48,7 +46,6 @@ export function CommandSidebar({
   compact,
   onToggleCompact,
   onSelectTab,
-  onOpenCommandSearch,
   health,
   healthError,
 }: CommandSidebarProps) {
@@ -233,19 +230,11 @@ export function CommandSidebar({
                             onSelectTab(dest.targetTab);
                           }}
                           onMouseEnter={(e) =>
-                            showCompactTooltip(
-                              e.currentTarget,
-                              dest.shortcut ? `${dest.label} (${dest.shortcut})` : dest.label,
-                              dest.badge
-                            )
+                            showCompactTooltip(e.currentTarget, dest.label, dest.badge)
                           }
                           onMouseLeave={() => setTooltip(null)}
                           onFocus={(e) =>
-                            showCompactTooltip(
-                              e.currentTarget,
-                              dest.shortcut ? `${dest.label} (${dest.shortcut})` : dest.label,
-                              dest.badge
-                            )
+                            showCompactTooltip(e.currentTarget, dest.label, dest.badge)
                           }
                           onBlur={() => setTooltip(null)}
                           className={`flex h-8.5 min-w-0 flex-1 items-center gap-2 text-left text-xs font-medium focus-visible:rounded-lg ${
@@ -269,18 +258,6 @@ export function CommandSidebar({
                           <span className="mr-0.5 shrink-0 rounded border border-emerald-400/25 bg-emerald-400/10 px-1 py-0.5 font-mono text-[8.5px] text-emerald-300">
                             Live
                           </span>
-                        ) : null}
-
-                        {!compact && dest.shortcut ? (
-                          <button
-                            type="button"
-                            onClick={onOpenCommandSearch}
-                            aria-label="Open command search palette (Ctrl+K)"
-                            title="Open Quick Search (Ctrl+K)"
-                            className="mr-1.5 shrink-0 rounded border border-cyan-300/24 bg-[#071832]/80 px-1.5 py-0.5 font-mono text-[9px] text-cyan-200/85 transition-colors hover:border-cyan-300/60 hover:text-white"
-                          >
-                            {dest.shortcut}
-                          </button>
                         ) : null}
 
                         {!compact && section ? (

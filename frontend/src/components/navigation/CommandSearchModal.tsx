@@ -10,7 +10,7 @@ interface CommandSearchModalProps {
 }
 
 /**
- * Ctrl+K / Cmd+K Command Palette searching all 23 SCCS modules and 5 hubs client-side.
+ * Ctrl+K / Cmd+K Command Palette searching all SCCS modules and hubs client-side.
  * Never calls unsupported backend search endpoints.
  */
 export function CommandSearchModal({
@@ -26,7 +26,7 @@ export function CommandSearchModal({
     const q = query.trim().toLowerCase();
     if (!q) return ALL_ROUTES;
     return ALL_ROUTES.filter((route) => {
-      const domainLabel = route.section ? SECTION_META[route.section].label : "Tools & Hubs";
+      const domainLabel = route.section ? SECTION_META[route.section].label : "Intelligence Hubs";
       return (
         route.label.toLowerCase().includes(q) ||
         route.subtitle.toLowerCase().includes(q) ||
