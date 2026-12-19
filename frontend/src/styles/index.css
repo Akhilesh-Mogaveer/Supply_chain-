@@ -261,145 +261,359 @@ body {
   .hero-cta-rise {
     animation-duration: 620ms;
   }
+  .executive-kpi-card,
+  .executive-kpi-card::before,
+  .executive-panel-gold::before,
+  .executive-panel-gold-bright,
+  .executive-panel-gold-bright::before {
+    animation: none !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease !important;
+  }
+  .executive-kpi-card:hover,
+  .executive-kpi-card:hover .executive-kpi-icon {
+    transform: none !important;
+  }
 }
 
 /* ============================================================================
-   RETRO-INDUSTRIAL / STEAMPUNK DASHBOARD THEME (scoped to .steampunk-console)
-   Preserves LandingPage cyan palette & keeps semantic risk-status colors clear.
+   UNIFIED NEO-CLASSICAL MIDNIGHT-NAVY & GOLD CONSOLE THEME
    ============================================================================ */
 
 .steampunk-console {
-  --color-abyss: #0b0907;
-  --color-basalt: #14100c;
-  --color-carbon: #1b150f;
-  --color-graphite: #251d14;
-  --color-seam: #4e3a21;
-  --color-seam-strong: #7a5a32;
-  --color-signal-teal: #d99b38;
-  --color-slate-100: #f6ead4;
-  --color-slate-200: #e6d5b8;
-  --color-slate-300: #ccb897;
-  --color-slate-400: #a08d70;
-  --color-slate-500: #76654d;
+  --color-abyss: #050c18;
+  --color-basalt: #081326;
+  --color-carbon: #0b1931;
+  --color-graphite: #112445;
+  --color-seam: #1a335c;
+  --color-seam-strong: #284c85;
+  --color-signal-teal: #38bdf8;
+  --color-slate-100: #f8f4ea;
+  --color-slate-200: #dde6f3;
+  --color-slate-300: #b8c7dd;
+  --color-slate-400: #879ab8;
+  --color-slate-500: #5c7194;
 
-  --bg-canvas: #0b0907;
-  --bg-surface: #14100c;
-  --bg-card: #1b150f;
-  --bg-elevated: #251d14;
-  --border-seam: #4e3a21;
-  --border-strong: #7a5a32;
-  --text-primary: #f6ead4;
-  --text-secondary: #ccb897;
-  --text-muted: #a08d70;
-  --accent-primary: #d99b38;
-  --accent-teal: #d99b38;
+  --bg-canvas: #050c18;
+  --bg-surface: #081326;
+  --bg-card: #0b1931;
+  --bg-elevated: #112445;
+  --border-seam: #1a335c;
+  --border-strong: #284c85;
+  --text-primary: #f8f4ea;
+  --text-secondary: #b8c7dd;
+  --text-muted: #879ab8;
+  --accent-primary: #e5b84b;
+  --accent-teal: #38bdf8;
+  --gold-champagne: #f5d77f;
+  --gold-antique: #e5b84b;
+  --gold-border-subtle: rgba(229, 184, 75, 0.36);
+  --gold-border-bright: rgba(245, 215, 127, 0.58);
+  --gold-glow-ambient: rgba(229, 184, 75, 0.12);
+  --gold-glow-hover: rgba(245, 215, 127, 0.24);
 
-  background-color: #0b0907;
-  color: #f6ead4;
-  caret-color: #f5b841;
-  accent-color: #d99b38;
-  scrollbar-color: #6b4d28 #0b0907;
+  background-color: #050c18;
+  color: #f8f4ea;
+  caret-color: #e5b84b;
+  accent-color: #e5b84b;
+  scrollbar-color: #254373 #050c18;
 }
 
 .steampunk-console :focus-visible {
-  outline: 2px solid #f5b841;
+  outline: 2px solid #e5b84b;
   outline-offset: 2px;
 }
 
 .steampunk-console ::-webkit-scrollbar-track {
-  background: #0b0907;
+  background: #050c18;
 }
 
 .steampunk-console ::-webkit-scrollbar-thumb {
-  background: #5c4223;
-  border: 1px solid #2b2013;
+  background: #1f3b66;
+  border: 1px solid #0b1931;
 }
 
 .steampunk-console ::-webkit-scrollbar-thumb:hover {
-  background: #7a5a32;
+  background: #2f558e;
 }
 
 .font-industrial {
   font-family: var(--font-industrial);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
 }
 
 .steampunk-bg {
-  background-color: #0b0907;
+  background-color: #050c18;
   background-image:
-    radial-gradient(ellipse 85% 42% at 52% 0%, rgba(217, 155, 56, 0.09), transparent 65%),
-    radial-gradient(circle at 12% 92%, rgba(184, 107, 43, 0.07), transparent 44%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(245, 184, 65, 0.014) 0px,
-      rgba(245, 184, 65, 0.014) 1px,
-      transparent 1px,
-      transparent 56px
-    );
+    radial-gradient(ellipse 80% 38% at 52% 0%, rgba(56, 189, 248, 0.09), transparent 64%),
+    radial-gradient(circle at 86% 14%, rgba(229, 184, 75, 0.07), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.05), transparent 42%);
 }
 
-/* Brushed dark bronze panel plate with top brass bevel & subtle corner rivets */
 .steampunk-panel {
   position: relative;
-  background-color: #1b150f;
-  background-image: linear-gradient(180deg, rgba(44, 34, 22, 0.55) 0%, rgba(22, 17, 12, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(14, 30, 58, 0.90) 0%, rgba(8, 19, 38, 0.96) 100%);
+  border-color: rgba(40, 76, 133, 0.72);
   box-shadow:
-    inset 0 1px 0 rgba(245, 184, 65, 0.14),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-    0 8px 20px rgba(0, 0, 0, 0.45);
-}
-
-.steampunk-panel::after {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle, rgba(217, 155, 56, 0.55) 1.4px, transparent 1.9px),
-    radial-gradient(circle, rgba(217, 155, 56, 0.55) 1.4px, transparent 1.9px),
-    radial-gradient(circle, rgba(217, 155, 56, 0.4) 1.4px, transparent 1.9px),
-    radial-gradient(circle, rgba(217, 155, 56, 0.4) 1.4px, transparent 1.9px);
-  background-size: 6px 6px;
-  background-position:
-    top left,
-    top right,
-    bottom left,
-    bottom right;
-  background-repeat: no-repeat;
-  opacity: 0.72;
+    inset 0 1px 0 rgba(229, 184, 75, 0.14),
+    0 10px 26px rgba(2, 6, 16, 0.48);
+  backdrop-filter: blur(10px);
 }
 
 .steampunk-well {
-  background-color: #110d09;
+  background-color: #061020;
   box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.65),
-    0 1px 0 rgba(245, 184, 65, 0.08);
+    inset 0 2px 6px rgba(2, 6, 16, 0.65),
+    0 1px 0 rgba(229, 184, 75, 0.08);
 }
 
 .steampunk-console .cosmic-glass-panel {
-  background-color: #1b150f;
-  background-image: linear-gradient(180deg, rgba(42, 32, 20, 0.5) 0%, rgba(21, 16, 11, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(14, 30, 58, 0.90) 0%, rgba(8, 19, 38, 0.96) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(245, 184, 65, 0.14),
-    0 6px 18px rgba(0, 0, 0, 0.42);
+    inset 0 1px 0 rgba(229, 184, 75, 0.14),
+    0 8px 22px rgba(2, 6, 16, 0.44);
 }
 
 .steampunk-console .cosmic-glass-tile {
-  background-color: #130f0b;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+  background-color: #061020;
+  box-shadow: inset 0 1px 4px rgba(2, 6, 16, 0.55);
 }
 
-/* Give all console section containers unified dark bronze depth & brass headings */
 .steampunk-console section.bg-carbon,
 .steampunk-console section.border-seam {
   box-shadow:
-    inset 0 1px 0 rgba(245, 184, 65, 0.12),
-    0 6px 16px rgba(0, 0, 0, 0.38);
+    inset 0 1px 0 rgba(229, 184, 75, 0.12),
+    0 8px 20px rgba(2, 6, 16, 0.42);
 }
 
+.steampunk-console header h1,
 .steampunk-console main h2,
 .steampunk-console main h3 {
   font-family: var(--font-industrial);
-  letter-spacing: 0.025em;
-  color: #f6ead4;
+  letter-spacing: 0.02em;
+  color: #f8f4ea;
+}
+
+/* ============================================================================
+   EXECUTIVE INTELLIGENCE COMMAND THEME (scoped to .executive-command-console)
+   Deep midnight navy, dark blue glass surfaces, warm gold & cyan accents.
+   Strictly isolated from other console views.
+   ============================================================================ */
+
+.executive-command-console {
+  --color-abyss: #050c18;
+  --color-basalt: #081326;
+  --color-carbon: #0b1931;
+  --color-graphite: #112445;
+  --color-seam: #1a335c;
+  --color-seam-strong: #284c85;
+  --color-signal-teal: #38bdf8;
+  --color-slate-100: #f8f4ea;
+  --color-slate-200: #dde6f3;
+  --color-slate-300: #b8c7dd;
+  --color-slate-400: #879ab8;
+  --color-slate-500: #5c7194;
+
+  --bg-canvas: #050c18;
+  --bg-surface: #081326;
+  --bg-card: #0b1931;
+  --bg-elevated: #112445;
+  --border-seam: #1a335c;
+  --border-strong: #284c85;
+  --text-primary: #f8f4ea;
+  --text-secondary: #b8c7dd;
+  --text-muted: #879ab8;
+  --accent-primary: #e5b84b;
+  --accent-teal: #38bdf8;
+  --gold-champagne: #f5d77f;
+  --gold-antique: #e5b84b;
+  --gold-border-subtle: rgba(229, 184, 75, 0.36);
+  --gold-border-bright: rgba(245, 215, 127, 0.58);
+  --gold-glow-ambient: rgba(229, 184, 75, 0.12);
+  --gold-glow-hover: rgba(245, 215, 127, 0.24);
+
+  background-color: #050c18;
+  background-image:
+    radial-gradient(ellipse 80% 38% at 52% 0%, rgba(56, 189, 248, 0.10), transparent 64%),
+    radial-gradient(circle at 86% 14%, rgba(229, 184, 75, 0.08), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.06), transparent 42%);
+  color: #f8f4ea;
+  caret-color: #e5b84b;
+  accent-color: #e5b84b;
+  scrollbar-color: #254373 #050c18;
+}
+
+.executive-command-console :focus-visible {
+  outline: 2px solid #e5b84b;
+  outline-offset: 2px;
+}
+
+.executive-command-console ::-webkit-scrollbar-track {
+  background: #050c18;
+}
+
+.executive-command-console ::-webkit-scrollbar-thumb {
+  background: #1f3b66;
+  border: 1px solid #0b1931;
+}
+
+.executive-command-console ::-webkit-scrollbar-thumb:hover {
+  background: #2f558e;
+}
+
+@property --gold-edge-angle {
+  syntax: "<angle>";
+  initial-value: 115deg;
+  inherits: false;
+}
+
+@keyframes goldEdgeSweep {
+  0% {
+    --gold-edge-angle: 115deg;
+  }
+  100% {
+    --gold-edge-angle: 475deg;
+  }
+}
+
+.executive-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 30, 58, 0.90) 0%, rgba(8, 19, 38, 0.96) 100%);
+  border: 1px solid rgba(40, 76, 133, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(229, 184, 75, 0.16),
+    inset 0 0 24px rgba(56, 189, 248, 0.03),
+    0 12px 30px rgba(2, 6, 16, 0.52);
+  backdrop-filter: blur(12px);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.executive-panel-gold {
+  border-color: rgba(229, 184, 75, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 127, 0.24),
+    0 0 22px rgba(229, 184, 75, 0.11),
+    0 12px 30px rgba(2, 6, 16, 0.54);
+}
+
+.executive-panel-gold-bright {
+  border-color: rgba(229, 184, 75, 0.54);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 127, 0.34),
+    0 0 28px rgba(229, 184, 75, 0.16),
+    0 14px 34px rgba(2, 6, 16, 0.58);
+}
+
+.executive-panel-gold::before,
+.executive-panel-gold-bright::before,
+.executive-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--gold-edge-angle),
+    rgba(229, 184, 75, 0.08) 0%,
+    rgba(245, 215, 127, 0.78) 10%,
+    rgba(229, 184, 75, 0.16) 22%,
+    transparent 45%,
+    rgba(245, 215, 127, 0.48) 64%,
+    rgba(229, 184, 75, 0.12) 76%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: goldEdgeSweep 8.5s linear infinite;
+}
+
+.executive-control-gold {
+  border: 1px solid rgba(229, 184, 75, 0.34);
+  background-color: rgba(6, 16, 32, 0.94);
+  box-shadow: inset 0 1px 0 rgba(245, 215, 127, 0.10), 0 0 10px rgba(229, 184, 75, 0.06);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.executive-control-gold:hover:not(:disabled),
+.executive-control-gold:focus-visible {
+  border-color: rgba(245, 215, 127, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 127, 0.24),
+    0 0 14px rgba(229, 184, 75, 0.20);
+}
+
+.executive-kpi-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(16, 35, 67, 0.92) 0%, rgba(9, 21, 43, 0.96) 100%);
+  border: 1px solid rgba(229, 184, 75, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 127, 0.24),
+    0 0 16px rgba(229, 184, 75, 0.10),
+    0 8px 22px rgba(2, 6, 16, 0.46);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+
+.executive-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 215, 127, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 127, 0.40),
+    0 0 28px rgba(229, 184, 75, 0.26),
+    0 14px 30px rgba(2, 6, 16, 0.62);
+}
+
+.executive-kpi-icon {
+  box-shadow:
+    inset 0 0 10px rgba(229, 184, 75, 0.18),
+    0 0 12px rgba(229, 184, 75, 0.16);
+  transition:
+    box-shadow 240ms ease,
+    filter 240ms ease,
+    transform 240ms ease;
+}
+
+.executive-kpi-card:hover .executive-kpi-icon {
+  box-shadow:
+    inset 0 0 14px rgba(245, 215, 127, 0.34),
+    0 0 18px rgba(245, 215, 127, 0.34);
+  filter: brightness(1.18);
+  transform: scale(1.04);
+}
+
+.executive-kpi-card-active {
+  border-color: rgba(245, 215, 127, 0.66);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 215, 127, 0.38),
+    0 0 22px rgba(229, 184, 75, 0.20),
+    0 10px 26px rgba(2, 6, 16, 0.54);
+}
+
+.executive-command-console main h2,
+.executive-command-console main h3 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  color: #f8f4ea;
+}
+
+/* Neo-classical serif heading accent strictly scoped to Network Explorer (Module 2) */
+.neoclassical-network-console header h1,
+.neoclassical-network-console main h2,
+.neoclassical-network-console main h3 {
+  font-family: var(--font-industrial);
+  letter-spacing: 0.02em;
+  color: #f8f4ea;
 }

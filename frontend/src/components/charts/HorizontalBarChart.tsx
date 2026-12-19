@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Table } from "lucide-react";
 
 export interface BarDatum {
@@ -20,7 +20,9 @@ interface HorizontalBarChartProps {
   onSelect?: (item: BarDatum) => void;
   selectedId?: string | null;
   secondaryLabel?: string;
-  variant?: "default" | "cosmic";
+  variant?: "default" | "cosmic" | "executive";
+  icon?: ReactNode;
+  glowBars?: boolean;
 }
 
 export function HorizontalBarChart({
@@ -32,7 +34,9 @@ export function HorizontalBarChart({
   onSelect,
   selectedId,
   secondaryLabel,
-  variant = "default",
+  variant = "executive",
+  icon,
+  glowBars = false,
 }: HorizontalBarChartProps) {
   const [showTable, setShowTable] = useState(false);
 
@@ -65,18 +69,37 @@ export function HorizontalBarChart({
     <section
       aria-label={title}
       className={
-        variant === "cosmic"
+        variant === "executive"
+          ? "executive-panel executive-panel-gold-bright flex flex-col gap-4 rounded-xl p-4 sm:p-5"
+          : variant === "cosmic"
           ? "flex flex-col gap-3"
           : "steampunk-panel flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
       }
     >
-      <div className="flex items-start justify-between gap-3">
+      <div
+        className={`flex items-start justify-between gap-3 ${
+          variant === "executive" ? "border-b border-[#E5B84B]/25 pb-3" : ""
+        }`}
+      >
         <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-          <h3 className="font-industrial m-0 text-sm font-semibold tracking-[0.03em] text-[#F6ECD4]">
-            {title}
-          </h3>
+          <div className="flex items-center gap-2">
+            {icon ? <span className="shrink-0 text-[#E5B84B]">{icon}</span> : null}
+            <h3
+              className={
+                variant === "executive"
+                  ? "font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base"
+                  : "font-industrial m-0 text-sm font-semibold tracking-[0.03em] text-[#F6ECD4]"
+              }
+            >
+              {title}
+            </h3>
+          </div>
           {subtitle ? (
-            <p className="mt-1 mb-0 text-xs leading-relaxed text-slate-400">
+            <p
+              className={`mt-1 mb-0 text-xs leading-relaxed ${
+                variant === "executive" ? "text-[#879AB8]" : "text-slate-400"
+              }`}
+            >
               {subtitle}
             </p>
           ) : null}
@@ -85,13 +108,17 @@ export function HorizontalBarChart({
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-white"
+          className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 ${
+            variant === "executive"
+              ? "executive-control-gold text-[#DDE6F3] hover:text-[#F5D77F]"
+              : "border-seam-strong bg-basalt text-slate-200 hover:border-[#D99B38] hover:text-white"
+          }`}
         >
           <Table
             size={15}
             strokeWidth={1.5}
             aria-hidden="true"
-            className="text-[#F5B841]"
+            className={variant === "executive" ? "text-[#E5B84B]" : "text-[#F5B841]"}
           />
           <span>{showTable ? "Bar view" : "Table view"}</span>
         </button>
@@ -100,10 +127,22 @@ export function HorizontalBarChart({
       {items.length === 0 ? (
         <p className="m-0 text-xs text-slate-400">No chart records available for the active filter.</p>
       ) : showTable ? (
-        <div className="overflow-x-auto rounded-lg border border-seam bg-basalt">
+        <div
+          className={`overflow-x-auto rounded-lg border ${
+            variant === "executive"
+              ? "border-[#1A335C] bg-[#050C18]/80"
+              : "border-seam bg-basalt"
+          }`}
+        >
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-seam bg-basalt text-xs text-[#A8987D]">
+              <tr
+                className={`border-b text-xs ${
+                  variant === "executive"
+                    ? "border-[#1A335C] bg-[#071326] text-[#E5B84B]"
+                    : "border-seam bg-basalt text-[#A8987D]"
+                }`}
+              >
                 <th className="px-3.5 py-2.5 font-medium">Entity</th>
                 <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
                   Value{unit ? ` (${unit})` : ""}
@@ -123,7 +162,9 @@ export function HorizontalBarChart({
                 <tr
                   key={item.id}
                   className={
-                    selectedId === item.id ? "bg-[#D99B38]/[0.12]" : "hover:bg-[#D99B38]/[0.05]"
+                    selectedId === item.id
+                      ? "bg-[#E5B84B]/14"
+                      : "hover:bg-[#E5B84B]/[0.06]"
                   }
                 >
                   <td className="px-3 py-2.5 text-slate-200">
@@ -131,7 +172,7 @@ export function HorizontalBarChart({
                       <button
                         type="button"
                         onClick={() => onSelect(item)}
-                        className="text-left font-medium text-slate-100 underline decoration-[#D99B38]/40 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#F5B841]"
+                        className="text-left font-medium text-slate-100 underline decoration-[#E5B84B]/45 underline-offset-4 transition-colors hover:text-[#F5D77F] hover:decoration-[#F5D77F]"
                       >
                         {item.label}
                       </button>
@@ -178,8 +219,8 @@ export function HorizontalBarChart({
                     : "grid-cols-[minmax(88px,120px)_minmax(0,1fr)_auto] sm:grid-cols-[minmax(120px,200px)_minmax(0,1fr)_auto]"
                 } ${
                   isSelected
-                    ? "bg-[#D99B38]/12 ring-1 ring-[#D99B38]/50"
-                    : "hover:bg-[#D99B38]/[0.05]"
+                    ? "bg-[#E5B84B]/14 ring-1 ring-[#E5B84B]/55"
+                    : "hover:bg-[#E5B84B]/[0.06]"
                 }`}
               >
                 <div className="min-w-0">
@@ -188,7 +229,7 @@ export function HorizontalBarChart({
                       type="button"
                       onClick={() => onSelect(item)}
                       title={item.label}
-                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-[#F5B841]"
+                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-[#F5D77F]"
                     >
                       {item.label}
                     </button>
@@ -208,18 +249,40 @@ export function HorizontalBarChart({
                   <div
                     role="img"
                     aria-label={`${item.label}: ${item.value}${unit}`}
-                    className="h-2 w-full overflow-hidden rounded-[3px] bg-abyss"
+                    className={`h-2.5 w-full overflow-hidden rounded-full ${
+                      variant === "executive" ? "bg-[#050C18]" : "bg-abyss"
+                    }`}
                   >
                     <div
-                      className="h-full rounded-[3px] transition-[width] duration-200"
-                      style={{ width: `${pct}%`, backgroundColor: barColor }}
+                      className="h-full rounded-full transition-[width] duration-200"
+                      style={{
+                        width: `${pct}%`,
+                        backgroundColor: barColor,
+                        boxShadow: glowBars
+                          ? barColor.toUpperCase() === "#10B981"
+                            ? "0 0 12px rgba(16, 185, 129, 0.50), 0 0 4px rgba(52, 211, 153, 0.35)"
+                            : `0 0 12px ${barColor}66`
+                          : undefined,
+                      }}
                     />
                   </div>
                   {secPct !== null ? (
-                    <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-abyss">
+                    <div
+                      className={`h-1.5 w-full overflow-hidden rounded-full ${
+                        variant === "executive" ? "bg-[#091529]" : "bg-abyss"
+                      }`}
+                    >
                       <div
-                        className="h-full rounded-[3px] bg-slate-500 transition-[width] duration-200"
-                        style={{ width: `${secPct}%` }}
+                        className={`h-full rounded-full transition-[width] duration-200 ${
+                          variant === "executive" ? "bg-[#5B79A6]" : "bg-slate-500"
+                        }`}
+                        style={{
+                          width: `${secPct}%`,
+                          boxShadow:
+                            glowBars && variant === "executive"
+                              ? "0 0 10px rgba(96, 128, 178, 0.55)"
+                              : undefined,
+                        }}
                       />
                     </div>
                   ) : null}

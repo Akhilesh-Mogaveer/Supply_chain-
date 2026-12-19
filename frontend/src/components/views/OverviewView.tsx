@@ -3,22 +3,21 @@ import {
   AlertTriangle,
   BarChart3,
   Globe2,
-  MapPin,
+  Minimize2,
+  Maximize2,
   Play,
   Search,
-  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { VERIFIED_GLOBE_ARCS, VERIFIED_GLOBE_NODES } from "../../data/verifiedGlobeNodes";
-import type { CombinedOverviewReport } from "../../types/combined";
-import type { OperationalOverviewData } from "../../types/operational";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   ActiveTab,
   CriticalityItem,
   GraphEdgeItem,
   GraphNodeItem,
-  RecommendedScenarioItem,
+  HealthData,
+  NetworkSummaryData,
   ResilienceSummaryData,
   VulnerabilityItem,
 } from "../../types/sccs";
@@ -26,12 +25,18 @@ import { ScatterRiskChart } from "../charts/ScatterRiskChart";
 import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { StatusBadge } from "../common/StatusBadge";
 import { CommandPanel } from "../executive/CommandPanel";
+import { ExecutiveKpiStrip } from "../executive/ExecutiveKpiStrip";
 import { NetworkGraphCanvas } from "../network/NetworkGraphCanvas";
 
 interface OverviewViewProps {
   onNavigateTab: (tab: ActiveTab) => void;
   onInspectCompany: (companyId: string) => void;
   onRunRecommendedScenario: (targetIds: string[], scenarioId: string) => void;
+  summary?: NetworkSummaryData | null;
+  health?: HealthData | null;
+  healthError?: boolean;
+  refreshTick?: number;
+  onDataRefreshed?: (ts: Date) => void;
 }
 
 function categoryColor(cat: string): string {
@@ -48,33 +53,41 @@ function categoryColor(cat: string): string {
 }
 
 /**
- * Focused Executive Intelligence Dashboard containing five concise analytical sections:
- * 1. Network Snapshot, 2. Structural Exposure, 3. Risk Landscape,
- * 4. Intelligence Highlights, and 5. Detailed Analysis Navigation.
+ * Executive Intelligence Dashboard.
+ * Preserves live FastAPI structural telemetry in a focused midnight-navy and
+ * gold neo-classical layout featuring the master KPIs, primary network graph,
+ * structural exposure audit, and criticality-vulnerability risk landscape.
  */
 export function OverviewView({
   onNavigateTab: _onNavigateTab,
   onInspectCompany,
   onRunRecommendedScenario,
+  summary: externalSummary,
+  health: _externalHealth,
+  healthError: _externalHealthError,
+  refreshTick = 0,
+  onDataRefreshed,
 }: OverviewViewProps) {
+  const [internalSummary, setInternalSummary] = useState<NetworkSummaryData | null>(null);
+
   const [allCrit, setAllCrit] = useState<CriticalityItem[]>([]);
   const [allVuln, setAllVuln] = useState<VulnerabilityItem[]>([]);
-  const [recommended, setRecommended] = useState<RecommendedScenarioItem[]>([]);
   const [graphNodes, setGraphNodes] = useState<GraphNodeItem[]>([]);
   const [graphEdges, setGraphEdges] = useState<GraphEdgeItem[]>([]);
   const [graphTotals, setGraphTotals] = useState<{ nodes: number; edges: number } | null>(null);
   const [graphError, setGraphError] = useState<string | null>(null);
 
-  const [opOverview, setOpOverview] = useState<OperationalOverviewData | null>(null);
-  const [combOverview, setCombOverview] = useState<CombinedOverviewReport | null>(null);
   const [resilienceFocus, setResilienceFocus] = useState<ResilienceSummaryData | null>(null);
 
   const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [sectorFilter, setSectorFilter] = useState("");
+  const [graphExpanded, setGraphExpanded] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const summary = externalSummary !== undefined ? externalSummary : internalSummary;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -83,15 +96,14 @@ export function OverviewView({
     Promise.all([
       sccsApi.getCriticalityRankings({ page: 1, page_size: 250 }, controller.signal),
       sccsApi.getVulnerabilityRankings({ page: 1, page_size: 250 }, controller.signal),
-      sccsApi.getRecommendedScenarios(controller.signal),
     ])
-      .then(([critRes, vulnRes, recRes]) => {
+      .then(([critRes, vulnRes]) => {
         if (!active) return;
         setAllCrit(critRes.data ?? []);
         setAllVuln(vulnRes.data ?? []);
-        setRecommended(recRes.data ?? []);
         setError(null);
         setLoading(false);
+        onDataRefreshed?.(new Date());
       })
       .catch((err: unknown) => {
         if (!active || (err as { name?: string })?.name === "AbortError") return;
@@ -99,12 +111,29 @@ export function OverviewView({
         setLoading(false);
       });
 
-    void Promise.allSettled([
+    const secondaryTasks: Array<Promise<unknown>> = [
       sccsApi.getNetworkGraph({ include_scores: true }, controller.signal),
-      sccsApi.getOperationalOverview({}, controller.signal),
-      sccsApi.getCombinedOverview({ include_scenario: false }, controller.signal),
-    ]).then(([graphSettled, opSettled, combSettled]) => {
+    ];
+
+    if (externalSummary === undefined) {
+      secondaryTasks.push(sccsApi.getNetworkSummary(controller.signal));
+    }
+
+    void Promise.allSettled(secondaryTasks).then((settled) => {
       if (!active) return;
+
+      const [graphSettled, sumSettled] = settled as [
+        PromiseSettledResult<{
+          data: {
+            nodes: GraphNodeItem[];
+            edges: GraphEdgeItem[];
+            total_graph_nodes: number;
+            total_graph_edges: number;
+          } | null;
+        }>,
+        PromiseSettledResult<{ data: NetworkSummaryData | null }> | undefined,
+      ];
+
       if (graphSettled.status === "fulfilled" && graphSettled.value.data) {
         const g = graphSettled.value.data;
         setGraphNodes(g.nodes ?? []);
@@ -118,11 +147,8 @@ export function OverviewView({
         }
       }
 
-      if (opSettled.status === "fulfilled") {
-        setOpOverview(opSettled.value.data);
-      }
-      if (combSettled.status === "fulfilled") {
-        setCombOverview(combSettled.value.data);
+      if (sumSettled && sumSettled.status === "fulfilled" && sumSettled.value.data) {
+        setInternalSummary(sumSettled.value.data);
       }
     });
 
@@ -130,7 +156,7 @@ export function OverviewView({
       active = false;
       controller.abort();
     };
-  }, []);
+  }, [refreshTick, externalSummary, onDataRefreshed]);
 
   const topThreeCritical = useMemo(() => allCrit.slice(0, 3), [allCrit]);
   const resilienceTargetId = selectedGraphNodeId ?? topThreeCritical[0]?.company_id ?? "nvda";
@@ -155,7 +181,18 @@ export function OverviewView({
       active = false;
       controller.abort();
     };
-  }, [resilienceTargetId]);
+  }, [resilienceTargetId, refreshTick]);
+
+  useEffect(() => {
+    if (!graphExpanded || typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setGraphExpanded(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [graphExpanded]);
 
   const sectors = useMemo(() => {
     const set = new Set<string>();
@@ -209,14 +246,6 @@ export function OverviewView({
     [allCrit]
   );
 
-  const jurisdictionCount = useMemo(() => {
-    const set = new Set<string>();
-    for (const node of graphNodes) {
-      if (node.country?.trim()) set.add(node.country.trim());
-    }
-    return set.size;
-  }, [graphNodes]);
-
   if (loading) {
     return <LoadingSkeleton rows={5} label="Loading Executive Intelligence..." />;
   }
@@ -231,188 +260,235 @@ export function OverviewView({
     );
   }
 
-  const highlightScenarios = recommended.slice(0, 2);
+  const renderGraphControls = (idPrefix: string) => (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1A335C] bg-[#061020] px-3 py-2">
+      <div className="flex flex-1 flex-wrap items-center gap-2">
+        <div className="relative min-w-[180px] flex-1">
+          <Search
+            size={14}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#879AB8]"
+          />
+          <label htmlFor={`${idPrefix}-search`} className="sr-only">
+            Search companies in network graph
+          </label>
+          <input
+            id={`${idPrefix}-search`}
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search companies (e.g. Nvidia, TSMC, Amazon)..."
+            className="h-8 w-full rounded-md border border-[#284C85] bg-[#0B1931] pl-8 pr-2.5 text-xs text-[#F8F4EA] placeholder:text-[#7D92B2] focus:border-[#E5B84B] focus:outline-none"
+          />
+        </div>
 
-  return (
-    <div className="flex flex-col gap-5 text-slate-100">
-      {/* TOP DECK: Section 1 (Network Snapshot) + Section 2 (Structural Exposure) */}
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.5fr)_370px]">
-        {/* SECTION 1 — NETWORK SNAPSHOT */}
-        <CommandPanel
-          title="Network Snapshot"
-          subtitle="Interactive 250-company, 445-directed-link master supply network"
-          provenance="structural"
-          accent="cyan"
-          icon={<Globe2 size={14} className="text-[#D99B38]" aria-hidden="true" />}
-          headerAction={
-            <span className="font-mono text-[11px] tabular-nums text-[#F5B841]">
-              {graphTotals
-                ? `${graphTotals.nodes} companies · ${graphTotals.edges} directed links`
-                : `${graphNodes.length} companies · ${graphEdges.length} links`}
-            </span>
-          }
+        <label htmlFor={`${idPrefix}-sector`} className="sr-only">
+          Filter network graph by sector
+        </label>
+        <select
+          id={`${idPrefix}-sector`}
+          value={sectorFilter}
+          onChange={(e) => setSectorFilter(e.target.value)}
+          className="h-8 rounded-md border border-[#284C85] bg-[#0B1931] px-2.5 text-xs text-[#F8F4EA] focus:border-[#E5B84B] focus:outline-none"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-seam bg-basalt px-3 py-2.5">
-            <div className="flex flex-1 flex-wrap items-center gap-2">
-              <div className="relative min-w-[180px] flex-1">
-                <Search
-                  size={14}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-                <label htmlFor="exec-graph-search" className="sr-only">
-                  Search companies in network graph
-                </label>
-                <input
-                  id="exec-graph-search"
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search companies (e.g. Nvidia, TSMC, Amazon)..."
-                  className="h-8 w-full rounded-md border border-seam-strong bg-carbon pl-8 pr-2.5 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
-                />
-              </div>
+          <option value="">All sectors ({sectors.length})</option>
+          {sectors.map((sec) => (
+            <option key={sec} value={sec}>
+              {sec}
+            </option>
+          ))}
+        </select>
+      </div>
 
-              <label htmlFor="exec-graph-sector" className="sr-only">
-                Filter network graph by sector
-              </label>
-              <select
-                id="exec-graph-sector"
-                value={sectorFilter}
-                onChange={(e) => setSectorFilter(e.target.value)}
-                className="h-8 rounded-md border border-seam-strong bg-carbon px-2.5 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
-              >
-                <option value="">All sectors ({sectors.length})</option>
-                {sectors.map((sec) => (
-                  <option key={sec} value={sec}>
-                    {sec}
-                  </option>
-                ))}
-              </select>
+      <div className="flex items-center gap-2 font-mono text-[10px] text-[#C9D3E5]">
+        {highlightIds ? (
+          <span className="rounded border border-[#E5B84B]/45 bg-[#E5B84B]/12 px-2 py-0.5 text-[#E5B84B]">
+            {highlightIds.size} highlighted
+          </span>
+        ) : null}
+        {selectedGraphNodeId ? (
+          <button
+            type="button"
+            onClick={() => setSelectedGraphNodeId(null)}
+            className="rounded border border-[#284C85] bg-[#0B1931] px-2 py-0.5 text-[#E5B84B] hover:border-[#E5B84B]"
+          >
+            Clear selection
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+
+  const renderGraphFooter = () => (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1A335C] bg-[#061020] px-3.5 py-2.5 text-xs">
+      {selectedGraphNode ? (
+        <div className="flex flex-1 flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-[#F8F4EA]">
+                {selectedGraphNode.company_name}
+              </span>
+              <span className="font-mono text-[11px] text-[#E5B84B]">
+                ({selectedGraphNode.company_id})
+              </span>
+              <span className="font-mono text-[11px] text-[#879AB8]">
+                {selectedGraphNode.sector ?? "—"} · {selectedGraphNode.country ?? "—"}
+              </span>
             </div>
-
-            <div className="flex items-center gap-2 font-mono text-[10px] text-slate-300">
-              {highlightIds ? (
-                <span className="rounded border border-[#D99B38]/45 bg-[#D99B38]/12 px-2 py-0.5 text-[#F5B841]">
-                  {highlightIds.size} highlighted
-                </span>
-              ) : null}
-              {selectedGraphNodeId ? (
-                <button
-                  type="button"
-                  onClick={() => setSelectedGraphNodeId(null)}
-                  className="rounded border border-seam-strong bg-carbon px-2 py-0.5 text-[#F5B841] hover:border-[#D99B38]"
-                >
-                  Clear selection
-                </button>
-              ) : null}
+            <div className="mt-1 flex flex-wrap gap-3 font-mono text-[11px] text-[#C9D3E5]">
+              <span className="text-sky-300">
+                Upstream suppliers: {selectedGraphNode.in_degree}
+              </span>
+              <span className="text-amber-300">
+                Downstream customers: {selectedGraphNode.out_degree}
+              </span>
+              <span>
+                Criticality: {selectedGraphNode.criticality_score?.toFixed(1) ?? "—"}
+              </span>
+              <span>
+                Vulnerability: {selectedGraphNode.vulnerability_score?.toFixed(1) ?? "—"}
+              </span>
             </div>
           </div>
 
-          {graphError && graphNodes.length === 0 ? (
-            <div className="flex min-h-[480px] flex-col items-center justify-center gap-2 rounded-lg border border-amber-500/30 bg-basalt p-6 text-center text-xs text-amber-200">
-              <AlertTriangle size={18} aria-hidden="true" />
-              <span>
-                Unable to load `/api/v1/network/graph`: {graphError}. Graph nodes are not
-                fabricated offline.
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onInspectCompany(selectedGraphNode.company_id)}
+              className="h-8 rounded-md border border-[#E5B84B]/55 bg-[#E5B84B]/12 px-3 text-xs font-semibold text-[#F8F4EA] hover:bg-[#E5B84B]/24"
+            >
+              Inspect Profile
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onRunRecommendedScenario(
+                  [selectedGraphNode.company_id],
+                  `single_${selectedGraphNode.company_id}`
+                )
+              }
+              className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E5B84B]/80 bg-[#E5B84B] px-3 text-xs font-semibold text-[#061020] hover:bg-[#F3CA62]"
+            >
+              <Play size={12} aria-hidden="true" />
+              <span>Simulate</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 text-[11px] text-[#879AB8]">
+          <span>
+            Select any firm to highlight upstream suppliers (sky) &amp; downstream customers
+            (amber).
+          </span>
+          <div className="flex flex-wrap gap-3 font-mono text-[10px] text-[#C9D3E5]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-sm bg-rose-500" />
+              Critical
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-sm bg-amber-500" />
+              High
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-sm bg-sky-400" />
+              Moderate
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-sm bg-emerald-500" />
+              Low
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-5 text-[#F8F4EA]">
+      {/* SECTION C — FIVE MASTER TOPOLOGY KPI CARDS */}
+      <ExecutiveKpiStrip summary={summary} graphTotals={graphTotals} />
+
+      {/* PRIMARY DECK: Global Structural Supply Network (left) + Structural Exposure (right) */}
+      <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(360px,430px)]">
+        {/* GLOBAL STRUCTURAL SUPPLY NETWORK */}
+        <CommandPanel
+          title="Global Structural Supply Network"
+          subtitle="Interactive 250-company, 445-directed-link topology canvas"
+          provenance="structural"
+          accent="cyan"
+          theme="executive"
+          icon={<Globe2 size={15} className="text-[#E5B84B]" aria-hidden="true" />}
+          className="relative h-full overflow-hidden"
+          headerAction={
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-[11px] tabular-nums text-sky-300">
+                {graphTotals
+                  ? `${graphTotals.nodes} companies · ${graphTotals.edges} directed links`
+                  : `${graphNodes.length} companies · ${graphEdges.length} links`}
               </span>
+              <button
+                type="button"
+                onClick={() => setGraphExpanded(true)}
+                aria-label="Expand network graph modal"
+                title="Expand network graph"
+                className="grid h-7 w-7 place-items-center rounded-md border border-[#284C85] bg-[#061020] text-[#E5B84B] transition-colors hover:border-[#E5B84B] hover:bg-[#E5B84B]/10"
+              >
+                <Maximize2 size={13} aria-hidden="true" />
+              </button>
             </div>
-          ) : (
-            <NetworkGraphCanvas
-              nodes={graphNodes}
-              edges={graphEdges}
-              selectedCompanyId={selectedGraphNodeId}
-              onSelectCompany={(id) => setSelectedGraphNodeId(id)}
-              highlightIds={highlightIds}
-              height={480}
-              variant="cosmic"
-            />
-          )}
+          }
+        >
+          {/* Full-panel subtle network artwork background clipped inside card frame */}
+          <div
+            aria-hidden="true"
+            data-testid="global-network-panel-bg"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: `url(${SUPPLYSIGHT_ASSETS.network.globalBackground})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center center",
+              backgroundRepeat: "no-repeat",
+              opacity: 0.34,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6,15,31,0.84) 0%, rgba(5,12,24,0.68) 52%, rgba(4,10,21,0.90) 100%)",
+            }}
+          />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-basalt px-3.5 py-2.5 text-xs">
-            {selectedGraphNode ? (
-              <div className="flex flex-1 flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-white">
-                      {selectedGraphNode.company_name}
-                    </span>
-                    <span className="font-mono text-[11px] text-[#F5B841]">
-                      ({selectedGraphNode.company_id})
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-400">
-                      {selectedGraphNode.sector ?? "—"} · {selectedGraphNode.country ?? "—"}
-                    </span>
-                  </div>
-                  <div className="mt-1 flex flex-wrap gap-3 font-mono text-[11px] text-slate-300">
-                    <span className="text-sky-300">
-                      Upstream suppliers: {selectedGraphNode.in_degree}
-                    </span>
-                    <span className="text-amber-300">
-                      Downstream customers: {selectedGraphNode.out_degree}
-                    </span>
-                    <span>
-                      Criticality: {selectedGraphNode.criticality_score?.toFixed(1) ?? "—"}
-                    </span>
-                    <span>
-                      Vulnerability: {selectedGraphNode.vulnerability_score?.toFixed(1) ?? "—"}
-                    </span>
-                  </div>
-                </div>
+          <div className="relative z-10 flex flex-1 flex-col gap-3">
+            {renderGraphControls("exec-graph")}
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onInspectCompany(selectedGraphNode.company_id)}
-                    className="h-8 rounded-md border border-[#D99B38]/55 bg-[#D99B38]/15 px-3 text-xs font-semibold text-[#F6ECD4] hover:bg-[#D99B38]/25"
-                  >
-                    Inspect Profile
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onRunRecommendedScenario(
-                        [selectedGraphNode.company_id],
-                        `single_${selectedGraphNode.company_id}`
-                      )
-                    }
-                    className="inline-flex h-8 items-center gap-1 rounded-md border border-[#F5B841]/60 bg-[#D99B38] px-3 text-xs font-semibold text-[#120D08] hover:bg-[#F5B841]"
-                  >
-                    <Play size={12} aria-hidden="true" />
-                    <span>Simulate</span>
-                  </button>
-                </div>
+            {graphError && graphNodes.length === 0 ? (
+              <div className="flex min-h-[450px] flex-col items-center justify-center gap-2 rounded-lg border border-amber-500/30 bg-[#061020]/90 p-6 text-center text-xs text-amber-200">
+                <AlertTriangle size={18} aria-hidden="true" />
+                <span>
+                  Unable to load `/api/v1/network/graph`: {graphError}. Graph nodes are not
+                  fabricated offline.
+                </span>
               </div>
             ) : (
-              <div className="flex w-full flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>
-                  Select any firm to highlight upstream suppliers (sky) &amp; downstream customers
-                  (amber).
-                </span>
-                <div className="flex flex-wrap gap-3 font-mono text-[10px] text-slate-300">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm bg-rose-500" />
-                    Critical
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm bg-amber-500" />
-                    High
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm bg-sky-400" />
-                    Moderate
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm bg-emerald-500" />
-                    Low
-                  </span>
-                </div>
-              </div>
+              <NetworkGraphCanvas
+                nodes={graphNodes}
+                edges={graphEdges}
+                selectedCompanyId={selectedGraphNodeId}
+                onSelectCompany={(id) => setSelectedGraphNodeId(id)}
+                highlightIds={highlightIds}
+                height={450}
+                variant="executive"
+                transparentBackground
+              />
             )}
+
+            {renderGraphFooter()}
           </div>
         </CommandPanel>
 
-        {/* SECTION 2 — STRUCTURAL EXPOSURE */}
+        {/* STRUCTURAL EXPOSURE */}
         <CommandPanel
           title="Structural Exposure"
           subtitle={
@@ -421,263 +497,185 @@ export function OverviewView({
               : "BFS downstream exposure & top critical suppliers"
           }
           provenance="structural"
-          accent="cyan"
-          icon={<BarChart3 size={14} className="text-[#D99B38]" aria-hidden="true" />}
-        >
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-lg border border-seam bg-basalt p-3">
-              <div className="text-[11px] font-medium text-slate-400">Critical Suppliers</div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-rose-400">
-                {criticalCount60}
-              </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">Score &ge; 60.0</div>
-            </div>
-
-            <div className="rounded-lg border border-seam bg-basalt p-3">
-              <div className="text-[11px] font-medium text-slate-400">Resilience Rate</div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-emerald-400">
-                {resilienceFocus
-                  ? `${resilienceFocus.structural_resilience_percentage.toFixed(1)}%`
-                  : "—"}
-              </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">
-                {resilienceFocus
-                  ? `${resilienceFocus.companies_with_unaffected_suppliers} buffered · ${resilienceFocus.companies_without_unaffected_suppliers} unbuffered`
-                  : "Awaiting audit"}
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-seam bg-basalt p-3">
-              <div className="text-[11px] font-medium text-slate-400">Downstream Reach</div>
-              <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-amber-300">
-                {resilienceFocus ? resilienceFocus.total_downstream_reachable : "—"}
-              </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">
-                {resilienceFocus
-                  ? `${resilienceFocus.pct_network_exposed.toFixed(1)}% of network`
-                  : "—"}
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-seam bg-basalt p-3">
-              <div className="text-[11px] font-medium text-slate-400">Cascade Depth</div>
-              <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#F5B841]">
-                {resilienceFocus ? `${resilienceFocus.maximum_cascade_depth} tiers` : "—"}
-              </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">
-                {resilienceFocus
-                  ? `${resilienceFocus.total_direct_customers} direct · ${resilienceFocus.total_indirect_companies} indirect`
-                  : "—"}
-              </div>
-            </div>
-          </div>
-
-          {/* Top Three Critical Suppliers */}
-          <div className="flex flex-col gap-2 pt-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-300">
-                Top 3 Critical Suppliers
-              </span>
-              <span className="text-[11px] text-[#F5B841]">Click to inspect</span>
-            </div>
-
-            <div className="flex flex-col divide-y divide-seam rounded-lg border border-seam bg-basalt">
-              {topThreeCritical.map((item) => (
-                <button
-                  key={item.company_id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedGraphNodeId(item.company_id);
-                    onInspectCompany(item.company_id);
-                  }}
-                  className="flex w-full items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[#D99B38]/[0.06]"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-medium text-slate-100">
-                      {item.criticality_rank}. {item.company_name}
-                    </div>
-                    <div className="text-[11px] text-slate-400">
-                      {item.downstream_reachable_count} reachable ·{" "}
-                      {item.non_resilient_downstream_count} unbuffered
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <span className="font-mono text-xs font-semibold tabular-nums text-white">
-                      {item.supplier_criticality_score.toFixed(1)}
-                    </span>
-                    <StatusBadge label={item.criticality_category} showIcon={false} />
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </CommandPanel>
-      </div>
-
-      {/* LOWER ANALYTICAL ROW: Section 3 (Risk Landscape) + Section 4 (Intelligence Highlights) */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        {/* SECTION 3 — RISK LANDSCAPE */}
-        <CommandPanel
-          title="Risk Landscape"
-          subtitle="Criticality vs. structural vulnerability across 250 recorded companies"
-          provenance="structural"
           accent="subtle"
-          icon={<TrendingUp size={14} className="text-[#D99B38]" aria-hidden="true" />}
-          className="h-full"
-        >
-          <ScatterRiskChart
-            title="Criticality vs. structural vulnerability landscape"
-            xLabel="Supplier criticality score [0–100]"
-            yLabel="Structural vulnerability score [0–100]"
-            points={scatterPoints}
-            onSelect={(pt) => onInspectCompany(pt.id)}
-            variant="cosmic"
-          />
-        </CommandPanel>
-
-        {/* SECTION 4 — INTELLIGENCE HIGHLIGHTS */}
-        <CommandPanel
-          title="Intelligence Highlights"
-          subtitle="Leading curated disruption scenarios, verified geographic footprint & data-quality status"
-          provenance="combined"
-          accent="subtle"
-          icon={<BarChart3 size={14} className="text-[#D99B38]" aria-hidden="true" />}
+          theme="executive"
+          icon={<BarChart3 size={15} className="text-[#E5B84B]" aria-hidden="true" />}
           className="h-full justify-between"
         >
-          {/* Two Most Relevant Curated Disruption Scenarios */}
-          <div className="flex flex-col gap-2">
-            <div className="text-xs font-semibold text-slate-300">
-              Top Curated Disruption Scenarios
+          <div className="flex flex-col gap-3.5">
+            {/* Properly proportioned resilience banner image below header, above KPIs */}
+            <div className="relative h-32 w-full overflow-hidden rounded-lg border border-[#1A335C] bg-[#061020] sm:h-36">
+              <img
+                src={SUPPLYSIGHT_ASSETS.analytics.resilienceAnalysis}
+                alt="Structural cascade resilience and risk containment analysis"
+                className="h-full w-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050C18]/90 via-[#050C18]/30 to-[#050C18]/15"
+              />
+              <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#E5B84B]">
+                  Structural Cascade Audit
+                </span>
+                <span className="truncate font-mono text-[11px] text-[#E2E8F0]">
+                  {resilienceFocus ? resilienceFocus.target_name : "Unweighted BFS audit"}
+                </span>
+              </div>
             </div>
-            {highlightScenarios.map((rec, idx) => {
-              const targetIds = rec.target_supplier_ids
-                .split(";")
-                .map((s) => s.trim())
-                .filter(Boolean);
-              const badgeTone =
-                rec.total_unique_exposed >= 40
-                  ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
-                  : "border-amber-500/30 bg-amber-500/10 text-amber-300";
-              return (
-                <div
-                  key={rec.scenario_id}
-                  className="flex items-center justify-between gap-2.5 rounded-lg border border-seam bg-basalt px-3 py-2.5"
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="grid h-6 w-7 shrink-0 place-items-center rounded border border-seam-strong bg-carbon font-mono text-[11px] font-semibold text-[#F5B841]">
-                      S{idx + 1}
-                    </span>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-lg border border-[#1A335C] bg-[#061020] p-3">
+                <div className="text-[11px] font-medium text-[#879AB8]">Critical Suppliers</div>
+                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-rose-400">
+                  {criticalCount60}
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#879AB8]">Score &ge; 60.0</div>
+              </div>
+
+              <div className="rounded-lg border border-[#1A335C] bg-[#061020] p-3">
+                <div className="text-[11px] font-medium text-[#879AB8]">Resilience Rate</div>
+                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-emerald-400">
+                  {resilienceFocus
+                    ? `${resilienceFocus.structural_resilience_percentage.toFixed(1)}%`
+                    : "—"}
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#879AB8]">
+                  {resilienceFocus
+                    ? `${resilienceFocus.companies_with_unaffected_suppliers} buffered · ${resilienceFocus.companies_without_unaffected_suppliers} unbuffered`
+                    : "Awaiting audit"}
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-[#1A335C] bg-[#061020] p-3">
+                <div className="text-[11px] font-medium text-[#879AB8]">Downstream Reach</div>
+                <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-amber-300">
+                  {resilienceFocus ? resilienceFocus.total_downstream_reachable : "—"}
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#879AB8]">
+                  {resilienceFocus
+                    ? `${resilienceFocus.pct_network_exposed.toFixed(1)}% of network`
+                    : "—"}
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-[#1A335C] bg-[#061020] p-3">
+                <div className="text-[11px] font-medium text-[#879AB8]">Cascade Depth</div>
+                <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#E5B84B]">
+                  {resilienceFocus ? `${resilienceFocus.maximum_cascade_depth} tiers` : "—"}
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#879AB8]">
+                  {resilienceFocus
+                    ? `${resilienceFocus.total_direct_customers} direct · ${resilienceFocus.total_indirect_companies} indirect`
+                    : "—"}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-1">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#C9D3E5]">
+                  Top 3 Critical Suppliers
+                </span>
+                <span className="text-[11px] text-[#E5B84B]">Click to inspect</span>
+              </div>
+
+              <div className="flex flex-col divide-y divide-[#1A335C] rounded-lg border border-[#1A335C] bg-[#061020]">
+                {topThreeCritical.map((item) => (
+                  <button
+                    key={item.company_id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedGraphNodeId(item.company_id);
+                      onInspectCompany(item.company_id);
+                    }}
+                    className="flex w-full items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-sky-400/[0.06]"
+                  >
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-medium text-slate-100">
-                        {rec.selection_strategy}
+                      <div className="truncate text-xs font-medium text-[#F8F4EA]">
+                        {item.criticality_rank}. {item.company_name}
                       </div>
-                      <div className="truncate font-mono text-[11px] text-slate-400">
-                        {rec.target_supplier_names} · {rec.structural_resilience_pct.toFixed(1)}% res
+                      <div className="text-[11px] text-[#879AB8]">
+                        {item.downstream_reachable_count} reachable ·{" "}
+                        {item.non_resilient_downstream_count} unbuffered
                       </div>
                     </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <span
-                      className={`rounded border px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${badgeTone}`}
-                    >
-                      {rec.total_unique_exposed} exp
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onRunRecommendedScenario(targetIds, rec.scenario_id)}
-                      className="rounded-md border border-[#D99B38]/55 bg-[#D99B38]/15 px-2.5 py-1 text-[11px] font-semibold text-[#F5D692] transition-colors hover:bg-[#D99B38]/28"
-                    >
-                      Run
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Compact Geographic Intelligence Preview */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
-            <div className="flex items-center gap-2">
-              <MapPin size={14} className="shrink-0 text-[#D99B38]" aria-hidden="true" />
-              <div>
-                <div className="text-xs font-medium text-slate-100">
-                  Geographic Intelligence Preview
-                </div>
-                <div className="font-mono text-[11px] text-slate-400">
-                  {jurisdictionCount || "—"} jurisdictions · {VERIFIED_GLOBE_NODES.length} verified
-                  facilities · {VERIFIED_GLOBE_ARCS.length} arcs
-                </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="font-mono text-xs font-semibold tabular-nums text-[#F8F4EA]">
+                        {item.supplier_criticality_score.toFixed(1)}
+                      </span>
+                      <StatusBadge label={item.criticality_category} showIcon={false} />
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
-            <span className="font-mono text-[11px] text-[#F5B841]">
-              {combOverview
-                ? `${combOverview.mapping_status_counts.matched}/${combOverview.total_reconciled_entities} matched`
-                : "No synthetic coords"}
-            </span>
-          </div>
-
-          {/* Small Data-Quality Status Indicator */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-seam bg-basalt px-3.5 py-2.5 text-xs">
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={14} className="shrink-0 text-emerald-400" aria-hidden="true" />
-              <span className="font-medium text-slate-200">Data Quality Status</span>
-            </div>
-            {opOverview ? (
-              <div className="flex items-center gap-2 font-mono text-[11px]">
-                <span className="text-emerald-300">
-                  {opOverview.data_quality.overall_status} (
-                  {opOverview.data_quality.total_validation_errors} errors)
-                </span>
-                <span className="text-slate-500">·</span>
-                <span className="text-amber-300">
-                  {opOverview.physical_inventory_availability.availability_status}
-                </span>
-              </div>
-            ) : (
-              <span className="font-mono text-[11px] text-slate-400">
-                Operational telemetry unavailable
-              </span>
-            )}
           </div>
         </CommandPanel>
       </div>
 
-      {/* SECTION 5 — DETAILED ANALYSIS NAVIGATION */}
-      {/* <CommandPanel
-        title="Detailed Analysis Navigation"
-        subtitle="Open dedicated workspaces for graph exploration, risk scoring, scenario stress tests, and provenance"
+      {/* LOWER ANALYTICAL ROW: Full-width compact Risk Landscape */}
+      <CommandPanel
+        title="Risk Landscape"
+        subtitle="Criticality vs. Structural Vulnerability Across 250 Companies"
+        provenance="structural"
         accent="subtle"
-        icon={<Compass size={14} className="text-cyan-300" aria-hidden="true" />}
+        theme="executive"
+        icon={<TrendingUp size={15} className="text-[#E5B84B]" aria-hidden="true" />}
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {WORKSPACE_LINKS.map((item) => {
-            const Icon = item.icon;
-            return (
+        <ScatterRiskChart
+          title="Criticality vs. structural vulnerability landscape"
+          xLabel="Supplier criticality score [0–100]"
+          yLabel="Structural vulnerability score [0–100]"
+          points={scatterPoints}
+          onSelect={(pt) => onInspectCompany(pt.id)}
+          variant="executive"
+        />
+      </CommandPanel>
+
+      {/* EXPANDED NETWORK GRAPH MODAL */}
+      {graphExpanded ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded Global Structural Supply Network"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020710]/85 p-4 backdrop-blur-md"
+        >
+          <div className="executive-panel executive-panel-gold flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 rounded-xl p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#1A335C] pb-3">
+              <div className="flex items-center gap-2">
+                <Globe2 size={16} className="text-[#E5B84B]" aria-hidden="true" />
+                <h2 className="m-0 text-sm font-semibold text-[#F8F4EA] sm:text-base">
+                  Global Structural Supply Network — Expanded View
+                </h2>
+              </div>
               <button
-                key={item.tab}
                 type="button"
-                onClick={() => onNavigateTab(item.tab)}
-                className="cosmic-glass-tile group flex items-center justify-between gap-2.5 rounded-lg border border-sky-300/18 px-3.5 py-3 text-left transition-colors hover:border-cyan-300/50 hover:bg-cyan-400/10"
+                onClick={() => setGraphExpanded(false)}
+                aria-label="Close expanded network graph"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#284C85] bg-[#061020] px-2.5 text-xs font-medium text-[#F8F4EA] hover:border-[#E5B84B]"
               >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <Icon
-                    size={15}
-                    aria-hidden="true"
-                    className="shrink-0 text-cyan-300 transition-transform group-hover:translate-x-0.5"
-                  />
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold text-slate-100">
-                      {item.label}
-                    </div>
-                    <div className="truncate text-[10px] text-slate-400">{item.hint}</div>
-                  </div>
-                </div>
-                <ArrowRight size={13} aria-hidden="true" className="shrink-0 text-cyan-300/80" />
+                <Minimize2 size={13} aria-hidden="true" />
+                <span>Close</span>
               </button>
-            );
-          })}
+            </div>
+
+            {renderGraphControls("exec-graph-modal")}
+
+            <NetworkGraphCanvas
+              nodes={graphNodes}
+              edges={graphEdges}
+              selectedCompanyId={selectedGraphNodeId}
+              onSelectCompany={(id) => setSelectedGraphNodeId(id)}
+              highlightIds={highlightIds}
+              height={540}
+              variant="executive"
+            />
+
+            {renderGraphFooter()}
+          </div>
         </div>
-      </CommandPanel> */}
+      ) : null}
     </div>
   );
 }

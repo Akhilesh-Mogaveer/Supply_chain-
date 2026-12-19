@@ -1,4 +1,5 @@
 import { ArrowRight, Layers, ShieldCheck } from "lucide-react";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import { NAV_ROUTES, SECTION_META, type NavRouteDef } from "../../navigation/routes";
 import type {
   ActiveTab,
@@ -89,38 +90,38 @@ function ModuleWorkspaceCard({
 
   return (
     <article
-      className="flex flex-col justify-between gap-4 rounded-lg border border-seam bg-basalt p-4 transition-colors duration-150 hover:border-[#D99B38]"
+      className="flex flex-col justify-between gap-4 rounded-xl border border-[#1A335C] bg-[#061020] p-4 transition-colors duration-150 hover:border-[#E5B84B]/70"
     >
       <div className="flex flex-col gap-2.5">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-seam-strong bg-carbon text-[#D99B38]"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#E5B84B]/40 bg-[#0B1931] text-[#E5B84B]"
             >
               <Icon size={16} strokeWidth={1.6} />
             </span>
             <div className="min-w-0">
-              <h3 className="m-0 text-sm font-semibold tracking-tight text-slate-100">
+              <h3 className="m-0 text-sm font-semibold tracking-tight text-[#F8F4EA]">
                 {module.label}
               </h3>
-              <span className="font-mono text-[11px] text-slate-400">{module.path}</span>
+              <span className="font-mono text-[11px] text-[#879AB8]">{module.path}</span>
             </div>
           </div>
         </div>
 
-        <p className="m-0 text-xs leading-relaxed text-slate-400">{module.subtitle}</p>
+        <p className="m-0 text-xs leading-relaxed text-[#B8C7DD]">{module.subtitle}</p>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-seam pt-3">
-        <span className="text-[11px] font-medium text-slate-400">
+      <div className="flex items-center justify-between gap-2 border-t border-[#1A335C] pt-3">
+        <span className="text-[11px] font-medium text-[#879AB8]">
           {module.tier === "essential" ? "Essential workspace" : "Specialized module"}
         </span>
         <button
           type="button"
           onClick={() => onOpen(module.id)}
           aria-label={`Open ${module.label}`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-100 transition-colors hover:border-[#D99B38] hover:text-white"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#284C85] bg-[#0B1931] px-3 text-xs font-medium text-[#F8F4EA] transition-colors hover:border-[#E5B84B] hover:text-white"
         >
           <span>Open workspace</span>
           <ArrowRight size={13} aria-hidden="true" />
@@ -150,16 +151,23 @@ export function IntelligenceHubView({
         ? "operational"
         : "combined";
 
+  const bannerSrc =
+    section === "structural"
+      ? SUPPLYSIGHT_ASSETS.network.supplierConnectivity
+      : section === "operational"
+        ? SUPPLYSIGHT_ASSETS.manufacturing.semiconductor
+        : SUPPLYSIGHT_ASSETS.analytics.analytics;
+
   return (
-    <div className="flex flex-col gap-5 text-slate-100">
+    <div className="flex flex-col gap-5 text-[#F8F4EA]">
       <CommandPanel
         title={meta.label}
         subtitle={meta.description}
         provenance={provenance}
         accent={copy.accent}
-        icon={<Layers size={14} className="text-[#D99B38]" aria-hidden="true" />}
+        icon={<Layers size={14} className="text-[#E5B84B]" aria-hidden="true" />}
         headerAction={
-          <span className="font-mono text-[11px] tabular-nums text-[#F5B841]">
+          <span className="font-mono text-[11px] tabular-nums text-[#E5B84B]">
             {summary
               ? `${summary.total_nodes} graph nodes · ${summary.total_edges} edges`
               : health?.master_graph_nodes
@@ -168,23 +176,31 @@ export function IntelligenceHubView({
           </span>
         }
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-basalt px-4 py-3 text-xs leading-relaxed text-slate-300">
-          <div className="flex items-start gap-2.5">
-            <ShieldCheck
-              size={15}
-              className="mt-0.5 shrink-0 text-[#D99B38]"
-              aria-hidden="true"
-            />
-            <p className="m-0">{copy.scopeNote}</p>
+        <div className="grid items-center gap-4 rounded-xl border border-[#1A335C] bg-[#061020] p-4 sm:grid-cols-[minmax(0,1fr)_180px]">
+          <div className="flex flex-col gap-3 text-xs leading-relaxed text-[#C9D3E5]">
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck
+                size={15}
+                className="mt-0.5 shrink-0 text-[#E5B84B]"
+                aria-hidden="true"
+              />
+              <p className="m-0">{copy.scopeNote}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#B8C7DD]">
+              <span className="rounded border border-[#284C85] bg-[#0B1931] px-2 py-0.5">
+                {essential.length} essential
+              </span>
+              <span className="rounded border border-[#284C85] bg-[#0B1931] px-2 py-0.5">
+                {specialized.length} specialized
+              </span>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-300">
-            <span className="rounded border border-seam-strong bg-carbon px-2 py-0.5">
-              {essential.length} essential
-            </span>
-            <span className="rounded border border-seam-strong bg-carbon px-2 py-0.5">
-              {specialized.length} specialized
-            </span>
-          </div>
+
+          <img
+            src={bannerSrc}
+            alt={`${meta.label} domain preview`}
+            className="hidden h-24 w-full rounded-lg border border-[#284C85] object-cover sm:block"
+          />
         </div>
       </CommandPanel>
 

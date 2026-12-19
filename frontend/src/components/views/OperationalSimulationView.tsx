@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import { useOperationalSimulationSession } from "../../state/operationalSimulationSession";
 import type {
   AffectedBuyerImpact,
@@ -752,13 +753,20 @@ export function OperationalSimulationView() {
         {/* Step 1: Simulation Mode Selector */}
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="m-0 font-display text-sm font-medium text-slate-100">
-                1. Select Execution Mode
-              </h3>
-              <p className="mt-0.5 mb-0 text-xs text-slate-400">
-                Defaults to Evidence-Only so missing measurements remain explicit and never fabricate physical shortages.
-              </p>
+            <div className="flex items-center gap-3">
+              <img
+                src={SUPPLYSIGHT_ASSETS.analytics.disruption}
+                alt="Disruption pathway analysis visual"
+                className="hidden h-10 w-16 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
+              />
+              <div>
+                <h3 className="m-0 font-display text-sm font-medium text-[#F8F4EA]">
+                  1. Select Execution Mode
+                </h3>
+                <p className="mt-0.5 mb-0 text-xs text-[#879AB8]">
+                  Defaults to Evidence-Only so missing measurements remain explicit and never fabricate physical shortages.
+                </p>
+              </div>
             </div>
             <button
               type="button"
@@ -774,7 +782,7 @@ export function OperationalSimulationView() {
             <label
               className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors ${
                 mode === "evidence_only"
-                  ? "border-[#D99B38]/60 bg-[#D99B38]/12"
+                  ? "border-[#E5B84B]/70 bg-[#E5B84B]/10"
                   : "border-seam bg-basalt hover:border-seam-strong"
               }`}
             >
@@ -796,7 +804,7 @@ export function OperationalSimulationView() {
                   </span>
                   <StatusBadge label="Default • Real Disclosures" variant="emerald" />
                 </div>
-                <p className="m-0 text-xs leading-relaxed text-[#A8987D]">
+                <p className="m-0 text-xs leading-relaxed text-[#9CB2D4]">
                   Evaluates verified/disclosed (and optional candidate) supply relationships only.
                   Excludes scenario inventory, scenario demand, and hypothetical capacities; unknown measurements stay unknown.
                 </p>
@@ -1109,7 +1117,7 @@ export function OperationalSimulationView() {
             className={`inline-flex h-10 items-center gap-2 rounded-md px-5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
               mode === "scenario_stress_test"
                 ? "bg-amber-400 text-slate-950 hover:bg-amber-300"
-                : "bg-[#D99B38] text-[#120D08] hover:bg-[#F5B841]"
+                : "border border-[#E5B84B]/80 bg-[#E5B84B] text-[#061020] hover:bg-[#F3CA62]"
             }`}
           >
             <Play size={14} strokeWidth={2} aria-hidden="true" />

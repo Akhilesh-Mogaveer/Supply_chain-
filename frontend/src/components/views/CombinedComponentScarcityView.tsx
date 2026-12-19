@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Boxes, Eye, FilterX, FlaskConical, Info } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   ComponentCombinedExposureItem,
   ComponentLinkedCompany,
@@ -296,27 +297,34 @@ export function CombinedComponentScarcityView({
   return (
     <div className="flex flex-col gap-5">
       {/* Header Controls */}
-      <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
+      <section className="executive-panel flex flex-col gap-3 rounded-xl p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge label={INDUSTRY_LABELS[industry]} variant="teal" />
-              <StatusBadge
-                label={includeScenario ? "Scenario Shortages Shown (SCENARIO_ONLY)" : "Real Evidence Default"}
-                variant={includeScenario ? "iris" : "emerald"}
-              />
+          <div className="flex items-start gap-3">
+            <img
+              src={SUPPLYSIGHT_ASSETS.infrastructure.digital}
+              alt="Digital infrastructure and component dependency context"
+              className="hidden h-12 w-20 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
+            />
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge label={INDUSTRY_LABELS[industry]} variant="teal" />
+                <StatusBadge
+                  label={includeScenario ? "Scenario Shortages Shown (SCENARIO_ONLY)" : "Real Evidence Default"}
+                  variant={includeScenario ? "iris" : "emerald"}
+                />
+              </div>
+              <h2 className="mt-2 mb-1 font-display text-base font-medium text-[#F8F4EA]">
+                Component Alternative Scarcity &amp; Structural Exposure
+              </h2>
+              <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#9CB2D4]">
+                Qualified manufacturing alternatives paired with linked buyers and suppliers from the 250-node graph.
+              </p>
             </div>
-            <h2 className="mt-2 mb-1 font-display text-base font-medium text-slate-100">
-              Component Alternative Scarcity &amp; Structural Exposure
-            </h2>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#A8987D]">
-              Qualified manufacturing alternatives paired with linked buyers and suppliers from the 250-node graph.
-            </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigateTab("op_alternatives")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-[#D99B38] hover:text-[#F5D692]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#1E3B6E] bg-[#08152B] px-3 text-xs font-medium text-[#D8E6FA] hover:border-[#E5B84B] hover:text-[#F8F4EA]"
           >
             <Boxes size={13} aria-hidden="true" />
             Alternative Compatibility Workbench

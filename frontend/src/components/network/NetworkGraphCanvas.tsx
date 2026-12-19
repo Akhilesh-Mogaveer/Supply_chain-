@@ -27,7 +27,8 @@ interface NetworkGraphCanvasProps {
   simulationOverlay?: SimulationOverlay | null;
   highlightIds?: Set<string> | null;
   height?: number;
-  variant?: "default" | "cosmic";
+  variant?: "default" | "cosmic" | "executive";
+  transparentBackground?: boolean;
 }
 
 function categoryColor(cat: string | null): string {
@@ -154,6 +155,7 @@ export function NetworkGraphCanvas({
   highlightIds,
   height = 540,
   variant = "default",
+  transparentBackground = false,
 }: NetworkGraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -240,8 +242,12 @@ export function NetworkGraphCanvas({
       const y2 = cy + dst.y * zoom;
 
       let stroke =
-        variant === "cosmic" ? "rgba(217, 155, 56, 0.25)" : "rgba(184, 134, 65, 0.22)";
-      let lineWidth = variant === "cosmic" ? 0.95 : 0.85;
+        variant === "executive"
+          ? "rgba(56, 189, 248, 0.24)"
+          : variant === "cosmic"
+          ? "rgba(217, 155, 56, 0.25)"
+          : "rgba(184, 134, 65, 0.22)";
+      let lineWidth = variant === "cosmic" || variant === "executive" ? 0.95 : 0.85;
 
       if (simulationOverlay) {
         const srcIn =
@@ -341,13 +347,26 @@ export function NetworkGraphCanvas({
       }
 
       if (node.company_id === selectedCompanyId) {
-        stroke = "#F1F5F9";
+        stroke = variant === "executive" ? "#E5B84B" : "#F1F5F9";
         strokeW = 2.6;
         radius = Math.max(radius, 8.5);
         alpha = 1;
       }
 
       ctx.globalAlpha = alpha;
+      if (
+        variant === "executive" &&
+        alpha > 0.45 &&
+        (node.company_id === selectedCompanyId || (node.criticality_score ?? 0) >= 62)
+      ) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius + 4.5, 0, Math.PI * 2);
+        ctx.fillStyle =
+          node.company_id === selectedCompanyId
+            ? "rgba(229, 184, 75, 0.24)"
+            : "rgba(56, 189, 248, 0.14)";
+        ctx.fill();
+      }
       ctx.beginPath();
       ctx.arc(sx, sy, radius, 0, Math.PI * 2);
       ctx.fillStyle = fill;
@@ -458,7 +477,13 @@ export function NetworkGraphCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden rounded-lg border border-seam bg-abyss"
+      className={`relative w-full overflow-hidden rounded-lg border ${
+        variant === "executive"
+          ? transparentBackground
+            ? "border-[#1A335C] bg-[#040A15]/45 backdrop-blur-[1px]"
+            : "border-[#1A335C] bg-[#040A15]"
+          : "border-seam bg-abyss"
+      }`}
       style={{ height }}
     >
 
@@ -504,7 +529,11 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom in network graph"
           onClick={() => setZoom((z) => Math.min(3.5, z * 1.2))}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-[#F5B841]"
+          className={
+            variant === "executive"
+              ? "executive-control-gold grid h-8 w-8 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+              : "grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#E5B84B] hover:text-[#F5D77F]"
+          }
         >
           <ZoomIn size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -512,7 +541,11 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom out network graph"
           onClick={() => setZoom((z) => Math.max(0.45, z * 0.85))}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-[#F5B841]"
+          className={
+            variant === "executive"
+              ? "executive-control-gold grid h-8 w-8 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+              : "grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#E5B84B] hover:text-[#F5D77F]"
+          }
         >
           <ZoomOut size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -523,7 +556,11 @@ export function NetworkGraphCanvas({
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-[#F5B841]"
+          className={
+            variant === "executive"
+              ? "executive-control-gold grid h-8 w-8 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+              : "grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#E5B84B] hover:text-[#F5D77F]"
+          }
         >
           <LocateFixed size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -531,7 +568,11 @@ export function NetworkGraphCanvas({
 
       {hoveredNode ? (
         <div
-          className="pointer-events-none absolute z-10 max-w-60 rounded-lg border border-seam-strong bg-abyss/95 px-3 py-2 text-xs"
+          className={`pointer-events-none absolute z-20 max-w-60 rounded-lg border px-3 py-2 text-xs shadow-lg ${
+            variant === "executive"
+              ? "border-[#E5B84B]/45 bg-[#050C18]/95"
+              : "border-seam-strong bg-abyss/95"
+          }`}
           style={{
             left: Math.min(hoveredNode.screenX + 12, Math.max(12, viewportWidth - 252)),
             top: Math.max(12, hoveredNode.screenY - 12),

@@ -19,7 +19,7 @@ interface ScatterRiskChartProps {
   xMax?: number;
   yMax?: number;
   onSelect?: (point: ScatterPoint) => void;
-  variant?: "default" | "cosmic";
+  variant?: "default" | "cosmic" | "executive";
 }
 
 export function ScatterRiskChart({
@@ -34,6 +34,7 @@ export function ScatterRiskChart({
   variant = "default",
 }: ScatterRiskChartProps) {
   const [hovered, setHovered] = useState<ScatterPoint | null>(null);
+  const isExecutive = variant === "executive";
 
   const width = 560;
   const height = 280;
@@ -47,18 +48,34 @@ export function ScatterRiskChart({
   const toX = (val: number) => padL + (Math.min(Math.max(val, 0), xMax) / xMax) * plotW;
   const toY = (val: number) => padT + plotH - (Math.min(Math.max(val, 0), yMax) / yMax) * plotH;
 
+  const gridStroke =
+    isExecutive
+      ? "rgba(56, 189, 248, 0.14)"
+      : variant === "cosmic"
+      ? "rgba(217, 155, 56, 0.16)"
+      : "#3B2D1B";
+  const tickColor = isExecutive ? "#879AB8" : "#A8987D";
+  const axisColor = isExecutive ? "#CBD5E1" : "#DECBA8";
+  const highlightColor = isExecutive ? "#E5B84B" : "#D99B38";
+
   return (
     <section
       aria-label={title}
       className={
-        variant === "cosmic"
+        variant === "cosmic" || isExecutive
           ? "flex flex-col gap-2.5"
           : "flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
       }
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="m-0 text-sm font-semibold tracking-tight text-slate-100">
+          <h3
+            className={`m-0 tracking-tight ${
+              isExecutive
+                ? "text-xs font-medium text-[#B8C7DD]"
+                : "text-sm font-semibold text-slate-100"
+            }`}
+          >
             {title}
           </h3>
           {subtitle ? (
@@ -66,11 +83,19 @@ export function ScatterRiskChart({
           ) : null}
         </div>
         {hovered ? (
-          <span className="shrink-0 font-mono text-xs tabular-nums text-[#F5B841]">
+          <span
+            className={`shrink-0 font-mono text-xs tabular-nums ${
+              isExecutive ? "text-[#E5B84B]" : "text-[#F5B841]"
+            }`}
+          >
             {hovered.label} ({hovered.x.toFixed(1)}, {hovered.y.toFixed(1)})
           </span>
         ) : (
-          <span className="shrink-0 font-mono text-xs tabular-nums text-[#A8987D]">
+          <span
+            className={`shrink-0 font-mono text-xs tabular-nums ${
+              isExecutive ? "text-[#879AB8]" : "text-[#A8987D]"
+            }`}
+          >
             {points.length} firms
           </span>
         )}
@@ -78,7 +103,9 @@ export function ScatterRiskChart({
 
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="block h-auto w-full"
+        className={`block h-auto w-full ${
+          isExecutive ? "rounded-lg border border-[#1A335C]/70 bg-[#050C18]/75" : ""
+        }`}
         role="img"
         aria-label={`${title}: ${xLabel} vs ${yLabel}`}
       >
@@ -92,7 +119,7 @@ export function ScatterRiskChart({
                 y1={y}
                 x2={width - padR}
                 y2={y}
-                stroke={variant === "cosmic" ? "rgba(217, 155, 56, 0.16)" : "#3B2D1B"}
+                stroke={gridStroke}
                 strokeDasharray="3 3"
               />
               <line
@@ -100,14 +127,14 @@ export function ScatterRiskChart({
                 y1={padT}
                 x2={x}
                 y2={height - padB}
-                stroke={variant === "cosmic" ? "rgba(217, 155, 56, 0.16)" : "#3B2D1B"}
+                stroke={gridStroke}
                 strokeDasharray="3 3"
               />
               <text
                 x={padL - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#A8987D"
+                fill={tickColor}
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -117,7 +144,7 @@ export function ScatterRiskChart({
                 x={x}
                 y={height - padB + 15}
                 textAnchor="middle"
-                fill="#A8987D"
+                fill={tickColor}
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -131,7 +158,7 @@ export function ScatterRiskChart({
           x={padL + plotW / 2}
           y={height - 4}
           textAnchor="middle"
-          fill="#DECBA8"
+          fill={axisColor}
           fontSize="11"
           fontFamily="Inter, sans-serif"
         >
@@ -141,7 +168,7 @@ export function ScatterRiskChart({
           x={14}
           y={padT + plotH / 2}
           textAnchor="middle"
-          fill="#DECBA8"
+          fill={axisColor}
           fontSize="11"
           fontFamily="Inter, sans-serif"
           transform={`rotate(-90 14 ${padT + plotH / 2})`}
@@ -156,8 +183,8 @@ export function ScatterRiskChart({
               y1={padT}
               x2={toX(hovered.x)}
               y2={height - padB}
-              stroke="#D99B38"
-              strokeOpacity={0.45}
+              stroke={highlightColor}
+              strokeOpacity={0.5}
               strokeDasharray="3 3"
             />
             <line
@@ -165,8 +192,8 @@ export function ScatterRiskChart({
               y1={toY(hovered.y)}
               x2={width - padR}
               y2={toY(hovered.y)}
-              stroke="#D99B38"
-              strokeOpacity={0.45}
+              stroke={highlightColor}
+              strokeOpacity={0.5}
               strokeDasharray="3 3"
             />
           </g>

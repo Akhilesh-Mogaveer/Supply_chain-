@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ConsolePageHeader } from "../components/navigation/ConsolePageHeader";
 import { OverviewView } from "../components/views/OverviewView";
 
 function envelope<T>(data: T) {
@@ -50,10 +51,54 @@ function makeFullMockFetch() {
               number_of_source_nodes: 104,
               number_of_sink_nodes: 89,
               weakly_connected_component_size_distribution: { "184": 1 },
-              top_10_betweenness_centrality: [],
+              top_10_betweenness_centrality: [
+                { company_id: "amzn", company_name: "Amazon", betweenness_centrality: 0.012413 },
+                { company_id: "msft", company_name: "Microsoft", betweenness_centrality: 0.007149 },
+                { company_id: "nvda", company_name: "Nvidia", betweenness_centrality: 0.004745 },
+              ],
               top_10_out_degree: [],
               top_10_in_degree: [],
             })
+          ),
+          { status: 200 }
+        )
+      );
+    }
+
+    if (url.includes("/api/v1/companies")) {
+      const roles = [
+        "Dual Hub & Intermediary",
+        "Critical Intermediary Chokepoint",
+        "Major Upstream Source Hub",
+        "Major Downstream Sink Hub",
+        "Major Supplier / Distributor",
+        "Major Consumer / Integrator",
+        "Upstream Vendor",
+        "Downstream Customer",
+        "Balanced Node",
+        "Isolated Firm",
+      ];
+      return Promise.resolve(
+        new Response(
+          JSON.stringify(
+            envelope(
+              roles.map((role, idx) => ({
+                company_id: `co_${idx}`,
+                company_name: `Company ${idx}`,
+                country: "USA",
+                sector: "ai",
+                segment: "Tech",
+                in_degree: 1,
+                out_degree: 1,
+                total_degree: 2,
+                betweenness_centrality: 0.001,
+                structural_role: role,
+                supplier_criticality_score: 10,
+                criticality_category: "Low",
+                structural_vulnerability_score: 10,
+                vulnerability_category: "Low",
+              }))
+            )
           ),
           { status: 200 }
         )
@@ -445,12 +490,40 @@ function makeFullMockFetch() {
   });
 }
 
-describe("Executive Intelligence Focused 5-Section Dashboard", () => {
+describe("Executive Intelligence Command Center Dashboard (Module 1)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("renders the focused Executive Dashboard sections (Network Snapshot, Structural Exposure, Risk Landscape, Intelligence Highlights)", async () => {
+  it("renders simplified Executive header without dataset/timestamp metadata while preserving Quick Search + Ctrl+K", () => {
+    const onSearch = vi.fn();
+    render(
+      <ConsolePageHeader
+        title="Executive Intelligence"
+        subtitle="Global network topology, critical dependencies and disruption risk"
+        onOpenQuickSearch={onSearch}
+        variant="executive"
+        serifTitle={true}
+        lastUpdated={new Date("2026-12-19T22:52:17")}
+        onRefresh={vi.fn()}
+        showTelemetryMeta={false}
+      />
+    );
+
+    expect(screen.getByRole("heading", { name: "Executive Intelligence" })).toBeInTheDocument();
+    expect(screen.queryByText(/Dataset:/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Sectivia Supply Chain/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Updated/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Refresh dashboard data/i })).not.toBeInTheDocument();
+
+    const searchBtn = screen.getByRole("button", { name: /Open global command search \(Ctrl\+K\)/i });
+    expect(searchBtn).toBeInTheDocument();
+    expect(within(searchBtn).getByText("Ctrl+K")).toBeInTheDocument();
+    fireEvent.click(searchBtn);
+    expect(onSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders 5 KPIs, Global Structural Supply Network with background artwork, Structural Exposure with fitted image, Risk Landscape, and omits the 5 removed sections", async () => {
     vi.stubGlobal("fetch", makeFullMockFetch());
     const onNavigateTab = vi.fn();
     const onInspectCompany = vi.fn();
@@ -465,23 +538,53 @@ describe("Executive Intelligence Focused 5-Section Dashboard", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole("region", { name: "Network Snapshot" })).toBeInTheDocument();
+      expect(screen.getByRole("region", { name: "Master Network KPIs" })).toBeInTheDocument();
+      expect(screen.getByRole("region", { name: "Global Structural Supply Network" })).toBeInTheDocument();
       expect(screen.getByText(/250 companies · 445 directed links/i)).toBeInTheDocument();
     });
 
-    // Removed legacy sections are absent from the focused overview
-    expect(screen.queryByText(/Command Center · Executive Telemetry/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Structural scope boundary/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/System & Engine Health/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Vulnerability Leaders/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Network Topology Statistics/i)).not.toBeInTheDocument();
+    // Five KPI cards from real backend summary
+    const kpiSection = screen.getByRole("region", { name: "Master Network KPIs" });
+    expect(within(kpiSection).getByText("Total Companies")).toBeInTheDocument();
+    expect(within(kpiSection).getByText("Directed Connections")).toBeInTheDocument();
+    expect(within(kpiSection).getByText("Network Density")).toBeInTheDocument();
+    expect(within(kpiSection).getByText("0.007150")).toBeInTheDocument();
+    expect(within(kpiSection).getByText("Weakly Connected Components")).toBeInTheDocument();
+    expect(within(kpiSection).getByText("Largest Component Size")).toBeInTheDocument();
 
-    // Section 1: Interactive network search highlight
+    // Global Structural Supply Network full-panel decorative background image + controls + modal
+    const networkBg = screen.getByTestId("global-network-panel-bg");
+    expect(networkBg).toHaveStyle({
+      backgroundSize: "cover",
+      backgroundPosition: "center center",
+    });
+
     const searchInput = screen.getByPlaceholderText(/Search companies/i);
     fireEvent.change(searchInput, { target: { value: "Nvidia" } });
     expect(screen.getByText(/1 highlighted/i)).toBeInTheDocument();
 
-    // Section 2: Structural Exposure (4 KPIs + Top 3 critical suppliers)
+    fireEvent.click(screen.getByRole("button", { name: /Expand network graph modal/i }));
+    expect(
+      screen.getByRole("dialog", { name: /Expanded Global Structural Supply Network/i })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Close expanded network graph/i }));
+
+    // Five removed dashboard sections must not be present
+    expect(
+      screen.queryByRole("region", { name: "Top Companies by Betweenness Centrality" })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Network Properties" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "Company Role Distribution" })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "System & Engine Health" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Intelligence Highlights" })).not.toBeInTheDocument();
+
+    // Structural Exposure (fitted banner image, 4 KPIs, Top 3 critical suppliers)
+    const exposureImg = screen.getByAltText(/Structural cascade resilience and risk containment analysis/i);
+    expect(exposureImg).toHaveAttribute("src", "/assets/supplysight/analytics/risk-resilience-analysis.png");
+    expect(exposureImg.className).toContain("object-cover");
+
     expect(screen.getByText(/^Critical Suppliers$/i)).toBeInTheDocument();
     expect(screen.getByText(/Resilience Rate/i)).toBeInTheDocument();
     expect(screen.getByText(/Downstream Reach/i)).toBeInTheDocument();
@@ -492,37 +595,23 @@ describe("Executive Intelligence Focused 5-Section Dashboard", () => {
     expect(screen.getByText(/3\. Cadence Design Systems/i)).toBeInTheDocument();
     expect(screen.queryByText(/4\. Micron/i)).not.toBeInTheDocument();
 
-    // Section 3: Compact Risk Landscape scatter plot
+    // Risk Landscape scatter plot
     expect(
       screen.getByRole("img", { name: /Criticality vs\. structural vulnerability landscape/i })
     ).toBeInTheDocument();
 
-    // Section 4: Intelligence Highlights (max 2 scenarios, compact geo preview, data-quality status)
-    expect(screen.getByText(/Benchmark Pair/i)).toBeInTheDocument();
-    expect(screen.getByText(/Geographic Intelligence Preview/i)).toBeInTheDocument();
-    expect(screen.getByText(/15\/265 matched/i)).toBeInTheDocument();
-    expect(screen.getByText(/Data Quality Status/i)).toBeInTheDocument();
-    expect(screen.getByText(/unavailable_in_real_data/i)).toBeInTheDocument();
-
-    // Interactions
-    fireEvent.click(screen.getByRole("button", { name: /Run/i }));
-    expect(onRunRecommendedScenario).toHaveBeenCalledWith(["amzn", "msft"], "amzn_msft");
-
+    // Top 3 inspection click interaction
     fireEvent.click(screen.getByRole("button", { name: /1\. Nvidia/i }));
     expect(onInspectCompany).toHaveBeenCalledWith("nvda");
   });
 
-  it("degrades gracefully when secondary subsystem APIs fail without inventing metrics", async () => {
+  it("handles graph endpoint unavailability truthfully without fabricating nodes", async () => {
     const baseMock = makeFullMockFetch();
     vi.stubGlobal(
       "fetch",
       vi.fn((urlInput: RequestInfo | URL) => {
         const url = String(urlInput);
-        if (
-          url.includes("/api/v1/network/graph") ||
-          url.includes("/api/v1/operational/overview") ||
-          url.includes("/api/v1/combined/overview")
-        ) {
+        if (url.includes("/api/v1/network/graph")) {
           return Promise.resolve(new Response(JSON.stringify({ detail: "offline" }), { status: 503 }));
         }
         return baseMock(urlInput);
@@ -540,7 +629,6 @@ describe("Executive Intelligence Focused 5-Section Dashboard", () => {
     await waitFor(() => {
       expect(screen.getByText(/1\. Nvidia/i)).toBeInTheDocument();
       expect(screen.getByText(/Graph nodes are not fabricated offline/i)).toBeInTheDocument();
-      expect(screen.getByText(/Operational telemetry unavailable/i)).toBeInTheDocument();
     });
   });
 });

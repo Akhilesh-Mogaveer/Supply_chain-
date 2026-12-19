@@ -28,16 +28,16 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="steampunk-panel overflow-x-auto rounded-lg border border-seam bg-carbon">
+    <div className="executive-panel overflow-x-auto rounded-xl">
       <table className="w-full border-collapse text-left text-xs">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-seam bg-basalt text-xs text-[#A8987D]">
+          <tr className="border-b border-[#1A335C] bg-[#071326] text-[11px] font-semibold tracking-wide text-[#E5B84B]">
             {columns.map((col) => (
               <th
                 key={col.key}
                 scope="col"
-                className={`px-3.5 py-2.5 font-medium whitespace-nowrap ${
+                className={`px-3.5 py-2.5 whitespace-nowrap ${
                   col.align === "right" ? "text-right" : "text-left"
                 }`}
               >
@@ -46,9 +46,9 @@ export function DataTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-seam/60">
+        <tbody className="divide-y divide-[#1A335C]/70">
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="transition-colors hover:bg-[#D99B38]/[0.05]">
+            <tr key={rowKey(row)} className="transition-colors hover:bg-sky-400/[0.05]">
               {columns.map((col) => (
                 <td
                   key={col.key}
@@ -92,11 +92,11 @@ export function FilterBar({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-3">
+    <div className="executive-panel flex flex-wrap items-end justify-between gap-3 rounded-xl px-4 py-3">
       <div className="flex min-w-0 flex-1 flex-wrap items-end gap-3">
         {onSearchChange !== undefined ? (
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="sccs-filter-search" className="text-[11px] font-medium text-slate-400">
+            <label htmlFor="sccs-filter-search" className="text-[11px] font-medium text-[#879AB8]">
               Search
             </label>
             <input
@@ -105,21 +105,21 @@ export function FilterBar({
               value={searchValue ?? ""}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-9 w-full max-w-[240px] min-w-[160px] rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
+              className="h-9 w-full max-w-[240px] min-w-[160px] rounded-lg border border-[#284C85] bg-[#061020] px-3 text-xs text-[#F8F4EA] placeholder:text-[#7D92B2] focus:border-[#E5B84B] focus:outline-none"
             />
           </div>
         ) : null}
 
         {selects.map((sel) => (
           <div key={sel.id} className="flex min-w-0 max-w-full flex-col gap-1">
-            <label htmlFor={sel.id} className="text-[11px] font-medium text-slate-400">
+            <label htmlFor={sel.id} className="text-[11px] font-medium text-[#879AB8]">
               {sel.label}
             </label>
             <select
               id={sel.id}
               value={sel.value}
               onChange={(e) => sel.onChange(e.target.value)}
-              className="h-9 w-full max-w-full min-w-0 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="h-9 w-full max-w-full min-w-0 rounded-lg border border-[#284C85] bg-[#061020] px-3 text-xs text-[#F8F4EA] focus:border-[#E5B84B] focus:outline-none"
             >
               {sel.options.map((opt) => (
                 <option key={opt.value} value={opt.value}>

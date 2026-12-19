@@ -158,6 +158,7 @@ describe("Scenario Intelligence & Structural Resilience refinement", () => {
     expect(within(filterGroup).getByRole("button", { name: "Multi" })).toBeInTheDocument();
     expect(within(filterGroup).queryByRole("button", { name: /Single/i })).not.toBeInTheDocument();
 
+    expect(screen.queryByText(/Structural scope boundary/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Recommended compound scenarios/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Full Scenario Comparison Ledger/i)).not.toBeInTheDocument();
 

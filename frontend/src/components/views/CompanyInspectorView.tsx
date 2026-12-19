@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Search, Zap } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   CompanyDetailData,
   CompanySummaryItem,
@@ -149,26 +150,31 @@ export function CompanyInspectorView({
       ) : (
         <>
           {/* Profile Header & Badges */}
-          <section className="rounded-lg border border-seam bg-carbon p-5">
+          <section className="executive-panel rounded-xl p-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-slate-400">{detail.company_id}</span>
+                  <span className="font-mono text-xs text-[#879AB8]">{detail.company_id}</span>
                   {detail.network_metrics.structural_role ? (
                     <StatusBadge label={detail.network_metrics.structural_role} variant="teal" />
                   ) : null}
                   {critDetail ? <StatusBadge label={`Crit: ${critDetail.criticality_category}`} variant="amber" /> : null}
                   {vulnDetail ? <StatusBadge label={`Vuln: ${vulnDetail.vulnerability_category}`} variant="crimson" /> : null}
                 </div>
-                <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-100">
+                <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-[#F8F4EA]">
                   {detail.company_name}
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#879AB8]">
                   Sector {detail.sector ?? "Unknown"} · Country {detail.country ?? "—"} · Segment{" "}
                   {detail.segment ?? "—"} · WCC {detail.network_metrics.component_id ?? "—"} (
                   {detail.network_metrics.component_size ?? 1} firms)
                 </p>
               </div>
+              <img
+                src={SUPPLYSIGHT_ASSETS.infrastructure.digital}
+                alt="Enterprise supply-chain infrastructure"
+                className="hidden h-14 w-24 shrink-0 rounded-lg border border-[#284C85] object-cover sm:block"
+              />
             </div>
           </section>
 

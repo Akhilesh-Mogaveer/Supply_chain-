@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   CombinedOverviewReport,
   ComparisonClassification,
@@ -156,7 +157,12 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
     <div className="flex flex-col gap-5">
       {/* Compact Header Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <img
+            src={SUPPLYSIGHT_ASSETS.analytics.analytics}
+            alt="Combined supply chain analytics preview"
+            className="hidden h-9 w-14 shrink-0 rounded border border-[#284C85] object-cover sm:block"
+          />
           <StatusBadge label={`Phase ${data.phase} Combined Reconciliation`} variant="teal" />
           <StatusBadge label="No synthetic composite score" variant="iris" />
         </div>

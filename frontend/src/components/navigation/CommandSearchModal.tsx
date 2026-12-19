@@ -58,15 +58,15 @@ export function CommandSearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Command Module Search"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#080604]/80 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#020710]/80 px-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="steampunk-panel flex w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-seam-strong bg-carbon shadow-xl">
+      <div className="executive-panel executive-panel-gold flex w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-2xl">
         {/* Search Input Header */}
-        <div className="flex items-center gap-2.5 border-b border-seam bg-basalt px-4 py-3">
-          <Search size={16} className="shrink-0 text-[#F5B841]" aria-hidden="true" />
+        <div className="flex items-center gap-2.5 border-b border-[#1A335C] bg-[#061020] px-4 py-3">
+          <Search size={16} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
           <label htmlFor="command-palette-search-input" className="sr-only">
             Jump to any Supply Chain Atlas module or route
           </label>

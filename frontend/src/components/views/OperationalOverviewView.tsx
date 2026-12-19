@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   IndustryType,
   OperationalCompanyItem,
@@ -311,14 +312,21 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
 
       {/* Industry Coverage Matrix & Provenance / Facility Summary */}
       <section className="grid gap-5 lg:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
-          <div>
-            <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              Four-Industry Pilot Coverage
-            </h2>
-            <p className="mt-1 mb-0 text-xs text-slate-400">
-              Actual pilot company, finished product, and component counts per industry
-            </p>
+        <div className="flex flex-col gap-3 rounded-xl border border-[#1A335C] bg-[#0B1931] p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="m-0 font-display text-sm font-medium text-[#F8F4EA]">
+                Four-Industry Pilot Coverage
+              </h2>
+              <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+                Actual pilot company, finished product, and component counts per industry
+              </p>
+            </div>
+            <img
+              src={SUPPLYSIGHT_ASSETS.manufacturing.semiconductor}
+              alt="Semiconductor and four-industry manufacturing"
+              className="hidden h-10 w-16 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
+            />
           </div>
           <DataTable
             caption="Industry Coverage Summary"
@@ -328,15 +336,22 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
           />
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-lg border border-seam bg-carbon p-5">
-          <div>
-            <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              Relationship Provenance &amp; Facility Audit
-            </h2>
-            <p className="mt-1 mb-0 text-xs text-slate-400">
-              {data.relationship_evidence_counts.evidence_backed_total} real evidence-backed links
-              kept distinct from {data.relationship_evidence_counts.scenario_only_count} scenario-only pathway
-            </p>
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#1A335C] bg-[#0B1931] p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="m-0 font-display text-sm font-medium text-[#F8F4EA]">
+                Relationship Provenance &amp; Facility Audit
+              </h2>
+              <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+                {data.relationship_evidence_counts.evidence_backed_total} real evidence-backed links
+                kept distinct from {data.relationship_evidence_counts.scenario_only_count} scenario-only pathway
+              </p>
+            </div>
+            <img
+              src={SUPPLYSIGHT_ASSETS.logistics.smartWarehousing}
+              alt="Smart warehousing and inventory verification posture"
+              className="hidden h-10 w-16 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
+            />
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-2">

@@ -1,15 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Globe2, Maximize2, Minimize2, Search } from "lucide-react";
 import { sccsApi } from "../../api/client";
-import type { CompanySummaryItem, GraphEdgeItem, GraphNodeItem } from "../../types/sccs";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
+import type {
+  CompanySummaryItem,
+  GraphEdgeItem,
+  GraphNodeItem,
+  NetworkSummaryData,
+} from "../../types/sccs";
 import { CompanyInspectorDrawer } from "../common/CompanyInspectorDrawer";
 import { StatusBadge } from "../common/StatusBadge";
 import { NetworkGraphCanvas } from "../network/NetworkGraphCanvas";
+import { NetworkInsightsPanel } from "../network/NetworkInsightsPanel";
+import { NetworkOverviewPanel } from "../network/NetworkOverviewPanel";
 
 interface NetworkExplorerViewProps {
   selectedCompanyId: string | null;
   onSelectCompany: (companyId: string | null) => void;
   onSimulateCompany: (companyId: string) => void;
+  summary?: NetworkSummaryData | null;
+  refreshTick?: number;
+  onDataRefreshed?: (ts: Date) => void;
 }
 
 const DIRECTORY_PAGE_SIZE = 10;
@@ -18,9 +29,14 @@ export function NetworkExplorerView({
   selectedCompanyId,
   onSelectCompany,
   onSimulateCompany,
+  summary: externalSummary,
+  refreshTick = 0,
+  onDataRefreshed,
 }: NetworkExplorerViewProps) {
+  const [internalSummary, setInternalSummary] = useState<NetworkSummaryData | null>(null);
   const [nodes, setNodes] = useState<GraphNodeItem[]>([]);
   const [edges, setEdges] = useState<GraphEdgeItem[]>([]);
+  const [graphTotals, setGraphTotals] = useState<{ nodes: number; edges: number } | null>(null);
   const [companies, setCompanies] = useState<CompanySummaryItem[]>([]);
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("");
@@ -28,20 +44,32 @@ export function NetworkExplorerView({
   const [page, setPage] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
+  const [graphExpanded, setGraphExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const summary = externalSummary !== undefined ? externalSummary : internalSummary;
 
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
 
-    sccsApi
-      .getNetworkGraph({ include_scores: true }, controller.signal)
+    const graphPromise = sccsApi.getNetworkGraph({ include_scores: true }, controller.signal);
+
+    graphPromise
       .then((graphRes) => {
         if (!active) return;
-        setNodes(graphRes.data?.nodes ?? []);
-        setEdges(graphRes.data?.edges ?? []);
+        const data = graphRes.data;
+        setNodes(data?.nodes ?? []);
+        setEdges(data?.edges ?? []);
+        if (data) {
+          setGraphTotals({
+            nodes: data.total_graph_nodes ?? data.nodes.length,
+            edges: data.total_graph_edges ?? data.edges.length,
+          });
+        }
         setLoading(false);
+        onDataRefreshed?.(new Date());
       })
       .catch((err: unknown) => {
         if (!active || (err as { name?: string })?.name === "AbortError") return;
@@ -49,11 +77,23 @@ export function NetworkExplorerView({
         setLoading(false);
       });
 
+    if (externalSummary === undefined) {
+      void sccsApi
+        .getNetworkSummary(controller.signal)
+        .then((sumRes) => {
+          if (!active) return;
+          setInternalSummary(sumRes.data);
+        })
+        .catch(() => {
+          // Optional fallback summary stays null if unavailable
+        });
+    }
+
     return () => {
       active = false;
       controller.abort();
     };
-  }, []);
+  }, [refreshTick, externalSummary, onDataRefreshed]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -92,7 +132,18 @@ export function NetworkExplorerView({
       active = false;
       controller.abort();
     };
-  }, [search, sector, sortBy, page]);
+  }, [search, sector, sortBy, page, refreshTick]);
+
+  useEffect(() => {
+    if (!graphExpanded || typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setGraphExpanded(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [graphExpanded]);
 
   const sectors = useMemo(() => {
     const set = new Set<string>();
@@ -119,25 +170,75 @@ export function NetworkExplorerView({
     return set;
   }, [nodes, search, sector]);
 
+  const selectedGraphNode = useMemo(() => {
+    if (!selectedCompanyId) return null;
+    return nodes.find((n) => n.company_id === selectedCompanyId) ?? null;
+  }, [nodes, selectedCompanyId]);
+
+  const displayedNodeCount = graphTotals?.nodes ?? nodes.length;
+  const displayedEdgeCount = graphTotals?.edges ?? edges.length;
+
+  const renderGraphLegend = () => (
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5B84B]/25 pt-3 text-xs text-[#879AB8]">
+      <div className="flex flex-wrap gap-4">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+          Critical supplier
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          High / outgoing edge
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+          Moderate / incoming edge
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          Low criticality
+        </span>
+      </div>
+
+      {selectedCompanyId ? (
+        <div className="flex items-center gap-2 font-mono text-[11px]">
+          <span className="text-[#E5B84B]">
+            Focused: {selectedGraphNode?.company_name ?? selectedCompanyId}
+          </span>
+          <button
+            type="button"
+            onClick={() => onSelectCompany(null)}
+            className="executive-control-gold rounded px-2 py-0.5 text-[11px] text-[#F8F4EA] hover:text-[#F5D77F]"
+          >
+            Clear selection
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+
   return (
-    <div className="flex flex-col gap-4">
-      <section aria-label="Network Filter Bar" className="rounded-lg border border-seam bg-carbon px-5 py-4">
+    <div className="flex flex-col gap-4 text-[#F8F4EA]">
+      {/* SECTION C — COMPACT SEARCH & FILTERING TOOLBAR */}
+      <section
+        aria-label="Network Filter Bar"
+        className="executive-panel executive-panel-gold rounded-xl px-4 py-3 sm:px-5"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-1 flex-wrap items-center gap-2.5">
             <label htmlFor="net-search" className="sr-only">
               Search companies by name or ID
             </label>
-            <div className="relative">
+            <div className="relative min-w-[200px] flex-1 sm:max-w-sm">
               <Search
                 size={15}
-                strokeWidth={1.5}
+                strokeWidth={1.6}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#E5B84B]"
               />
               <input
                 id="net-search"
-                className="h-9 w-full rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-400 sm:min-w-60"
-                placeholder="Search companies"
+                className="executive-control-gold h-9 w-full rounded-lg pl-9 pr-3 text-xs text-[#F8F4EA] placeholder:text-[#7D92B2] focus:outline-none"
+                placeholder="Search companies (e.g. Nvidia, TSMC, Amazon)..."
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -156,7 +257,7 @@ export function NetworkExplorerView({
                 setSector(e.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="executive-control-gold h-9 rounded-lg px-3 text-xs text-[#F8F4EA] focus:outline-none"
             >
               <option value="">All sectors ({sectors.length})</option>
               {sectors.map((sec) => (
@@ -176,98 +277,143 @@ export function NetworkExplorerView({
                 setSortBy(e.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100"
+              className="executive-control-gold h-9 rounded-lg px-3 text-xs text-[#F8F4EA] focus:outline-none"
             >
-              <option value="supplier_criticality_score">Sort by criticality</option>
-              <option value="structural_vulnerability_score">Sort by vulnerability</option>
-              <option value="betweenness_centrality">Sort by betweenness</option>
-              <option value="out_degree">Sort by customers</option>
-              <option value="in_degree">Sort by suppliers</option>
-              <option value="company_name">Sort by name</option>
+              <option value="supplier_criticality_score">Sort by: Criticality</option>
+              <option value="structural_vulnerability_score">Sort by: Vulnerability</option>
+              <option value="betweenness_centrality">Sort by: Betweenness</option>
+              <option value="out_degree">Sort by: Customers</option>
+              <option value="in_degree">Sort by: Suppliers</option>
+              <option value="company_name">Sort by: Name</option>
             </select>
+
+            {highlightIds ? (
+              <span className="rounded-md border border-[#E5B84B]/55 bg-[#E5B84B]/14 px-2 py-1 font-mono text-[11px] text-[#F5D77F]">
+                {highlightIds.size} highlighted
+              </span>
+            ) : null}
           </div>
 
-          <span className="font-mono text-xs tabular-nums text-slate-400">
-            {nodes.length} nodes · {edges.length} directed edges
-          </span>
+          <div className="shrink-0 font-mono text-xs tabular-nums text-[#F5D77F]">
+            {displayedNodeCount} nodes · {displayedEdgeCount} directed edges
+          </div>
         </div>
       </section>
 
       {error ? (
         <div
           role="alert"
-          className="rounded-lg border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
       ) : null}
 
-      <div className={selectedCompanyId ? "grid gap-4 lg:grid-cols-[1fr_360px]" : ""}>
+      {/* SECTION 4, 5, 6 — MAIN TOPOLOGY CANVAS + RIGHT OVERVIEW / INSIGHTS RAIL */}
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_370px]">
+        {/* MAIN DIRECTED SUPPLY-CHAIN TOPOLOGY */}
         <section
           aria-label="Interactive Directed Graph Canvas"
-          className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+          className="executive-panel executive-panel-gold-bright relative flex flex-col gap-3 overflow-hidden rounded-xl p-4 sm:p-5"
         >
-          <div>
-            <h3 className="font-display text-sm font-medium text-slate-100">
-              Directed supply-chain topology (supplier_id &rarr; customer_id)
-            </h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Drag to pan, scroll or use zoom controls, click any node to inspect suppliers and customers
-            </p>
+          <div
+            aria-hidden="true"
+            data-testid="topology-panel-bg"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: `url(${SUPPLYSIGHT_ASSETS.network.globalBackground})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center center",
+              backgroundRepeat: "no-repeat",
+              opacity: 0.30,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6,15,31,0.84) 0%, rgba(5,12,24,0.68) 52%, rgba(4,10,21,0.90) 100%)",
+            }}
+          />
+
+          <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b border-[#E5B84B]/25 pb-2.5">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <Globe2 size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
+                <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                  Directed Supply-Chain Topology (SUPPLIER_ID &rarr; CUSTOMER_ID)
+                </h2>
+              </div>
+              <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+                Drag to pan, scroll to zoom, select a node to inspect upstream and downstream
+                relationships
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setGraphExpanded(true)}
+              aria-label="Expand directed supply-chain topology modal"
+              title="Expand network graph"
+              className="executive-control-gold grid h-8 w-8 shrink-0 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+            >
+              <Maximize2 size={14} aria-hidden="true" />
+            </button>
+          </header>
+
+          <div className="relative z-10">
+            {loading && nodes.length === 0 ? (
+              <div className="h-[510px] animate-pulse rounded-lg border border-[#E5B84B]/25 bg-[#050C18]" />
+            ) : (
+              <NetworkGraphCanvas
+                nodes={nodes}
+                edges={edges}
+                selectedCompanyId={selectedCompanyId}
+                onSelectCompany={(id) => onSelectCompany(id)}
+                highlightIds={highlightIds}
+                height={510}
+                variant="executive"
+                transparentBackground
+              />
+            )}
           </div>
 
-          {loading && nodes.length === 0 ? (
-            <div className="h-[540px] animate-pulse rounded-lg border border-seam bg-basalt" />
-          ) : (
-            <NetworkGraphCanvas
-              nodes={nodes}
-              edges={edges}
-              selectedCompanyId={selectedCompanyId}
-              onSelectCompany={(id) => onSelectCompany(id)}
-              highlightIds={highlightIds}
-            />
-          )}
-
-          <div className="flex flex-wrap gap-4 border-t border-seam pt-3 text-xs text-slate-400">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-rose-500" />
-              Critical supplier
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-amber-500" />
-              High / outgoing edge
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-sky-400" />
-              Moderate / incoming edge
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-emerald-500" />
-              Low criticality
-            </span>
-          </div>
+          <div className="relative z-10">{renderGraphLegend()}</div>
         </section>
 
-        {selectedCompanyId ? (
-          <CompanyInspectorDrawer
-            companyId={selectedCompanyId}
-            onClose={() => onSelectCompany(null)}
-            onSelectCompany={(id) => onSelectCompany(id)}
-            onSimulateCompany={onSimulateCompany}
+        {/* RIGHT ANALYTICAL RAIL: SELECTED INSPECTOR + NETWORK OVERVIEW + NETWORK INSIGHTS */}
+        <div className="flex flex-col gap-4">
+          {selectedCompanyId ? (
+            <CompanyInspectorDrawer
+              companyId={selectedCompanyId}
+              onClose={() => onSelectCompany(null)}
+              onSelectCompany={(id) => onSelectCompany(id)}
+              onSimulateCompany={onSimulateCompany}
+            />
+          ) : null}
+
+          <NetworkOverviewPanel
+            summary={summary}
+            fallbackNodes={displayedNodeCount}
+            fallbackEdges={displayedEdgeCount}
           />
-        ) : null}
+
+          <NetworkInsightsPanel summary={summary} />
+        </div>
       </div>
 
+      {/* SECTION 7 — FULL-WIDTH COMPANY DIRECTORY & ADJACENCY INDEX */}
       <section
         aria-label="Company Directory & Adjacency Index"
-        className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+        className="executive-panel executive-panel-gold-bright flex flex-col gap-3 rounded-xl p-4 sm:p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5B84B]/25 pb-3">
           <div>
-            <h3 className="font-display text-sm font-medium text-slate-100">
+            <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
               Company Directory &amp; Adjacency Index
-            </h3>
-            <p className="mt-1 text-xs text-slate-400">
+            </h2>
+            <p className="mt-0.5 mb-0 text-xs text-[#879AB8]">
               {totalItems > 0
                 ? `Showing ${(page - 1) * DIRECTORY_PAGE_SIZE + 1}–${Math.min(
                     page * DIRECTORY_PAGE_SIZE,
@@ -276,88 +422,136 @@ export function NetworkExplorerView({
                 : "0 matching companies"}
             </p>
           </div>
+
           <div className="flex items-center gap-2">
             <button
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 disabled:opacity-45"
+              className="executive-control-gold h-8 rounded-lg px-3 text-xs font-medium text-[#DDE6F3] hover:text-[#F5D77F] disabled:opacity-40"
             >
               Previous
             </button>
-            <span className="font-mono text-xs tabular-nums text-slate-400">
+            <span className="rounded-md border border-[#E5B84B]/35 bg-[#061020] px-2.5 py-1 font-mono text-xs tabular-nums text-[#F5D77F]">
               Page {page} / {totalPages}
             </span>
             <button
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="h-8 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 disabled:opacity-45"
+              className="executive-control-gold h-8 rounded-lg px-3 text-xs font-medium text-[#DDE6F3] hover:text-[#F5D77F] disabled:opacity-40"
             >
               Next
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-seam">
+        <div className="overflow-x-auto rounded-lg border border-[#E5B84B]/25 bg-[#050C18]/85 shadow-[inset_0_1px_0_rgba(245,215,127,0.10)]">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-seam bg-basalt text-xs text-slate-400">
-                <th className="px-3 py-2.5 font-medium">Company</th>
-                <th className="px-3 py-2.5 font-medium">ID</th>
-                <th className="px-3 py-2.5 font-medium">Sector / Country</th>
-                <th className="px-3 py-2.5 font-medium">Structural role</th>
-                <th className="px-3 py-2.5 font-medium">Suppliers</th>
-                <th className="px-3 py-2.5 font-medium">Customers</th>
-                <th className="px-3 py-2.5 font-medium">Criticality</th>
-                <th className="px-3 py-2.5 font-medium">Vulnerability</th>
+              <tr className="border-b border-[#E5B84B]/25 bg-[#071326] text-[11px] font-semibold tracking-wide text-[#F5D77F]">
+                <th className="px-3.5 py-2.5">Company</th>
+                <th className="px-3.5 py-2.5">ID</th>
+                <th className="px-3.5 py-2.5">Sector / Country</th>
+                <th className="px-3.5 py-2.5">Structural Role</th>
+                <th className="px-3.5 py-2.5 text-right">Suppliers</th>
+                <th className="px-3.5 py-2.5 text-right">Customers</th>
+                <th className="px-3.5 py-2.5">Criticality</th>
+                <th className="px-3.5 py-2.5 text-right">Vulnerability</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-seam/60">
-              {companies.map((c) => (
-                <tr
-                  key={c.company_id}
-                  className={
-                    selectedCompanyId === c.company_id
-                      ? "bg-white/[0.06]"
-                      : "hover:bg-white/[0.02]"
-                  }
-                >
-                  <td className="px-3 py-2.5">
-                    <button
-                      type="button"
-                      onClick={() => onSelectCompany(c.company_id)}
-                      className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
-                    >
-                      {c.company_name}
-                    </button>
-                  </td>
-                  <td className="px-3 py-2.5 font-mono text-slate-400">{c.company_id}</td>
-                  <td className="px-3 py-2.5 text-[#CBB897]">
-                    {c.sector ?? "—"} · {c.country ?? "—"}
-                  </td>
-                  <td className="px-3 py-2.5 text-[#CBB897]">{c.structural_role ?? "—"}</td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
-                    {c.in_degree}
-                  </td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
-                    {c.out_degree}
-                  </td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-slate-100">
-                    <span className="mr-2">{c.supplier_criticality_score?.toFixed(2) ?? "0.00"}</span>
-                    {c.criticality_category ? (
-                      <StatusBadge label={c.criticality_category} showIcon={false} />
-                    ) : null}
-                  </td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-[#CBB897]">
-                    {c.structural_vulnerability_score?.toFixed(2) ?? "0.00"}
-                  </td>
-                </tr>
-              ))}
+            <tbody className="divide-y divide-[#1A335C]/75">
+              {companies.map((c) => {
+                const isSelected = selectedCompanyId === c.company_id;
+                return (
+                  <tr
+                    key={c.company_id}
+                    className={
+                      isSelected
+                        ? "bg-[#E5B84B]/14"
+                        : "transition-colors hover:bg-[#E5B84B]/[0.06]"
+                    }
+                  >
+                    <td className="px-3.5 py-2.5">
+                      <button
+                        type="button"
+                        onClick={() => onSelectCompany(c.company_id)}
+                        className="text-left font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                      >
+                        {c.company_name}
+                      </button>
+                    </td>
+                    <td className="px-3.5 py-2.5 font-mono text-[#879AB8]">{c.company_id}</td>
+                    <td className="px-3.5 py-2.5 text-[#C9D3E5]">
+                      {c.sector ?? "—"} · {c.country ?? "—"}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-[#DDE6F3]">{c.structural_role ?? "—"}</td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                      {c.in_degree}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                      {c.out_degree}
+                    </td>
+                    <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#F8F4EA] whitespace-nowrap">
+                      <span className="mr-2">
+                        {c.supplier_criticality_score?.toFixed(2) ?? "0.00"}
+                      </span>
+                      {c.criticality_category ? (
+                        <StatusBadge label={c.criticality_category} showIcon={false} />
+                      ) : null}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#C9D3E5]">
+                      {c.structural_vulnerability_score?.toFixed(2) ?? "0.00"}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       </section>
+
+      {/* EXPANDED FULL-SCREEN TOPOLOGY MODAL */}
+      {graphExpanded ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded Directed Supply-Chain Topology"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020710]/85 p-4 backdrop-blur-md"
+        >
+          <div className="executive-panel executive-panel-gold flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 rounded-xl p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#1A335C] pb-3">
+              <div className="flex items-center gap-2">
+                <Globe2 size={16} className="text-[#E5B84B]" aria-hidden="true" />
+                <h2 className="font-industrial m-0 text-sm font-semibold text-[#F8F4EA] sm:text-base">
+                  Directed Supply-Chain Topology — Expanded View
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGraphExpanded(false)}
+                aria-label="Close expanded topology modal"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#284C85] bg-[#061020] px-2.5 text-xs font-medium text-[#F8F4EA] hover:border-[#E5B84B]"
+              >
+                <Minimize2 size={13} aria-hidden="true" />
+                <span>Close</span>
+              </button>
+            </div>
+
+            <NetworkGraphCanvas
+              nodes={nodes}
+              edges={edges}
+              selectedCompanyId={selectedCompanyId}
+              onSelectCompany={(id) => onSelectCompany(id)}
+              highlightIds={highlightIds}
+              height={560}
+              variant="executive"
+            />
+
+            {renderGraphLegend()}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

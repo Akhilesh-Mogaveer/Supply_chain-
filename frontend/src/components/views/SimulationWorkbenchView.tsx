@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Layers, Play, Plus, Trash2, Zap } from "lucide-react";
+import { Globe2, Maximize2, Minimize2, ShieldCheck } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   CompanySummaryItem,
   GraphEdgeItem,
@@ -10,25 +11,29 @@ import type {
   SingleSimulationData,
 } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
-import { MetricReadout } from "../common/KpiCard";
-import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
 import { TablePagination } from "../common/TablePagination";
 import {
   NetworkGraphCanvas,
   type SimulationOverlay,
 } from "../network/NetworkGraphCanvas";
+import { SimulationConfigPanel } from "../simulation/SimulationConfigPanel";
+import { SimulationKpiCards } from "../simulation/SimulationKpiCards";
 
 interface SimulationWorkbenchViewProps {
   initialTargets: string[];
   initialScenarioId?: string;
   onInspectCompany: (companyId: string) => void;
+  refreshTick?: number;
+  onDataRefreshed?: (ts: Date) => void;
 }
 
 export function SimulationWorkbenchView({
   initialTargets,
   initialScenarioId,
   onInspectCompany,
+  refreshTick = 0,
+  onDataRefreshed,
 }: SimulationWorkbenchViewProps) {
   const [mode, setMode] = useState<"single" | "multiple">(
     initialTargets.length > 1 ? "multiple" : "single"
@@ -51,6 +56,7 @@ export function SimulationWorkbenchView({
   const [error, setError] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [exposedPage, setExposedPage] = useState(1);
+  const [topologyExpanded, setTopologyExpanded] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -61,14 +67,16 @@ export function SimulationWorkbenchView({
     ])
       .then(([compRes, graphRes, recRes]) => {
         setCompanies(compRes.data ?? []);
-        setNodes(graphRes.data?.nodes ?? []);
-        setEdges(graphRes.data?.edges ?? []);
+        const g = graphRes.data;
+        setNodes(g?.nodes ?? []);
+        setEdges(g?.edges ?? []);
         setRecommended(recRes.data ?? []);
+        onDataRefreshed?.(new Date());
       })
       .catch(() => {});
 
     return () => controller.abort();
-  }, []);
+  }, [refreshTick, onDataRefreshed]);
 
   useEffect(() => {
     if (initialTargets.length === 0) return;
@@ -88,6 +96,7 @@ export function SimulationWorkbenchView({
               setExposedPage(1);
               setSelectedNodeId(res.data?.target_company_id ?? null);
               setError(null);
+              onDataRefreshed?.(new Date());
             })
         : sccsApi
             .runMultiSimulation({
@@ -101,6 +110,7 @@ export function SimulationWorkbenchView({
               setExposedPage(1);
               setSelectedNodeId(res.data?.target_company_ids[0] ?? null);
               setError(null);
+              onDataRefreshed?.(new Date());
             });
 
     req.catch((err: unknown) => {
@@ -113,6 +123,17 @@ export function SimulationWorkbenchView({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!topologyExpanded || typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setTopologyExpanded(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [topologyExpanded]);
 
   const companyNameMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -134,6 +155,7 @@ export function SimulationWorkbenchView({
       setSingleResult(res.data);
       setExposedPage(1);
       setSelectedNodeId(res.data?.target_company_id ?? null);
+      onDataRefreshed?.(new Date());
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Single disruption simulation failed.");
     } finally {
@@ -157,6 +179,7 @@ export function SimulationWorkbenchView({
       setMultiResult(res.data);
       setExposedPage(1);
       setSelectedNodeId(res.data?.target_company_ids[0] ?? null);
+      onDataRefreshed?.(new Date());
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Multi-supplier simulation failed.");
     } finally {
@@ -252,397 +275,362 @@ export function SimulationWorkbenchView({
     safeExposedPage * 10
   );
 
+  const selectedExposedDetail = useMemo(() => {
+    if (!selectedNodeId) return null;
+    if (singleResult) {
+      const found = singleExposedRows.find((r) => r.company_id === selectedNodeId);
+      if (!found) return null;
+      return {
+        name: found.company_name,
+        id: found.company_id,
+        path: found.propagation_path,
+        unaffectedList: found.unaffected_suppliers_list,
+      };
+    }
+    if (multiResult) {
+      const found = multiExposedRows.find((r) => r.company_id === selectedNodeId);
+      if (!found) return null;
+      return {
+        name: found.company_name,
+        id: found.company_id,
+        path: found.shortest_propagation_path,
+        unaffectedList: found.unaffected_suppliers_list,
+      };
+    }
+    return null;
+  }, [selectedNodeId, singleResult, multiResult, singleExposedRows, multiExposedRows]);
+
+  const activeTargetSummaryLabel = singleResult
+    ? `${singleResult.target_company_name} (${singleResult.target_company_id})`
+    : multiResult
+    ? `${multiResult.num_disrupted_suppliers} targets (${multiResult.target_company_names.join(", ")})`
+    : null;
+
+  const renderCascadeLegend = () => (
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5B84B]/25 pt-3 text-xs text-[#879AB8]">
+      <div className="flex flex-wrap gap-4">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+          Target (Disrupted)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          Tier 1 (Direct)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+          Tier 2+ (Indirect)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          Buffered / Unaffected Supplier Present
+        </span>
+      </div>
+
+      {activeTargetSummaryLabel ? (
+        <span className="font-mono text-[11px] text-rose-300">{activeTargetSummaryLabel}</span>
+      ) : null}
+    </div>
+  );
+
   return (
-    <div className="flex flex-col gap-5">
-      <ScientificDisclaimer note="Simulations clone the read-only master graph (250 nodes, 445 edges), remove selected supplier(s), trace BFS cascade tiers, and evaluate unaffected recorded suppliers outside the full affected set." />
-
-      <section
-        aria-label="Disruption Simulation Controls"
-        className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
-      >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="font-display text-sm font-medium text-slate-100">
-              Disruption scenario configuration
-            </h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Single-supplier BFS traversal or simultaneous multi-supplier cascade removal
-            </p>
-          </div>
-          <div className="flex gap-1.5 rounded-lg border border-seam bg-basalt p-1" role="group" aria-label="Simulation mode selector">
-            <button
-              type="button"
-              aria-pressed={mode === "single"}
-              onClick={() => setMode("single")}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
-                mode === "single"
-                  ? "bg-[#D99B38] text-[#120D08]"
-                  : "text-[#CBB897] hover:text-slate-100"
-              }`}
-            >
-              <Zap size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span>Single supplier</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={mode === "multiple"}
-              onClick={() => setMode("multiple")}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
-                mode === "multiple"
-                  ? "bg-[#D99B38] text-[#120D08]"
-                  : "text-[#CBB897] hover:text-slate-100"
-              }`}
-            >
-              <Layers size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span>Multi-supplier</span>
-            </button>
-          </div>
-        </div>
-
-        {mode === "single" ? (
-          <form
-            className="flex flex-wrap items-center gap-2.5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void executeSingle(singleTarget, scenarioId);
-            }}
-          >
-            <label htmlFor="sim-single-target" className="sr-only">
-              Select target supplier
-            </label>
-            <select
-              id="sim-single-target"
-              value={singleTarget}
-              onChange={(e) => setSingleTarget(e.target.value)}
-              className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-64"
-            >
-              {companies.length === 0 ? (
-                <option value="nvda">Nvidia (nvda)</option>
-              ) : (
-                companies.map((c) => (
-                  <option key={c.company_id} value={c.company_id}>
-                    {c.company_name} ({c.company_id}) — Out: {c.out_degree}
-                  </option>
-                ))
-              )}
-            </select>
-
-            <label htmlFor="sim-scen-id" className="sr-only">
-              Optional scenario identifier
-            </label>
-            <input
-              id="sim-scen-id"
-              placeholder="Scenario ID (optional)"
-              value={scenarioId}
-              onChange={(e) => setScenarioId(e.target.value)}
-              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400"
-            />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841] disabled:opacity-50"
-            >
-              <Play size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span>{loading ? "Simulating" : "Execute single BFS"}</span>
-            </button>
-          </form>
-        ) : (
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <label htmlFor="sim-multi-add" className="sr-only">
-                Add supplier to simultaneous disruption set
-              </label>
-              <select
-                id="sim-multi-add"
-                value={addCandidate}
-                onChange={(e) => setAddCandidate(e.target.value)}
-                className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-64"
-              >
-                {companies.map((c) => (
-                  <option key={c.company_id} value={c.company_id}>
-                    {c.company_name} ({c.company_id}) — Out: {c.out_degree}
-                  </option>
-                ))}
-              </select>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (!multiTargets.includes(addCandidate)) {
-                    setMultiTargets((prev) => [...prev, addCandidate]);
-                  }
-                }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25"
-              >
-                <Plus size={14} strokeWidth={1.5} aria-hidden="true" />
-                <span>Add target</span>
-              </button>
-
-              <input
-                aria-label="Multi-scenario identifier"
-                placeholder="Scenario ID (optional)"
-                value={scenarioId}
-                onChange={(e) => setScenarioId(e.target.value)}
-                className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400"
-              />
-
-              <button
-                type="button"
-                disabled={loading || multiTargets.length === 0}
-                onClick={() => void executeMulti(multiTargets, scenarioId)}
-                className="ml-auto inline-flex h-9 items-center gap-2 rounded-lg bg-rose-500 px-4 text-xs font-medium text-white transition-colors hover:bg-rose-400 disabled:opacity-50"
-              >
-                <Play size={14} strokeWidth={1.5} aria-hidden="true" />
-                <span>{loading ? "Simulating" : "Run simultaneous removal"}</span>
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-400">
-                Active disruption set ({multiTargets.length})
-              </span>
-              {multiTargets.map((tid) => (
-                <span
-                  key={tid}
-                  className="inline-flex items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/12 px-2.5 py-1 text-xs font-medium text-rose-200"
-                >
-                  <span>
-                    {companyNameMap.get(tid) ?? tid} ({tid})
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={`Remove ${tid}`}
-                    onClick={() => setMultiTargets((prev) => prev.filter((item) => item !== tid))}
-                    className="rounded p-0.5 hover:bg-rose-500/25"
-                  >
-                    <Trash2 size={12} strokeWidth={1.5} aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-            </div>
-
-            {recommended.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-2 border-t border-seam pt-3">
-                <span className="text-xs text-slate-400">Phase 5 presets</span>
-                {recommended.slice(0, 5).map((rec) => {
-                  const tids = rec.target_supplier_ids
-                    .split(";")
-                    .map((s) => s.trim())
-                    .filter(Boolean);
-    return (
-                    <button
-                      key={rec.scenario_id}
-                      type="button"
-                      onClick={() => {
-                        setMultiTargets(tids);
-                        setScenarioId(rec.scenario_id);
-                        void executeMulti(tids, rec.scenario_id);
-                      }}
-                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs text-[#CBB897] transition-colors hover:border-white/25 hover:text-slate-100"
-                    >
-                      {rec.target_supplier_names}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
-        )}
-      </section>
+    <div className="flex flex-col gap-4 text-[#F8F4EA]">
+      {/* DISRUPTION SCENARIO CONFIGURATION */}
+      <SimulationConfigPanel
+        mode={mode}
+        onModeChange={setMode}
+        singleTarget={singleTarget}
+        onSingleTargetChange={setSingleTarget}
+        multiTargets={multiTargets}
+        onAddMultiTarget={(id) => {
+          if (!multiTargets.includes(id)) {
+            setMultiTargets((prev) => [...prev, id]);
+          }
+        }}
+        onRemoveMultiTarget={(id) =>
+          setMultiTargets((prev) => prev.filter((item) => item !== id))
+        }
+        addCandidate={addCandidate}
+        onAddCandidateChange={setAddCandidate}
+        scenarioId={scenarioId}
+        onScenarioIdChange={setScenarioId}
+        companies={companies}
+        companyNameMap={companyNameMap}
+        recommended={recommended}
+        loading={loading}
+        onExecuteSingle={() => void executeSingle(singleTarget, scenarioId)}
+        onExecuteMulti={() => void executeMulti(multiTargets, scenarioId)}
+        onRunPreset={(tids, presetId) => {
+          setMultiTargets(tids);
+          setScenarioId(presetId);
+          void executeMulti(tids, presetId);
+        }}
+      />
 
       {error ? (
         <div
           role="alert"
-          className="rounded-lg border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
       ) : null}
 
-      {singleResult ? (
-        <section aria-label="Single Disruption Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <MetricReadout
-            label="Disrupted supplier"
-            value={singleResult.target_company_name}
-            hint={`${singleResult.target_company_id} · Isolated removal ${singleResult.scenario_graph_removed_target ? "Yes" : "No"}`}
-            tone="crimson"
-          />
-          <MetricReadout
-            label="Downstream exposed firms"
-            value={singleResult.total_downstream_reachable}
-            hint={`Direct Tier 1 ${singleResult.total_direct_customers} · Indirect Tier 2+ ${singleResult.total_indirect_companies}`}
-          />
-          <MetricReadout
-            label="Max cascade depth"
-            value={`Tier ${singleResult.maximum_cascade_depth}`}
-            hint={`${singleResult.percentage_of_network_exposed}% of ${singleResult.master_graph_nodes_after}-firm network`}
-          />
-          <MetricReadout
-            label="Structural resilience"
-            value={`${singleResult.structural_resilience_percentage}%`}
-            hint={`${singleResult.companies_with_unaffected_suppliers} buffered · ${singleResult.companies_without_unaffected_suppliers} unbuffered`}
-            tone="emerald"
-          />
-        </section>
-      ) : null}
+      {/* SECTION 7 — FOUR SIMULATION KPI CARDS */}
+      <SimulationKpiCards singleResult={singleResult} multiResult={multiResult} />
 
-      {multiResult ? (
-        <section aria-label="Multi-Disruption Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <MetricReadout
-            label="Unique combined exposed"
-            value={multiResult.total_unique_exposed}
-            hint={`Direct ${multiResult.total_direct_customers} · Indirect ${multiResult.total_indirect_companies} (${multiResult.percentage_of_network_exposed}%)`}
-            tone="crimson"
-          />
-          <MetricReadout
-            label="Overlapping exposure"
-            value={`${multiResult.overlapping_exposed_companies_count} (${multiResult.overlap_percentage_of_exposed}%)`}
-            hint={`Individual sum ${multiResult.sum_of_individual_exposures} · ${multiResult.double_counting_avoided} double-counts avoided`}
-          />
-          <MetricReadout
-            label="Max minimum depth"
-            value={`Tier ${multiResult.maximum_cascade_depth}`}
-            hint={`Master invariant ${multiResult.master_graph_nodes_after} nodes · ${multiResult.master_graph_edges_after} edges`}
-          />
-          <MetricReadout
-            label="Structural resilience"
-            value={`${multiResult.structural_resilience_percentage}%`}
-            hint={`${multiResult.companies_with_unaffected_suppliers} buffered · ${multiResult.companies_without_unaffected_suppliers} unbuffered`}
-            tone="emerald"
-          />
-        </section>
-      ) : null}
-
-      {(singleResult || multiResult) ? (
+      {singleResult || multiResult ? (
         <>
-          <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
+          {/* SECTIONS 8 & 9 — CASCADE TOPOLOGY + TIER BREAKDOWN */}
+          <div className="grid items-stretch gap-4 lg:grid-cols-[1.45fr_1fr]">
+            {/* CASCADE PROPAGATION TOPOLOGY */}
             <section
               aria-label="Cascade Propagation Graph Overlay"
-              className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+              className="executive-panel executive-panel-gold-bright relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl p-4 sm:p-5"
             >
-              <div>
-                <h3 className="font-display text-sm font-medium text-slate-100">
-                  Cascade propagation topology
-                </h3>
-                <p className="mt-1 text-xs text-slate-400">
-                  Crimson target(s), amber Tier 1 direct, teal Tier 2+ indirect
-                </p>
-              </div>
-              <NetworkGraphCanvas
-                nodes={nodes}
-                edges={edges}
-                selectedCompanyId={selectedNodeId}
-                onSelectCompany={(id) => {
-                  setSelectedNodeId(id);
-                  onInspectCompany(id);
+              <div
+                aria-hidden="true"
+                data-testid="cascade-topology-panel-bg"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage: `url(${SUPPLYSIGHT_ASSETS.network.globalBackground})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center center",
+                  backgroundRepeat: "no-repeat",
+                  opacity: 0.34,
                 }}
-                simulationOverlay={simulationOverlay}
-                height={420}
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(6,15,31,0.82) 0%, rgba(5,12,24,0.68) 52%, rgba(4,10,21,0.88) 100%)",
+                }}
+              />
+
+              <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b border-[#E5B84B]/25 pb-2.5">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <Globe2 size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
+                    <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                      Cascade Propagation Topology
+                    </h2>
+                  </div>
+                  <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+                    Crimson target(s), amber Tier 1 direct, teal Tier 2+ indirect
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setTopologyExpanded(true)}
+                  aria-label="Expand cascade propagation topology modal"
+                  title="Expand cascade topology"
+                  className="executive-control-gold grid h-8 w-8 shrink-0 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+                >
+                  <Maximize2 size={14} aria-hidden="true" />
+                </button>
+              </header>
+
+              <div className="relative z-10">
+                <NetworkGraphCanvas
+                  nodes={nodes}
+                  edges={edges}
+                  selectedCompanyId={selectedNodeId}
+                  onSelectCompany={(id) => {
+                    setSelectedNodeId(id);
+                    onInspectCompany(id);
+                  }}
+                  simulationOverlay={simulationOverlay}
+                  height={420}
+                  variant="executive"
+                  transparentBackground
+                />
+              </div>
+
+              <div className="relative z-10">{renderCascadeLegend()}</div>
             </section>
 
-            <HorizontalBarChart
-              title="Cascade tier & redundancy breakdown"
-              subtitle="Primary bar = total exposed; slate bar = zero unaffected recorded suppliers"
-              items={activeTierItems}
-              secondaryLabel="No unaffected supplier"
-            />
+            {/* CASCADE TIER & REDUNDANCY BREAKDOWN */}
+            <div className="flex flex-col gap-3">
+              <HorizontalBarChart
+                title="Cascade Tier & Redundancy Breakdown"
+                subtitle="Primary bar = total exposed; darker secondary bar = zero unaffected recorded suppliers"
+                items={activeTierItems}
+                secondaryLabel="No unaffected supplier"
+                variant="executive"
+              />
+
+              <div className="executive-panel executive-panel-gold flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <img
+                    src={SUPPLYSIGHT_ASSETS.analytics.resilienceAnalysis}
+                    alt="Structural resilience visual"
+                    className="h-9 w-14 shrink-0 rounded border border-[#E5B84B]/40 object-cover"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 font-medium text-[#F8F4EA]">
+                      <ShieldCheck size={13} className="shrink-0 text-emerald-400" aria-hidden="true" />
+                      <span>Topological Redundancy Note</span>
+                    </div>
+                    <p className="m-0 truncate text-[11px] text-[#879AB8]">
+                      Scenarios measure structural reachability, not physical stock shortages.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
+          {/* SECTION 10 — EXPOSED DOWNSTREAM COMPANIES TABLE */}
           <section
             aria-label="Exposed Downstream Companies"
-            className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+            className="executive-panel executive-panel-gold-bright flex flex-col gap-3 rounded-xl p-4 sm:p-5"
           >
-            <div>
-              <h3 className="font-display text-sm font-medium text-slate-100">
-                Exposed downstream companies
-              </h3>
-              <p className="mt-1 text-xs text-slate-400">
-                Select any company to inspect recorded upstream suppliers and cascade path
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5B84B]/25 pb-3">
+              <div>
+                <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                  Exposed Downstream Companies
+                </h2>
+                <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+                  Select any company to inspect recorded upstream suppliers and cascade path
+                </p>
+              </div>
+              <span className="font-mono text-xs tabular-nums text-[#F5D77F]">
+                {exposedTotal} exposed firms
+              </span>
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-seam">
+            {selectedExposedDetail ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5B84B]/45 bg-[#061020] px-3.5 py-2 text-xs">
+                <div className="min-w-0">
+                  <span className="font-semibold text-[#E5B84B]">
+                    Cascade Path ({selectedExposedDetail.name}):
+                  </span>{" "}
+                  <span className="font-mono text-[11px] text-[#DDE6F3]">
+                    {selectedExposedDetail.path}
+                  </span>
+                </div>
+                <div className="font-mono text-[11px] text-[#879AB8]">
+                  Unaffected suppliers:{" "}
+                  <span className="text-emerald-300">
+                    {selectedExposedDetail.unaffectedList || "None recorded"}
+                  </span>
+                </div>
+              </div>
+            ) : null}
+
+            <div className="overflow-x-auto rounded-lg border border-[#E5B84B]/25 bg-[#050C18]/85 shadow-[inset_0_1px_0_rgba(245,215,127,0.10)]">
               {singleResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-xs text-slate-400">
-                      <th className="px-3 py-2.5 font-medium">Company</th>
-                      <th className="px-3 py-2.5 font-medium">Depth</th>
-                      <th className="px-3 py-2.5 font-medium">Immediate cascade supplier</th>
-                      <th className="px-3 py-2.5 font-medium">Recorded / Unaffected</th>
-                      <th className="px-3 py-2.5 font-medium">Resilience classification</th>
+                    <tr className="border-b border-[#E5B84B]/25 bg-[#071326] text-[11px] font-semibold tracking-wide text-[#F5D77F]">
+                      <th className="px-3.5 py-2.5">Company</th>
+                      <th className="px-3.5 py-2.5">Depth</th>
+                      <th className="px-3.5 py-2.5">Immediate Cascade Supplier</th>
+                      <th className="px-3.5 py-2.5 text-right">Recorded / Unaffected</th>
+                      <th className="px-3.5 py-2.5">Resilience Classification</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-seam/60">
-                    {pagedSingleExposed.map((row) => (
-                      <tr key={row.company_id} className="hover:bg-white/[0.02]">
-                        <td className="px-3 py-2.5">
-                          <button
-                            type="button"
-                            onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
-                          >
-                            {row.company_name}
-                          </button>
-                        </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#CBB897]">
-                          Tier {row.cascade_depth}
-                        </td>
-                        <td className="px-3 py-2.5 text-[#CBB897]">
-                          {row.immediate_supplier_in_cascade}
-                        </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
-                          {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
-                        </td>
-                        <td className="px-3 py-2.5">
-                          <StatusBadge label={row.resilience_classification} />
-                        </td>
-                      </tr>
-                    ))}
+                  <tbody className="divide-y divide-[#1A335C]/75">
+                    {pagedSingleExposed.map((row) => {
+                      const isSelected = selectedNodeId === row.company_id;
+                      return (
+                        <tr
+                          key={row.company_id}
+                          className={
+                            isSelected
+                              ? "bg-[#E5B84B]/14"
+                              : "transition-colors hover:bg-[#E5B84B]/[0.06]"
+                          }
+                        >
+                          <td className="px-3.5 py-2.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedNodeId(row.company_id);
+                                onInspectCompany(row.company_id);
+                              }}
+                              className="font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                            >
+                              {row.company_name}
+                            </button>
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#C9D3E5]">
+                            Tier {row.cascade_depth}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-[#DDE6F3]">
+                            {row.immediate_supplier_in_cascade}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                            {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
+                          </td>
+                          <td className="px-3.5 py-2.5">
+                            <StatusBadge label={row.resilience_classification} />
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               ) : multiResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-xs text-slate-400">
-                      <th className="px-3 py-2.5 font-medium">Company</th>
-                      <th className="px-3 py-2.5 font-medium">Min depth</th>
-                      <th className="px-3 py-2.5 font-medium">Disrupting sources</th>
-                      <th className="px-3 py-2.5 font-medium">Closest source</th>
-                      <th className="px-3 py-2.5 font-medium">Recorded / Unaffected</th>
-                      <th className="px-3 py-2.5 font-medium">Resilience classification</th>
+                    <tr className="border-b border-[#E5B84B]/25 bg-[#071326] text-[11px] font-semibold tracking-wide text-[#F5D77F]">
+                      <th className="px-3.5 py-2.5">Company</th>
+                      <th className="px-3.5 py-2.5">Min Depth</th>
+                      <th className="px-3.5 py-2.5">Disrupting Sources</th>
+                      <th className="px-3.5 py-2.5">Closest Source</th>
+                      <th className="px-3.5 py-2.5 text-right">Recorded / Unaffected</th>
+                      <th className="px-3.5 py-2.5">Resilience Classification</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-seam/60">
-                    {pagedMultiExposed.map((row) => (
-                      <tr key={row.company_id} className="hover:bg-white/[0.02]">
-                        <td className="px-3 py-2.5">
-                          <button
-                            type="button"
-                            onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
-                          >
-                            {row.company_name}
-                          </button>
-                        </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#CBB897]">
-                          Tier {row.min_cascade_depth}
-                        </td>
-                        <td className="px-3 py-2.5">
-                          <span className="font-mono text-slate-200">{row.disrupting_sources_count}</span>
-                          <span className="ml-2 text-slate-400">{row.disrupting_sources_list}</span>
-                        </td>
-                        <td className="px-3 py-2.5 text-[#CBB897]">{row.closest_disrupted_supplier}</td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
-                          {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
-                        </td>
-                        <td className="px-3 py-2.5">
-                          <StatusBadge label={row.resilience_classification} />
-                        </td>
-                      </tr>
-                    ))}
+                  <tbody className="divide-y divide-[#1A335C]/75">
+                    {pagedMultiExposed.map((row) => {
+                      const isSelected = selectedNodeId === row.company_id;
+                      return (
+                        <tr
+                          key={row.company_id}
+                          className={
+                            isSelected
+                              ? "bg-[#E5B84B]/14"
+                              : "transition-colors hover:bg-[#E5B84B]/[0.06]"
+                          }
+                        >
+                          <td className="px-3.5 py-2.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedNodeId(row.company_id);
+                                onInspectCompany(row.company_id);
+                              }}
+                              className="font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                            >
+                              {row.company_name}
+                            </button>
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#C9D3E5]">
+                            Tier {row.min_cascade_depth}
+                          </td>
+                          <td className="px-3.5 py-2.5">
+                            <span className="font-mono text-[#F8F4EA]">
+                              {row.disrupting_sources_count}
+                            </span>
+                            <span className="ml-2 text-[#879AB8]">{row.disrupting_sources_list}</span>
+                          </td>
+                          <td className="px-3.5 py-2.5 text-[#DDE6F3]">
+                            {row.closest_disrupted_supplier}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                            {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
+                          </td>
+                          <td className="px-3.5 py-2.5">
+                            <StatusBadge label={row.resilience_classification} />
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               ) : null}
@@ -654,8 +642,54 @@ export function SimulationWorkbenchView({
               totalItems={exposedTotal}
               onPageChange={setExposedPage}
               entityLabel="companies"
+              variant="executive"
             />
           </section>
+
+          {/* EXPANDED CASCADE TOPOLOGY MODAL */}
+          {topologyExpanded ? (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Expanded Cascade Propagation Topology"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#020710]/85 p-4 backdrop-blur-md"
+            >
+              <div className="executive-panel executive-panel-gold-bright flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 rounded-xl p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3 border-b border-[#E5B84B]/25 pb-3">
+                  <div className="flex items-center gap-2">
+                    <Globe2 size={16} className="text-[#E5B84B]" aria-hidden="true" />
+                    <h2 className="font-industrial m-0 text-sm font-semibold text-[#F8F4EA] sm:text-base">
+                      Cascade Propagation Topology — Expanded View
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setTopologyExpanded(false)}
+                    aria-label="Close expanded cascade topology modal"
+                    className="executive-control-gold inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-[#F8F4EA] hover:text-[#F5D77F]"
+                  >
+                    <Minimize2 size={13} aria-hidden="true" />
+                    <span>Close</span>
+                  </button>
+                </div>
+
+                <NetworkGraphCanvas
+                  nodes={nodes}
+                  edges={edges}
+                  selectedCompanyId={selectedNodeId}
+                  onSelectCompany={(id) => {
+                    setSelectedNodeId(id);
+                    onInspectCompany(id);
+                  }}
+                  simulationOverlay={simulationOverlay}
+                  height={560}
+                  variant="executive"
+                />
+
+                {renderCascadeLegend()}
+              </div>
+            </div>
+          ) : null}
         </>
       ) : null}
     </div>
