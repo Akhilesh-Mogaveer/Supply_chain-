@@ -233,10 +233,10 @@ export function CombinedCompareView({
         r.structural_exposure ? (
           <div className="flex flex-col gap-0.5 font-mono text-xs tabular-nums text-slate-200">
             <span>
-              Crit: <strong className="text-sky-300">{formatNumber(r.structural_exposure.structural_criticality_score)}</strong>{" "}
+              Crit: <strong className="text-[#F5B841]">{formatNumber(r.structural_exposure.structural_criticality_score)}</strong>{" "}
               ({r.structural_exposure.criticality_category})
             </span>
-            <span className="text-[11px] text-[#8B9BB4]">
+            <span className="text-[11px] text-[#A8987D]">
               Vuln: {formatNumber(r.structural_exposure.structural_vulnerability_score)} · Out:{" "}
               {r.structural_exposure.out_degree} · In: {r.structural_exposure.in_degree}
             </span>
@@ -298,7 +298,7 @@ export function CombinedCompareView({
           );
         }
         return (
-          <span className="text-[11px] text-[#8B9BB4]">
+          <span className="text-[11px] text-[#A8987D]">
             {r.limitations[0] ?? "Independent engine views preserved."}
           </span>
         );
@@ -314,8 +314,8 @@ export function CombinedCompareView({
           onClick={() => setSelectedInspectId(r.canonical_entity_id)}
           className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors ${
             selectedInspectId === r.canonical_entity_id
-              ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
-              : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
+              ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
+              : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
           }`}
         >
           <Eye size={12} aria-hidden="true" />
@@ -334,7 +334,7 @@ export function CombinedCompareView({
             <h2 className="m-0 mb-1 font-display text-base font-medium text-slate-100">
               Multi-Company Comparison Builder ({selectedIds.length} / 25 selected)
             </h2>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#A8987D]">
               Compare structural centrality and operational component dependencies side-by-side without blended scores.
             </p>
           </div>
@@ -352,7 +352,7 @@ export function CombinedCompareView({
                 runComparison(preset.ids, includeScenario);
               }}
               title={preset.description}
-              className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-[#D99B38] hover:text-white"
             >
               {preset.label}
             </button>
@@ -362,7 +362,7 @@ export function CombinedCompareView({
         {/* Directory Dropdown + Direct ID Input */}
         <div className="grid gap-3 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="cmp-directory" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="cmp-directory" className="text-[11px] font-medium text-[#A8987D]">
               Add Company from Reconciled Directory ({sortedDirectory.length})
             </label>
             <div className="flex gap-2">
@@ -375,7 +375,7 @@ export function CombinedCompareView({
                   setPickerValue("");
                   if (val) addCompanyId(val);
                 }}
-                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
               >
                 <option value="">
                   {dirLoading ? "Loading entities..." : "Select company to add..."}
@@ -400,7 +400,7 @@ export function CombinedCompareView({
             }}
             className="flex min-w-0 flex-col gap-1"
           >
-            <label htmlFor="cmp-manual-id" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="cmp-manual-id" className="text-[11px] font-medium text-[#A8987D]">
               Or Add Exact Company ID Directly
             </label>
             <div className="flex gap-2">
@@ -410,11 +410,11 @@ export function CombinedCompareView({
                 value={manualIdInput}
                 onChange={(e) => setManualIdInput(e.target.value)}
                 placeholder="e.g. nvda, amzn, wst, bg..."
-                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-sky-400 focus:outline-none"
+                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-[#D99B38] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-sky-400/50"
+                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-[#D99B38]"
               >
                 <Plus size={13} aria-hidden="true" />
                 Add
@@ -433,15 +433,15 @@ export function CombinedCompareView({
             selectedIds.map((id) => (
               <span
                 key={id}
-                className="inline-flex items-center gap-1.5 rounded-md border border-sky-400/35 bg-sky-400/10 px-2 py-1 text-xs text-sky-100"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#D99B38]/45 bg-[#D99B38]/14 px-2 py-1 text-xs text-[#F6ECD4]"
               >
                 <span>{entityLabelById.get(id) ?? id.toUpperCase()}</span>
-                <span className="font-mono text-[10px] text-sky-300">({id})</span>
+                <span className="font-mono text-[10px] text-[#F5B841]">({id})</span>
                 <button
                   type="button"
                   onClick={() => removeCompanyId(id)}
                   aria-label={`Remove ${id} from comparison`}
-                  className="ml-0.5 text-sky-200/80 hover:text-white"
+                  className="ml-0.5 text-[#E6D5B8] hover:text-white"
                 >
                   <X size={12} aria-hidden="true" />
                 </button>
@@ -465,7 +465,7 @@ export function CombinedCompareView({
             type="button"
             disabled={comparing || selectedIds.length === 0}
             onClick={() => runComparison(selectedIds, includeScenario)}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-55"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841] disabled:cursor-not-allowed disabled:opacity-55"
           >
             <GitCompare size={14} aria-hidden="true" />
             {comparing ? "Running Comparison..." : "Compare Selected Companies"}
@@ -518,7 +518,7 @@ export function CombinedCompareView({
 
             <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
               <div className="flex items-center gap-2">
-                <Layers size={15} className="text-sky-300" aria-hidden="true" />
+                <Layers size={15} className="text-[#F5B841]" aria-hidden="true" />
                 <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                   Inter-Company Links &amp; Shared Components
                 </h3>
@@ -535,7 +535,7 @@ export function CombinedCompareView({
                     {result.shared_operational_components.map((cid) => (
                       <span
                         key={cid}
-                        className="rounded border border-seam-strong bg-carbon px-2 py-0.5 font-mono text-[11px] text-sky-200"
+                        className="rounded border border-seam-strong bg-carbon px-2 py-0.5 font-mono text-[11px] text-[#F5D692]"
                       >
                         {cid}
                       </span>
@@ -593,7 +593,7 @@ export function CombinedCompareView({
               <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                 Side-by-Side Structural &amp; Operational Comparison ({result.compared_entities.length})
               </h3>
-              <p className="mt-0.5 mb-0 text-xs text-[#8B9BB4]">
+              <p className="mt-0.5 mb-0 text-xs text-[#A8987D]">
                 Preserves structural centrality, operational disclosures, and measurement boundaries separately.
               </p>
             </div>
@@ -605,7 +605,7 @@ export function CombinedCompareView({
             />
 
             {result.comparison_notes.length > 0 ? (
-              <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#8B9BB4]">
+              <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#A8987D]">
                 {result.comparison_notes.map((n, i) => (
                   <li key={i}>{n}</li>
                 ))}

@@ -102,8 +102,8 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                 }}
                 className={`h-8 rounded-lg border px-3 text-xs font-medium transition-colors ${
                   targetId === b.id
-                    ? "border-sky-400/50 bg-sky-400 text-slate-950"
-                    : "border-seam-strong bg-basalt text-[#A8B5C8] hover:border-white/25 hover:text-slate-100"
+                    ? "border-[#F5B841] bg-[#D99B38] text-[#120D08]"
+                    : "border-seam-strong bg-basalt text-[#CBB897] hover:border-white/25 hover:text-slate-100"
                 }`}
               >
                 {b.label}
@@ -193,7 +193,7 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                   <table className="w-full border-collapse text-left text-xs">
                     <caption className="sr-only">Exposed companies and unaffected supplier audit</caption>
                     <thead>
-                      <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+                      <tr className="border-b border-seam bg-basalt text-xs text-[#A8987D]">
                         <th className="px-3 py-2 font-medium">Company</th>
                         <th className="px-3 py-2 font-medium">Depth</th>
                         <th className="px-3 py-2 text-right font-medium whitespace-nowrap">
@@ -211,12 +211,12 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                             <button
                               type="button"
                               onClick={() => onInspectCompany(row.company_id)}
-                              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
+                              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
                             >
                               {row.company_name}
                             </button>
                           </td>
-                          <td className="px-3 py-2 font-mono tabular-nums text-[#A8B5C8] whitespace-nowrap">
+                          <td className="px-3 py-2 font-mono tabular-nums text-[#CBB897] whitespace-nowrap">
                             Tier {row.cascade_depth}
                           </td>
                           <td className="px-3 py-2 text-right font-mono tabular-nums text-slate-200 whitespace-nowrap">
@@ -226,10 +226,10 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                           <td className="px-3 py-2">
                             <StatusBadge label={row.resilience_classification} />
                           </td>
-                          <td className="max-w-xs px-3 py-2 text-[#A8B5C8]">
+                          <td className="max-w-xs px-3 py-2 text-[#CBB897]">
                             {row.unaffected_suppliers_list || "—"}
                           </td>
-                          <td className="max-w-xs px-3 py-2 font-mono text-[11px] text-[#8B9BB4]">
+                          <td className="max-w-xs px-3 py-2 font-mono text-[11px] text-[#A8987D]">
                             {row.propagation_path}
                           </td>
                         </tr>

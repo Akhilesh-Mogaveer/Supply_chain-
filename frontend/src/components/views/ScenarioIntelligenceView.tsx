@@ -139,8 +139,8 @@ export function ScenarioIntelligenceView({
                     onClick={() => setTypeFilter(t.id)}
                     className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${
                       typeFilter === t.id
-                        ? "bg-sky-400 text-slate-950"
-                        : "text-[#A8B5C8] hover:text-slate-100"
+                        ? "bg-[#D99B38] text-[#120D08]"
+                        : "text-[#CBB897] hover:text-slate-100"
                     }`}
                   >
                     {t.label}

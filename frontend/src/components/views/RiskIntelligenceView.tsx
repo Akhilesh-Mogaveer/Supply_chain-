@@ -126,8 +126,8 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
               onClick={() => setSubTab("criticality")}
               className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${
                 subTab === "criticality"
-                  ? "bg-sky-400 text-slate-950"
-                  : "text-[#A8B5C8] hover:text-slate-100"
+                  ? "bg-[#D99B38] text-[#120D08]"
+                  : "text-[#CBB897] hover:text-slate-100"
               }`}
             >
               Supplier Criticality ({critItems.length})
@@ -139,8 +139,8 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
               onClick={() => setSubTab("vulnerability")}
               className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${
                 subTab === "vulnerability"
-                  ? "bg-sky-400 text-slate-950"
-                  : "text-[#A8B5C8] hover:text-slate-100"
+                  ? "bg-[#D99B38] text-[#120D08]"
+                  : "text-[#CBB897] hover:text-slate-100"
               }`}
             >
               Structural Vulnerability ({vulnItems.length})
@@ -200,7 +200,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
             </select>
 
             {subTab === "criticality" ? (
-              <label className="inline-flex items-center gap-2 text-xs text-[#A8B5C8]">
+              <label className="inline-flex items-center gap-2 text-xs text-[#CBB897]">
                 <input
                   type="checkbox"
                   checked={activeOnly}
@@ -212,7 +212,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                 Active suppliers only
               </label>
             ) : (
-              <label className="inline-flex items-center gap-2 text-xs text-[#A8B5C8]">
+              <label className="inline-flex items-center gap-2 text-xs text-[#CBB897]">
                 <input
                   type="checkbox"
                   checked={singleSupplierOnly}
@@ -333,7 +333,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                             loadCriticalityBreakdown(c.company_id);
                             onInspectCompany(c.company_id);
                           }}
-                          className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
+                          className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
                         >
                           {c.company_name}
                         </button>
@@ -350,7 +350,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                       </td>
                       <td className="px-3 py-2.5 font-mono tabular-nums">{c.max_cascade_depth}</td>
                       <td className="px-3 py-2.5 font-mono tabular-nums">{c.non_resilient_downstream_count}</td>
-                      <td className="max-w-sm px-3 py-2.5 text-[#A8B5C8]">
+                      <td className="max-w-sm px-3 py-2.5 text-[#CBB897]">
                         {c.criticality_explanation}
                       </td>
                     </tr>
@@ -403,7 +403,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                       <button
                         type="button"
                         onClick={() => onInspectCompany(v.company_id)}
-                        className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
+                        className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
                       >
                         {v.company_name}
                       </button>
@@ -420,7 +420,7 @@ export function RiskIntelligenceView({ onInspectCompany }: RiskIntelligenceViewP
                     </td>
                     <td className="px-3 py-2.5 font-mono tabular-nums">{v.upstream_exposure_count}</td>
                     <td className="px-3 py-2.5 font-mono tabular-nums">{v.unbuffered_exposure_count}</td>
-                    <td className="max-w-sm px-3 py-2.5 text-[#A8B5C8]">
+                    <td className="max-w-sm px-3 py-2.5 text-[#CBB897]">
                       {v.vulnerability_explanation}
                     </td>
                   </tr>

@@ -227,7 +227,7 @@ export function OperationalCatalogFoundationView() {
     {
       key: "category",
       header: "Category",
-      render: (r) => <span className="text-xs text-[#A8B5C8]">{r.component_category}</span>,
+      render: (r) => <span className="text-xs text-[#CBB897]">{r.component_category}</span>,
     },
     {
       key: "unit",
@@ -549,7 +549,7 @@ export function CombinedComponentsFoundationView() {
     {
       key: "reason",
       header: "Scarcity Assessment",
-      render: (r) => <span className="text-xs text-[#A8B5C8]">{r.alternative_scarcity_reason}</span>,
+      render: (r) => <span className="text-xs text-[#CBB897]">{r.alternative_scarcity_reason}</span>,
     },
   ];
 
@@ -565,7 +565,7 @@ export function CombinedComponentsFoundationView() {
               setError(null);
               setLimitedOnly(e.target.checked);
             }}
-            className="accent-sky-400"
+            className="accent-amber-400"
           />
           <span>Show only components with zero verified qualified alternatives</span>
         </label>
@@ -602,7 +602,7 @@ export function PhaseO7RoadmapPanel({
       </div>
       <div>
         <h2 className="m-0 font-display text-base font-medium text-slate-100">{title}</h2>
-        <p className="mt-1.5 mb-0 max-w-2xl text-xs leading-relaxed text-[#A8B5C8]">
+        <p className="mt-1.5 mb-0 max-w-2xl text-xs leading-relaxed text-[#CBB897]">
           {description}
         </p>
       </div>
@@ -610,7 +610,7 @@ export function PhaseO7RoadmapPanel({
         <button
           type="button"
           onClick={() => onNavigateTab(overviewTab)}
-          className="inline-flex h-8 items-center rounded-lg bg-sky-400 px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300"
+          className="inline-flex h-8 items-center rounded-lg bg-[#D99B38] px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841]"
         >
           Return to live overview
         </button>

@@ -220,9 +220,9 @@ function RelationshipFlowSvg({
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-[#A8B5C8]">
+        <div className="flex flex-wrap items-center gap-3 text-[#CBB897]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 bg-sky-400" />
+            <span className="h-0.5 w-5 bg-[#D99B38]" />
             <span>Disclosed / Verified</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -246,10 +246,10 @@ function RelationshipFlowSvg({
           role="img"
           aria-label="Supplier-to-buyer operational relationship diagram"
         >
-          <text x={leftX} y={16} fill="#7C8CA4" fontSize="10" fontWeight="600">
+          <text x={leftX} y={16} fill="#A8987D" fontSize="10" fontWeight="600">
             SUPPLIERS
           </text>
-          <text x={rightX} y={16} fill="#7C8CA4" fontSize="10" fontWeight="600">
+          <text x={rightX} y={16} fill="#A8987D" fontSize="10" fontWeight="600">
             BUYERS / CUSTOMERS
           </text>
 
@@ -304,8 +304,8 @@ function RelationshipFlowSvg({
                   width={nodeW}
                   height={24}
                   rx={6}
-                  fill="#0D131F"
-                  stroke="#334155"
+                  fill="#1B150F"
+                  stroke="#7A5A32"
                   strokeWidth={1}
                 />
                 <text x={8} y={16} fill="#E2E8F0" fontSize="10.5" fontFamily="monospace">
@@ -323,8 +323,8 @@ function RelationshipFlowSvg({
                   width={nodeW}
                   height={24}
                   rx={6}
-                  fill="#0D131F"
-                  stroke="#334155"
+                  fill="#1B150F"
+                  stroke="#7A5A32"
                   strokeWidth={1}
                 />
                 <text x={8} y={16} fill="#E2E8F0" fontSize="10.5" fontFamily="monospace">
@@ -529,8 +529,8 @@ export function RelationshipExplorerView() {
         <button
           type="button"
           onClick={() => setSelectedRelKey(r.relationshipId)}
-          className={`text-left transition-colors hover:text-sky-300 ${
-            selectedRow?.relationshipId === r.relationshipId ? "text-sky-300" : "text-slate-100"
+          className={`text-left transition-colors hover:text-[#F5B841] ${
+            selectedRow?.relationshipId === r.relationshipId ? "text-[#F5B841]" : "text-slate-100"
           }`}
         >
           <div className="font-medium">
@@ -764,16 +764,16 @@ export function RelationshipExplorerView() {
       {/* Compact inline evidence counts strip (replaces 4 redundant KPI cards) */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-seam bg-carbon px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[#A8B5C8]">
+          <span className="text-[#CBB897]">
             Verified: <strong className="font-mono text-emerald-300">{countsByStatus.verified}</strong>
           </span>
-          <span className="text-[#A8B5C8]">
-            Disclosed: <strong className="font-mono text-sky-300">{countsByStatus.disclosed}</strong>
+          <span className="text-[#CBB897]">
+            Disclosed: <strong className="font-mono text-[#F5B841]">{countsByStatus.disclosed}</strong>
           </span>
-          <span className="text-[#A8B5C8]">
+          <span className="text-[#CBB897]">
             Candidate: <strong className="font-mono text-amber-300">{countsByStatus.candidate}</strong>
           </span>
-          <span className="text-[#A8B5C8]">
+          <span className="text-[#CBB897]">
             Scenario-Only:{" "}
             <strong className="font-mono text-amber-300">
               {includeScenario ? countsByStatus.scenarioOnly : "Hidden"}
@@ -839,7 +839,7 @@ export function RelationshipExplorerView() {
                     ? "border-amber-500/25 bg-amber-500/[0.06] text-amber-200/90"
                     : selectedRow.isScenarioOnly
                       ? "border-amber-400/25 bg-amber-400/[0.06] text-amber-200/90"
-                      : "border-sky-400/25 bg-sky-400/[0.06] text-sky-100"
+                      : "border-[#D99B38]/35 bg-[#D99B38]/10 text-[#F6ECD4]"
                 }`}
               >
                 {selectedRow.evidenceStatus === "candidate"
@@ -891,7 +891,7 @@ export function RelationshipExplorerView() {
                         href={selectedRow.evidenceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-sky-300 underline decoration-sky-400/40"
+                        className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-[#F5B841] underline decoration-[#D99B38]/50"
                       >
                         <ExternalLink size={11} aria-hidden="true" />
                         <span>Open cited SEC/registry filing</span>
@@ -908,7 +908,7 @@ export function RelationshipExplorerView() {
               </dl>
 
               <details className="rounded-lg border border-seam bg-basalt/70 px-3 py-2 text-xs">
-                <summary className="cursor-pointer font-medium text-[#A8B5C8] hover:text-slate-100">
+                <summary className="cursor-pointer font-medium text-[#CBB897] hover:text-slate-100">
                   Supplier facility &amp; capacity context
                 </summary>
                 <dl className="m-0 mt-2 flex flex-col gap-1.5 border-t border-seam/60 pt-2">

@@ -124,7 +124,7 @@ export function CombinedCompanyInspector({
     return (
       <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs text-[#8B9BB4]">Company ID: {companyId}</span>
+          <span className="font-mono text-xs text-[#A8987D]">Company ID: {companyId}</span>
           {onClose ? (
             <button
               type="button"
@@ -186,7 +186,7 @@ export function CombinedCompanyInspector({
         <span className="inline-flex items-center gap-1 text-xs text-slate-200">
           {r.direction === "upstream_supplier" ? (
             <>
-              <ArrowUpRight size={13} className="text-sky-300" aria-hidden="true" />
+              <ArrowUpRight size={13} className="text-[#F5B841]" aria-hidden="true" />
               Upstream Supplier
             </>
           ) : (
@@ -210,7 +210,7 @@ export function CombinedCompanyInspector({
                 setLoading(true);
                 onSwitchCompany(r.counterparty_id);
               }}
-              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 hover:text-sky-300"
+              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 hover:text-[#F5B841]"
             >
               {r.counterparty_name}
             </button>
@@ -242,7 +242,7 @@ export function CombinedCompanyInspector({
       render: (r) => {
         const href = safeExternalUrl(r.evidence_url);
         return (
-          <div className="flex max-w-[240px] flex-col gap-0.5 text-[11px] text-[#8B9BB4]">
+          <div className="flex max-w-[240px] flex-col gap-0.5 text-[11px] text-[#A8987D]">
             <span className="truncate" title={r.provenance_note ?? undefined}>
               {r.provenance_note ?? r.source_id}
             </span>
@@ -251,7 +251,7 @@ export function CombinedCompanyInspector({
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-sky-300 hover:underline"
+                className="inline-flex items-center gap-1 text-[#F5B841] hover:underline"
               >
                 Source filing {r.evidence_date ? `(${r.evidence_date})` : ""}
                 <ExternalLink size={11} aria-hidden="true" />
@@ -287,7 +287,7 @@ export function CombinedCompanyInspector({
         <span className="font-mono tabular-nums">
           <span className="text-emerald-300">{r.eligible_qualified_count}</span> /{" "}
           <span className="text-amber-300">{r.conditionally_eligible_count}</span> /{" "}
-          <span className="text-[#8B9BB4]">{r.ineligible_or_unknown_count}</span>
+          <span className="text-[#A8987D]">{r.ineligible_or_unknown_count}</span>
         </span>
       ),
     },
@@ -310,7 +310,7 @@ export function CombinedCompanyInspector({
       render: (r) => (
         <div className="flex flex-col gap-0.5">
           <StatusBadge label={r.provenance_label} variant="iris" />
-          <span className="text-[11px] text-[#8B9BB4]">{r.role_in_scenario.replaceAll("_", " ")}</span>
+          <span className="text-[11px] text-[#A8987D]">{r.role_in_scenario.replaceAll("_", " ")}</span>
         </div>
       ),
     },
@@ -341,7 +341,7 @@ export function CombinedCompanyInspector({
       header: "Inv / Alt Applied",
       align: "right",
       render: (r) => (
-        <span className="font-mono tabular-nums text-sky-300">
+        <span className="font-mono tabular-nums text-[#F5B841]">
           {r.applied_inventory_quantity !== null ? formatNumber(r.applied_inventory_quantity, 0) : "—"} /{" "}
           {r.alternative_allocated_quantity !== null ? formatNumber(r.alternative_allocated_quantity, 0) : "—"}
         </span>
@@ -376,12 +376,12 @@ export function CombinedCompanyInspector({
     {
       key: "id",
       header: "Record ID",
-      render: (r) => <span className="font-mono text-xs text-sky-300">{r.record_id ?? "—"}</span>,
+      render: (r) => <span className="font-mono text-xs text-[#F5B841]">{r.record_id ?? "—"}</span>,
     },
     {
       key: "metric",
       header: "Metric Scope",
-      render: (r) => <span className="text-xs text-[#8B9BB4]">{r.metric_source}</span>,
+      render: (r) => <span className="text-xs text-[#A8987D]">{r.metric_source}</span>,
     },
   ];
 
@@ -394,7 +394,7 @@ export function CombinedCompanyInspector({
     {
       key: "id",
       header: "Record ID",
-      render: (r) => <span className="font-mono text-xs text-sky-300">{r.record_id}</span>,
+      render: (r) => <span className="font-mono text-xs text-[#F5B841]">{r.record_id}</span>,
     },
     {
       key: "status",
@@ -409,7 +409,7 @@ export function CombinedCompanyInspector({
     {
       key: "note",
       header: "Provenance Note",
-      render: (r) => <span className="text-xs text-[#8B9BB4]">{r.provenance_note ?? r.source_id ?? "—"}</span>,
+      render: (r) => <span className="text-xs text-[#A8987D]">{r.provenance_note ?? r.source_id ?? "—"}</span>,
     },
   ];
 
@@ -430,7 +430,7 @@ export function CombinedCompanyInspector({
           <h3 className="mt-2 mb-1 font-display text-base font-medium text-slate-100 sm:text-lg">
             {data.display_name}
           </h3>
-          <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
+          <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#A8987D]">
             {data.classification_rationale}
           </p>
         </div>
@@ -447,11 +447,11 @@ export function CombinedCompanyInspector({
                 value={lookupInput}
                 onChange={(e) => setLookupInput(e.target.value)}
                 placeholder="Inspect ID (e.g. nvda, mu)..."
-                className="h-8 w-44 rounded-lg border border-seam-strong bg-basalt px-2.5 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-sky-400 focus:outline-none"
+                className="h-8 w-44 rounded-lg border border-seam-strong bg-basalt px-2.5 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-[#D99B38] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 hover:border-sky-400/50 hover:text-sky-200"
+                className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 hover:border-[#D99B38] hover:text-[#F5D692]"
               >
                 Load ID
               </button>
@@ -462,7 +462,7 @@ export function CombinedCompanyInspector({
             <button
               type="button"
               onClick={() => onInspectStructural(map.structural_company_id!)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 hover:text-sky-200"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] hover:text-[#F5D692]"
             >
               <Target size={13} aria-hidden="true" />
               Structural Inspector ({map.structural_company_id})
@@ -474,7 +474,7 @@ export function CombinedCompanyInspector({
               type="button"
               onClick={onClose}
               aria-label="Close combined company inspector"
-              className="grid h-8 w-8 place-items-center rounded-lg border border-seam bg-basalt text-[#A8B5C8] transition-colors hover:border-seam-strong hover:text-slate-100"
+              className="grid h-8 w-8 place-items-center rounded-lg border border-seam bg-basalt text-[#CBB897] transition-colors hover:border-seam-strong hover:text-slate-100"
             >
               <X size={15} aria-hidden="true" />
             </button>
@@ -486,12 +486,12 @@ export function CombinedCompanyInspector({
       <div className="rounded-lg border border-seam bg-basalt p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <GitBranch size={15} className="text-sky-300" aria-hidden="true" />
+            <GitBranch size={15} className="text-[#F5B841]" aria-hidden="true" />
             <h4 className="m-0 font-display text-xs font-medium uppercase tracking-wider text-slate-200">
               Identity Reconciliation &amp; Provenance
             </h4>
           </div>
-          <span className="font-mono text-[11px] text-[#8B9BB4]">
+          <span className="font-mono text-[11px] text-[#A8987D]">
             Confidence: {map.mapping_confidence} · Method: {map.mapping_method}
           </span>
         </div>
@@ -518,7 +518,7 @@ export function CombinedCompanyInspector({
             </dd>
           </div>
         </dl>
-        <p className="mt-2.5 mb-0 text-xs leading-relaxed text-[#A8B5C8]">
+        <p className="mt-2.5 mb-0 text-xs leading-relaxed text-[#CBB897]">
           <strong className="text-slate-200">Reconciliation evidence: </strong>
           {map.evidence}
         </p>
@@ -547,7 +547,7 @@ export function CombinedCompanyInspector({
         <div className="flex flex-col gap-3 rounded-lg border border-seam bg-basalt p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Layers size={15} className="text-sky-300" aria-hidden="true" />
+              <Layers size={15} className="text-[#F5B841]" aria-hidden="true" />
               <h4 className="m-0 font-display text-sm font-medium text-slate-100">
                 Structural Exposure (250-Node Graph)
               </h4>
@@ -559,7 +559,7 @@ export function CombinedCompanyInspector({
           </div>
 
           {!strExp ? (
-            <div className="rounded-lg border border-seam bg-carbon px-4 py-5 text-xs text-[#8B9BB4]">
+            <div className="rounded-lg border border-seam bg-carbon px-4 py-5 text-xs text-[#A8987D]">
               <UnavailableState label="Not in Structural Graph" />
               <p className="mt-2 mb-0 leading-relaxed">
                 This company is part of the operational pilot and is not represented in the 250-company
@@ -616,7 +616,7 @@ export function CombinedCompanyInspector({
                 </div>
               </dl>
 
-              <p className="m-0 text-[11px] text-[#8B9BB4]">
+              <p className="m-0 text-[11px] text-[#A8987D]">
                 Role: <strong className="text-slate-200">{strExp.structural_role ?? "Standard Node"}</strong> ·
                 WCC Component <code className="font-mono text-slate-200">{strExp.component_id ?? "—"}</code> (
                 {strExp.component_size ?? 0} nodes)
@@ -645,7 +645,7 @@ export function CombinedCompanyInspector({
           </div>
 
           {!opExp ? (
-            <div className="rounded-lg border border-seam bg-carbon px-4 py-5 text-xs text-[#8B9BB4]">
+            <div className="rounded-lg border border-seam bg-carbon px-4 py-5 text-xs text-[#A8987D]">
               <UnavailableState label="Outside 30-Company Pilot Scope" />
               <p className="mt-2 mb-0 leading-relaxed">
                 No product BOM, operational facility, or component dependency audit exists for this firm
@@ -689,7 +689,7 @@ export function CombinedCompanyInspector({
                 </div>
               </div>
 
-              <p className="m-0 text-[11px] text-[#8B9BB4]">
+              <p className="m-0 text-[11px] text-[#A8987D]">
                 Business Role: <strong className="text-slate-200">{opExp.business_role}</strong>
               </p>
             </>
@@ -762,14 +762,14 @@ export function CombinedCompanyInspector({
             Diagnostic Signals &amp; Measurement Limitations
           </h4>
           {data.risk_signals.length > 0 ? (
-            <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-sky-200/90">
+            <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#F5D692]">
               {data.risk_signals.map((sig, i) => (
                 <li key={i}>{sig}</li>
               ))}
             </ul>
           ) : null}
           {data.limitations.length > 0 ? (
-            <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#8B9BB4]">
+            <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#A8987D]">
               {data.limitations.map((lim, i) => (
                 <li key={i}>{lim}</li>
               ))}
@@ -779,7 +779,7 @@ export function CombinedCompanyInspector({
 
         <div className="flex flex-col gap-2 rounded-lg border border-seam bg-basalt p-4">
           <div className="flex items-center gap-2">
-            <FileSearch size={14} className="text-sky-300" aria-hidden="true" />
+            <FileSearch size={14} className="text-[#F5B841]" aria-hidden="true" />
             <h4 className="m-0 font-display text-xs font-medium uppercase tracking-wider text-slate-200">
               Evidence Traceability Summary
             </h4>

@@ -58,15 +58,15 @@ export function CommandSearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Command Module Search"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#040811]/75 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#080604]/80 px-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-seam-strong bg-carbon shadow-xl">
+      <div className="steampunk-panel flex w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-seam-strong bg-carbon shadow-xl">
         {/* Search Input Header */}
         <div className="flex items-center gap-2.5 border-b border-seam bg-basalt px-4 py-3">
-          <Search size={16} className="shrink-0 text-sky-400" aria-hidden="true" />
+          <Search size={16} className="shrink-0 text-[#F5B841]" aria-hidden="true" />
           <label htmlFor="command-palette-search-input" className="sr-only">
             Jump to any Supply Chain Atlas module or route
           </label>
@@ -101,7 +101,7 @@ export function CommandSearchModal({
             type="button"
             onClick={onClose}
             aria-label="Close quick search"
-            className="rounded border border-seam-strong bg-carbon px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:border-sky-400/50 hover:text-white"
+            className="rounded border border-seam-strong bg-carbon px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:border-[#D99B38] hover:text-white"
           >
             ESC
           </button>
@@ -119,7 +119,7 @@ export function CommandSearchModal({
         <div className="max-h-[380px] overflow-y-auto p-2">
           {results.length === 0 ? (
             <p className="m-0 px-3 py-8 text-center text-xs text-slate-400">
-              No Supply Chain Atlas modules match &ldquo;{query}&rdquo;.
+              No SupplySight modules match &ldquo;{query}&rdquo;.
             </p>
           ) : (
             <ul role="listbox" aria-label="Matching modules" className="m-0 flex list-none flex-col gap-1 p-0">
@@ -139,15 +139,15 @@ export function CommandSearchModal({
                       onClick={() => handleChoose(route.id)}
                       className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left transition-colors ${
                         isSelected
-                          ? "border-sky-400/40 bg-sky-400/10 text-white"
-                          : "border-transparent text-slate-300 hover:bg-white/[0.04] hover:text-white"
+                          ? "border-[#D99B38]/55 bg-[#D99B38]/14 text-white"
+                          : "border-transparent text-slate-300 hover:bg-[#D99B38]/[0.06] hover:text-white"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Icon
                           size={15}
                           aria-hidden="true"
-                          className={isSelected ? "shrink-0 text-sky-400" : "shrink-0 text-slate-400"}
+                          className={isSelected ? "shrink-0 text-[#F5B841]" : "shrink-0 text-slate-400"}
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export function CommandSearchModal({
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-sky-300">
+                      <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-[#F5B841]">
                         <span className="hidden sm:inline">{route.path}</span>
                         <ArrowRight size={12} aria-hidden="true" />
                       </div>

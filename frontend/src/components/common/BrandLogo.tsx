@@ -6,6 +6,7 @@ interface BrandLogoProps {
   variant?: "icon" | "full";
   size?: "sm" | "md" | "lg";
   subtitle?: string;
+  tone?: "cyan" | "brass";
 }
 
 const ICON_SIZE_CLASSES: Record<NonNullable<BrandLogoProps["size"]>, string> = {
@@ -22,6 +23,7 @@ export function BrandLogo({
   variant = "full",
   size = "md",
   subtitle,
+  tone = "cyan",
 }: BrandLogoProps) {
   const iconEl = (
     <img
@@ -41,11 +43,20 @@ export function BrandLogo({
       {iconEl}
       <span
         aria-hidden="true"
-        className="h-6 w-px shrink-0 bg-cyan-400/35"
+        className={`h-6 w-px shrink-0 ${
+          tone === "brass" ? "bg-[#D99B38]/45" : "bg-cyan-400/35"
+        }`}
       />
       <span className="flex flex-col leading-tight text-left">
-        <span className="text-sm font-semibold tracking-tight text-white sm:text-base">
-          Supply<span className="text-cyan-400">Sight</span>
+        <span
+          className={`text-sm font-semibold tracking-tight sm:text-base ${
+            tone === "brass" ? "font-industrial text-[#F7E8C8]" : "text-white"
+          }`}
+        >
+          Supply
+          <span className={tone === "brass" ? "text-[#F5B841]" : "text-cyan-400"}>
+            Sight
+          </span>
         </span>
         {subtitle ? (
           <span className="text-[11px] font-medium text-slate-400">{subtitle}</span>

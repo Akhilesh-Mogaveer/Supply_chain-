@@ -9,12 +9,12 @@ interface MetricReadoutProps {
 }
 
 const TONE_CLASS: Record<NonNullable<MetricReadoutProps["tone"]>, string> = {
-  default: "text-slate-100",
-  teal: "text-sky-300",
+  default: "text-[#F6ECD4]",
+  teal: "text-[#F5B841]",
   amber: "text-amber-300",
   crimson: "text-rose-400",
   emerald: "text-emerald-400",
-  iris: "text-slate-200",
+  iris: "text-[#E6D5B8]",
 };
 
 export function MetricReadout({
@@ -25,7 +25,7 @@ export function MetricReadout({
   badge,
 }: MetricReadoutProps) {
   return (
-    <article className="flex flex-col justify-between gap-2 rounded-lg border border-seam bg-carbon p-4 transition-colors duration-150 hover:border-seam-strong">
+    <article className="steampunk-panel flex flex-col justify-between gap-2 rounded-lg border border-seam bg-carbon p-4 transition-colors duration-150 hover:border-seam-strong">
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs font-medium text-slate-400">{label}</div>
         {badge ?? null}

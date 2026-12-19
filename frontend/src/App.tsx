@@ -306,7 +306,7 @@ export default function App() {
   return (
     <OperationalSimulationProvider>
     <div
-      className={`relative isolate grid min-h-screen bg-abyss text-slate-100 transition-[grid-template-columns] duration-200 ${
+      className={`steampunk-console steampunk-bg relative isolate grid min-h-screen bg-abyss text-slate-100 transition-[grid-template-columns] duration-200 ${
         sidebarCompact
           ? "md:grid-cols-[68px_minmax(0,1fr)]"
           : "md:grid-cols-[250px_minmax(0,1fr)]"
@@ -347,7 +347,7 @@ export default function App() {
                   onClick={() => selectConsoleTab(dest.targetTab)}
                   className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                     isActive
-                      ? "border-sky-400/50 bg-sky-400/12 text-white"
+                      ? "border-[#D99B38]/60 bg-[#D99B38]/15 text-[#F6ECD4]"
                       : "border-transparent text-slate-400 hover:text-slate-100"
                   }`}
                 >
@@ -355,7 +355,7 @@ export default function App() {
                     size={14}
                     strokeWidth={1.5}
                     aria-hidden="true"
-                    className={isActive ? "text-sky-400" : "text-slate-400"}
+                    className={isActive ? "text-[#F5B841]" : "text-slate-400"}
                   />
                   <span>{dest.label}</span>
                 </button>
@@ -381,11 +381,13 @@ export default function App() {
       </div>
     </div>
     {commandSearchOpen ? (
-      <CommandSearchModal
-        open={commandSearchOpen}
-        onClose={() => setCommandSearchOpen(false)}
-        onSelectTab={selectConsoleTab}
-      />
+      <div className="steampunk-console">
+        <CommandSearchModal
+          open={commandSearchOpen}
+          onClose={() => setCommandSearchOpen(false)}
+          onSelectTab={selectConsoleTab}
+        />
+      </div>
     ) : null}
     </OperationalSimulationProvider>
   );

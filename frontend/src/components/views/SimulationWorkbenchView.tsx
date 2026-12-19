@@ -276,8 +276,8 @@ export function SimulationWorkbenchView({
               onClick={() => setMode("single")}
               className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
                 mode === "single"
-                  ? "bg-sky-400 text-slate-950"
-                  : "text-[#A8B5C8] hover:text-slate-100"
+                  ? "bg-[#D99B38] text-[#120D08]"
+                  : "text-[#CBB897] hover:text-slate-100"
               }`}
             >
               <Zap size={14} strokeWidth={1.5} aria-hidden="true" />
@@ -289,8 +289,8 @@ export function SimulationWorkbenchView({
               onClick={() => setMode("multiple")}
               className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
                 mode === "multiple"
-                  ? "bg-sky-400 text-slate-950"
-                  : "text-[#A8B5C8] hover:text-slate-100"
+                  ? "bg-[#D99B38] text-[#120D08]"
+                  : "text-[#CBB897] hover:text-slate-100"
               }`}
             >
               <Layers size={14} strokeWidth={1.5} aria-hidden="true" />
@@ -341,7 +341,7 @@ export function SimulationWorkbenchView({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841] disabled:opacity-50"
             >
               <Play size={14} strokeWidth={1.5} aria-hidden="true" />
               <span>{loading ? "Simulating" : "Execute single BFS"}</span>
@@ -439,7 +439,7 @@ export function SimulationWorkbenchView({
                         setScenarioId(rec.scenario_id);
                         void executeMulti(tids, rec.scenario_id);
                       }}
-                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs text-[#A8B5C8] transition-colors hover:border-white/25 hover:text-slate-100"
+                      className="rounded-md border border-seam-strong bg-basalt px-2.5 py-1 text-xs text-[#CBB897] transition-colors hover:border-white/25 hover:text-slate-100"
                     >
                       {rec.target_supplier_names}
                     </button>
@@ -582,15 +582,15 @@ export function SimulationWorkbenchView({
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
                           >
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#CBB897]">
                           Tier {row.cascade_depth}
                         </td>
-                        <td className="px-3 py-2.5 text-[#A8B5C8]">
+                        <td className="px-3 py-2.5 text-[#CBB897]">
                           {row.immediate_supplier_in_cascade}
                         </td>
                         <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
@@ -622,19 +622,19 @@ export function SimulationWorkbenchView({
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
                           >
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                        <td className="px-3 py-2.5 font-mono tabular-nums text-[#CBB897]">
                           Tier {row.min_cascade_depth}
                         </td>
                         <td className="px-3 py-2.5">
                           <span className="font-mono text-slate-200">{row.disrupting_sources_count}</span>
                           <span className="ml-2 text-slate-400">{row.disrupting_sources_list}</span>
                         </td>
-                        <td className="px-3 py-2.5 text-[#A8B5C8]">{row.closest_disrupted_supplier}</td>
+                        <td className="px-3 py-2.5 text-[#CBB897]">{row.closest_disrupted_supplier}</td>
                         <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                           {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
                         </td>

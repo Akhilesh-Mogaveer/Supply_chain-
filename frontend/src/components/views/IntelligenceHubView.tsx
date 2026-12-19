@@ -89,14 +89,14 @@ function ModuleWorkspaceCard({
 
   return (
     <article
-      className="flex flex-col justify-between gap-4 rounded-lg border border-seam bg-basalt p-4 transition-colors duration-150 hover:border-sky-400/45"
+      className="flex flex-col justify-between gap-4 rounded-lg border border-seam bg-basalt p-4 transition-colors duration-150 hover:border-[#D99B38]"
     >
       <div className="flex flex-col gap-2.5">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-seam-strong bg-carbon text-sky-400"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-seam-strong bg-carbon text-[#D99B38]"
             >
               <Icon size={16} strokeWidth={1.6} />
             </span>
@@ -120,7 +120,7 @@ function ModuleWorkspaceCard({
           type="button"
           onClick={() => onOpen(module.id)}
           aria-label={`Open ${module.label}`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-100 transition-colors hover:border-sky-400/50 hover:text-white"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-100 transition-colors hover:border-[#D99B38] hover:text-white"
         >
           <span>Open workspace</span>
           <ArrowRight size={13} aria-hidden="true" />
@@ -157,9 +157,9 @@ export function IntelligenceHubView({
         subtitle={meta.description}
         provenance={provenance}
         accent={copy.accent}
-        icon={<Layers size={14} className="text-sky-400" aria-hidden="true" />}
+        icon={<Layers size={14} className="text-[#D99B38]" aria-hidden="true" />}
         headerAction={
-          <span className="font-mono text-[11px] tabular-nums text-sky-300">
+          <span className="font-mono text-[11px] tabular-nums text-[#F5B841]">
             {summary
               ? `${summary.total_nodes} graph nodes · ${summary.total_edges} edges`
               : health?.master_graph_nodes
@@ -172,7 +172,7 @@ export function IntelligenceHubView({
           <div className="flex items-start gap-2.5">
             <ShieldCheck
               size={15}
-              className="mt-0.5 shrink-0 text-sky-400"
+              className="mt-0.5 shrink-0 text-[#D99B38]"
               aria-hidden="true"
             />
             <p className="m-0">{copy.scopeNote}</p>

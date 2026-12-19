@@ -184,7 +184,7 @@ export function CombinedComponentScarcityView({
       align: "right",
       render: (r) => (
         <span className="font-mono tabular-nums">
-          <span className="text-sky-300">{r.disclosed_or_verified_relationships_count}</span> /{" "}
+          <span className="text-[#F5B841]">{r.disclosed_or_verified_relationships_count}</span> /{" "}
           <span className="text-amber-300">{r.candidate_relationships_count}</span>
         </span>
       ),
@@ -209,7 +209,7 @@ export function CombinedComponentScarcityView({
       key: "reason",
       header: includeScenario ? "Scarcity & Scenario Notes" : "Scarcity Assessment",
       render: (r) => (
-        <div className="flex max-w-[260px] flex-col gap-1 text-[11px] text-[#8B9BB4]">
+        <div className="flex max-w-[260px] flex-col gap-1 text-[11px] text-[#A8987D]">
           <span title={r.alternative_scarcity_reason}>{r.alternative_scarcity_reason}</span>
           {includeScenario && r.scenario_shortage_observed ? (
             <StatusBadge
@@ -232,8 +232,8 @@ export function CombinedComponentScarcityView({
             onClick={() => setSelectedComponentId(r.component_id)}
             className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
               active
-                ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
-                : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
+                ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
+                : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
             }`}
           >
             <Eye size={12} aria-hidden="true" />
@@ -285,7 +285,7 @@ export function CombinedComponentScarcityView({
         <button
           type="button"
           onClick={() => setSelectedCompanyId(r.operational_company_id || r.canonical_entity_id)}
-          className="inline-flex h-7 items-center rounded-md border border-seam bg-basalt px-2 text-[11px] font-medium text-sky-200 hover:border-sky-400/50"
+          className="inline-flex h-7 items-center rounded-md border border-seam bg-basalt px-2 text-[11px] font-medium text-[#F5D692] hover:border-[#D99B38]"
         >
           Profile
         </button>
@@ -309,14 +309,14 @@ export function CombinedComponentScarcityView({
             <h2 className="mt-2 mb-1 font-display text-base font-medium text-slate-100">
               Component Alternative Scarcity &amp; Structural Exposure
             </h2>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#A8987D]">
               Qualified manufacturing alternatives paired with linked buyers and suppliers from the 250-node graph.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigateTab("op_alternatives")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-sky-400/40 hover:text-sky-200"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-[#D99B38] hover:text-[#F5D692]"
           >
             <Boxes size={13} aria-hidden="true" />
             Alternative Compatibility Workbench
@@ -326,7 +326,7 @@ export function CombinedComponentScarcityView({
         {/* Filter Bar */}
         <div className="grid gap-3 border-t border-seam pt-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="comp-scarcity-search" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="comp-scarcity-search" className="text-[11px] font-medium text-[#A8987D]">
               Search Component or Category
             </label>
             <input
@@ -338,12 +338,12 @@ export function CombinedComponentScarcityView({
                 setPage(1);
               }}
               placeholder="Search wafer, HBM, inverter, elast..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
             />
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="comp-scarcity-industry" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="comp-scarcity-industry" className="text-[11px] font-medium text-[#A8987D]">
               Industry Filter
             </label>
             <select
@@ -354,7 +354,7 @@ export function CombinedComponentScarcityView({
                 setIndustry(e.target.value as IndustryType);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
                 <option key={ind} value={ind}>
@@ -374,7 +374,7 @@ export function CombinedComponentScarcityView({
                   setLimitedOnly(e.target.checked);
                   setPage(1);
                 }}
-                className="accent-sky-400"
+                className="accent-amber-400"
               />
               <span>Limited qualified alternatives only</span>
             </label>
@@ -461,7 +461,7 @@ export function CombinedComponentScarcityView({
               <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                 Component Scarcity Matrix ({filteredItems.length})
               </h3>
-              <span className="text-xs text-[#8B9BB4]">
+              <span className="text-xs text-[#A8987D]">
                 Limited alternatives: {summary.limited} · Formulation-only: {summary.formulationOnly}
               </span>
             </div>
@@ -502,7 +502,7 @@ export function CombinedComponentScarcityView({
                   <h3 className="mt-2 mb-0 font-display text-base font-medium text-slate-100">
                     {selectedComponent.component_name}
                   </h3>
-                  <p className="mt-1 mb-0 text-xs text-[#8B9BB4]">
+                  <p className="mt-1 mb-0 text-xs text-[#A8987D]">
                     {selectedComponent.alternative_scarcity_reason}
                   </p>
                 </div>

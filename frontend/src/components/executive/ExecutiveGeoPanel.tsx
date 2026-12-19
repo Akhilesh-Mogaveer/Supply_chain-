@@ -65,12 +65,12 @@ export function GeographicIntelligenceCard({
       subtitle="Verified pilot facilities, international hubs & disclosed corridors"
       provenance="operational"
       accent="cyan"
-      icon={<Globe2 size={14} className="text-cyan-300" aria-hidden="true" />}
+      icon={<Globe2 size={14} className="text-[#D99B38]" aria-hidden="true" />}
       headerAction={
         <button
           type="button"
           onClick={() => setShowPins((v) => !v)}
-          className="inline-flex h-7 items-center gap-1 rounded-md border border-cyan-400/30 bg-[#07182E]/90 px-2 font-mono text-[10px] text-cyan-200 transition-colors hover:border-cyan-300"
+          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#7A5A32] bg-[#14100C] px-2 font-mono text-[10px] text-[#F5D692] transition-colors hover:border-[#D99B38]"
         >
           <span>{showPins ? "3D Globe" : `Pins (${VERIFIED_GLOBE_NODES.length})`}</span>
         </button>
@@ -87,8 +87,8 @@ export function GeographicIntelligenceCard({
                 onClick={() => setActiveCategory(null)}
                 className={`rounded border px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
                   activeCategory === null
-                    ? "border-cyan-400 bg-cyan-400/15 text-cyan-100"
-                    : "border-cyan-400/20 bg-[#040D1C]/80 text-slate-300"
+                    ? "border-[#D99B38] bg-[#D99B38]/18 text-[#F6ECD4]"
+                    : "border-[#4E3A21] bg-[#14100C] text-slate-300"
                 }`}
               >
                 All ({VERIFIED_GLOBE_NODES.length})
@@ -100,25 +100,25 @@ export function GeographicIntelligenceCard({
                   onClick={() => setActiveCategory((prev) => (prev === cat ? null : cat))}
                   className={`rounded border px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
                     activeCategory === cat
-                      ? "border-cyan-400 bg-cyan-400/15 text-cyan-100"
-                      : "border-cyan-400/20 bg-[#040D1C]/80 text-slate-300"
+                      ? "border-[#D99B38] bg-[#D99B38]/18 text-[#F6ECD4]"
+                      : "border-[#4E3A21] bg-[#14100C] text-slate-300"
                   }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
-              <div className="max-h-[156px] overflow-y-auto rounded-lg border border-sky-300/16 cosmic-glass-tile divide-y divide-sky-300/10">
+              <div className="max-h-[156px] overflow-y-auto rounded-lg border border-seam cosmic-glass-tile divide-y divide-seam/60">
               {filteredPins.map((pin) => (
                 <button
                   key={pin.id}
                   type="button"
                   onClick={() => onInspectCompany(pin.companyId)}
-                  className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-cyan-400/10"
+                  className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#D99B38]/12"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 font-medium text-slate-100">
-                      <MapPin size={11} className="shrink-0 text-cyan-400" aria-hidden="true" />
+                      <MapPin size={11} className="shrink-0 text-[#F5B841]" aria-hidden="true" />
                       <span className="truncate">{pin.label}</span>
                     </div>
                     <div className="pl-3.5 font-mono text-[10px] text-slate-400">
@@ -133,7 +133,7 @@ export function GeographicIntelligenceCard({
           <div className="relative h-[196px] w-full overflow-hidden rounded-lg border border-seam bg-basalt">
             <Suspense
               fallback={
-                <div className="grid h-full w-full place-items-center font-mono text-[11px] text-sky-400">
+                <div className="grid h-full w-full place-items-center font-mono text-[11px] text-[#F5B841]">
                   Loading 3D Earth...
                 </div>
               }
@@ -157,7 +157,7 @@ export function GeographicIntelligenceCard({
 
           <div className="border-x border-seam px-2">
             <div className="text-[11px] text-slate-400">Mapped (verified)</div>
-            <div className="font-mono text-lg font-semibold tabular-nums text-sky-400">
+            <div className="font-mono text-lg font-semibold tabular-nums text-[#F5B841]">
               {combinedOverview?.mapping_status_counts.matched ?? "—"}
             </div>
           </div>
@@ -168,12 +168,12 @@ export function GeographicIntelligenceCard({
               <button
                 type="button"
                 onClick={onNavigateCombined}
-                className="font-mono text-lg font-semibold tabular-nums text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white"
+                className="font-mono text-lg font-semibold tabular-nums text-[#F5D692] underline decoration-[#D99B38]/60 underline-offset-4 hover:text-white"
               >
                 {combinedOverview?.total_reconciled_entities ?? "—"}
               </button>
             ) : (
-              <div className="font-mono text-lg font-semibold tabular-nums text-sky-300">
+              <div className="font-mono text-lg font-semibold tabular-nums text-[#F5D692]">
                 {combinedOverview?.total_reconciled_entities ?? "—"}
               </div>
             )}
@@ -218,7 +218,7 @@ export function NetworkTopologyCard({ summary, nodes }: NetworkTopologyCardProps
       subtitle="Master directed graph invariants from GET /api/v1/network/summary"
       provenance="structural"
       accent="subtle"
-      icon={<Network size={14} className="text-sky-400" aria-hidden="true" />}
+      icon={<Network size={14} className="text-[#D99B38]" aria-hidden="true" />}
     >
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <div className="rounded-lg border border-seam bg-basalt p-3">
@@ -247,7 +247,7 @@ export function NetworkTopologyCard({ summary, nodes }: NetworkTopologyCardProps
           <div className="text-[11px] font-medium text-slate-400">
             Network Density
           </div>
-          <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-sky-400">
+          <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#F5B841]">
             {summary ? summary.network_density.toFixed(5) : "—"}
           </div>
           <div className="text-[11px] text-slate-400">
@@ -303,11 +303,11 @@ export function NetworkTopologyCard({ summary, nodes }: NetworkTopologyCardProps
               <div key={row.country} className="flex flex-col gap-1 text-xs">
                 <div className="flex items-center justify-between font-mono text-[11px]">
                   <span className="truncate text-slate-200">{row.country}</span>
-                  <span className="tabular-nums text-sky-400">{row.count}</span>
+                  <span className="tabular-nums text-[#F5B841]">{row.count}</span>
                 </div>
                 <div className="h-1.5 overflow-hidden rounded bg-abyss">
                   <div
-                    className="h-full rounded bg-sky-400"
+                    className="h-full rounded bg-[#D99B38]"
                     style={{ width: `${(row.count / maxCountryCount) * 100}%` }}
                   />
                 </div>

@@ -240,7 +240,7 @@ export function NetworkGraphCanvas({
       const y2 = cy + dst.y * zoom;
 
       let stroke =
-        variant === "cosmic" ? "rgba(56, 189, 248, 0.28)" : "rgba(139, 155, 180, 0.22)";
+        variant === "cosmic" ? "rgba(217, 155, 56, 0.25)" : "rgba(184, 134, 65, 0.22)";
       let lineWidth = variant === "cosmic" ? 0.95 : 0.85;
 
       if (simulationOverlay) {
@@ -504,7 +504,7 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom in network graph"
           onClick={() => setZoom((z) => Math.min(3.5, z * 1.2))}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-sky-400/50 hover:text-white"
+          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-[#F5B841]"
         >
           <ZoomIn size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -512,7 +512,7 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom out network graph"
           onClick={() => setZoom((z) => Math.max(0.45, z * 0.85))}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-sky-400/50 hover:text-white"
+          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-[#F5B841]"
         >
           <ZoomOut size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -523,7 +523,7 @@ export function NetworkGraphCanvas({
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
-          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-sky-400/50 hover:text-white"
+          className="grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-[#F5B841]"
         >
           <LocateFixed size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>

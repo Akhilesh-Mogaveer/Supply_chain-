@@ -292,9 +292,9 @@ export function AlternativeWorkbenchView() {
         <button
           type="button"
           onClick={() => setSelectedCandidateId(r.candidate_supplier_id)}
-          className={`text-left transition-colors hover:text-sky-300 ${
+          className={`text-left transition-colors hover:text-[#F5B841] ${
             selectedCandidate?.candidate_supplier_id === r.candidate_supplier_id
-              ? "text-sky-300"
+              ? "text-[#F5B841]"
               : "text-slate-100"
           }`}
         >
@@ -368,8 +368,8 @@ export function AlternativeWorkbenchView() {
     <div className="flex flex-col gap-4">
       {/* Compact Non-Allocation Safeguard Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-2.5 text-xs">
-        <div className="flex items-center gap-2 text-[#A8B5C8]">
-          <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-sky-300" />
+        <div className="flex items-center gap-2 text-[#CBB897]">
+          <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-[#F5B841]" />
           <span>
             <strong className="text-slate-100">Read-only compatibility screening:</strong>{" "}
             Passing compatibility does not guarantee physical supply availability or quantity allocation.
@@ -442,7 +442,7 @@ export function AlternativeWorkbenchView() {
                   setSpecKeywordsText("");
                   evaluateCompatibility("gm", "comp_auto_inverter", "bwa", "", includeScenario);
                 }}
-                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-sky-200 hover:border-sky-400/50"
+                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-[#F5D692] hover:border-[#D99B38]"
               >
                 Preset: GM EV Inverter (BWA)
               </button>
@@ -452,7 +452,7 @@ export function AlternativeWorkbenchView() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-buyer" className="text-xs font-medium text-[#A8B5C8]">
+            <label htmlFor="compat-buyer" className="text-xs font-medium text-[#CBB897]">
               Buyer Company
             </label>
             <select
@@ -475,7 +475,7 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-component" className="text-xs font-medium text-[#A8B5C8]">
+            <label htmlFor="compat-component" className="text-xs font-medium text-[#CBB897]">
               Target Component
             </label>
             <select
@@ -497,7 +497,7 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-supplier" className="text-xs font-medium text-[#A8B5C8]">
+            <label htmlFor="compat-supplier" className="text-xs font-medium text-[#CBB897]">
               Disrupted Supplier (Optional)
             </label>
             <select
@@ -519,7 +519,7 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-specs" className="text-xs font-medium text-[#A8B5C8]">
+            <label htmlFor="compat-specs" className="text-xs font-medium text-[#CBB897]">
               Tech Spec Keywords
             </label>
             <input
@@ -534,11 +534,11 @@ export function AlternativeWorkbenchView() {
         </div>
 
         <details className="rounded-lg border border-seam bg-basalt/60 px-3 py-2 text-xs">
-          <summary className="cursor-pointer font-medium text-[#A8B5C8] hover:text-slate-100">
+          <summary className="cursor-pointer font-medium text-[#CBB897] hover:text-slate-100">
             Optional buyer product lookup
           </summary>
           <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-seam/60 pt-2">
-            <label htmlFor="compat-product" className="text-xs text-[#A8B5C8]">
+            <label htmlFor="compat-product" className="text-xs text-[#CBB897]">
               Buyer Product Helper:
             </label>
             <select
@@ -592,7 +592,7 @@ export function AlternativeWorkbenchView() {
           <button
             type="submit"
             disabled={evaluating}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300 disabled:opacity-60"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841] disabled:opacity-60"
           >
             <Play size={13} strokeWidth={2} aria-hidden="true" />
             <span>{evaluating ? "Evaluating..." : "Evaluate alternatives"}</span>
@@ -637,7 +637,7 @@ export function AlternativeWorkbenchView() {
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter compatibility by status">
               {(
                 [
-                  ["", `All (${result.total_candidates})`, "border-sky-400/50 bg-sky-400/12 text-sky-200"],
+                  ["", `All (${result.total_candidates})`, "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"],
                   ["eligible", `Qualified (${result.status_counts.eligible ?? 0})`, "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"],
                   ["conditionally_eligible", `Conditional (${result.status_counts.conditionally_eligible ?? 0})`, "border-amber-400/50 bg-amber-500/15 text-amber-200"],
                   ["ineligible", `Rejected (${result.status_counts.ineligible ?? 0})`, "border-rose-400/50 bg-rose-500/15 text-rose-200"],
@@ -655,7 +655,7 @@ export function AlternativeWorkbenchView() {
                   className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors ${
                     statusFilter === val
                       ? activeCls
-                      : "border-seam-strong bg-basalt text-[#A8B5C8] hover:text-slate-100"
+                      : "border-seam-strong bg-basalt text-[#CBB897] hover:text-slate-100"
                   }`}
                 >
                   {label}
@@ -801,7 +801,7 @@ export function AlternativeWorkbenchView() {
                     <h4 className="m-0 mb-1.5 text-xs font-medium text-slate-200">
                       Eligibility Reasons
                     </h4>
-                    <ul className="m-0 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#A8B5C8]">
+                    <ul className="m-0 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#CBB897]">
                       {selectedCandidate.reasons.map((reason, idx) => (
                         <li key={idx}>{reason}</li>
                       ))}

@@ -51,17 +51,17 @@ export function ProvenancePanel({
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+      className="steampunk-panel flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
     >
       <div className="flex items-start gap-2.5">
         <ShieldCheck
           size={16}
           strokeWidth={1.5}
           aria-hidden="true"
-          className="mt-0.5 shrink-0 text-sky-400"
+          className="mt-0.5 shrink-0 text-[#D99B38]"
         />
         <div>
-          <h3 className="m-0 font-display text-sm font-medium text-slate-100">{title}</h3>
+          <h3 className="font-industrial m-0 text-sm font-medium text-[#F6ECD4]">{title}</h3>
           {subtitle ? <p className="mt-1 mb-0 text-xs text-slate-400">{subtitle}</p> : null}
         </div>
       </div>

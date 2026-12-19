@@ -514,7 +514,7 @@ export function OperationalSimulationView() {
       render: (row) =>
         row.inventory.usable_physical_quantity !== null ? (
           <div className="flex flex-col items-end gap-0.5">
-            <span className="font-mono tabular-nums text-sky-300">
+            <span className="font-mono tabular-nums text-[#F5B841]">
               {formatQuantityUnit(row.inventory.applied_quantity ?? row.inventory.usable_physical_quantity, row.inventory.unit)}
             </span>
             <span className="text-[11px] text-slate-400">
@@ -562,7 +562,7 @@ export function OperationalSimulationView() {
               {formatQuantityUnit(row.residual_unmet_demand, row.demand.unit)}
             </span>
             {row.unmet_demand_pct !== null ? (
-              <span className="font-mono text-[11px] text-[#8B9BB4]">
+              <span className="font-mono text-[11px] text-[#A8987D]">
                 {row.unmet_demand_pct.toFixed(1)}% unmet
               </span>
             ) : null}
@@ -583,7 +583,7 @@ export function OperationalSimulationView() {
             onClick={() => setSelectedBuyerId(row.buyer_company_id)}
             className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors ${
               isSelected
-                ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
+                ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
                 : "border-seam bg-basalt text-slate-200 hover:border-seam-strong"
             }`}
           >
@@ -638,7 +638,7 @@ export function OperationalSimulationView() {
             <span className="font-mono tabular-nums text-slate-100">
               {formatQuantityUnit(row.capacity_value, row.capacity_unit)}
             </span>
-            <span className="font-mono text-[11px] text-sky-300">
+            <span className="font-mono text-[11px] text-[#F5B841]">
               Remaining: {formatQuantityUnit(row.remaining_pool_capacity, row.capacity_unit)}
             </span>
           </div>
@@ -650,7 +650,7 @@ export function OperationalSimulationView() {
       key: "reasons",
       header: "Eligibility Rationale",
       render: (row) => (
-        <ul className="m-0 list-disc space-y-0.5 pl-4 text-[11px] text-[#8B9BB4]">
+        <ul className="m-0 list-disc space-y-0.5 pl-4 text-[11px] text-[#A8987D]">
           {row.reasons.slice(0, 3).map((r, i) => (
             <li key={i}>{r}</li>
           ))}
@@ -688,7 +688,7 @@ export function OperationalSimulationView() {
     {
       key: "note",
       header: "Provenance Note",
-      render: (row) => <span className="text-xs text-[#8B9BB4]">{row.provenance_note}</span>,
+      render: (row) => <span className="text-xs text-[#A8987D]">{row.provenance_note}</span>,
     },
   ];
 
@@ -719,7 +719,7 @@ export function OperationalSimulationView() {
             <h2 className="mt-2 mb-1 font-display text-lg font-medium text-slate-100">
               Product-Aware Operational Disruption Simulation Workbench
             </h2>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#8B9BB4]">
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#A8987D]">
               Configure supplier, facility, component, and product disruptions directly against the
               FastAPI operational simulation engine. Real-world <strong className="text-slate-200">Evidence-Only</strong> audits
               are strictly isolated from hypothetical <strong className="text-amber-200">Scenario Stress Tests</strong>.
@@ -774,7 +774,7 @@ export function OperationalSimulationView() {
             <label
               className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors ${
                 mode === "evidence_only"
-                  ? "border-sky-400/60 bg-sky-400/[0.07]"
+                  ? "border-[#D99B38]/60 bg-[#D99B38]/12"
                   : "border-seam bg-basalt hover:border-seam-strong"
               }`}
             >
@@ -787,7 +787,7 @@ export function OperationalSimulationView() {
                   setMode("evidence_only");
                   setValidationError(null);
                 }}
-                className="mt-0.5 accent-sky-400"
+                className="mt-0.5 accent-amber-400"
               />
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -796,7 +796,7 @@ export function OperationalSimulationView() {
                   </span>
                   <StatusBadge label="Default • Real Disclosures" variant="emerald" />
                 </div>
-                <p className="m-0 text-xs leading-relaxed text-[#8B9BB4]">
+                <p className="m-0 text-xs leading-relaxed text-[#A8987D]">
                   Evaluates verified/disclosed (and optional candidate) supply relationships only.
                   Excludes scenario inventory, scenario demand, and hypothetical capacities; unknown measurements stay unknown.
                 </p>
@@ -828,7 +828,7 @@ export function OperationalSimulationView() {
                   </span>
                   <StatusBadge label="Hypothetical Assumptions" variant="iris" />
                 </div>
-                <p className="m-0 text-xs leading-relaxed text-[#8B9BB4]">
+                <p className="m-0 text-xs leading-relaxed text-[#A8987D]">
                   Applies explicitly segregated scenario assumptions from <code className="font-mono text-[11px] text-amber-200">data/operational/scenarios/</code> to
                   stress-test buffer coverage, capacity allocation, and residual unmet demand.
                 </p>
@@ -901,7 +901,7 @@ export function OperationalSimulationView() {
                 id="sim-industry"
                 value={industry}
                 onChange={(e) => handleIndustryChange(e.target.value as "" | IndustryType)}
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
               >
                 <option value="">All Industries (Auto-infer)</option>
                 {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
@@ -923,7 +923,7 @@ export function OperationalSimulationView() {
                   setDisruptedSupplierId(e.target.value);
                   setValidationError(null);
                 }}
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
               >
                 <option value="">None (Resolve via Facility ID)</option>
                 {filteredCompanies.map((c) => (
@@ -947,7 +947,7 @@ export function OperationalSimulationView() {
                   setValidationError(null);
                 }}
                 placeholder="e.g. fac_tsm_fab18"
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#5F6F87] focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#5F6F87] focus:border-[#D99B38] focus:outline-none"
               />
             </div>
 
@@ -962,7 +962,7 @@ export function OperationalSimulationView() {
                   setComponentId(e.target.value);
                   setValidationError(null);
                 }}
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
               >
                 <option value="">None (Infer from Product BOM)</option>
                 {filteredComponents.map((comp) => (
@@ -984,7 +984,7 @@ export function OperationalSimulationView() {
                   setProductId(e.target.value);
                   setValidationError(null);
                 }}
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
               >
                 <option value="">All affected products</option>
                 {filteredProducts.map((prod) => (
@@ -1008,7 +1008,7 @@ export function OperationalSimulationView() {
                   setValidationError(null);
                 }}
                 placeholder="2026 or 2026-Q1"
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#5F6F87] focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#5F6F87] focus:border-[#D99B38] focus:outline-none"
               />
             </div>
           </div>
@@ -1038,7 +1038,7 @@ export function OperationalSimulationView() {
                 value={specKeywordsText}
                 onChange={(e) => setSpecKeywordsText(e.target.value)}
                 placeholder="e.g. EUV, 800V, SiC"
-                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#5F6F87] focus:border-sky-400 focus:outline-none"
+                className="h-9 w-full min-w-0 rounded-lg border border-seam bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#5F6F87] focus:border-[#D99B38] focus:outline-none"
               />
             </div>
 
@@ -1048,7 +1048,7 @@ export function OperationalSimulationView() {
                   type="checkbox"
                   checked={includeCandidateRelationships}
                   onChange={(e) => setIncludeCandidateRelationships(e.target.checked)}
-                  className="accent-sky-400"
+                  className="accent-amber-400"
                 />
                 <span>Include unverified candidate relationships (clearly labeled separately)</span>
               </label>
@@ -1094,7 +1094,7 @@ export function OperationalSimulationView() {
         ) : null}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-seam pt-4">
-          <div className="flex items-center gap-2 text-xs text-[#8B9BB4]">
+          <div className="flex items-center gap-2 text-xs text-[#A8987D]">
             <span>Active mode:</span>
             <StatusBadge
               label={mode === "evidence_only" ? "Evidence-Only" : "Scenario Stress Test"}
@@ -1109,7 +1109,7 @@ export function OperationalSimulationView() {
             className={`inline-flex h-10 items-center gap-2 rounded-md px-5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
               mode === "scenario_stress_test"
                 ? "bg-amber-400 text-slate-950 hover:bg-amber-300"
-                : "bg-sky-400 text-slate-950 hover:bg-sky-300"
+                : "bg-[#D99B38] text-[#120D08] hover:bg-[#F5B841]"
             }`}
           >
             <Play size={14} strokeWidth={2} aria-hidden="true" />
@@ -1128,8 +1128,8 @@ export function OperationalSimulationView() {
           aria-label="Current session simulation runs"
           className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-3"
         >
-          <div className="flex items-center gap-2 text-xs text-[#8B9BB4]">
-            <History size={14} className="shrink-0 text-sky-300" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs text-[#A8987D]">
+            <History size={14} className="shrink-0 text-[#F5B841]" aria-hidden="true" />
             <span className="font-medium text-slate-200">Current Browser Session Runs</span>
             <span className="text-[11px] text-slate-400">(In-memory only · Not saved server-side)</span>
           </div>
@@ -1146,7 +1146,7 @@ export function OperationalSimulationView() {
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-colors ${
                     active
-                      ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
+                      ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
                       : "border-seam bg-basalt text-slate-300 hover:border-seam-strong"
                   }`}
                 >
@@ -1190,9 +1190,9 @@ export function OperationalSimulationView() {
                 </div>
                 <h3 className="mt-1 mb-0 font-display text-base font-medium text-slate-100">
                   Disruption Target: {result.disruption_target.disrupted_supplier_name} —{" "}
-                  <span className="text-sky-300">{result.disruption_target.component_name}</span>
+                  <span className="text-[#F5B841]">{result.disruption_target.component_name}</span>
                 </h3>
-                <p className="m-0 text-xs text-[#8B9BB4]">
+                <p className="m-0 text-xs text-[#A8987D]">
                   Supplier ID: <code className="font-mono text-slate-200">{result.disruption_target.disrupted_supplier_id}</code> ·
                   Component ID: <code className="font-mono text-slate-200">{result.disruption_target.component_id}</code> ·
                   Unit: <code className="font-mono text-slate-200">{result.disruption_target.unit}</code>
@@ -1220,11 +1220,11 @@ export function OperationalSimulationView() {
             {/* Facility & Resolution Notes */}
             {result.disruption_target.disrupted_facility_id ||
             result.disruption_target.resolution_notes.length > 0 ? (
-              <div className="rounded-lg border border-seam bg-basalt px-4 py-3 text-xs text-[#8B9BB4]">
+              <div className="rounded-lg border border-seam bg-basalt px-4 py-3 text-xs text-[#A8987D]">
                 {result.disruption_target.disrupted_facility_id ? (
                   <p className="m-0 mb-1.5 text-slate-200">
                     Targeted Facility:{" "}
-                    <code className="font-mono text-sky-300">
+                    <code className="font-mono text-[#F5B841]">
                       {result.disruption_target.disrupted_facility_id}
                     </code>{" "}
                     · Role: {result.disruption_target.disrupted_facility_role ?? "Unknown"} · Manufacturing
@@ -1315,7 +1315,7 @@ export function OperationalSimulationView() {
           <section aria-label="Actual evidence totals" className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={16} className="text-sky-300" aria-hidden="true" />
+                <ShieldCheck size={16} className="text-[#F5B841]" aria-hidden="true" />
                 <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                   Actual Disclosed & Candidate Evidence Summary
                 </h3>
@@ -1377,7 +1377,7 @@ export function OperationalSimulationView() {
             </div>
 
             {!result.totals_actual_evidence.physical_shortage_calculable_from_real_data_only ? (
-              <div className="rounded-lg border border-seam bg-basalt px-4 py-3 text-xs leading-relaxed text-[#8B9BB4]">
+              <div className="rounded-lg border border-seam bg-basalt px-4 py-3 text-xs leading-relaxed text-[#A8987D]">
                 <strong className="text-slate-200">Why physical shortage is unknown in real evidence: </strong>
                 Public SEC and corporate disclosures do not disclose component-level physical buffer quantities,
                 per-buyer physical procurement demand, or available supplier capacity. Financial balance-sheet
@@ -1470,7 +1470,7 @@ export function OperationalSimulationView() {
                   {accountingIdentity ? (
                     <div className="rounded-lg border border-amber-400/20 bg-basalt px-4 py-2.5 font-mono text-xs text-slate-200">
                       Backend Accounting Check:{" "}
-                      <span className="text-sky-300">
+                      <span className="text-[#F5B841]">
                         {formatNumber(result.totals_scenario_stress_test.total_scenario_inventory_applied)}
                       </span>{" "}
                       (inventory) +{" "}
@@ -1526,8 +1526,8 @@ export function OperationalSimulationView() {
               )}
             </section>
           ) : (
-            <div className="flex items-center gap-2.5 rounded-lg border border-seam bg-basalt px-4 py-3 text-xs text-[#8B9BB4]">
-              <ShieldAlert size={15} className="shrink-0 text-sky-300" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 rounded-lg border border-seam bg-basalt px-4 py-3 text-xs text-[#A8987D]">
+              <ShieldAlert size={15} className="shrink-0 text-[#F5B841]" aria-hidden="true" />
               <span>
                 <strong>Scenario Stress-Test Totals Isolated:</strong>{" "}
                 <code className="font-mono text-slate-200">totals_scenario_stress_test</code> is{" "}
@@ -1573,7 +1573,7 @@ export function OperationalSimulationView() {
                       <EvidenceStatusBadge status={selectedBuyer.relationship_evidence_status} />
                       <StatusBadge label={formatShortageStatus(selectedBuyer.shortage_status)} variant="neutral" />
                     </div>
-                    <p className="mt-1 mb-0 text-xs text-[#8B9BB4]">
+                    <p className="mt-1 mb-0 text-xs text-[#A8987D]">
                       Relationship: <code className="font-mono text-slate-200">{selectedBuyer.relationship_id}</code> ·
                       Match basis: {selectedBuyer.relationship_match_basis}
                       {selectedBuyer.evidence_date ? ` · Evidence date: ${selectedBuyer.evidence_date}` : ""}
@@ -1584,7 +1584,7 @@ export function OperationalSimulationView() {
                       href={safeExternalUrl(selectedBuyer.evidence_url) ?? undefined}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-seam bg-carbon px-2.5 text-xs text-sky-300 hover:border-sky-400/50"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-seam bg-carbon px-2.5 text-xs text-[#F5B841] hover:border-[#D99B38]"
                     >
                       Source filing
                       <ExternalLink size={12} aria-hidden="true" />
@@ -1689,7 +1689,7 @@ export function OperationalSimulationView() {
                           header: "Remaining Pool",
                           align: "right",
                           render: (a) => (
-                            <span className="font-mono text-sky-300">
+                            <span className="font-mono text-[#F5B841]">
                               {formatQuantityUnit(a.remaining_pool_capacity, a.unit)}
                             </span>
                           ),
@@ -1716,7 +1716,7 @@ export function OperationalSimulationView() {
                 ) : null}
 
                 {selectedBuyer.notes.length > 0 ? (
-                  <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#8B9BB4]">
+                  <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#A8987D]">
                     {selectedBuyer.notes.map((n, idx) => (
                       <li key={idx}>{n}</li>
                     ))}

@@ -103,7 +103,7 @@ export function CombinedMappingExplorerView({
       render: (r) => (
         <div className="font-mono text-xs">
           <div>
-            Str: <span className="text-sky-300">{r.entity_mapping.structural_company_id ?? "—"}</span>
+            Str: <span className="text-[#F5B841]">{r.entity_mapping.structural_company_id ?? "—"}</span>
           </div>
           <div>
             Op: <span className="text-emerald-300">{r.entity_mapping.operational_company_id ?? "—"}</span>
@@ -127,7 +127,7 @@ export function CombinedMappingExplorerView({
       key: "evidence",
       header: "Identity Proof",
       render: (r) => (
-        <div className="max-w-[320px] text-xs leading-relaxed text-[#A8B5C8]">
+        <div className="max-w-[320px] text-xs leading-relaxed text-[#CBB897]">
           <div>{r.entity_mapping.evidence}</div>
           {r.entity_mapping.ambiguity_reason ? (
             <div className="mt-0.5 text-rose-300">Ambiguous: {r.entity_mapping.ambiguity_reason}</div>
@@ -145,8 +145,8 @@ export function CombinedMappingExplorerView({
           onClick={() => setSelectedCompanyId(r.canonical_entity_id)}
           className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
             selectedCompanyId === r.canonical_entity_id
-              ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
-              : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
+              ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
+              : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
           }`}
         >
           <Eye size={12} aria-hidden="true" />
@@ -188,7 +188,7 @@ export function CombinedMappingExplorerView({
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="map-search" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="map-search" className="text-[11px] font-medium text-[#A8987D]">
               Search Company or Proof
             </label>
             <input
@@ -200,12 +200,12 @@ export function CombinedMappingExplorerView({
                 setPage(1);
               }}
               placeholder="Search ID, name, LEI, CIK..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
             />
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="map-status" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="map-status" className="text-[11px] font-medium text-[#A8987D]">
               Mapping Status
             </label>
             <select
@@ -215,7 +215,7 @@ export function CombinedMappingExplorerView({
                 setMappingFilter(e.target.value as "" | MappingStatus);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All statuses</option>
               <option value="matched">Matched</option>
@@ -226,7 +226,7 @@ export function CombinedMappingExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="map-scope" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="map-scope" className="text-[11px] font-medium text-[#A8987D]">
               Dataset Presence
             </label>
             <select
@@ -236,7 +236,7 @@ export function CombinedMappingExplorerView({
                 setEngineScope(e.target.value as EngineScopeFilter);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All entities</option>
               <option value="both">Matched in both engines</option>

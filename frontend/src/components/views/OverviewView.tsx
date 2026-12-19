@@ -243,9 +243,9 @@ export function OverviewView({
           subtitle="Interactive 250-company, 445-directed-link master supply network"
           provenance="structural"
           accent="cyan"
-          icon={<Globe2 size={14} className="text-sky-400" aria-hidden="true" />}
+          icon={<Globe2 size={14} className="text-[#D99B38]" aria-hidden="true" />}
           headerAction={
-            <span className="font-mono text-[11px] tabular-nums text-sky-300">
+            <span className="font-mono text-[11px] tabular-nums text-[#F5B841]">
               {graphTotals
                 ? `${graphTotals.nodes} companies · ${graphTotals.edges} directed links`
                 : `${graphNodes.length} companies · ${graphEdges.length} links`}
@@ -269,7 +269,7 @@ export function OverviewView({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search companies (e.g. Nvidia, TSMC, Amazon)..."
-                  className="h-8 w-full rounded-md border border-seam-strong bg-carbon pl-8 pr-2.5 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+                  className="h-8 w-full rounded-md border border-seam-strong bg-carbon pl-8 pr-2.5 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export function OverviewView({
                 id="exec-graph-sector"
                 value={sectorFilter}
                 onChange={(e) => setSectorFilter(e.target.value)}
-                className="h-8 rounded-md border border-seam-strong bg-carbon px-2.5 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+                className="h-8 rounded-md border border-seam-strong bg-carbon px-2.5 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
               >
                 <option value="">All sectors ({sectors.length})</option>
                 {sectors.map((sec) => (
@@ -293,7 +293,7 @@ export function OverviewView({
 
             <div className="flex items-center gap-2 font-mono text-[10px] text-slate-300">
               {highlightIds ? (
-                <span className="rounded border border-sky-400/35 bg-sky-400/10 px-2 py-0.5 text-sky-300">
+                <span className="rounded border border-[#D99B38]/45 bg-[#D99B38]/12 px-2 py-0.5 text-[#F5B841]">
                   {highlightIds.size} highlighted
                 </span>
               ) : null}
@@ -301,7 +301,7 @@ export function OverviewView({
                 <button
                   type="button"
                   onClick={() => setSelectedGraphNodeId(null)}
-                  className="rounded border border-seam-strong bg-carbon px-2 py-0.5 text-sky-300 hover:border-sky-400"
+                  className="rounded border border-seam-strong bg-carbon px-2 py-0.5 text-[#F5B841] hover:border-[#D99B38]"
                 >
                   Clear selection
                 </button>
@@ -337,7 +337,7 @@ export function OverviewView({
                     <span className="font-semibold text-white">
                       {selectedGraphNode.company_name}
                     </span>
-                    <span className="font-mono text-[11px] text-sky-300">
+                    <span className="font-mono text-[11px] text-[#F5B841]">
                       ({selectedGraphNode.company_id})
                     </span>
                     <span className="font-mono text-[11px] text-slate-400">
@@ -364,7 +364,7 @@ export function OverviewView({
                   <button
                     type="button"
                     onClick={() => onInspectCompany(selectedGraphNode.company_id)}
-                    className="h-8 rounded-md border border-sky-400/40 bg-sky-400/12 px-3 text-xs font-semibold text-sky-200 hover:bg-sky-400/20"
+                    className="h-8 rounded-md border border-[#D99B38]/55 bg-[#D99B38]/15 px-3 text-xs font-semibold text-[#F6ECD4] hover:bg-[#D99B38]/25"
                   >
                     Inspect Profile
                   </button>
@@ -376,7 +376,7 @@ export function OverviewView({
                         `single_${selectedGraphNode.company_id}`
                       )
                     }
-                    className="inline-flex h-8 items-center gap-1 rounded-md border border-amber-400/40 bg-amber-400/12 px-3 text-xs font-semibold text-amber-200 hover:bg-amber-400/20"
+                    className="inline-flex h-8 items-center gap-1 rounded-md border border-[#F5B841]/60 bg-[#D99B38] px-3 text-xs font-semibold text-[#120D08] hover:bg-[#F5B841]"
                   >
                     <Play size={12} aria-hidden="true" />
                     <span>Simulate</span>
@@ -422,7 +422,7 @@ export function OverviewView({
           }
           provenance="structural"
           accent="cyan"
-          icon={<BarChart3 size={14} className="text-sky-400" aria-hidden="true" />}
+          icon={<BarChart3 size={14} className="text-[#D99B38]" aria-hidden="true" />}
         >
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-lg border border-seam bg-basalt p-3">
@@ -461,7 +461,7 @@ export function OverviewView({
 
             <div className="rounded-lg border border-seam bg-basalt p-3">
               <div className="text-[11px] font-medium text-slate-400">Cascade Depth</div>
-              <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-sky-300">
+              <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#F5B841]">
                 {resilienceFocus ? `${resilienceFocus.maximum_cascade_depth} tiers` : "—"}
               </div>
               <div className="mt-0.5 text-[11px] text-slate-400">
@@ -478,7 +478,7 @@ export function OverviewView({
               <span className="text-xs font-semibold text-slate-300">
                 Top 3 Critical Suppliers
               </span>
-              <span className="text-[11px] text-sky-400">Click to inspect</span>
+              <span className="text-[11px] text-[#F5B841]">Click to inspect</span>
             </div>
 
             <div className="flex flex-col divide-y divide-seam rounded-lg border border-seam bg-basalt">
@@ -490,7 +490,7 @@ export function OverviewView({
                     setSelectedGraphNodeId(item.company_id);
                     onInspectCompany(item.company_id);
                   }}
-                  className="flex w-full items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-white/[0.04]"
+                  className="flex w-full items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[#D99B38]/[0.06]"
                 >
                   <div className="min-w-0">
                     <div className="truncate text-xs font-medium text-slate-100">
@@ -522,7 +522,7 @@ export function OverviewView({
           subtitle="Criticality vs. structural vulnerability across 250 recorded companies"
           provenance="structural"
           accent="subtle"
-          icon={<TrendingUp size={14} className="text-sky-400" aria-hidden="true" />}
+          icon={<TrendingUp size={14} className="text-[#D99B38]" aria-hidden="true" />}
           className="h-full"
         >
           <ScatterRiskChart
@@ -541,7 +541,7 @@ export function OverviewView({
           subtitle="Leading curated disruption scenarios, verified geographic footprint & data-quality status"
           provenance="combined"
           accent="subtle"
-          icon={<BarChart3 size={14} className="text-sky-400" aria-hidden="true" />}
+          icon={<BarChart3 size={14} className="text-[#D99B38]" aria-hidden="true" />}
           className="h-full justify-between"
         >
           {/* Two Most Relevant Curated Disruption Scenarios */}
@@ -564,7 +564,7 @@ export function OverviewView({
                   className="flex items-center justify-between gap-2.5 rounded-lg border border-seam bg-basalt px-3 py-2.5"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="grid h-6 w-7 shrink-0 place-items-center rounded border border-seam-strong bg-carbon font-mono text-[11px] font-semibold text-sky-300">
+                    <span className="grid h-6 w-7 shrink-0 place-items-center rounded border border-seam-strong bg-carbon font-mono text-[11px] font-semibold text-[#F5B841]">
                       S{idx + 1}
                     </span>
                     <div className="min-w-0">
@@ -585,7 +585,7 @@ export function OverviewView({
                     <button
                       type="button"
                       onClick={() => onRunRecommendedScenario(targetIds, rec.scenario_id)}
-                      className="rounded-md border border-sky-400/40 bg-sky-400/12 px-2.5 py-1 text-[11px] font-semibold text-sky-200 transition-colors hover:bg-sky-400/20"
+                      className="rounded-md border border-[#D99B38]/55 bg-[#D99B38]/15 px-2.5 py-1 text-[11px] font-semibold text-[#F5D692] transition-colors hover:bg-[#D99B38]/28"
                     >
                       Run
                     </button>
@@ -598,7 +598,7 @@ export function OverviewView({
           {/* Compact Geographic Intelligence Preview */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
             <div className="flex items-center gap-2">
-              <MapPin size={14} className="shrink-0 text-sky-400" aria-hidden="true" />
+              <MapPin size={14} className="shrink-0 text-[#D99B38]" aria-hidden="true" />
               <div>
                 <div className="text-xs font-medium text-slate-100">
                   Geographic Intelligence Preview
@@ -609,7 +609,7 @@ export function OverviewView({
                 </div>
               </div>
             </div>
-            <span className="font-mono text-[11px] text-sky-300">
+            <span className="font-mono text-[11px] text-[#F5B841]">
               {combOverview
                 ? `${combOverview.mapping_status_counts.matched}/${combOverview.total_reconciled_entities} matched`
                 : "No synthetic coords"}

@@ -66,11 +66,11 @@ export function ScatterRiskChart({
           ) : null}
         </div>
         {hovered ? (
-          <span className="shrink-0 font-mono text-xs tabular-nums text-teal-300">
+          <span className="shrink-0 font-mono text-xs tabular-nums text-[#F5B841]">
             {hovered.label} ({hovered.x.toFixed(1)}, {hovered.y.toFixed(1)})
           </span>
         ) : (
-          <span className="shrink-0 font-mono text-xs tabular-nums text-[#8B9BB4]">
+          <span className="shrink-0 font-mono text-xs tabular-nums text-[#A8987D]">
             {points.length} firms
           </span>
         )}
@@ -92,7 +92,7 @@ export function ScatterRiskChart({
                 y1={y}
                 x2={width - padR}
                 y2={y}
-                stroke={variant === "cosmic" ? "rgba(56, 189, 248, 0.16)" : "#1E293B"}
+                stroke={variant === "cosmic" ? "rgba(217, 155, 56, 0.16)" : "#3B2D1B"}
                 strokeDasharray="3 3"
               />
               <line
@@ -100,14 +100,14 @@ export function ScatterRiskChart({
                 y1={padT}
                 x2={x}
                 y2={height - padB}
-                stroke={variant === "cosmic" ? "rgba(56, 189, 248, 0.16)" : "#1E293B"}
+                stroke={variant === "cosmic" ? "rgba(217, 155, 56, 0.16)" : "#3B2D1B"}
                 strokeDasharray="3 3"
               />
               <text
                 x={padL - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#8B9BB4"
+                fill="#A8987D"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -117,7 +117,7 @@ export function ScatterRiskChart({
                 x={x}
                 y={height - padB + 15}
                 textAnchor="middle"
-                fill="#8B9BB4"
+                fill="#A8987D"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -131,9 +131,9 @@ export function ScatterRiskChart({
           x={padL + plotW / 2}
           y={height - 4}
           textAnchor="middle"
-          fill="#CBD5E1"
+          fill="#DECBA8"
           fontSize="11"
-          fontFamily="Public Sans, sans-serif"
+          fontFamily="Inter, sans-serif"
         >
           {xLabel}
         </text>
@@ -141,9 +141,9 @@ export function ScatterRiskChart({
           x={14}
           y={padT + plotH / 2}
           textAnchor="middle"
-          fill="#CBD5E1"
+          fill="#DECBA8"
           fontSize="11"
-          fontFamily="Public Sans, sans-serif"
+          fontFamily="Inter, sans-serif"
           transform={`rotate(-90 14 ${padT + plotH / 2})`}
         >
           {yLabel}
@@ -156,8 +156,8 @@ export function ScatterRiskChart({
               y1={padT}
               x2={toX(hovered.x)}
               y2={height - padB}
-              stroke="#38BDF8"
-              strokeOpacity={0.35}
+              stroke="#D99B38"
+              strokeOpacity={0.45}
               strokeDasharray="3 3"
             />
             <line
@@ -165,8 +165,8 @@ export function ScatterRiskChart({
               y1={toY(hovered.y)}
               x2={width - padR}
               y2={toY(hovered.y)}
-              stroke="#38BDF8"
-              strokeOpacity={0.35}
+              stroke="#D99B38"
+              strokeOpacity={0.45}
               strokeDasharray="3 3"
             />
           </g>

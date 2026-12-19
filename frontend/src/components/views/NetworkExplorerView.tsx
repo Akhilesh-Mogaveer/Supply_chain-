@@ -327,16 +327,16 @@ export function NetworkExplorerView({
                     <button
                       type="button"
                       onClick={() => onSelectCompany(c.company_id)}
-                      className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
+                      className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#D99B38]"
                     >
                       {c.company_name}
                     </button>
                   </td>
                   <td className="px-3 py-2.5 font-mono text-slate-400">{c.company_id}</td>
-                  <td className="px-3 py-2.5 text-[#A8B5C8]">
+                  <td className="px-3 py-2.5 text-[#CBB897]">
                     {c.sector ?? "—"} · {c.country ?? "—"}
                   </td>
-                  <td className="px-3 py-2.5 text-[#A8B5C8]">{c.structural_role ?? "—"}</td>
+                  <td className="px-3 py-2.5 text-[#CBB897]">{c.structural_role ?? "—"}</td>
                   <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">
                     {c.in_degree}
                   </td>
@@ -349,7 +349,7 @@ export function NetworkExplorerView({
                       <StatusBadge label={c.criticality_category} showIcon={false} />
                     ) : null}
                   </td>
-                  <td className="px-3 py-2.5 font-mono tabular-nums text-[#A8B5C8]">
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-[#CBB897]">
                     {c.structural_vulnerability_score?.toFixed(2) ?? "0.00"}
                   </td>
                 </tr>

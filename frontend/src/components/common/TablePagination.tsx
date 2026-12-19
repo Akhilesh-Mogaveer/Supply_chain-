@@ -48,7 +48,7 @@ export function TablePagination({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-      <p className="m-0 font-mono text-xs tabular-nums text-[#8B9BB4]">
+      <p className="m-0 font-mono text-xs tabular-nums text-[#A8987D]">
         {totalItems > 0
           ? `Showing ${startEntry}–${endEntry} of ${totalItems} ${entityLabel}`
           : `Showing 0 of 0 ${entityLabel}`}
@@ -62,7 +62,7 @@ export function TablePagination({
           type="button"
           disabled={safePage <= 1}
           onClick={() => onPageChange(Math.max(1, safePage - 1))}
-          className="h-8 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-8 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
@@ -77,8 +77,8 @@ export function TablePagination({
               onClick={() => onPageChange(tok)}
               className={`min-w-8 h-8 rounded-md border px-2 font-mono text-xs tabular-nums transition-colors ${
                 tok === safePage
-                  ? "border-sky-400 bg-sky-400 font-semibold text-slate-950"
-                  : "border-seam-strong bg-basalt text-slate-300 hover:border-sky-400/50 hover:text-white"
+                  ? "border-[#F5B841] bg-[#D99B38] font-semibold text-[#120D08]"
+                  : "border-seam-strong bg-basalt text-slate-300 hover:border-[#D99B38] hover:text-white"
               }`}
             >
               {tok}
@@ -98,7 +98,7 @@ export function TablePagination({
           type="button"
           disabled={safePage >= totalPages}
           onClick={() => onPageChange(Math.min(totalPages, safePage + 1))}
-          className="h-8 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-8 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next
         </button>

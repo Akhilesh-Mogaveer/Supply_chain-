@@ -148,7 +148,7 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
     {
       key: "meaning",
       header: "Evidence Criteria",
-      render: (r) => <span className="text-xs leading-relaxed text-[#A8B5C8]">{r.description}</span>,
+      render: (r) => <span className="text-xs leading-relaxed text-[#CBB897]">{r.description}</span>,
     },
   ];
 
@@ -176,13 +176,13 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
             type="button"
             disabled={refreshing}
             onClick={() => handleRefresh(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 disabled:opacity-60"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] disabled:opacity-60"
           >
             <RefreshCw
               size={13}
               strokeWidth={1.5}
               aria-hidden="true"
-              className={refreshing ? "animate-spin text-sky-300" : "text-slate-400"}
+              className={refreshing ? "animate-spin text-[#F5B841]" : "text-slate-400"}
             />
             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
           </button>

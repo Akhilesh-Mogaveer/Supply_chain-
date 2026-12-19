@@ -67,12 +67,12 @@ export function HorizontalBarChart({
       className={
         variant === "cosmic"
           ? "flex flex-col gap-3"
-          : "flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
+          : "steampunk-panel flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
       }
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-          <h3 className="m-0 text-sm font-semibold tracking-tight text-slate-100">
+          <h3 className="font-industrial m-0 text-sm font-semibold tracking-[0.03em] text-[#F6ECD4]">
             {title}
           </h3>
           {subtitle ? (
@@ -85,13 +85,13 @@ export function HorizontalBarChart({
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-sky-400/50 hover:text-white"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-[#D99B38] hover:text-white"
         >
           <Table
             size={15}
             strokeWidth={1.5}
             aria-hidden="true"
-            className="text-sky-400"
+            className="text-[#F5B841]"
           />
           <span>{showTable ? "Bar view" : "Table view"}</span>
         </button>
@@ -103,13 +103,7 @@ export function HorizontalBarChart({
         <div className="overflow-x-auto rounded-lg border border-seam bg-basalt">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr
-                className={`border-b text-xs ${
-                  variant === "cosmic"
-                    ? "border-sky-300/16 bg-[#081934]/65 text-slate-300"
-                    : "border-seam bg-basalt text-[#8B9BB4]"
-                }`}
-              >
+              <tr className="border-b border-seam bg-basalt text-xs text-[#A8987D]">
                 <th className="px-3.5 py-2.5 font-medium">Entity</th>
                 <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
                   Value{unit ? ` (${unit})` : ""}
@@ -124,16 +118,12 @@ export function HorizontalBarChart({
                 ) : null}
               </tr>
             </thead>
-            <tbody
-              className={
-                variant === "cosmic" ? "divide-y divide-sky-300/10" : "divide-y divide-seam/60"
-              }
-            >
+            <tbody className="divide-y divide-seam/60">
               {items.map((item) => (
                 <tr
                   key={item.id}
                   className={
-                    selectedId === item.id ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
+                    selectedId === item.id ? "bg-[#D99B38]/[0.12]" : "hover:bg-[#D99B38]/[0.05]"
                   }
                 >
                   <td className="px-3 py-2.5 text-slate-200">
@@ -141,11 +131,7 @@ export function HorizontalBarChart({
                       <button
                         type="button"
                         onClick={() => onSelect(item)}
-                        className={`text-left font-medium text-slate-100 underline underline-offset-4 transition-colors ${
-                          variant === "cosmic"
-                            ? "decoration-cyan-300/30 hover:text-cyan-200 hover:decoration-cyan-300/70"
-                            : "decoration-white/20 hover:text-teal-300 hover:decoration-teal-400/50"
-                        }`}
+                        className="text-left font-medium text-slate-100 underline decoration-[#D99B38]/40 underline-offset-4 transition-colors hover:text-[#F5B841] hover:decoration-[#F5B841]"
                       >
                         {item.label}
                       </button>
@@ -181,7 +167,7 @@ export function HorizontalBarChart({
                 ? Math.max(0, Math.min(100, (item.secondaryValue / computedMax) * 100))
                 : null;
             const isSelected = selectedId === item.id;
-            const barColor = item.color ?? "#38BDF8";
+            const barColor = item.color ?? "#D99B38";
 
             return (
               <div
@@ -192,8 +178,8 @@ export function HorizontalBarChart({
                     : "grid-cols-[minmax(88px,120px)_minmax(0,1fr)_auto] sm:grid-cols-[minmax(120px,200px)_minmax(0,1fr)_auto]"
                 } ${
                   isSelected
-                    ? "bg-white/[0.06] ring-1 ring-sky-400/35"
-                    : "hover:bg-white/[0.03]"
+                    ? "bg-[#D99B38]/12 ring-1 ring-[#D99B38]/50"
+                    : "hover:bg-[#D99B38]/[0.05]"
                 }`}
               >
                 <div className="min-w-0">
@@ -202,7 +188,7 @@ export function HorizontalBarChart({
                       type="button"
                       onClick={() => onSelect(item)}
                       title={item.label}
-                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-sky-300"
+                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-[#F5B841]"
                     >
                       {item.label}
                     </button>

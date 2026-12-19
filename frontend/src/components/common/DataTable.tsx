@@ -28,11 +28,11 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-seam bg-carbon">
+    <div className="steampunk-panel overflow-x-auto rounded-lg border border-seam bg-carbon">
       <table className="w-full border-collapse text-left text-xs">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-seam bg-basalt text-xs text-[#8B9BB4]">
+          <tr className="border-b border-seam bg-basalt text-xs text-[#A8987D]">
             {columns.map((col) => (
               <th
                 key={col.key}
@@ -48,7 +48,7 @@ export function DataTable<T>({
         </thead>
         <tbody className="divide-y divide-seam/60">
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="transition-colors hover:bg-white/[0.025]">
+            <tr key={rowKey(row)} className="transition-colors hover:bg-[#D99B38]/[0.05]">
               {columns.map((col) => (
                 <td
                   key={col.key}
@@ -105,7 +105,7 @@ export function FilterBar({
               value={searchValue ?? ""}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-9 w-full max-w-[240px] min-w-[160px] rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full max-w-[240px] min-w-[160px] rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
             />
           </div>
         ) : null}
@@ -119,7 +119,7 @@ export function FilterBar({
               id={sel.id}
               value={sel.value}
               onChange={(e) => sel.onChange(e.target.value)}
-              className="h-9 w-full max-w-full min-w-0 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full max-w-full min-w-0 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               {sel.options.map((opt) => (
                 <option key={opt.value} value={opt.value}>

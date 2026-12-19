@@ -128,7 +128,7 @@ export function CompanyInspectorDrawer({
           <button
             type="button"
             onClick={() => onSimulateCompany(detail.company_id)}
-            className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors duration-150 hover:bg-sky-300"
+            className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[#F5B841]/60 bg-[#D99B38] px-4 text-xs font-semibold text-[#120D08] transition-colors duration-150 hover:bg-[#F5B841]"
           >
             <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>Simulate {detail.company_name} disruption</span>

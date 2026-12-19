@@ -254,7 +254,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
             <button
               type="button"
               onClick={() => onNavigateTab("op_relationships")}
-              className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-sky-300"
+              className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-[#F5B841]"
             >
               Explore supply relationships
             </button>
@@ -263,13 +263,13 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
             type="button"
             disabled={refreshing}
             onClick={() => handleRefresh(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 disabled:opacity-60"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] disabled:opacity-60"
           >
             <RefreshCw
               size={13}
               strokeWidth={1.5}
               aria-hidden="true"
-              className={refreshing ? "animate-spin text-sky-300" : "text-slate-400"}
+              className={refreshing ? "animate-spin text-[#F5B841]" : "text-slate-400"}
             />
             <span>{refreshing ? "Refreshing..." : "Refresh overview"}</span>
           </button>
@@ -342,7 +342,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div className="flex items-center justify-between rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
               <EvidenceStatusBadge status="disclosed" />
-              <span className="font-mono text-base font-medium tabular-nums text-sky-300">
+              <span className="font-mono text-base font-medium tabular-nums text-[#F5B841]">
                 {data.relationship_evidence_counts.disclosed_count}
               </span>
             </div>

@@ -197,7 +197,7 @@ export function CombinedExposureExplorerView({
               present
               category={r.structural_exposure.criticality_category}
             />
-            <span className="font-mono text-[11px] text-[#8B9BB4] tabular-nums">
+            <span className="font-mono text-[11px] text-[#A8987D] tabular-nums">
               Crit{" "}
               {r.structural_exposure.structural_criticality_score !== null
                 ? r.structural_exposure.structural_criticality_score.toFixed(1)
@@ -219,7 +219,7 @@ export function CombinedExposureExplorerView({
               hasExposure={r.operational_exposure.has_real_operational_exposure}
               tier={r.operational_exposure.relationship_evidence_tier}
             />
-            <span className="font-mono text-[11px] text-[#8B9BB4] tabular-nums">
+            <span className="font-mono text-[11px] text-[#A8987D] tabular-nums">
               {r.operational_exposure.disclosed_or_verified_relationships_count} disc ·{" "}
               {r.operational_exposure.candidate_relationships_count} cand ·{" "}
               {r.operational_exposure.manufacturing_facility_count} mfg
@@ -245,7 +245,7 @@ export function CombinedExposureExplorerView({
               className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
                 inCompare
                   ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
-                  : "border-seam bg-basalt text-[#A8B5C8] hover:border-seam-strong hover:text-slate-100"
+                  : "border-seam bg-basalt text-[#CBB897] hover:border-seam-strong hover:text-slate-100"
               }`}
             >
               <GitCompare size={12} aria-hidden="true" />
@@ -256,8 +256,8 @@ export function CombinedExposureExplorerView({
               onClick={() => setSelectedInspectId(r.canonical_entity_id)}
               className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
                 isInspecting
-                  ? "border-sky-400/60 bg-sky-400/15 text-sky-200"
-                  : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
+                  ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
+                  : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
               }`}
             >
               <Eye size={12} aria-hidden="true" />
@@ -280,7 +280,7 @@ export function CombinedExposureExplorerView({
             label={includeScenario ? "Scenario Overlay Enabled (SCENARIO_ONLY)" : "Real Evidence Default"}
             variant={includeScenario ? "iris" : "emerald"}
           />
-          <span className="text-xs text-[#8B9BB4]">
+          <span className="text-xs text-[#A8987D]">
             Independent structural &amp; operational dimensions (no merged score)
           </span>
         </div>
@@ -290,7 +290,7 @@ export function CombinedExposureExplorerView({
             <button
               type="button"
               onClick={() => onSendToCompare(compareBasket)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-sky-400 px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#D99B38] px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841]"
             >
               <GitCompare size={13} aria-hidden="true" />
               Compare {compareBasket.length} Queued
@@ -299,7 +299,7 @@ export function CombinedExposureExplorerView({
           <button
             type="button"
             onClick={() => onNavigateTab("comb_compare")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 hover:text-sky-200"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] hover:text-[#F5D692]"
           >
             <Layers size={13} aria-hidden="true" />
             Comparison Builder
@@ -314,7 +314,7 @@ export function CombinedExposureExplorerView({
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-search" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="exp-search" className="text-[11px] font-medium text-[#A8987D]">
               Search ID or Company
             </label>
             <input
@@ -327,12 +327,12 @@ export function CombinedExposureExplorerView({
                 setSearch(e.target.value);
               }}
               placeholder="Search nvda, tsm, Eli Lilly..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
             />
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-industry" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="exp-industry" className="text-[11px] font-medium text-[#A8987D]">
               Operational Industry
             </label>
             <select
@@ -343,7 +343,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setIndustry(e.target.value as "" | IndustryType);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All industries</option>
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
@@ -355,7 +355,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-sector" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="exp-sector" className="text-[11px] font-medium text-[#A8987D]">
               Structural Sector
             </label>
             <select
@@ -366,7 +366,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setSector(e.target.value);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All structural sectors</option>
               {sectorOptions.map((s) => (
@@ -378,7 +378,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-classification" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="exp-classification" className="text-[11px] font-medium text-[#A8987D]">
               Classification
             </label>
             <select
@@ -389,7 +389,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setClassification(e.target.value as "" | ComparisonClassification);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All classifications</option>
               <option value="structural_and_operational_exposure">Structural + Operational</option>
@@ -402,7 +402,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-mapping" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="exp-mapping" className="text-[11px] font-medium text-[#A8987D]">
               Mapping Status
             </label>
             <select
@@ -413,7 +413,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setMappingStatus(e.target.value as "" | MappingStatus);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All mapping statuses</option>
               <option value="matched">Matched</option>
@@ -424,7 +424,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-tier" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="exp-tier" className="text-[11px] font-medium text-[#A8987D]">
               Evidence Tier
             </label>
             <select
@@ -435,7 +435,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setEvidenceTier(e.target.value as "" | EvidenceProvenanceTier);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
             >
               <option value="">All evidence tiers</option>
               <option value="disclosed">Disclosed</option>
@@ -509,7 +509,7 @@ export function CombinedExposureExplorerView({
               <h2 className="m-0 font-display text-sm font-medium text-slate-100">
                 Reconciled Entities ({totalCount})
               </h2>
-              <p className="mt-0.5 mb-0 text-xs text-[#8B9BB4]">
+              <p className="mt-0.5 mb-0 text-xs text-[#A8987D]">
                 Select Inspect on any entity row to review its structural and operational profile.
               </p>
             </div>
