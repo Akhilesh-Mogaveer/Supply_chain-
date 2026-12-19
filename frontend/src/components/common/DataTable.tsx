@@ -92,11 +92,11 @@ export function FilterBar({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border border-seam bg-carbon px-4 py-3">
+    <div className="flex flex-wrap items-end justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-3">
       <div className="flex min-w-0 flex-1 flex-wrap items-end gap-3">
         {onSearchChange !== undefined ? (
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="sccs-filter-search" className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor="sccs-filter-search" className="text-[11px] font-medium text-slate-400">
               Search
             </label>
             <input
@@ -105,21 +105,21 @@ export function FilterBar({
               value={searchValue ?? ""}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-9 w-full max-w-[240px] min-w-[160px] rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full max-w-[240px] min-w-[160px] rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
             />
           </div>
         ) : null}
 
         {selects.map((sel) => (
           <div key={sel.id} className="flex min-w-0 max-w-full flex-col gap-1">
-            <label htmlFor={sel.id} className="text-[11px] font-medium text-[#8B9BB4]">
+            <label htmlFor={sel.id} className="text-[11px] font-medium text-slate-400">
               {sel.label}
             </label>
             <select
               id={sel.id}
               value={sel.value}
               onChange={(e) => sel.onChange(e.target.value)}
-              className="h-9 w-full max-w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full max-w-full min-w-0 rounded-md border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               {sel.options.map((opt) => (
                 <option key={opt.value} value={opt.value}>

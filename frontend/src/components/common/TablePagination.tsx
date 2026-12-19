@@ -62,7 +62,7 @@ export function TablePagination({
           type="button"
           disabled={safePage <= 1}
           onClick={() => onPageChange(Math.max(1, safePage - 1))}
-          className="h-8 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-300/45 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-8 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
@@ -75,10 +75,10 @@ export function TablePagination({
               aria-label={`Page ${tok}`}
               aria-current={tok === safePage ? "page" : undefined}
               onClick={() => onPageChange(tok)}
-              className={`min-w-8 h-8 rounded-lg border px-2 font-mono text-xs tabular-nums transition-colors ${
+              className={`min-w-8 h-8 rounded-md border px-2 font-mono text-xs tabular-nums transition-colors ${
                 tok === safePage
-                  ? "border-teal-400/60 bg-teal-400 font-semibold text-abyss"
-                  : "border-seam-strong bg-basalt text-slate-300 hover:border-cyan-300/40 hover:text-white"
+                  ? "border-sky-400 bg-sky-400 font-semibold text-slate-950"
+                  : "border-seam-strong bg-basalt text-slate-300 hover:border-sky-400/50 hover:text-white"
               }`}
             >
               {tok}
@@ -98,7 +98,7 @@ export function TablePagination({
           type="button"
           disabled={safePage >= totalPages}
           onClick={() => onPageChange(Math.min(totalPages, safePage + 1))}
-          className="h-8 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-300/45 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="h-8 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next
         </button>

@@ -567,7 +567,7 @@ export default function GlobeEarthCanvas({
   return (
     <div
       ref={containerRef}
-      aria-label="Interactive 3D Earth showing verified SCCS company locations and supply-chain connections"
+      aria-label="Interactive 3D Earth showing verified SupplySight company locations and supply-chain connections"
       role="img"
       className="h-full w-full cursor-grab active:cursor-grabbing"
     />

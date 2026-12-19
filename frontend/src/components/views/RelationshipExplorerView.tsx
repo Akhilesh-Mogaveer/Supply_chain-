@@ -218,11 +218,11 @@ function RelationshipFlowSvg({
   });
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4">
+    <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-3 text-[#A8B5C8]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 bg-teal-400" />
+            <span className="h-0.5 w-5 bg-sky-400" />
             <span>Disclosed / Verified</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -230,11 +230,11 @@ function RelationshipFlowSvg({
             <span>Candidate</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 border-t-2 border-dotted border-indigo-400" />
+            <span className="h-0.5 w-5 border-t-2 border-dotted border-amber-400" />
             <span>Scenario-Only</span>
           </span>
         </div>
-        <span className="text-[11px] text-[#7C8CA4]">
+        <span className="text-[11px] text-slate-400">
           Showing {cappedRows.length} of {rows.length} edge(s); click an edge to inspect
         </span>
       </div>
@@ -266,10 +266,10 @@ function RelationshipFlowSvg({
               row.evidenceStatus === "verified"
                 ? "#10B981"
                 : row.evidenceStatus === "disclosed"
-                  ? "#2DD4BF"
+                  ? "#38BDF8"
                   : row.evidenceStatus === "candidate"
                     ? "#F59E0B"
-                    : "#818CF8";
+                    : "#94A3B8";
             const dashArray =
               row.evidenceStatus === "candidate"
                 ? "6 4"
@@ -529,14 +529,14 @@ export function RelationshipExplorerView() {
         <button
           type="button"
           onClick={() => setSelectedRelKey(r.relationshipId)}
-          className={`text-left transition-colors hover:text-teal-300 ${
-            selectedRow?.relationshipId === r.relationshipId ? "text-teal-300" : "text-slate-100"
+          className={`text-left transition-colors hover:text-sky-300 ${
+            selectedRow?.relationshipId === r.relationshipId ? "text-sky-300" : "text-slate-100"
           }`}
         >
           <div className="font-medium">
             {r.supplierName} &rarr; {r.buyerName}
           </div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">
+          <div className="font-mono text-[11px] text-slate-400">
             {r.relationshipId} · {r.relationshipType}
           </div>
         </button>
@@ -552,7 +552,7 @@ export function RelationshipExplorerView() {
               <div className="truncate text-xs text-slate-200">{r.componentName}</div>
             ) : null}
             {r.productName ? (
-              <div className="truncate font-mono text-[11px] text-[#7C8CA4]">{r.productName}</div>
+              <div className="truncate font-mono text-[11px] text-slate-400">{r.productName}</div>
             ) : null}
           </div>
         ) : (
@@ -580,7 +580,7 @@ export function RelationshipExplorerView() {
       render: (r) => (
         <div>
           <div className="font-mono text-[11px] text-slate-200">{r.sourceId}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">
+          <div className="font-mono text-[11px] text-slate-400">
             {r.evidenceDate ?? (r.period ? `Period ${r.period}` : "Date unavailable")}
           </div>
         </div>
@@ -696,7 +696,7 @@ export function RelationshipExplorerView() {
         selects={showAdvancedFilters ? [...primarySelects, ...advancedSelects] : primarySelects}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-400/30 bg-indigo-400/[0.06] px-2.5 text-xs text-indigo-200">
+            <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-400/[0.06] px-2.5 text-xs text-amber-200">
               <input
                 type="checkbox"
                 checked={includeScenario}
@@ -709,7 +709,7 @@ export function RelationshipExplorerView() {
                   setPage(1);
                   setIncludeScenario(checked);
                 }}
-                className="accent-indigo-400"
+                className="accent-amber-400"
               />
               <span>Include scenario-only</span>
             </label>
@@ -739,7 +739,7 @@ export function RelationshipExplorerView() {
                 onClick={() => setViewMode("table")}
                 aria-pressed={viewMode === "table"}
                 className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
-                  viewMode === "table" ? "bg-graphite text-slate-100" : "text-[#7C8CA4]"
+                  viewMode === "table" ? "bg-graphite text-slate-100" : "text-slate-400"
                 }`}
               >
                 <Table2 size={13} aria-hidden="true" />
@@ -750,7 +750,7 @@ export function RelationshipExplorerView() {
                 onClick={() => setViewMode("diagram")}
                 aria-pressed={viewMode === "diagram"}
                 className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
-                  viewMode === "diagram" ? "bg-graphite text-slate-100" : "text-[#7C8CA4]"
+                  viewMode === "diagram" ? "bg-graphite text-slate-100" : "text-slate-400"
                 }`}
               >
                 <Network size={13} aria-hidden="true" />
@@ -762,25 +762,25 @@ export function RelationshipExplorerView() {
       />
 
       {/* Compact inline evidence counts strip (replaces 4 redundant KPI cards) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-seam bg-carbon px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-seam bg-carbon px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-[#A8B5C8]">
             Verified: <strong className="font-mono text-emerald-300">{countsByStatus.verified}</strong>
           </span>
           <span className="text-[#A8B5C8]">
-            Disclosed: <strong className="font-mono text-teal-300">{countsByStatus.disclosed}</strong>
+            Disclosed: <strong className="font-mono text-sky-300">{countsByStatus.disclosed}</strong>
           </span>
           <span className="text-[#A8B5C8]">
             Candidate: <strong className="font-mono text-amber-300">{countsByStatus.candidate}</strong>
           </span>
           <span className="text-[#A8B5C8]">
             Scenario-Only:{" "}
-            <strong className="font-mono text-indigo-300">
+            <strong className="font-mono text-amber-300">
               {includeScenario ? countsByStatus.scenarioOnly : "Hidden"}
             </strong>
           </span>
         </div>
-        <span className="text-[11px] text-[#7C8CA4]">
+        <span className="text-[11px] text-slate-400">
           Select any row to inspect provenance &amp; source link
         </span>
       </div>
@@ -817,13 +817,13 @@ export function RelationshipExplorerView() {
         {/* Compact Evidence Inspector */}
         <aside
           aria-label="Relationship Detail Inspector"
-          className="flex flex-col gap-3.5 rounded-xl border border-seam bg-carbon p-4"
+          className="flex flex-col gap-3.5 rounded-lg border border-seam bg-carbon p-4"
         >
           {selectedRow ? (
             <>
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-seam pb-3">
                 <div>
-                  <div className="font-mono text-[11px] text-[#7C8CA4]">
+                  <div className="font-mono text-[11px] text-slate-400">
                     {selectedRow.relationshipId}
                   </div>
                   <h2 className="mt-0.5 mb-0 font-display text-sm font-medium text-slate-100">
@@ -838,8 +838,8 @@ export function RelationshipExplorerView() {
                   selectedRow.evidenceStatus === "candidate"
                     ? "border-amber-500/25 bg-amber-500/[0.06] text-amber-200/90"
                     : selectedRow.isScenarioOnly
-                      ? "border-indigo-400/25 bg-indigo-400/[0.06] text-indigo-200/90"
-                      : "border-teal-400/25 bg-teal-400/[0.06] text-teal-100"
+                      ? "border-amber-400/25 bg-amber-400/[0.06] text-amber-200/90"
+                      : "border-sky-400/25 bg-sky-400/[0.06] text-sky-100"
                 }`}
               >
                 {selectedRow.evidenceStatus === "candidate"
@@ -851,17 +851,17 @@ export function RelationshipExplorerView() {
 
               <dl className="m-0 flex flex-col gap-2 text-xs">
                 <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Classification</dt>
+                  <dt className="text-slate-400">Classification</dt>
                   <dd className="m-0 font-mono text-slate-200">{selectedRow.relationshipType}</dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Component / Product</dt>
+                  <dt className="text-slate-400">Component / Product</dt>
                   <dd className="m-0 text-right text-slate-200">
                     {selectedRow.componentName ?? selectedRow.productName ? (
                       <>
                         <div>{selectedRow.componentName ?? "Component not specified"}</div>
                         {selectedRow.productName ? (
-                          <div className="font-mono text-[11px] text-[#7C8CA4]">
+                          <div className="font-mono text-[11px] text-slate-400">
                             {selectedRow.productName}
                           </div>
                         ) : null}
@@ -872,16 +872,16 @@ export function RelationshipExplorerView() {
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Source &amp; Evidence Date</dt>
+                  <dt className="text-slate-400">Source &amp; Evidence Date</dt>
                   <dd className="m-0 text-right font-mono text-slate-200">
                     <div>{selectedRow.sourceId}</div>
-                    <div className="text-[11px] text-[#7C8CA4]">
+                    <div className="text-[11px] text-slate-400">
                       {selectedRow.evidenceDate ?? (selectedRow.period ?? "Date unavailable")}
                     </div>
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 border-b border-seam/60 pb-2">
-                  <dt className="text-[#7C8CA4]">Provenance &amp; Source Link</dt>
+                  <dt className="text-slate-400">Provenance &amp; Source Link</dt>
                   <dd className="m-0 text-slate-200">
                     {selectedRow.provenanceNote ?? "No provenance note available."}
                   </dd>
@@ -891,18 +891,18 @@ export function RelationshipExplorerView() {
                         href={selectedRow.evidenceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-teal-300 underline decoration-teal-400/40"
+                        className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-sky-300 underline decoration-sky-400/40"
                       >
                         <ExternalLink size={11} aria-hidden="true" />
                         <span>Open cited SEC/registry filing</span>
                       </a>
                     ) : (
-                      <span className="mt-1 font-mono text-[11px] text-[#7C8CA4]">
+                      <span className="mt-1 font-mono text-[11px] text-slate-400">
                         {selectedRow.evidenceUrl}
                       </span>
                     )
                   ) : (
-                    <span className="mt-1 text-[11px] text-[#7C8CA4]">Evidence URL unavailable</span>
+                    <span className="mt-1 text-[11px] text-slate-400">Evidence URL unavailable</span>
                   )}
                 </div>
               </dl>
@@ -913,7 +913,7 @@ export function RelationshipExplorerView() {
                 </summary>
                 <dl className="m-0 mt-2 flex flex-col gap-1.5 border-t border-seam/60 pt-2">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#7C8CA4]">Supplier Facilities</dt>
+                    <dt className="text-slate-400">Supplier Facilities</dt>
                     <dd className="m-0 font-mono text-slate-200">
                       {selectedRow.supplierManufacturingCount !== null ? (
                         <span>
@@ -925,7 +925,7 @@ export function RelationshipExplorerView() {
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#7C8CA4]">Supplier Capacity</dt>
+                    <dt className="text-slate-400">Supplier Capacity</dt>
                     <dd className="m-0">
                       {selectedRow.supplierCapacityAvailability ? (
                         <MeasurementStatusBadge status={selectedRow.supplierCapacityAvailability} />

@@ -103,21 +103,21 @@ export function ScenarioIntelligenceView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+          className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
       ) : loading ? (
-        <div className="h-60 animate-pulse rounded-xl border border-seam bg-carbon" />
+        <div className="h-60 animate-pulse rounded-lg border border-seam bg-carbon" />
       ) : (
         <>
-          <section className="rounded-xl border border-seam bg-carbon px-5 py-4">
+          <section className="rounded-lg border border-seam bg-carbon px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="font-display text-sm font-medium text-slate-100">
                   Scenario comparison filter
                 </h3>
-                <p className="mt-1 text-xs text-[#7C8CA4]">
+                <p className="mt-1 text-xs text-slate-400">
                   View all compared scenarios or focus on multi-supplier disruption combinations
                 </p>
               </div>
@@ -139,7 +139,7 @@ export function ScenarioIntelligenceView({
                     onClick={() => setTypeFilter(t.id)}
                     className={`h-8 rounded-md px-3 text-xs font-medium transition-colors ${
                       typeFilter === t.id
-                        ? "bg-teal-400 text-abyss"
+                        ? "bg-sky-400 text-slate-950"
                         : "text-[#A8B5C8] hover:text-slate-100"
                     }`}
                   >
@@ -152,7 +152,7 @@ export function ScenarioIntelligenceView({
 
           <HorizontalBarChart
             title="Unique combined exposure vs. overlapping exposure"
-            subtitle="Primary bar = unique exposed firms; iris bar = multi-target overlap · Select any scenario to open Simulation Workbench"
+            subtitle="Primary bar = unique exposed firms; slate bar = multi-target overlap · Select any scenario to open Simulation Workbench"
             items={comparison.map((s) => ({
               id: s.scenario_id,
               label: `${s.target_supplier_names} (${s.scenario_type})`,
@@ -160,7 +160,7 @@ export function ScenarioIntelligenceView({
               value: s.unique_exposed_companies,
               secondaryValue: s.overlapping_exposed_companies,
               category: `${s.network_exposure_pct.toFixed(1)}% net`,
-              color: s.scenario_type === "multi" ? "#E5A03D" : "#2DD4BF",
+              color: s.scenario_type === "multi" ? "#F59E0B" : "#38BDF8",
             }))}
             secondaryLabel="Overlapping exposed"
             onSelect={(item) => handleSelectScenario(item.id)}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AlertCircle, ArrowRight, RefreshCw } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type { ConsoleTab, SingleSimulationData } from "../../types/sccs";
+import { useScrollReveal } from "./useScrollReveal";
 
 interface MethodologyStage {
   step: string;
@@ -21,7 +22,7 @@ const METHODOLOGY_STAGES: MethodologyStage[] = [
       "Clones the master network and removes selected supplier(s) in an independent scenario.",
     affectedLabel: "Removed: S · Downstream traversed: none yet",
     explanation:
-      "SCCS clones the 250-company, 445-edge master graph and isolates disrupted supplier S inside an independent scenario copy so the baseline network is never mutated.",
+      "SupplySight clones the 250-company, 445-edge master graph and isolates disrupted supplier S inside an independent scenario copy so the baseline network is never mutated.",
   },
   {
     step: "02",
@@ -63,17 +64,17 @@ interface SurroundingNode {
 }
 
 const SURROUNDING_NODES: SurroundingNode[] = [
-  { id: "bg-1", cx: 48, cy: 132, r: 10 },
-  { id: "bg-2", cx: 88, cy: 74, r: 10 },
-  { id: "bg-3", cx: 158, cy: 52, r: 10 },
-  { id: "bg-4", cx: 204, cy: 72, r: 10 },
-  { id: "bg-5", cx: 300, cy: 36, r: 10 },
-  { id: "bg-6", cx: 416, cy: 26, r: 10 },
-  { id: "bg-7", cx: 422, cy: 238, r: 10 },
-  { id: "bg-8", cx: 586, cy: 122, r: 10 },
-  { id: "bg-9", cx: 634, cy: 162, r: 10 },
-  { id: "bg-10", cx: 572, cy: 196, r: 10 },
-  { id: "bg-11", cx: 616, cy: 234, r: 10 },
+  { id: "bg-1", cx: 48, cy: 132, r: 9.5 },
+  { id: "bg-2", cx: 88, cy: 74, r: 9.5 },
+  { id: "bg-3", cx: 158, cy: 52, r: 9.5 },
+  { id: "bg-4", cx: 204, cy: 72, r: 9.5 },
+  { id: "bg-5", cx: 300, cy: 36, r: 9.5 },
+  { id: "bg-6", cx: 416, cy: 26, r: 9.5 },
+  { id: "bg-7", cx: 422, cy: 238, r: 9.5 },
+  { id: "bg-8", cx: 586, cy: 122, r: 9.5 },
+  { id: "bg-9", cx: 634, cy: 162, r: 9.5 },
+  { id: "bg-10", cx: 572, cy: 196, r: 9.5 },
+  { id: "bg-11", cx: 616, cy: 234, r: 9.5 },
 ];
 
 const SURROUNDING_EDGES: Array<[number, number, number, number]> = [
@@ -113,6 +114,10 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
   const [realSim, setRealSim] = useState<SingleSimulationData | null>(null);
   const [realLoading, setRealLoading] = useState(false);
   const [realError, setRealError] = useState<string | null>(null);
+
+  const headingReveal = useScrollReveal<HTMLDivElement>(0.15);
+  const cardsReveal = useScrollReveal<HTMLDivElement>(0.12);
+  const diagramReveal = useScrollReveal<HTMLDivElement>(0.12);
 
   const stage = METHODOLOGY_STAGES[activeStage];
 
@@ -158,7 +163,6 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
 
   const progressWidthPct = (activeStage / (METHODOLOGY_STAGES.length - 1)) * 100;
 
-  // Node visual state by stage (0..3)
   const tier1Active = activeStage >= 1;
   const tier2Active = activeStage >= 2;
   const extActive = activeStage >= 3;
@@ -166,80 +170,112 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
   return (
     <section
       id="methodology"
-      className="border-t border-slate-800 bg-[#06111F] py-16 text-slate-100 sm:py-20"
+      className="border-t-2 border-[#1A2B45] bg-abyss py-16 text-slate-100 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Heading Block matching Reference Image 1 */}
-        <div className="max-w-xl">
-          <span className="inline-block rounded-md border-2 border-black bg-[#DDD6FE] px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#06111F] shadow-[3px_3px_0px_#8B5CF6]">
-            THE SCCS METHODOLOGY
-          </span>
+        {/* Two-column Neo-Brutalist Methodology Grid */}
+        <div className="grid items-start gap-8 lg:grid-cols-[0.88fr_1.18fr]">
+          {/* Left column — Header + Four stacked Neo-Brutalist stage cards */}
+          <div>
+            <div ref={headingReveal.ref}>
+              <div
+                className={`clip-mask-reveal ${
+                  headingReveal.isVisible ? "is-visible" : ""
+                }`}
+              >
+                <span className="inline-block rounded border-2 border-cyan-400/80 bg-[#0B2236] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300 shadow-[3px_3px_0px_0px_#0E7490]">
+                  THE SUPPLYSIGHT METHODOLOGY
+                </span>
 
-          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-            How SCCS Models{" "}
-            <br />
-            <span className="mt-1.5 inline-block rounded-sm border-2 border-black bg-[#DDD6FE] px-2.5 py-0.5 text-[#06111F] shadow-[4px_4px_0px_#8B5CF6]">
-              Disruption Propagation
-            </span>
-          </h2>
+                <h2 className="mt-4 text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl">
+                  How SupplySight Models{" "}
+                  <span className="mt-1 inline-block bg-[#0E7490]/45 px-2 py-0.5 text-cyan-100 shadow-[3px_3px_0px_0px_#0891B2]">
+                    Disruption Propagation
+                  </span>
+                </h2>
+              </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            A four-stage simulation that traces how a supplier disruption cascades through the
-            network and identifies unaffected recorded suppliers.
-          </p>
-        </div>
+              <p
+                className={`scroll-reveal mt-4 max-w-lg text-sm leading-relaxed text-slate-300 ${
+                  headingReveal.isVisible ? "is-visible" : ""
+                }`}
+                style={{
+                  transitionDelay: headingReveal.isVisible ? "180ms" : "0ms",
+                }}
+              >
+                A four-stage simulation that traces how a supplier disruption cascades through the
+                network and identifies unaffected recorded suppliers.
+              </p>
+            </div>
 
-        {/* Two-column Methodology Grid */}
-        <div className="mt-9 grid items-start gap-8 lg:grid-cols-[0.92fr_1.18fr]">
-          {/* Left side — Four stacked stage cards */}
-          <div className="flex flex-col gap-3.5">
-            {METHODOLOGY_STAGES.map((item, idx) => {
-              const isActive = activeStage === idx;
-              return (
-                <button
-                  key={item.step}
-                  type="button"
-                  onClick={() => setActiveStage(idx)}
-                  aria-pressed={isActive}
-                  className={`flex w-full items-stretch gap-3.5 rounded-xl border-2 p-3.5 text-left transition-colors duration-150 sm:p-4 ${
-                    isActive
-                      ? "border-[#C4B5FD] bg-[#19193D] shadow-[5px_5px_0px_#A78BFA]"
-                      : "border-black bg-[#0F2038] shadow-[4px_4px_0px_#8B5CF6] hover:bg-[#142947]"
-                  }`}
-                >
+            <div ref={cardsReveal.ref} className="mt-6 flex flex-col gap-3.5">
+              {METHODOLOGY_STAGES.map((item, idx) => {
+                const isActive = activeStage === idx;
+                return (
                   <div
-                    className={`flex shrink-0 items-center border-r-2 pr-3.5 ${
-                      isActive ? "border-[#C4B5FD]/50" : "border-black"
+                    key={item.step}
+                    className={`methodology-card-reveal ${
+                      cardsReveal.isVisible ? "is-visible" : ""
                     }`}
+                    style={{
+                      transitionDelay: cardsReveal.isVisible
+                        ? `${idx * 150 + 180}ms`
+                        : "0ms",
+                    }}
                   >
-                    <span
-                      className={`grid h-10 w-10 place-items-center rounded-md border-2 border-black font-mono text-sm font-extrabold tabular-nums ${
+                    <button
+                      type="button"
+                      onClick={() => setActiveStage(idx)}
+                      aria-pressed={isActive}
+                      className={`flex w-full items-stretch gap-3.5 rounded-md border-2 p-4 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#0E7490] ${
                         isActive
-                          ? "bg-[#DDD6FE] text-[#06111F]"
-                          : "bg-[#091526] text-[#DDD6FE]"
+                          ? "border-cyan-300 bg-[#0B2236] shadow-[6px_6px_0px_0px_#0891B2]"
+                          : "border-[#314768] bg-[#0D1729] shadow-[4px_4px_0px_0px_#0E7490] hover:-translate-y-1 hover:border-cyan-300 hover:bg-[#0D243A] hover:shadow-[6px_6px_0px_0px_#0891B2]"
                       }`}
                     >
-                      {item.step}
-                    </span>
+                      <div
+                        className={`flex shrink-0 items-center border-r-2 pr-3.5 ${
+                          isActive ? "border-cyan-400/50" : "border-[#2A3F5E]"
+                        }`}
+                      >
+                        <span
+                          className={`grid h-9 w-9 place-items-center rounded border-2 font-mono text-xs font-bold tabular-nums ${
+                            isActive
+                              ? "border-cyan-300 bg-cyan-400 text-slate-950"
+                              : "border-[#3B5478] bg-[#070C16] text-slate-200"
+                          }`}
+                        >
+                          {item.step}
+                        </span>
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold leading-snug text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                          {item.description}
+                        </p>
+                      </div>
+                    </button>
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-base font-extrabold leading-snug text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-200 sm:text-[13px]">
-                      {item.description}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
-          {/* Right side — Interactive Network Visualization Panel */}
-          <div className="rounded-2xl border-2 border-black bg-[#0F2038] p-4 shadow-[6px_6px_0px_#8B5CF6] sm:p-6">
-            {/* Panel Header + Clear Illustrative vs Real Mode Distinction */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="inline-block rounded-md border-2 border-black bg-[#DDD6FE] px-3 py-1 font-display text-base font-extrabold text-[#06111F] shadow-[2px_2px_0px_#8B5CF6]">
+          {/* Right column — Neo-Brutalist Interactive Network Diagram Frame */}
+          <div
+            ref={diagramReveal.ref}
+            className={`scroll-reveal rounded-md border-2 border-[#314768] bg-[#0D1729] p-4 shadow-[6px_6px_0px_0px_#0E7490] sm:p-5 ${
+              diagramReveal.isVisible ? "is-visible" : ""
+            }`}
+            style={{
+              transitionDelay: diagramReveal.isVisible ? "140ms" : "0ms",
+            }}
+          >
+            {/* Panel Header + Mode Toggle */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-[#233550] pb-3.5">
+              <div className="rounded border-2 border-cyan-400 bg-[#0B2B40] px-3 py-1 text-sm font-bold text-cyan-200 shadow-[3px_3px_0px_0px_#0E7490]">
                 Disruption Propagation
               </div>
 
@@ -248,10 +284,10 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                   type="button"
                   onClick={() => setViewMode("illustrative")}
                   aria-pressed={viewMode === "illustrative"}
-                  className={`rounded-md border-2 border-black px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+                  className={`rounded border-2 px-2.5 py-1 text-xs font-bold transition-colors ${
                     viewMode === "illustrative"
-                      ? "bg-[#DDD6FE] text-[#06111F] shadow-[2px_2px_0px_#8B5CF6]"
-                      : "bg-[#081322] text-slate-200 hover:bg-[#142947]"
+                      ? "border-cyan-300 bg-cyan-400 text-slate-950 shadow-[2px_2px_0px_0px_#0E7490]"
+                      : "border-[#314768] bg-[#070C16] text-slate-300 hover:border-cyan-400/70 hover:text-white"
                   }`}
                 >
                   Illustrative Scenario
@@ -260,25 +296,25 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                   type="button"
                   onClick={() => void loadRealDemonstration()}
                   aria-pressed={viewMode === "real"}
-                  className={`rounded-md border-2 border-black px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+                  className={`rounded border-2 px-2.5 py-1 text-xs font-bold transition-colors ${
                     viewMode === "real"
-                      ? "bg-[#DDD6FE] text-[#06111F] shadow-[2px_2px_0px_#8B5CF6]"
-                      : "bg-[#081322] text-slate-200 hover:bg-[#142947]"
+                      ? "border-cyan-300 bg-cyan-400 text-slate-950 shadow-[2px_2px_0px_0px_#0E7490]"
+                      : "border-[#314768] bg-[#070C16] text-slate-300 hover:border-cyan-400/70 hover:text-white"
                   }`}
                 >
-                  Real SCCS Data
+                  Real Network Data
                 </button>
               </div>
             </div>
 
             {viewMode === "illustrative" ? (
               <>
-                <p className="mt-2.5 font-mono text-[11px] text-slate-300">
-                  Illustrative methodology scenario only — schematic nodes (S, T1a–T2b, Ext) do not represent real SCCS firms or output.
+                <p className="mt-3 text-xs text-slate-400">
+                  Illustrative methodology scenario only — schematic nodes (S, T1a–T2b, Ext) do not represent real SupplySight firms or simulation output.
                 </p>
 
-                {/* Topology Diagram on Dark Navy Grid */}
-                <div className="mt-3 overflow-hidden rounded-xl border-2 border-black bg-[#071322]">
+                {/* Process Diagram Grid Canvas */}
+                <div className="mt-3 overflow-hidden rounded border-2 border-[#2A4060] bg-[#070D1A]">
                   <svg
                     viewBox="0 0 680 265"
                     className="block h-auto w-full"
@@ -295,7 +331,7 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                         <path
                           d="M 28 0 L 0 0 0 28"
                           fill="none"
-                          stroke="#14263D"
+                          stroke="#122136"
                           strokeWidth="1"
                         />
                       </pattern>
@@ -322,207 +358,622 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                         cx={n.cx}
                         cy={n.cy}
                         r={n.r}
-                        fill="#2D2757"
-                        stroke="#A78BFA"
-                        strokeWidth="1.4"
+                        fill="#1A2942"
+                        stroke="#64748B"
+                        strokeWidth="1.6"
                       />
                     ))}
 
-                    {/* Main Cascade Edges */}
+                    {/* Base Muted Cascade Paths (always visible for smooth stage transitions) */}
                     <line
                       x1="168"
                       y1="132"
                       x2="290"
                       y2="82"
-                      stroke={tier1Active ? "#FDE68A" : "#475569"}
-                      strokeWidth={tier1Active ? "2.8" : "1.8"}
-                      strokeDasharray={tier1Active ? undefined : "5 4"}
+                      stroke="#38BDF8"
+                      strokeOpacity={tier1Active ? "0.25" : "0.55"}
+                      strokeWidth="2"
+                      strokeDasharray="6 5"
+                      className={!tier1Active ? "animate-edge-flow" : undefined}
                     />
                     <line
                       x1="168"
                       y1="132"
                       x2="290"
                       y2="178"
-                      stroke={tier1Active ? "#FDE68A" : "#475569"}
-                      strokeWidth={tier1Active ? "2.8" : "1.8"}
-                      strokeDasharray={tier1Active ? undefined : "5 4"}
+                      stroke="#38BDF8"
+                      strokeOpacity={tier1Active ? "0.25" : "0.55"}
+                      strokeWidth="2"
+                      strokeDasharray="6 5"
+                      className={!tier1Active ? "animate-edge-flow" : undefined}
                     />
                     <line
                       x1="290"
                       y1="82"
                       x2="466"
                       y2="82"
-                      stroke={tier2Active ? "#FDE68A" : "#475569"}
-                      strokeWidth={tier2Active ? "2.8" : "1.8"}
+                      stroke="#3B5478"
+                      strokeWidth="1.8"
                     />
                     <line
                       x1="290"
                       y1="178"
                       x2="466"
                       y2="178"
-                      stroke={tier2Active ? "#FDE68A" : "#475569"}
-                      strokeWidth={tier2Active ? "2.8" : "1.8"}
+                      stroke="#3B5478"
+                      strokeWidth="1.8"
                     />
-
-                    {/* Unaffected Outside Supplier Edge (Ext -> T2a) */}
                     <line
-                      x1="466"
-                      y1="82"
-                      x2="588"
-                      y2="52"
-                      stroke={extActive ? "#86EFAC" : "#475569"}
-                      strokeWidth={extActive ? "2.6" : "1.6"}
+                      x1="588"
+                      y1="52"
+                      x2="466"
+                      y2="82"
+                      stroke="#475569"
+                      strokeWidth="1.6"
                       strokeDasharray="7 5"
+                      className={!extActive ? "animate-edge-flow" : undefined}
                     />
 
-                    {/* Node S (Disrupted Supplier) */}
-                    <circle
-                      cx="168"
-                      cy="132"
-                      r="30"
-                      fill="#F87171"
-                      stroke="#000000"
-                      strokeWidth="2.8"
+                    {/* Progressive Draw Cascade Edges (SVG stroke-dasharray / stroke-dashoffset) */}
+                    <line
+                      x1="168"
+                      y1="132"
+                      x2="290"
+                      y2="82"
+                      pathLength={100}
+                      stroke="#FDE68A"
+                      strokeWidth="3.2"
+                      strokeDasharray="100"
+                      strokeDashoffset={tier1Active ? 0 : 100}
+                      style={{
+                        transition:
+                          "stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      }}
                     />
-                    <text
-                      x="168"
-                      y="139"
-                      textAnchor="middle"
-                      fill="#06111F"
-                      fontSize="21"
-                      fontWeight="800"
-                      fontFamily="Archivo, Public Sans, sans-serif"
+                    <line
+                      x1="168"
+                      y1="132"
+                      x2="290"
+                      y2="178"
+                      pathLength={100}
+                      stroke="#FDE68A"
+                      strokeWidth="3.2"
+                      strokeDasharray="100"
+                      strokeDashoffset={tier1Active ? 0 : 100}
+                      style={{
+                        transition:
+                          "stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1) 100ms",
+                      }}
+                    />
+                    <line
+                      x1="290"
+                      y1="82"
+                      x2="466"
+                      y2="82"
+                      pathLength={100}
+                      stroke="#FDE68A"
+                      strokeWidth="3.2"
+                      strokeDasharray="100"
+                      strokeDashoffset={tier2Active ? 0 : 100}
+                      style={{
+                        transition:
+                          "stroke-dashoffset 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms",
+                      }}
+                    />
+                    <line
+                      x1="290"
+                      y1="178"
+                      x2="466"
+                      y2="178"
+                      pathLength={100}
+                      stroke="#FDE68A"
+                      strokeWidth="3.2"
+                      strokeDasharray="100"
+                      strokeDashoffset={tier2Active ? 0 : 100}
+                      style={{
+                        transition:
+                          "stroke-dashoffset 720ms cubic-bezier(0.22, 1, 0.36, 1) 280ms",
+                      }}
+                    />
+                    <line
+                      x1="588"
+                      y1="52"
+                      x2="466"
+                      y2="82"
+                      pathLength={100}
+                      stroke="#86EFAC"
+                      strokeWidth="3"
+                      strokeDasharray="100"
+                      strokeDashoffset={extActive ? 0 : 100}
+                      style={{
+                        transition:
+                          "stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1) 140ms",
+                      }}
+                    />
+
+                    {/* Subtle flowing dash overlay on active propagation lines */}
+                    {tier1Active ? (
+                      <>
+                        <line
+                          x1="168"
+                          y1="132"
+                          x2="290"
+                          y2="82"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeDasharray="8 14"
+                          strokeOpacity="0.7"
+                          className="animate-edge-flow"
+                        />
+                        <line
+                          x1="168"
+                          y1="132"
+                          x2="290"
+                          y2="178"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeDasharray="8 14"
+                          strokeOpacity="0.7"
+                          className="animate-edge-flow"
+                        />
+                      </>
+                    ) : null}
+
+                    {tier2Active ? (
+                      <>
+                        <line
+                          x1="290"
+                          y1="82"
+                          x2="466"
+                          y2="82"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeDasharray="8 14"
+                          strokeOpacity="0.7"
+                          className="animate-edge-flow"
+                        />
+                        <line
+                          x1="290"
+                          y1="178"
+                          x2="466"
+                          y2="178"
+                          stroke="#FFFFFF"
+                          strokeWidth="2.2"
+                          strokeDasharray="8 14"
+                          strokeOpacity="0.7"
+                          className="animate-edge-flow"
+                        />
+                      </>
+                    ) : null}
+
+                    {extActive ? (
+                      <line
+                        x1="588"
+                        y1="52"
+                        x2="466"
+                        y2="82"
+                        stroke="#DCFCE7"
+                        strokeWidth="2.2"
+                        strokeDasharray="7 12"
+                        strokeOpacity="0.8"
+                        className="animate-edge-flow"
+                      />
+                    ) : null}
+
+                    {/* Stage 01 Outgoing Scan Signal Particles (live right on scroll entry) */}
+                    {!tier1Active ? (
+                      <>
+                        <g data-particle="scan-a">
+                          <circle r="7.5" fill="#22D3EE" opacity="0.35">
+                            <animateMotion
+                              dur="2s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 82"
+                            />
+                          </circle>
+                          <circle r="3.6" fill="#67E8F9">
+                            <animateMotion
+                              dur="2s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 82"
+                            />
+                          </circle>
+                        </g>
+                        <g data-particle="scan-b">
+                          <circle r="7.5" fill="#22D3EE" opacity="0.35">
+                            <animateMotion
+                              dur="2s"
+                              begin="0.65s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 178"
+                            />
+                          </circle>
+                          <circle r="3.6" fill="#67E8F9">
+                            <animateMotion
+                              dur="2s"
+                              begin="0.65s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 178"
+                            />
+                          </circle>
+                        </g>
+                      </>
+                    ) : null}
+
+                    {/* Travelling Signal Particles along active propagation links */}
+                    {tier1Active ? (
+                      <>
+                        <g data-particle="tier1-a">
+                          <circle r="8" fill="#FDE68A" opacity="0.4">
+                            <animateMotion
+                              dur="1.55s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 82"
+                            />
+                          </circle>
+                          <circle r="3.8" fill="#FFFFFF">
+                            <animateMotion
+                              dur="1.55s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 82"
+                            />
+                          </circle>
+                        </g>
+                        <g data-particle="tier1-b">
+                          <circle r="8" fill="#FDE68A" opacity="0.4">
+                            <animateMotion
+                              dur="1.55s"
+                              begin="0.28s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 178"
+                            />
+                          </circle>
+                          <circle r="3.8" fill="#FFFFFF">
+                            <animateMotion
+                              dur="1.55s"
+                              begin="0.28s"
+                              repeatCount="indefinite"
+                              path="M 168 132 L 290 178"
+                            />
+                          </circle>
+                        </g>
+                      </>
+                    ) : null}
+
+                    {tier2Active ? (
+                      <>
+                        <g data-particle="tier2-a">
+                          <circle r="8" fill="#FDE68A" opacity="0.4">
+                            <animateMotion
+                              dur="1.75s"
+                              begin="0.4s"
+                              repeatCount="indefinite"
+                              path="M 290 82 L 466 82"
+                            />
+                          </circle>
+                          <circle r="3.8" fill="#FFFFFF">
+                            <animateMotion
+                              dur="1.75s"
+                              begin="0.4s"
+                              repeatCount="indefinite"
+                              path="M 290 82 L 466 82"
+                            />
+                          </circle>
+                        </g>
+                        <g data-particle="tier2-b">
+                          <circle r="8" fill="#FDE68A" opacity="0.4">
+                            <animateMotion
+                              dur="1.75s"
+                              begin="0.68s"
+                              repeatCount="indefinite"
+                              path="M 290 178 L 466 178"
+                            />
+                          </circle>
+                          <circle r="3.8" fill="#FFFFFF">
+                            <animateMotion
+                              dur="1.75s"
+                              begin="0.68s"
+                              repeatCount="indefinite"
+                              path="M 290 178 L 466 178"
+                            />
+                          </circle>
+                        </g>
+                      </>
+                    ) : null}
+
+                    {extActive ? (
+                      <g data-particle="ext-supply">
+                        <circle r="8" fill="#86EFAC" opacity="0.45">
+                          <animateMotion
+                            dur="1.65s"
+                            begin="0.15s"
+                            repeatCount="indefinite"
+                            path="M 588 52 L 466 82"
+                          />
+                        </circle>
+                        <circle r="3.8" fill="#FFFFFF">
+                          <animateMotion
+                            dur="1.65s"
+                            begin="0.15s"
+                            repeatCount="indefinite"
+                            path="M 588 52 L 466 82"
+                          />
+                        </circle>
+                      </g>
+                    ) : null}
+
+                    {/* Node S (Disrupted Supplier) + scale-in & gentle pulse halo */}
+                    <g
+                      className={`graph-node-reveal ${
+                        diagramReveal.isVisible ? "is-visible" : ""
+                      }`}
                     >
-                      S
-                    </text>
+                      <circle
+                        cx="168"
+                        cy="132"
+                        r="31"
+                        fill="none"
+                        stroke="#F87171"
+                        strokeWidth="2.6"
+                        className="animate-node-ring"
+                      />
+                      <circle
+                        cx="168"
+                        cy="132"
+                        r="30"
+                        fill="#F87171"
+                        stroke="#050911"
+                        strokeWidth="3"
+                      />
+                      <text
+                        x="168"
+                        y="139"
+                        textAnchor="middle"
+                        fill="#050911"
+                        fontSize="21"
+                        fontWeight="800"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        S
+                      </text>
+                    </g>
 
-                    {/* Pill label under S */}
+                    {/* Label under S */}
                     <rect
-                      x="104"
+                      x="102"
                       y="170"
-                      width="128"
-                      height="24"
+                      width="132"
+                      height="25"
                       rx="4"
-                      fill="#DDD6FE"
-                      stroke="#000000"
-                      strokeWidth="2"
+                      fill="#0B2236"
+                      stroke="#22D3EE"
+                      strokeWidth="1.8"
                     />
                     <text
                       x="168"
-                      y="186"
+                      y="186.5"
                       textAnchor="middle"
-                      fill="#06111F"
+                      fill="#E2E8F0"
                       fontSize="11.5"
-                      fontWeight="800"
-                      fontFamily="Public Sans, sans-serif"
+                      fontWeight="700"
+                      fontFamily="Inter, sans-serif"
                     >
                       Disrupted Supplier
                     </text>
 
                     {/* Node T1a */}
-                    <circle
-                      cx="290"
-                      cy="82"
-                      r="25"
-                      fill={tier1Active ? "#FDE68A" : "#10223B"}
-                      stroke={tier1Active ? "#000000" : "#64748B"}
-                      strokeWidth={tier1Active ? "2.6" : "1.8"}
-                    />
-                    <text
-                      x="290"
-                      y="88"
-                      textAnchor="middle"
-                      fill={tier1Active ? "#06111F" : "#E2E8F0"}
-                      fontSize="14.5"
-                      fontWeight="800"
-                      fontFamily="Archivo, Public Sans, sans-serif"
+                    <g
+                      className={`graph-node-reveal ${
+                        diagramReveal.isVisible ? "is-visible" : ""
+                      }`}
+                      style={{
+                        transitionDelay: diagramReveal.isVisible ? "100ms" : "0ms",
+                      }}
                     >
-                      T1a
-                    </text>
+                      {tier1Active ? (
+                        <circle
+                          cx="290"
+                          cy="82"
+                          r="26"
+                          fill="none"
+                          stroke="#FDE68A"
+                          strokeWidth="2"
+                          className="animate-node-ring"
+                          style={{ animationDelay: "180ms" }}
+                        />
+                      ) : null}
+                      <circle
+                        cx="290"
+                        cy="82"
+                        r="25"
+                        fill={tier1Active ? "#FDE68A" : "#10223B"}
+                        stroke={tier1Active ? "#050911" : "#64748B"}
+                        strokeWidth={tier1Active ? "2.8" : "1.8"}
+                        style={{ transition: "fill 420ms ease 120ms, stroke 420ms ease 120ms" }}
+                      />
+                      <text
+                        x="290"
+                        y="88"
+                        textAnchor="middle"
+                        fill={tier1Active ? "#050911" : "#E2E8F0"}
+                        fontSize="14.5"
+                        fontWeight="800"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        T1a
+                      </text>
+                    </g>
 
                     {/* Node T1b */}
-                    <circle
-                      cx="290"
-                      cy="178"
-                      r="25"
-                      fill={tier1Active ? "#FDE68A" : "#10223B"}
-                      stroke={tier1Active ? "#000000" : "#64748B"}
-                      strokeWidth={tier1Active ? "2.6" : "1.8"}
-                    />
-                    <text
-                      x="290"
-                      y="184"
-                      textAnchor="middle"
-                      fill={tier1Active ? "#06111F" : "#E2E8F0"}
-                      fontSize="14.5"
-                      fontWeight="800"
-                      fontFamily="Archivo, Public Sans, sans-serif"
+                    <g
+                      className={`graph-node-reveal ${
+                        diagramReveal.isVisible ? "is-visible" : ""
+                      }`}
+                      style={{
+                        transitionDelay: diagramReveal.isVisible ? "160ms" : "0ms",
+                      }}
                     >
-                      T1b
-                    </text>
+                      {tier1Active ? (
+                        <circle
+                          cx="290"
+                          cy="178"
+                          r="26"
+                          fill="none"
+                          stroke="#FDE68A"
+                          strokeWidth="2"
+                          className="animate-node-ring"
+                          style={{ animationDelay: "320ms" }}
+                        />
+                      ) : null}
+                      <circle
+                        cx="290"
+                        cy="178"
+                        r="25"
+                        fill={tier1Active ? "#FDE68A" : "#10223B"}
+                        stroke={tier1Active ? "#050911" : "#64748B"}
+                        strokeWidth={tier1Active ? "2.8" : "1.8"}
+                        style={{ transition: "fill 420ms ease 180ms, stroke 420ms ease 180ms" }}
+                      />
+                      <text
+                        x="290"
+                        y="184"
+                        textAnchor="middle"
+                        fill={tier1Active ? "#050911" : "#E2E8F0"}
+                        fontSize="14.5"
+                        fontWeight="800"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        T1b
+                      </text>
+                    </g>
 
                     {/* Node T2a */}
-                    <circle
-                      cx="466"
-                      cy="82"
-                      r="25"
-                      fill={tier2Active ? "#FDE68A" : "#10223B"}
-                      stroke={tier2Active ? "#000000" : "#64748B"}
-                      strokeWidth={tier2Active ? "2.6" : "1.8"}
-                    />
-                    <text
-                      x="466"
-                      y="88"
-                      textAnchor="middle"
-                      fill={tier2Active ? "#06111F" : "#E2E8F0"}
-                      fontSize="14.5"
-                      fontWeight="800"
-                      fontFamily="Archivo, Public Sans, sans-serif"
+                    <g
+                      className={`graph-node-reveal ${
+                        diagramReveal.isVisible ? "is-visible" : ""
+                      }`}
+                      style={{
+                        transitionDelay: diagramReveal.isVisible ? "220ms" : "0ms",
+                      }}
                     >
-                      T2a
-                    </text>
+                      {tier2Active ? (
+                        <circle
+                          cx="466"
+                          cy="82"
+                          r="26"
+                          fill="none"
+                          stroke="#FDE68A"
+                          strokeWidth="2"
+                          className="animate-node-ring"
+                          style={{ animationDelay: "420ms" }}
+                        />
+                      ) : null}
+                      <circle
+                        cx="466"
+                        cy="82"
+                        r="25"
+                        fill={tier2Active ? "#FDE68A" : "#10223B"}
+                        stroke={tier2Active ? "#050911" : "#64748B"}
+                        strokeWidth={tier2Active ? "2.8" : "1.8"}
+                        style={{ transition: "fill 420ms ease 280ms, stroke 420ms ease 280ms" }}
+                      />
+                      <text
+                        x="466"
+                        y="88"
+                        textAnchor="middle"
+                        fill={tier2Active ? "#050911" : "#E2E8F0"}
+                        fontSize="14.5"
+                        fontWeight="800"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        T2a
+                      </text>
+                    </g>
 
                     {/* Node T2b */}
-                    <circle
-                      cx="466"
-                      cy="178"
-                      r="25"
-                      fill={tier2Active ? "#FDE68A" : "#10223B"}
-                      stroke={tier2Active ? "#000000" : "#64748B"}
-                      strokeWidth={tier2Active ? "2.6" : "1.8"}
-                    />
-                    <text
-                      x="466"
-                      y="184"
-                      textAnchor="middle"
-                      fill={tier2Active ? "#06111F" : "#E2E8F0"}
-                      fontSize="14.5"
-                      fontWeight="800"
-                      fontFamily="Archivo, Public Sans, sans-serif"
+                    <g
+                      className={`graph-node-reveal ${
+                        diagramReveal.isVisible ? "is-visible" : ""
+                      }`}
+                      style={{
+                        transitionDelay: diagramReveal.isVisible ? "280ms" : "0ms",
+                      }}
                     >
-                      T2b
-                    </text>
+                      {tier2Active ? (
+                        <circle
+                          cx="466"
+                          cy="178"
+                          r="26"
+                          fill="none"
+                          stroke="#FDE68A"
+                          strokeWidth="2"
+                          className="animate-node-ring"
+                          style={{ animationDelay: "560ms" }}
+                        />
+                      ) : null}
+                      <circle
+                        cx="466"
+                        cy="178"
+                        r="25"
+                        fill={tier2Active ? "#FDE68A" : "#10223B"}
+                        stroke={tier2Active ? "#050911" : "#64748B"}
+                        strokeWidth={tier2Active ? "2.8" : "1.8"}
+                        style={{ transition: "fill 420ms ease 340ms, stroke 420ms ease 340ms" }}
+                      />
+                      <text
+                        x="466"
+                        y="184"
+                        textAnchor="middle"
+                        fill={tier2Active ? "#050911" : "#E2E8F0"}
+                        fontSize="14.5"
+                        fontWeight="800"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        T2b
+                      </text>
+                    </g>
 
                     {/* Node Ext (Unaffected Recorded Supplier) */}
-                    <circle
-                      cx="588"
-                      cy="52"
-                      r="24"
-                      fill={extActive ? "#86EFAC" : "#10223B"}
-                      stroke={extActive ? "#000000" : "#64748B"}
-                      strokeWidth={extActive ? "2.6" : "1.8"}
-                    />
-                    <text
-                      x="588"
-                      y="58"
-                      textAnchor="middle"
-                      fill={extActive ? "#06111F" : "#E2E8F0"}
-                      fontSize="14"
-                      fontWeight="800"
-                      fontFamily="Archivo, Public Sans, sans-serif"
+                    <g
+                      className={`graph-node-reveal ${
+                        diagramReveal.isVisible ? "is-visible" : ""
+                      }`}
+                      style={{
+                        transitionDelay: diagramReveal.isVisible ? "340ms" : "0ms",
+                      }}
                     >
-                      Ext
-                    </text>
+                      {extActive ? (
+                        <circle
+                          cx="588"
+                          cy="52"
+                          r="25"
+                          fill="none"
+                          stroke="#86EFAC"
+                          strokeWidth="2.2"
+                          className="animate-node-ring"
+                        />
+                      ) : null}
+                      <circle
+                        cx="588"
+                        cy="52"
+                        r="24"
+                        fill={extActive ? "#86EFAC" : "#10223B"}
+                        stroke={extActive ? "#050911" : "#64748B"}
+                        strokeWidth={extActive ? "2.8" : "1.8"}
+                        style={{ transition: "fill 420ms ease 200ms, stroke 420ms ease 200ms" }}
+                      />
+                      <text
+                        x="588"
+                        y="58"
+                        textAnchor="middle"
+                        fill={extActive ? "#050911" : "#E2E8F0"}
+                        fontSize="14"
+                        fontWeight="800"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        Ext
+                      </text>
+                    </g>
 
                     {/* Stage 04 audit callouts */}
                     {extActive ? (
@@ -555,62 +1006,62 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                 </div>
 
                 {/* Legend Bar */}
-                <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl border-2 border-black bg-[#081322] px-3.5 py-2.5 shadow-[3px_3px_0px_#7C3AED] sm:grid-cols-4">
+                <div className="mt-3 grid grid-cols-2 gap-2.5 rounded border-2 border-[#2A4060] bg-[#070D1A] px-3.5 py-2.5 sm:grid-cols-4">
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded-full border-2 border-black bg-[#F87171]"
+                      className="h-4 w-4 shrink-0 rounded-full border-2 border-[#050911] bg-[#F87171]"
                     />
                     <div className="leading-tight">
                       <div className="text-[11px] font-bold text-white">Disrupted</div>
-                      <div className="text-[10px] text-slate-300">(Removed supplier)</div>
+                      <div className="text-[10px] text-slate-400">Removed supplier</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded-full border-2 border-black bg-[#FDE68A]"
+                      className="h-4 w-4 shrink-0 rounded-full border-2 border-[#050911] bg-[#FDE68A]"
                     />
                     <div className="leading-tight">
                       <div className="text-[11px] font-bold text-white">Affected</div>
-                      <div className="text-[10px] text-slate-300">(Exposed / downstream)</div>
+                      <div className="text-[10px] text-slate-400">Exposed / downstream</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded-full border-2 border-black bg-[#86EFAC]"
+                      className="h-4 w-4 shrink-0 rounded-full border-2 border-[#050911] bg-[#86EFAC]"
                     />
                     <div className="leading-tight">
                       <div className="text-[11px] font-bold text-white">
                         Unaffected Recorded
                       </div>
-                      <div className="text-[10px] text-slate-300">(Alternative supplier)</div>
+                      <div className="text-[10px] text-slate-400">Alternative supplier</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded-full border-2 border-[#A78BFA] bg-[#2D2757]"
+                      className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-500 bg-[#1A2942]"
                     />
                     <div className="leading-tight">
                       <div className="text-[11px] font-bold text-white">Other Node</div>
-                      <div className="text-[10px] text-slate-300">(Supplier / customer)</div>
+                      <div className="text-[10px] text-slate-400">Supplier / customer</div>
                     </div>
                   </div>
                 </div>
               </>
             ) : (
-              /* Real SCCS Graph Data Demonstration Mode */
-              <div className="mt-3 rounded-xl border-2 border-black bg-[#081322] p-4 shadow-[3px_3px_0px_#7C3AED]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#DDD6FE]">
+              /* Real Network Graph Data Demonstration Mode */
+              <div className="mt-3 rounded border-2 border-[#2A4060] bg-[#070D1A] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1B2D45] pb-2.5">
+                  <span className="font-mono text-xs font-bold text-cyan-300">
                     Live FastAPI /api/v1 Sample · Nvidia (nvda)
                   </span>
                   <button
                     type="button"
                     onClick={() => onEnterConsole("simulator")}
-                    className="inline-flex items-center gap-1 rounded border-2 border-black bg-[#DDD6FE] px-2.5 py-1 font-mono text-[11px] font-bold text-[#06111F] hover:bg-[#C4B5FD]"
+                    className="inline-flex items-center gap-1 rounded border-2 border-cyan-400/70 bg-[#0B2236] px-2.5 py-1 text-xs font-bold text-cyan-200 shadow-[2px_2px_0px_0px_#0E7490] hover:bg-cyan-400 hover:text-slate-950"
                   >
                     <span>Open Simulation Workbench</span>
                     <ArrowRight size={12} aria-hidden="true" />
@@ -618,22 +1069,22 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                 </div>
 
                 {realLoading ? (
-                  <div className="py-10 text-center font-mono text-xs text-slate-200">
+                  <div className="py-10 font-mono text-xs text-slate-400">
                     Querying live `POST /api/v1/simulations/single` for `nvda`...
                   </div>
                 ) : realError ? (
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-black bg-[#1F180D] p-3 text-xs text-amber-200">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded border-2 border-amber-400/50 bg-amber-500/10 p-3 text-xs text-amber-200">
                     <div className="flex items-center gap-2">
                       <AlertCircle size={15} className="shrink-0 text-amber-300" aria-hidden="true" />
                       <span>
-                        Live SCCS API unavailable ({realError}). Real simulation counts are never
+                        Live SupplySight API unavailable ({realError}). Real simulation counts are never
                         fabricated offline.
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={retryRealDemonstration}
-                      className="inline-flex items-center gap-1 rounded border-2 border-black bg-[#DDD6FE] px-2.5 py-1 font-bold text-[#06111F] hover:bg-[#C4B5FD]"
+                      className="inline-flex items-center gap-1 rounded border-2 border-amber-400/60 bg-[#0D1729] px-2.5 py-1 font-bold text-amber-200 hover:text-white"
                     >
                       <RefreshCw size={12} aria-hidden="true" />
                       Retry
@@ -642,77 +1093,77 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                 ) : realSim ? (
                   <div className="mt-3 space-y-3">
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                      <div className="rounded-lg border-2 border-black bg-[#0F2038] p-2.5">
-                        <div className="font-mono text-[10px] text-slate-300">Master Graph</div>
-                        <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-white">
+                      <div className="rounded border-2 border-[#2A4060] bg-[#0D1729] p-2.5">
+                        <div className="text-[11px] font-medium text-slate-400">Master Graph</div>
+                        <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-white">
                           {realSim.master_graph_nodes_after} / {realSim.master_graph_edges_after}
                         </div>
-                        <div className="text-[10px] text-slate-300">nodes / edges</div>
+                        <div className="text-[10px] text-slate-400">nodes / edges</div>
                       </div>
                       <div
-                        className={`rounded-lg border-2 p-2.5 ${
+                        className={`rounded border-2 p-2.5 ${
                           activeStage === 1
-                            ? "border-[#FDE68A] bg-[#221F12]"
-                            : "border-black bg-[#0F2038]"
+                            ? "border-amber-400 bg-[#0D1729]"
+                            : "border-[#2A4060] bg-[#0D1729]"
                         }`}
                       >
-                        <div className="font-mono text-[10px] text-slate-300">Tier 1 (d=1)</div>
-                        <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-white">
+                        <div className="text-[11px] font-medium text-slate-400">Tier 1 (d=1)</div>
+                        <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-white">
                           {realSim.total_direct_customers}
                         </div>
-                        <div className="text-[10px] text-slate-300">direct firms</div>
+                        <div className="text-[10px] text-slate-400">direct firms</div>
                       </div>
                       <div
-                        className={`rounded-lg border-2 p-2.5 ${
+                        className={`rounded border-2 p-2.5 ${
                           activeStage === 2
-                            ? "border-[#C4B5FD] bg-[#19193D]"
-                            : "border-black bg-[#0F2038]"
+                            ? "border-cyan-400 bg-[#0D1729]"
+                            : "border-[#2A4060] bg-[#0D1729]"
                         }`}
                       >
-                        <div className="font-mono text-[10px] text-slate-300">Cascade Reach</div>
-                        <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-white">
+                        <div className="text-[11px] font-medium text-slate-400">Cascade Reach</div>
+                        <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-white">
                           {realSim.total_downstream_reachable}
                         </div>
-                        <div className="text-[10px] text-slate-300">
+                        <div className="text-[10px] text-slate-400">
                           {realSim.total_indirect_companies} indirect · {realSim.maximum_cascade_depth} tiers
                         </div>
                       </div>
                       <div
-                        className={`rounded-lg border-2 p-2.5 ${
+                        className={`rounded border-2 p-2.5 ${
                           activeStage === 3
-                            ? "border-[#86EFAC] bg-[#0D2922]"
-                            : "border-black bg-[#0F2038]"
+                            ? "border-emerald-400 bg-[#0D1729]"
+                            : "border-[#2A4060] bg-[#0D1729]"
                         }`}
                       >
-                        <div className="font-mono text-[10px] text-slate-300">Audit Resilience</div>
-                        <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-white">
+                        <div className="text-[11px] font-medium text-slate-400">Audit Resilience</div>
+                        <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-white">
                           {realSim.structural_resilience_percentage.toFixed(2)}%
                         </div>
-                        <div className="text-[10px] text-slate-300">
+                        <div className="text-[10px] text-slate-400">
                           {realSim.companies_with_unaffected_suppliers} w/ ext ·{" "}
                           {realSim.companies_without_unaffected_suppliers} w/o
                         </div>
                       </div>
                     </div>
-                    <p className="font-mono text-[11px] text-slate-300">
-                      Observed from verified SCCS graph ({realSim.percentage_of_network_exposed.toFixed(2)}% network reachability when isolating {realSim.target_company_name}).
+                    <p className="text-xs text-slate-300">
+                      Observed from verified SupplySight graph ({realSim.percentage_of_network_exposed.toFixed(2)}% network reachability when isolating {realSim.target_company_name}).
                     </p>
                   </div>
                 ) : null}
               </div>
             )}
 
-            {/* Four-Stage Progress Indicator Below the Network */}
+            {/* Four-Stage Neo-Brutalist Progress Indicator Below the Network */}
             <div className="mt-5 px-2">
               <div className="relative mx-auto max-w-lg">
                 {/* Connecting Track */}
                 <div
                   aria-hidden="true"
-                  className="absolute left-[12.5%] right-[12.5%] top-[18px] h-1 bg-black"
+                  className="absolute left-[12.5%] right-[12.5%] top-[19px] h-[3px] bg-[#253B59]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute left-[12.5%] top-[18px] h-1 bg-[#A78BFA] transition-all duration-200"
+                  className="absolute left-[12.5%] top-[19px] h-[3px] bg-cyan-400 transition-all duration-200"
                   style={{
                     width: `calc(75% * ${progressWidthPct / 100})`,
                   }}
@@ -728,14 +1179,14 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                         type="button"
                         onClick={() => setActiveStage(idx)}
                         aria-current={current ? "step" : undefined}
-                        className="group flex flex-col items-center gap-1.5 text-center focus-visible:outline-[#C4B5FD]"
+                        className="group flex flex-col items-center gap-1.5 text-center"
                       >
                         <span
-                          className={`grid h-9 w-9 place-items-center rounded-full border-2 border-black font-mono text-xs font-extrabold transition-colors ${
+                          className={`grid h-10 w-10 place-items-center rounded-full border-2 font-mono text-xs font-bold transition-colors ${
                             reached
-                              ? "bg-[#DDD6FE] text-[#06111F] shadow-[2px_2px_0px_#8B5CF6]"
-                              : "bg-[#081322] text-slate-200 group-hover:bg-[#142947]"
-                          } ${current ? "ring-2 ring-[#DDD6FE] ring-offset-2 ring-offset-[#0F2038]" : ""}`}
+                              ? "border-cyan-300 bg-cyan-400 text-slate-950 shadow-[2px_2px_0px_0px_#0E7490]"
+                              : "border-[#3B5478] bg-[#070D1A] text-slate-300 group-hover:border-cyan-400/70"
+                          }`}
                         >
                           {item.step}
                         </span>
@@ -743,7 +1194,7 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
                           className={`text-[11px] leading-tight ${
                             current
                               ? "font-bold text-white"
-                              : "font-semibold text-slate-300"
+                              : "font-medium text-slate-400"
                           }`}
                         >
                           {item.shortLabel}
@@ -756,16 +1207,16 @@ export function MethodologySection({ onEnterConsole }: MethodologySectionProps) 
             </div>
 
             {/* Active Stage Readout & Explanation */}
-            <div className="mt-4 rounded-xl border-2 border-black bg-[#17163B] px-4 py-3 shadow-[3px_3px_0px_#7C3AED]">
+            <div className="mt-4 rounded border-2 border-[#2A4060] bg-[#070D1A] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-white">
+                <span className="text-xs font-bold text-white">
                   Stage {stage.step} — {stage.title}
                 </span>
-                <span className="font-mono text-[11px] font-bold text-[#DDD6FE]">
+                <span className="font-mono text-[11px] font-bold text-cyan-300">
                   {stage.affectedLabel}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                 {stage.explanation}
               </p>
             </div>

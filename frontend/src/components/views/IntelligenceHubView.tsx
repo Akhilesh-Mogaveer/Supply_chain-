@@ -6,7 +6,6 @@ import type {
   IntelligenceSection,
   NetworkSummaryData,
 } from "../../types/sccs";
-import { StatusBadge } from "../common/StatusBadge";
 import { CommandPanel, type PanelAccent } from "../executive/CommandPanel";
 
 interface IntelligenceHubViewProps {
@@ -50,7 +49,7 @@ const SECTION_HUB_COPY: Record<
       "Operational Intelligence tracks 4 pilot industries and 30 companies with strict provenance separation between disclosed facts, unverified structural candidates, and scenario-only stress-test pathways.",
   },
   combined: {
-    accent: "purple",
+    accent: "cyan",
     essentialTitle: "Essential Reconciliation Workspaces",
     essentialSubtitle:
       "Unified structural-operational entity alignment, cross-domain exposure filtering, and side-by-side firm comparison.",
@@ -80,67 +79,48 @@ function getHubModules(section: IntelligenceSection): {
 
 function ModuleWorkspaceCard({
   module,
-  accent,
   onOpen,
 }: {
   module: NavRouteDef;
-  accent: PanelAccent;
+  accent?: PanelAccent;
   onOpen: (tab: ActiveTab) => void;
 }) {
   const Icon = module.icon;
-  const badgeVariant =
-    module.badge === "Live" ? "emerald" : module.badge === "Foundation" ? "teal" : "neutral";
 
   return (
     <article
-      className={`cosmic-glass-tile flex flex-col justify-between gap-4 rounded-xl border p-4 transition-colors duration-150 ${
-        accent === "purple"
-          ? "border-violet-400/22 hover:border-violet-300/45"
-          : "border-sky-300/18 hover:border-cyan-300/45"
-      }`}
+      className="flex flex-col justify-between gap-4 rounded-lg border border-seam bg-basalt p-4 transition-colors duration-150 hover:border-sky-400/45"
     >
       <div className="flex flex-col gap-2.5">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
             <span
               aria-hidden="true"
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border ${
-                accent === "purple"
-                  ? "border-violet-400/35 bg-violet-500/12 text-violet-200"
-                  : "border-cyan-300/30 bg-cyan-400/12 text-cyan-200"
-              }`}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-seam-strong bg-carbon text-sky-400"
             >
               <Icon size={16} strokeWidth={1.6} />
             </span>
             <div className="min-w-0">
-              <h3 className="m-0 font-display text-sm font-semibold tracking-tight text-slate-50">
+              <h3 className="m-0 text-sm font-semibold tracking-tight text-slate-100">
                 {module.label}
               </h3>
-              <span className="font-mono text-[10px] text-slate-400">{module.path}</span>
+              <span className="font-mono text-[11px] text-slate-400">{module.path}</span>
             </div>
           </div>
-
-          {module.badge ? (
-            <StatusBadge label={module.badge} variant={badgeVariant} showIcon={false} />
-          ) : null}
         </div>
 
-        <p className="m-0 text-xs leading-relaxed text-slate-300/90">{module.subtitle}</p>
+        <p className="m-0 text-xs leading-relaxed text-slate-400">{module.subtitle}</p>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-sky-300/12 pt-3">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+      <div className="flex items-center justify-between gap-2 border-t border-seam pt-3">
+        <span className="text-[11px] font-medium text-slate-400">
           {module.tier === "essential" ? "Essential workspace" : "Specialized module"}
         </span>
         <button
           type="button"
           onClick={() => onOpen(module.id)}
           aria-label={`Open ${module.label}`}
-          className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
-            accent === "purple"
-              ? "border-violet-400/35 bg-violet-500/12 text-violet-100 hover:border-violet-300/65 hover:bg-violet-500/22"
-              : "border-cyan-300/30 bg-cyan-400/12 text-cyan-100 hover:border-cyan-300/65 hover:bg-cyan-400/22"
-          }`}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-100 transition-colors hover:border-sky-400/50 hover:text-white"
         >
           <span>Open workspace</span>
           <ArrowRight size={13} aria-hidden="true" />
@@ -177,9 +157,9 @@ export function IntelligenceHubView({
         subtitle={meta.description}
         provenance={provenance}
         accent={copy.accent}
-        icon={<Layers size={14} className="text-cyan-300" aria-hidden="true" />}
+        icon={<Layers size={14} className="text-sky-400" aria-hidden="true" />}
         headerAction={
-          <span className="font-mono text-[11px] tabular-nums text-cyan-200/85">
+          <span className="font-mono text-[11px] tabular-nums text-sky-300">
             {summary
               ? `${summary.total_nodes} graph nodes · ${summary.total_edges} edges`
               : health?.master_graph_nodes
@@ -188,20 +168,20 @@ export function IntelligenceHubView({
           </span>
         }
       >
-        <div className="cosmic-glass-tile flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-300/16 px-4 py-3 text-xs leading-relaxed text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-basalt px-4 py-3 text-xs leading-relaxed text-slate-300">
           <div className="flex items-start gap-2.5">
             <ShieldCheck
               size={15}
-              className="mt-0.5 shrink-0 text-cyan-300"
+              className="mt-0.5 shrink-0 text-sky-400"
               aria-hidden="true"
             />
             <p className="m-0">{copy.scopeNote}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-300">
-            <span className="rounded border border-sky-300/20 bg-[#071630]/60 px-2 py-0.5">
+            <span className="rounded border border-seam-strong bg-carbon px-2 py-0.5">
               {essential.length} essential
             </span>
-            <span className="rounded border border-sky-300/20 bg-[#071630]/60 px-2 py-0.5">
+            <span className="rounded border border-seam-strong bg-carbon px-2 py-0.5">
               {specialized.length} specialized
             </span>
           </div>

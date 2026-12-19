@@ -135,7 +135,9 @@ describe("Redesigned SCCS Landing Page lower sections", () => {
       />
     );
 
-    expect(screen.getByText("THE SCCS METHODOLOGY")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /How SupplySight Models Disruption Propagation/i })
+    ).toBeInTheDocument();
     expect(screen.getByText(/Illustrative methodology scenario only/i)).toBeInTheDocument();
 
     // Stage 01 active initially
@@ -156,8 +158,8 @@ describe("Redesigned SCCS Landing Page lower sections", () => {
     expect(screen.getByText(/Has Ext outside set/i)).toBeInTheDocument();
     expect(screen.getByText(/0 outside suppliers/i)).toBeInTheDocument();
 
-    // Switch to Real SCCS Data demonstration
-    fireEvent.click(screen.getByRole("button", { name: /Real SCCS Data/i }));
+    // Switch to Real Network Data demonstration
+    fireEvent.click(screen.getByRole("button", { name: /Real Network Data/i }));
     await waitFor(() => {
       expect(screen.getByText(/44\.07%/i)).toBeInTheDocument();
       expect(screen.getByText(/250 \/ 445/i)).toBeInTheDocument();
@@ -175,10 +177,12 @@ describe("Redesigned SCCS Landing Page lower sections", () => {
       />
     );
 
-    expect(screen.getByText("SCCS PLATFORM")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Integrated Intelligence Modules/i })
+    ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /SCCS models real-world binary recorded supplier-to-customer links only \(no transaction volumes, capacities, inventory buffers, or failure probabilities\)/i
+        /SupplySight models real-world binary recorded supplier-to-customer links only \(no transaction volumes, capacities, inventory buffers, or failure probabilities\)/i
       )
     ).toBeInTheDocument();
 
@@ -269,7 +273,7 @@ describe("Redesigned SCCS Landing Page lower sections", () => {
     );
 
     render(<App />);
-    await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
+    expect(screen.getByRole("heading", { level: 1, name: /SupplySight/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Launch Full Console/i }));
     await waitFor(() => {

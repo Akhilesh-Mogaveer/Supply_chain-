@@ -58,17 +58,17 @@ export function CommandSearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Command Module Search"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#020612]/72 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#040811]/75 px-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="cosmic-glass-panel flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-cyan-300/32 shadow-[0_24px_64px_rgba(2,6,18,0.85),0_0_28px_rgba(34,211,238,0.12)]">
+      <div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-seam-strong bg-carbon shadow-xl">
         {/* Search Input Header */}
-        <div className="flex items-center gap-2.5 border-b border-cyan-300/18 bg-[#051228]/70 px-4 py-3">
-          <Search size={16} className="shrink-0 text-cyan-300" aria-hidden="true" />
+        <div className="flex items-center gap-2.5 border-b border-seam bg-basalt px-4 py-3">
+          <Search size={16} className="shrink-0 text-sky-400" aria-hidden="true" />
           <label htmlFor="command-palette-search-input" className="sr-only">
-            Jump to any SCCS module or route
+            Jump to any Supply Chain Atlas module or route
           </label>
           <input
             ref={inputRef}
@@ -101,7 +101,7 @@ export function CommandSearchModal({
             type="button"
             onClick={onClose}
             aria-label="Close quick search"
-            className="rounded-md border border-sky-300/20 bg-[#081934]/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:border-cyan-300/45 hover:text-white"
+            className="rounded border border-seam-strong bg-carbon px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:border-sky-400/50 hover:text-white"
           >
             ESC
           </button>
@@ -119,7 +119,7 @@ export function CommandSearchModal({
         <div className="max-h-[380px] overflow-y-auto p-2">
           {results.length === 0 ? (
             <p className="m-0 px-3 py-8 text-center text-xs text-slate-400">
-              No SCCS modules match &ldquo;{query}&rdquo;.
+              No Supply Chain Atlas modules match &ldquo;{query}&rdquo;.
             </p>
           ) : (
             <ul role="listbox" aria-label="Matching modules" className="m-0 flex list-none flex-col gap-1 p-0">
@@ -137,31 +137,26 @@ export function CommandSearchModal({
                       type="button"
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={() => handleChoose(route.id)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left transition-colors ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left transition-colors ${
                         isSelected
-                          ? "border-cyan-300/35 bg-cyan-400/14 text-white"
-                          : "border-transparent text-slate-300 hover:bg-sky-400/8 hover:text-white"
+                          ? "border-sky-400/40 bg-sky-400/10 text-white"
+                          : "border-transparent text-slate-300 hover:bg-white/[0.04] hover:text-white"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Icon
                           size={15}
                           aria-hidden="true"
-                          className={isSelected ? "shrink-0 text-cyan-300" : "shrink-0 text-slate-400"}
+                          className={isSelected ? "shrink-0 text-sky-400" : "shrink-0 text-slate-400"}
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="truncate text-xs font-medium text-slate-100">
                               {route.label}
                             </span>
-                            <span className="rounded border border-sky-300/18 bg-[#071630]/75 px-1.5 py-0.5 font-mono text-[9px] text-slate-400">
+                            <span className="rounded border border-seam bg-basalt px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
                               {domainLabel}
                             </span>
-                            {route.badge === "Live" ? (
-                              <span className="rounded border border-emerald-400/25 bg-emerald-400/10 px-1.5 py-0.5 font-mono text-[9px] text-emerald-300">
-                                Live
-                              </span>
-                            ) : null}
                           </div>
                           <div className="truncate text-[11px] text-slate-400">
                             {route.subtitle}
@@ -169,7 +164,7 @@ export function CommandSearchModal({
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-cyan-200/75">
+                      <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-sky-300">
                         <span className="hidden sm:inline">{route.path}</span>
                         <ArrowRight size={12} aria-hidden="true" />
                       </div>
@@ -182,7 +177,7 @@ export function CommandSearchModal({
         </div>
 
         {/* Footer Hints */}
-        <div className="flex items-center justify-between border-t border-cyan-300/14 bg-[#040E21]/75 px-4 py-2 font-mono text-[10px] text-slate-400">
+        <div className="flex items-center justify-between border-t border-seam bg-basalt px-4 py-2 font-mono text-[10px] text-slate-400">
           <span>{results.length} destinations available</span>
           <span>Up/Down to select · Enter to navigate</span>
         </div>

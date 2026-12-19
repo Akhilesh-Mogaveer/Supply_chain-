@@ -292,14 +292,14 @@ export function AlternativeWorkbenchView() {
         <button
           type="button"
           onClick={() => setSelectedCandidateId(r.candidate_supplier_id)}
-          className={`text-left transition-colors hover:text-teal-300 ${
+          className={`text-left transition-colors hover:text-sky-300 ${
             selectedCandidate?.candidate_supplier_id === r.candidate_supplier_id
-              ? "text-teal-300"
+              ? "text-sky-300"
               : "text-slate-100"
           }`}
         >
           <div className="font-medium">{r.candidate_supplier_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.candidate_supplier_id}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.candidate_supplier_id}</div>
         </button>
       ),
     },
@@ -316,7 +316,7 @@ export function AlternativeWorkbenchView() {
           <span className={r.component_category_compatible ? "text-emerald-300" : "text-rose-300"}>
             {r.component_category_compatible ? "Category match" : "Category mismatch"}
           </span>
-          <span className="text-[11px] text-[#7C8CA4]">
+          <span className="text-[11px] text-slate-400">
             {r.technical_spec_compatible === true
               ? "Specs verified"
               : r.technical_spec_compatible === false
@@ -338,7 +338,7 @@ export function AlternativeWorkbenchView() {
                 ? `${r.manufacturing_facility_count} mfg site(s)`
                 : "No facility record"}
           </div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.qualification_status}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.qualification_status}</div>
         </div>
       ),
     },
@@ -352,13 +352,13 @@ export function AlternativeWorkbenchView() {
               {r.capacity_value.toLocaleString()} {r.capacity_unit ?? ""}
             </span>
           ) : r.capacity_availability === "scenario" && r.capacity_value !== null ? (
-            <span className="font-mono text-xs text-indigo-300 tabular-nums">
+            <span className="font-mono text-xs text-amber-300 tabular-nums">
               Scenario: {r.capacity_value.toLocaleString()} {r.capacity_unit ?? ""}
             </span>
           ) : (
             <MeasurementStatusBadge status="unknown" />
           )}
-          <span className="text-[11px] text-[#7C8CA4]">Lead time: Unknown / Unavailable</span>
+          <span className="text-[11px] text-slate-400">Lead time: Unknown / Unavailable</span>
         </div>
       ),
     },
@@ -367,9 +367,9 @@ export function AlternativeWorkbenchView() {
   return (
     <div className="flex flex-col gap-4">
       {/* Compact Non-Allocation Safeguard Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-2.5 text-xs">
         <div className="flex items-center gap-2 text-[#A8B5C8]">
-          <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-teal-300" />
+          <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-sky-300" />
           <span>
             <strong className="text-slate-100">Read-only compatibility screening:</strong>{" "}
             Passing compatibility does not guarantee physical supply availability or quantity allocation.
@@ -390,7 +390,7 @@ export function AlternativeWorkbenchView() {
       {/* Streamlined Evaluation Workflow Form */}
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-3.5 rounded-xl border border-seam bg-carbon p-4"
+        className="flex flex-col gap-3.5 rounded-lg border border-seam bg-carbon p-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -442,7 +442,7 @@ export function AlternativeWorkbenchView() {
                   setSpecKeywordsText("");
                   evaluateCompatibility("gm", "comp_auto_inverter", "bwa", "", includeScenario);
                 }}
-                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-teal-200 hover:border-teal-400/50"
+                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-sky-200 hover:border-sky-400/50"
               >
                 Preset: GM EV Inverter (BWA)
               </button>
@@ -528,7 +528,7 @@ export function AlternativeWorkbenchView() {
               value={specKeywordsText}
               onChange={(e) => setSpecKeywordsText(e.target.value)}
               placeholder="e.g. EUV, CoWoS (optional)"
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -565,12 +565,12 @@ export function AlternativeWorkbenchView() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-indigo-200">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-amber-200">
               <input
                 type="checkbox"
                 checked={includeScenario}
                 onChange={(e) => setIncludeScenario(e.target.checked)}
-                className="accent-indigo-400"
+                className="accent-amber-400"
               />
               <span>Include scenario-only capabilities (`SCENARIO_ONLY`)</span>
             </label>
@@ -592,7 +592,7 @@ export function AlternativeWorkbenchView() {
           <button
             type="submit"
             disabled={evaluating}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors hover:bg-teal-300 disabled:opacity-60"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300 disabled:opacity-60"
           >
             <Play size={13} strokeWidth={2} aria-hidden="true" />
             <span>{evaluating ? "Evaluating..." : "Evaluate alternatives"}</span>
@@ -633,11 +633,11 @@ export function AlternativeWorkbenchView() {
       {result ? (
         <>
           {/* Step 2: Single Unified Status Filter Strip (replaces 4 redundant KPI cards) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-3 text-xs">
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter compatibility by status">
               {(
                 [
-                  ["", `All (${result.total_candidates})`, "border-teal-400/50 bg-teal-400/12 text-teal-200"],
+                  ["", `All (${result.total_candidates})`, "border-sky-400/50 bg-sky-400/12 text-sky-200"],
                   ["eligible", `Qualified (${result.status_counts.eligible ?? 0})`, "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"],
                   ["conditionally_eligible", `Conditional (${result.status_counts.conditionally_eligible ?? 0})`, "border-amber-400/50 bg-amber-500/15 text-amber-200"],
                   ["ineligible", `Rejected (${result.status_counts.ineligible ?? 0})`, "border-rose-400/50 bg-rose-500/15 text-rose-200"],
@@ -674,7 +674,7 @@ export function AlternativeWorkbenchView() {
                 }}
                 placeholder="Filter candidates or reasons..."
                 aria-label="Filter compatibility candidates"
-                className="h-8 w-52 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
+                className="h-8 w-52 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100 placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -702,13 +702,13 @@ export function AlternativeWorkbenchView() {
 
             <aside
               aria-label="Candidate Compatibility Detail"
-              className="flex flex-col gap-3.5 rounded-xl border border-seam bg-carbon p-4"
+              className="flex flex-col gap-3.5 rounded-lg border border-seam bg-carbon p-4"
             >
               {selectedCandidate ? (
                 <>
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-seam pb-3">
                     <div>
-                      <div className="font-mono text-[11px] text-[#7C8CA4]">
+                      <div className="font-mono text-[11px] text-slate-400">
                         {selectedCandidate.candidate_supplier_id} · Buyer:{" "}
                         {selectedCandidate.buyer_company_id}
                       </div>
@@ -754,7 +754,7 @@ export function AlternativeWorkbenchView() {
 
                   <dl className="m-0 flex flex-col gap-2 text-xs">
                     <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-[#7C8CA4]">Manufacturing Status</dt>
+                      <dt className="text-slate-400">Manufacturing Status</dt>
                       <dd className="m-0 font-mono text-slate-200">
                         {selectedCandidate.has_manufacturing_facility
                           ? `${selectedCandidate.manufacturing_facility_count} mfg site(s)`
@@ -764,19 +764,19 @@ export function AlternativeWorkbenchView() {
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-[#7C8CA4]">Capability Evidence</dt>
+                      <dt className="text-slate-400">Capability Evidence</dt>
                       <dd className="m-0 font-mono text-slate-200">
                         {selectedCandidate.manufacturer_capability_status}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-[#7C8CA4]">Buyer Qualification</dt>
+                      <dt className="text-slate-400">Buyer Qualification</dt>
                       <dd className="m-0 font-mono text-slate-200">
                         {selectedCandidate.qualification_status}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-[#7C8CA4]">Capacity Availability</dt>
+                      <dt className="text-slate-400">Capacity Availability</dt>
                       <dd className="m-0">
                         {selectedCandidate.capacity_availability === "known" &&
                         selectedCandidate.capacity_value !== null ? (
@@ -786,7 +786,7 @@ export function AlternativeWorkbenchView() {
                           </span>
                         ) : selectedCandidate.capacity_availability === "scenario" &&
                           selectedCandidate.capacity_value !== null ? (
-                          <span className="font-mono text-indigo-300">
+                          <span className="font-mono text-amber-300">
                             Scenario: {selectedCandidate.capacity_value.toLocaleString()}{" "}
                             {selectedCandidate.capacity_unit ?? ""}
                           </span>

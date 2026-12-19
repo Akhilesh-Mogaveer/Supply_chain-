@@ -93,7 +93,7 @@ export function CombinedMappingExplorerView({
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.display_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.canonical_entity_id}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</div>
         </div>
       ),
     },
@@ -103,7 +103,7 @@ export function CombinedMappingExplorerView({
       render: (r) => (
         <div className="font-mono text-xs">
           <div>
-            Str: <span className="text-teal-300">{r.entity_mapping.structural_company_id ?? "—"}</span>
+            Str: <span className="text-sky-300">{r.entity_mapping.structural_company_id ?? "—"}</span>
           </div>
           <div>
             Op: <span className="text-emerald-300">{r.entity_mapping.operational_company_id ?? "—"}</span>
@@ -117,7 +117,7 @@ export function CombinedMappingExplorerView({
       render: (r) => (
         <div className="flex flex-col items-start gap-1">
           <MappingStatusBadge status={r.entity_mapping.mapping_status} />
-          <span className="font-mono text-[10px] text-[#7C8CA4]">
+          <span className="font-mono text-[10px] text-slate-400">
             {r.entity_mapping.mapping_confidence} ({r.entity_mapping.mapping_method})
           </span>
         </div>
@@ -145,8 +145,8 @@ export function CombinedMappingExplorerView({
           onClick={() => setSelectedCompanyId(r.canonical_entity_id)}
           className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
             selectedCompanyId === r.canonical_entity_id
-              ? "border-teal-400/50 bg-teal-400/15 text-teal-200"
-              : "border-seam bg-basalt text-slate-200 hover:border-teal-400/40"
+              ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
+              : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
           }`}
         >
           <Eye size={12} aria-hidden="true" />
@@ -178,7 +178,7 @@ export function CombinedMappingExplorerView({
     <div className="flex flex-col gap-5">
       <section
         aria-label="Entity Mapping Table"
-        className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
+        className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="m-0 font-display text-sm font-medium text-slate-100">
@@ -200,7 +200,7 @@ export function CombinedMappingExplorerView({
                 setPage(1);
               }}
               placeholder="Search ID, name, LEI, CIK..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
             />
           </div>
 
@@ -215,7 +215,7 @@ export function CombinedMappingExplorerView({
                 setMappingFilter(e.target.value as "" | MappingStatus);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All statuses</option>
               <option value="matched">Matched</option>
@@ -236,7 +236,7 @@ export function CombinedMappingExplorerView({
                 setEngineScope(e.target.value as EngineScopeFilter);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All entities</option>
               <option value="both">Matched in both engines</option>

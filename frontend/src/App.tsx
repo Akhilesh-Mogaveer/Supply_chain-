@@ -301,38 +301,18 @@ export default function App() {
     }
   };
 
-  const isExecutive = activeTab === "executive";
+  const isConsoleOpen = appMode === "console";
 
   return (
     <OperationalSimulationProvider>
     <div
-      className={`relative isolate grid min-h-screen bg-[#020816] text-slate-100 transition-[grid-template-columns] duration-200 ${
+      className={`relative isolate grid min-h-screen bg-abyss text-slate-100 transition-[grid-template-columns] duration-200 ${
         sidebarCompact
           ? "md:grid-cols-[68px_minmax(0,1fr)]"
           : "md:grid-cols-[250px_minmax(0,1fr)]"
       }`}
+      data-view-mode={isConsoleOpen ? activeTab : "landing"}
     >
-      {/* Persistent Cosmic Deep-Space Backdrop behind Sidebar, Header & Glass Panels */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-20 overflow-hidden"
-      >
-        <img
-          src="/assets/sccs/backgrounds/sccs-cosmic-bg.png"
-          alt=""
-          className={`h-full w-full object-cover object-bottom transition-opacity duration-300 ${
-            isExecutive ? "opacity-42" : "opacity-18"
-          }`}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 58% at 62% 24%, rgba(14, 116, 144, 0.09) 0%, rgba(2, 7, 19, 0.72) 66%, rgba(2, 6, 16, 0.88) 100%)",
-          }}
-        />
-      </div>
-
       {/* Command-Style Intelligence Navigation Sidebar (250px full / 68px icon-only) */}
       <CommandSidebar
         activeTab={activeTab}
@@ -351,7 +331,7 @@ export default function App() {
         />
 
         {/* Responsive Mobile Switcher (zero overflow at 390px) */}
-        <div className="border-b border-cyan-300/14 bg-[#040E21]/82 backdrop-blur-md md:hidden">
+        <div className="border-b border-seam bg-basalt md:hidden">
           <nav
             aria-label="Mobile Console Navigation"
             className="flex gap-1.5 overflow-x-auto px-4 py-2"
@@ -365,24 +345,19 @@ export default function App() {
                   type="button"
                   aria-current={activeTab === dest.targetTab ? "page" : undefined}
                   onClick={() => selectConsoleTab(dest.targetTab)}
-                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                     isActive
-                      ? "border-cyan-300/40 bg-cyan-400/15 text-slate-100"
-                      : "border-transparent text-[#A8B5C8] hover:text-slate-100"
+                      ? "border-sky-400/50 bg-sky-400/12 text-white"
+                      : "border-transparent text-slate-400 hover:text-slate-100"
                   }`}
                 >
                   <Icon
                     size={14}
                     strokeWidth={1.5}
                     aria-hidden="true"
-                    className={isActive ? "text-cyan-300" : "text-slate-400"}
+                    className={isActive ? "text-sky-400" : "text-slate-400"}
                   />
                   <span>{dest.label}</span>
-                  {dest.badge === "Live" ? (
-                    <span className="rounded border border-emerald-400/25 bg-emerald-400/10 px-1 py-0.5 font-mono text-[9px] text-emerald-300">
-                      Live
-                    </span>
-                  ) : null}
                 </button>
               );
             })}

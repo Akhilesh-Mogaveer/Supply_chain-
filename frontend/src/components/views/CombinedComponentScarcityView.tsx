@@ -153,7 +153,7 @@ export function CombinedComponentScarcityView({
           <div className="truncate font-medium text-slate-100" title={r.component_name}>
             {r.component_name}
           </div>
-          <div className="truncate font-mono text-[11px] text-[#7C8CA4]">
+          <div className="truncate font-mono text-[11px] text-slate-400">
             {r.component_id} · {r.unit_of_measure ?? "Unit N/A"}
           </div>
         </div>
@@ -184,7 +184,7 @@ export function CombinedComponentScarcityView({
       align: "right",
       render: (r) => (
         <span className="font-mono tabular-nums">
-          <span className="text-teal-300">{r.disclosed_or_verified_relationships_count}</span> /{" "}
+          <span className="text-sky-300">{r.disclosed_or_verified_relationships_count}</span> /{" "}
           <span className="text-amber-300">{r.candidate_relationships_count}</span>
         </span>
       ),
@@ -232,8 +232,8 @@ export function CombinedComponentScarcityView({
             onClick={() => setSelectedComponentId(r.component_id)}
             className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
               active
-                ? "border-teal-400/50 bg-teal-400/15 text-teal-200"
-                : "border-seam bg-basalt text-slate-200 hover:border-teal-400/40"
+                ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
+                : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
             }`}
           >
             <Eye size={12} aria-hidden="true" />
@@ -251,7 +251,7 @@ export function CombinedComponentScarcityView({
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.official_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.canonical_entity_id}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</div>
         </div>
       ),
     },
@@ -285,7 +285,7 @@ export function CombinedComponentScarcityView({
         <button
           type="button"
           onClick={() => setSelectedCompanyId(r.operational_company_id || r.canonical_entity_id)}
-          className="inline-flex h-7 items-center rounded-md border border-seam bg-basalt px-2 text-[11px] font-medium text-teal-200 hover:border-teal-400/50"
+          className="inline-flex h-7 items-center rounded-md border border-seam bg-basalt px-2 text-[11px] font-medium text-sky-200 hover:border-sky-400/50"
         >
           Profile
         </button>
@@ -296,7 +296,7 @@ export function CombinedComponentScarcityView({
   return (
     <div className="flex flex-col gap-5">
       {/* Header Controls */}
-      <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+      <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -316,7 +316,7 @@ export function CombinedComponentScarcityView({
           <button
             type="button"
             onClick={() => onNavigateTab("op_alternatives")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-teal-400/40 hover:text-teal-200"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-sky-400/40 hover:text-sky-200"
           >
             <Boxes size={13} aria-hidden="true" />
             Alternative Compatibility Workbench
@@ -338,7 +338,7 @@ export function CombinedComponentScarcityView({
                 setPage(1);
               }}
               placeholder="Search wafer, HBM, inverter, elast..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
             />
           </div>
 
@@ -354,7 +354,7 @@ export function CombinedComponentScarcityView({
                 setIndustry(e.target.value as IndustryType);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
                 <option key={ind} value={ind}>
@@ -374,7 +374,7 @@ export function CombinedComponentScarcityView({
                   setLimitedOnly(e.target.checked);
                   setPage(1);
                 }}
-                className="accent-teal-400"
+                className="accent-sky-400"
               />
               <span>Limited qualified alternatives only</span>
             </label>
@@ -387,7 +387,7 @@ export function CombinedComponentScarcityView({
                   setIncludeScenario(e.target.checked);
                   setPage(1);
                 }}
-                className="accent-indigo-400"
+                className="accent-amber-400"
               />
               <span>Include SCENARIO_ONLY unmet flags</span>
             </label>
@@ -422,7 +422,7 @@ export function CombinedComponentScarcityView({
       </section>
 
       {/* Formulation Warning */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-2.5 text-xs text-amber-200">
+      <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/25 bg-amber-500/[0.06] px-4 py-2.5 text-xs text-amber-200">
         <Info size={14} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
         <span>
           <strong>Formulation Ingredient Distinction:</strong> Active ingredients marked{" "}
@@ -447,7 +447,7 @@ export function CombinedComponentScarcityView({
           {chartItems.length > 0 ? (
             <HorizontalBarChart
               title="Qualified Alternatives vs. Capable Manufacturers (Key Components)"
-              subtitle="Primary emerald/crimson bar = qualified alternatives; indigo = capable manufacturers"
+              subtitle="Primary emerald/crimson bar = qualified alternatives; slate bar = capable manufacturers"
               items={chartItems}
               unit=" firms"
               secondaryLabel="Capable Mfg"
@@ -456,7 +456,7 @@ export function CombinedComponentScarcityView({
             />
           ) : null}
 
-          <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+          <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                 Component Scarcity Matrix ({filteredItems.length})
@@ -485,7 +485,7 @@ export function CombinedComponentScarcityView({
           {selectedComponent ? (
             <section
               aria-label="Selected component supply chain breakdown"
-              className="flex flex-col gap-4 rounded-xl border border-seam-strong bg-carbon p-5"
+              className="flex flex-col gap-4 rounded-lg border border-seam-strong bg-carbon p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
@@ -507,7 +507,7 @@ export function CombinedComponentScarcityView({
                   </p>
                 </div>
                 {includeScenario && selectedComponent.scenario_provenance_note ? (
-                  <div className="flex items-center gap-1.5 rounded-lg border border-indigo-400/30 bg-indigo-400/10 px-3 py-1.5 text-xs text-indigo-200">
+                  <div className="flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-xs text-amber-200">
                     <FlaskConical size={13} aria-hidden="true" />
                     <span>{selectedComponent.scenario_provenance_note}</span>
                   </div>

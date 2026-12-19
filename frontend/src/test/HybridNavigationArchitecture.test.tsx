@@ -328,7 +328,7 @@ describe("7-Destination Minimal Hybrid Navigation Architecture", () => {
     // Press Ctrl+K to open global quick search modal
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     const dialog = await screen.findByRole("dialog", { name: /Command Module Search/i });
-    const paletteInput = within(dialog).getByLabelText(/Jump to any SCCS module or route/i);
+    const paletteInput = within(dialog).getByLabelText(/Jump to any Supply Chain Atlas module or route/i);
     fireEvent.change(paletteInput, { target: { value: "resilience" } });
     fireEvent.keyDown(paletteInput, { key: "Enter" });
 

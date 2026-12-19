@@ -67,20 +67,16 @@ export function HorizontalBarChart({
       className={
         variant === "cosmic"
           ? "flex flex-col gap-3"
-          : "flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
+          : "flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
       }
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-          <h3 className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
+          <h3 className="m-0 text-sm font-semibold tracking-tight text-slate-100">
             {title}
           </h3>
           {subtitle ? (
-            <p
-              className={`mt-1 mb-0 text-xs leading-relaxed ${
-                variant === "cosmic" ? "text-slate-300/85" : "text-[#8B9BB4]"
-              }`}
-            >
+            <p className="mt-1 mb-0 text-xs leading-relaxed text-slate-400">
               {subtitle}
             </p>
           ) : null}
@@ -89,30 +85,22 @@ export function HorizontalBarChart({
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors duration-150 ${
-            variant === "cosmic"
-              ? "border-sky-300/22 bg-[#081A36]/65 text-slate-200 hover:border-cyan-300/45 hover:text-white"
-              : "border-seam-strong bg-basalt text-slate-200 hover:border-white/25 hover:text-slate-100"
-          }`}
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-sky-400/50 hover:text-white"
         >
           <Table
             size={15}
             strokeWidth={1.5}
             aria-hidden="true"
-            className={variant === "cosmic" ? "text-cyan-300/80" : "text-[#7C8CA4]"}
+            className="text-sky-400"
           />
           <span>{showTable ? "Bar view" : "Table view"}</span>
         </button>
       </div>
 
       {items.length === 0 ? (
-        <p className="m-0 text-xs text-[#7C8CA4]">No chart records available for the active filter.</p>
+        <p className="m-0 text-xs text-slate-400">No chart records available for the active filter.</p>
       ) : showTable ? (
-        <div
-          className={`overflow-x-auto rounded-lg border ${
-            variant === "cosmic" ? "border-sky-300/18 bg-[#051126]/45" : "border-seam"
-          }`}
-        >
+        <div className="overflow-x-auto rounded-lg border border-seam bg-basalt">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr
@@ -170,7 +158,7 @@ export function HorizontalBarChart({
                     {formatInlineUnit()}
                   </td>
                   {secondaryLabel ? (
-                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-indigo-300">
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-slate-300">
                       {item.secondaryValue !== undefined
                         ? `${formatVal(item.secondaryValue, secondaryDecimals)}${formatInlineUnit()}`
                         : "—"}
@@ -193,21 +181,19 @@ export function HorizontalBarChart({
                 ? Math.max(0, Math.min(100, (item.secondaryValue / computedMax) * 100))
                 : null;
             const isSelected = selectedId === item.id;
-            const barColor = item.color ?? "#2DD4BF";
+            const barColor = item.color ?? "#38BDF8";
 
             return (
               <div
                 key={item.id}
-                className={`grid items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-150 sm:gap-3 sm:px-2.5 ${
+                className={`grid items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors duration-150 sm:gap-3 sm:px-2.5 ${
                   variant === "cosmic"
                     ? "grid-cols-[minmax(95px,132px)_minmax(0,1fr)_auto]"
                     : "grid-cols-[minmax(88px,120px)_minmax(0,1fr)_auto] sm:grid-cols-[minmax(120px,200px)_minmax(0,1fr)_auto]"
                 } ${
                   isSelected
-                    ? "bg-white/[0.06] ring-1 ring-white/20"
-                    : variant === "cosmic"
-                      ? "hover:bg-sky-400/[0.07]"
-                      : "hover:bg-white/[0.03]"
+                    ? "bg-white/[0.06] ring-1 ring-sky-400/35"
+                    : "hover:bg-white/[0.03]"
                 }`}
               >
                 <div className="min-w-0">
@@ -216,9 +202,7 @@ export function HorizontalBarChart({
                       type="button"
                       onClick={() => onSelect(item)}
                       title={item.label}
-                      className={`w-full truncate text-left text-xs font-medium text-slate-100 transition-colors ${
-                        variant === "cosmic" ? "hover:text-cyan-200" : "hover:text-teal-300"
-                      }`}
+                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-sky-300"
                     >
                       {item.label}
                     </button>
@@ -228,11 +212,7 @@ export function HorizontalBarChart({
                     </div>
                   )}
                   {item.subLabel ? (
-                    <div
-                      className={`truncate text-[11px] ${
-                        variant === "cosmic" ? "text-slate-400" : "text-[#7C8CA4]"
-                      }`}
-                    >
+                    <div className="truncate text-[11px] text-slate-400">
                       {item.subLabel}
                     </div>
                   ) : null}
@@ -242,25 +222,17 @@ export function HorizontalBarChart({
                   <div
                     role="img"
                     aria-label={`${item.label}: ${item.value}${unit}`}
-                    className={`h-2 w-full overflow-hidden rounded-[3px] ${
-                      variant === "cosmic"
-                        ? "border border-sky-300/12 bg-[#040E22]/75"
-                        : "bg-abyss"
-                    }`}
+                    className="h-2 w-full overflow-hidden rounded-[3px] bg-abyss"
                   >
                     <div
-                      className="h-full rounded-[3px] transition-[width] duration-300"
+                      className="h-full rounded-[3px] transition-[width] duration-200"
                       style={{ width: `${pct}%`, backgroundColor: barColor }}
                     />
                   </div>
                   {secPct !== null ? (
-                    <div
-                      className={`h-1.5 w-full overflow-hidden rounded-[3px] ${
-                        variant === "cosmic" ? "bg-[#040E22]/75" : "bg-abyss"
-                      }`}
-                    >
+                    <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-abyss">
                       <div
-                        className="h-full rounded-[3px] bg-indigo-400 transition-[width] duration-300"
+                        className="h-full rounded-[3px] bg-slate-500 transition-[width] duration-200"
                         style={{ width: `${secPct}%` }}
                       />
                     </div>

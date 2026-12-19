@@ -88,7 +88,7 @@ export function CompanyInspectorView({
       <ScientificDisclaimer />
 
       {/* Selector Bar */}
-      <section aria-label="Company Selection Bar" className="rounded-xl border border-seam bg-carbon px-5 py-4">
+      <section aria-label="Company Selection Bar" className="rounded-lg border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative">
@@ -96,14 +96,14 @@ export function CompanyInspectorView({
                 size={15}
                 strokeWidth={1.5}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7C8CA4]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
               <input
                 aria-label="Filter company selector"
                 placeholder="Search companies"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="h-9 rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
+                className="h-9 rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-400"
               />
             </div>
 
@@ -128,7 +128,7 @@ export function CompanyInspectorView({
             <button
               type="button"
               onClick={() => onSimulateCompany(detail.company_id)}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors hover:bg-teal-300"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300"
             >
               <Zap size={15} strokeWidth={1.5} aria-hidden="true" />
               <span>Simulate {detail.company_name} disruption</span>
@@ -140,20 +140,20 @@ export function CompanyInspectorView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+          className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
       ) : isLoading || !detail ? (
-        <div className="h-64 animate-pulse rounded-xl border border-seam bg-carbon" />
+        <div className="h-64 animate-pulse rounded-lg border border-seam bg-carbon" />
       ) : (
         <>
           {/* Profile Header & Badges */}
-          <section className="rounded-xl border border-seam bg-carbon p-5">
+          <section className="rounded-lg border border-seam bg-carbon p-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-[#7C8CA4]">{detail.company_id}</span>
+                  <span className="font-mono text-xs text-slate-400">{detail.company_id}</span>
                   {detail.network_metrics.structural_role ? (
                     <StatusBadge label={detail.network_metrics.structural_role} variant="teal" />
                   ) : null}
@@ -163,7 +163,7 @@ export function CompanyInspectorView({
                 <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-100">
                   {detail.company_name}
                 </h2>
-                <p className="mt-1 text-xs text-[#7C8CA4]">
+                <p className="mt-1 text-xs text-slate-400">
                   Sector {detail.sector ?? "Unknown"} · Country {detail.country ?? "—"} · Segment{" "}
                   {detail.segment ?? "—"} · WCC {detail.network_metrics.component_id ?? "—"} (
                   {detail.network_metrics.component_size ?? 1} firms)
@@ -209,7 +209,7 @@ export function CompanyInspectorView({
                     id: "c_reach",
                     label: "Downstream Reach (0.30)",
                     value: critDetail.contrib_downstream_reach,
-                    color: "#2DD4BF",
+                    color: "#38BDF8",
                   },
                   {
                     id: "c_unbuf",
@@ -233,7 +233,7 @@ export function CompanyInspectorView({
                     id: "c_depth",
                     label: "Cascade Depth (0.10)",
                     value: critDetail.contrib_cascade_depth,
-                    color: "#818CF8",
+                    color: "#94A3B8",
                   },
                 ]}
               />
@@ -259,13 +259,13 @@ export function CompanyInspectorView({
                     id: "v_up",
                     label: "Upstream Exposure Freq (0.20)",
                     value: vulnDetail.contrib_upstream_exposure,
-                    color: "#2DD4BF",
+                    color: "#38BDF8",
                   },
                   {
                     id: "v_crit",
                     label: "Criticality Spillover (0.20)",
                     value: vulnDetail.contrib_criticality_spillover,
-                    color: "#818CF8",
+                    color: "#94A3B8",
                   },
                 ]}
               />
@@ -274,15 +274,15 @@ export function CompanyInspectorView({
 
           {/* Neighbors Lists */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-xl border border-seam bg-carbon p-5">
+            <section className="rounded-lg border border-seam bg-carbon p-5">
               <div className="mb-3 flex items-center gap-2">
-                <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+                <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-slate-400" />
                 <h3 className="font-display text-sm font-medium text-slate-100">
                   Recorded direct suppliers ({detail.recorded_suppliers_count})
                 </h3>
               </div>
               {detail.recorded_suppliers.length === 0 ? (
-                <p className="text-xs text-[#7C8CA4]">None recorded (source node)</p>
+                <p className="text-xs text-slate-400">None recorded (source node)</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {detail.recorded_suppliers.map((s) => (
@@ -293,22 +293,22 @@ export function CompanyInspectorView({
                       className="rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-slate-100"
                     >
                       {s.company_name}{" "}
-                      <span className="font-mono text-[#7C8CA4]">({s.company_id})</span>
+                      <span className="font-mono text-slate-400">({s.company_id})</span>
                     </button>
                   ))}
                 </div>
               )}
             </section>
 
-            <section className="rounded-xl border border-seam bg-carbon p-5">
+            <section className="rounded-lg border border-seam bg-carbon p-5">
               <div className="mb-3 flex items-center gap-2">
-                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-slate-400" />
                 <h3 className="font-display text-sm font-medium text-slate-100">
                   Recorded direct customers ({detail.recorded_customers_count})
                 </h3>
               </div>
               {detail.recorded_customers.length === 0 ? (
-                <p className="text-xs text-[#7C8CA4]">None recorded (sink node)</p>
+                <p className="text-xs text-slate-400">None recorded (sink node)</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {detail.recorded_customers.map((c) => (
@@ -319,7 +319,7 @@ export function CompanyInspectorView({
                       className="rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-slate-100"
                     >
                       {c.company_name}{" "}
-                      <span className="font-mono text-[#7C8CA4]">({c.company_id})</span>
+                      <span className="font-mono text-slate-400">({c.company_id})</span>
                     </button>
                   ))}
                 </div>

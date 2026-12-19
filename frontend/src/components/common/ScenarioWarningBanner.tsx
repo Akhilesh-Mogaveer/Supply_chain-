@@ -13,18 +13,18 @@ export function ScenarioWarningBanner({
   return (
     <aside
       aria-label={title}
-      className={`flex items-start gap-3 rounded-xl border border-indigo-400/25 bg-indigo-400/[0.06] ${
+      className={`flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 ${
         compact ? "px-3.5 py-2.5" : "px-4 py-3"
-      } text-xs leading-relaxed text-indigo-200/90`}
+      } text-xs leading-relaxed text-amber-200`}
     >
       <FlaskConical
         size={16}
         strokeWidth={1.5}
         aria-hidden="true"
-        className="mt-0.5 shrink-0 text-indigo-300"
+        className="mt-0.5 shrink-0 text-amber-300"
       />
       <div className="min-w-0 [overflow-wrap:anywhere]">
-        <span className="font-medium text-indigo-200">{title}: </span>
+        <span className="font-semibold text-amber-100">{title}: </span>
         <span>{message}</span>
       </div>
     </aside>
@@ -51,18 +51,18 @@ export function ProvenancePanel({
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+      className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
     >
       <div className="flex items-start gap-2.5">
         <ShieldCheck
           size={16}
           strokeWidth={1.5}
           aria-hidden="true"
-          className="mt-0.5 shrink-0 text-teal-300"
+          className="mt-0.5 shrink-0 text-sky-400"
         />
         <div>
           <h3 className="m-0 font-display text-sm font-medium text-slate-100">{title}</h3>
-          {subtitle ? <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">{subtitle}</p> : null}
+          {subtitle ? <p className="mt-1 mb-0 text-xs text-slate-400">{subtitle}</p> : null}
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Eye, GitCompare, Layers, Plus, Sparkles, X } from "lucide-react";
+import { ArrowRight, Eye, GitCompare, Layers, Plus, X } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   CombinedCompanyComparison,
@@ -196,7 +196,7 @@ export function CombinedCompareView({
       id: cls,
       label: CLASSIFICATION_LABELS[cls as keyof typeof CLASSIFICATION_LABELS] ?? cls,
       value: count,
-      color: "#2DD4BF",
+      color: "#38BDF8",
     }));
   }, [result]);
 
@@ -212,7 +212,7 @@ export function CombinedCompareView({
               <IndustryBadge industry={r.entity_mapping.operational_industry} />
             ) : null}
           </div>
-          <span className="font-mono text-[11px] text-[#7C8CA4]">{r.canonical_entity_id}</span>
+          <span className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</span>
         </div>
       ),
     },
@@ -233,7 +233,7 @@ export function CombinedCompareView({
         r.structural_exposure ? (
           <div className="flex flex-col gap-0.5 font-mono text-xs tabular-nums text-slate-200">
             <span>
-              Crit: <strong className="text-teal-300">{formatNumber(r.structural_exposure.structural_criticality_score)}</strong>{" "}
+              Crit: <strong className="text-sky-300">{formatNumber(r.structural_exposure.structural_criticality_score)}</strong>{" "}
               ({r.structural_exposure.criticality_category})
             </span>
             <span className="text-[11px] text-[#8B9BB4]">
@@ -288,7 +288,7 @@ export function CombinedCompareView({
           return (
             <div className="flex flex-col gap-1">
               <StatusBadge label={sc.provenance_label} variant="iris" />
-              <span className="font-mono text-[11px] text-indigo-200 tabular-nums">
+              <span className="font-mono text-[11px] text-amber-200 tabular-nums">
                 {sc.scenarios_evaluated} run(s) · Max unmet:{" "}
                 {sc.max_scenario_unmet_demand !== null
                   ? formatNumber(sc.max_scenario_unmet_demand, 0)
@@ -314,8 +314,8 @@ export function CombinedCompareView({
           onClick={() => setSelectedInspectId(r.canonical_entity_id)}
           className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors ${
             selectedInspectId === r.canonical_entity_id
-              ? "border-teal-400/50 bg-teal-400/15 text-teal-200"
-              : "border-seam bg-basalt text-slate-200 hover:border-teal-400/40"
+              ? "border-sky-400/50 bg-sky-400/15 text-sky-200"
+              : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
           }`}
         >
           <Eye size={12} aria-hidden="true" />
@@ -328,7 +328,7 @@ export function CombinedCompareView({
   return (
     <div className="flex flex-col gap-5">
       {/* Multi-Company Selection Builder */}
-      <section className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5">
+      <section className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="m-0 mb-1 font-display text-base font-medium text-slate-100">
@@ -352,9 +352,8 @@ export function CombinedCompareView({
                 runComparison(preset.ids, includeScenario);
               }}
               title={preset.description}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-teal-400/50 hover:text-teal-200"
+              className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white"
             >
-              <Sparkles size={12} className="text-teal-300" aria-hidden="true" />
               {preset.label}
             </button>
           ))}
@@ -376,7 +375,7 @@ export function CombinedCompareView({
                   setPickerValue("");
                   if (val) addCompanyId(val);
                 }}
-                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
               >
                 <option value="">
                   {dirLoading ? "Loading entities..." : "Select company to add..."}
@@ -411,11 +410,11 @@ export function CombinedCompareView({
                 value={manualIdInput}
                 onChange={(e) => setManualIdInput(e.target.value)}
                 placeholder="e.g. nvda, amzn, wst, bg..."
-                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-teal-400 focus:outline-none"
+                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-sky-400 focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-teal-400/50"
+                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-sky-400/50"
               >
                 <Plus size={13} aria-hidden="true" />
                 Add
@@ -427,22 +426,22 @@ export function CombinedCompareView({
         {/* Selected Chips */}
         <div className="flex flex-wrap items-center gap-2 rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
           {selectedIds.length === 0 ? (
-            <span className="text-xs text-[#7C8CA4]">
+            <span className="text-xs text-slate-400">
               No companies selected. Pick at least one company above.
             </span>
           ) : (
             selectedIds.map((id) => (
               <span
                 key={id}
-                className="inline-flex items-center gap-1.5 rounded-md border border-teal-400/35 bg-teal-400/10 px-2 py-1 text-xs text-teal-100"
+                className="inline-flex items-center gap-1.5 rounded-md border border-sky-400/35 bg-sky-400/10 px-2 py-1 text-xs text-sky-100"
               >
                 <span>{entityLabelById.get(id) ?? id.toUpperCase()}</span>
-                <span className="font-mono text-[10px] text-teal-300">({id})</span>
+                <span className="font-mono text-[10px] text-sky-300">({id})</span>
                 <button
                   type="button"
                   onClick={() => removeCompanyId(id)}
                   aria-label={`Remove ${id} from comparison`}
-                  className="ml-0.5 text-teal-200/80 hover:text-white"
+                  className="ml-0.5 text-sky-200/80 hover:text-white"
                 >
                   <X size={12} aria-hidden="true" />
                 </button>
@@ -457,7 +456,7 @@ export function CombinedCompareView({
               type="checkbox"
               checked={includeScenario}
               onChange={(e) => setIncludeScenario(e.target.checked)}
-              className="accent-indigo-400"
+              className="accent-amber-400"
             />
             <span>Include segregated SCENARIO_ONLY outcomes in comparison</span>
           </label>
@@ -466,7 +465,7 @@ export function CombinedCompareView({
             type="button"
             disabled={comparing || selectedIds.length === 0}
             onClick={() => runComparison(selectedIds, includeScenario)}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-55"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-55"
           >
             <GitCompare size={14} aria-hidden="true" />
             {comparing ? "Running Comparison..." : "Compare Selected Companies"}
@@ -517,9 +516,9 @@ export function CombinedCompareView({
               unit=" entities"
             />
 
-            <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+            <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
               <div className="flex items-center gap-2">
-                <Layers size={15} className="text-teal-300" aria-hidden="true" />
+                <Layers size={15} className="text-sky-300" aria-hidden="true" />
                 <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                   Inter-Company Links &amp; Shared Components
                 </h3>
@@ -530,13 +529,13 @@ export function CombinedCompareView({
                   Shared Operational Components ({result.shared_operational_components.length})
                 </div>
                 {result.shared_operational_components.length === 0 ? (
-                  <p className="m-0 text-[#7C8CA4]">None shared across the selected entities.</p>
+                  <p className="m-0 text-slate-400">None shared across the selected entities.</p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
                     {result.shared_operational_components.map((cid) => (
                       <span
                         key={cid}
-                        className="rounded border border-seam-strong bg-carbon px-2 py-0.5 font-mono text-[11px] text-teal-200"
+                        className="rounded border border-seam-strong bg-carbon px-2 py-0.5 font-mono text-[11px] text-sky-200"
                       >
                         {cid}
                       </span>
@@ -551,9 +550,9 @@ export function CombinedCompareView({
                     Structural Edges ({result.direct_structural_edges_between_selected.length})
                   </div>
                   {result.direct_structural_edges_between_selected.length === 0 ? (
-                    <p className="m-0 text-[#7C8CA4]">No direct structural links in set.</p>
+                    <p className="m-0 text-slate-400">No direct structural links in set.</p>
                   ) : (
-                    <ul className="m-0 list-none space-y-1 p-0 font-mono text-[11px] text-indigo-200">
+                    <ul className="m-0 list-none space-y-1 p-0 font-mono text-[11px] text-amber-200">
                       {result.direct_structural_edges_between_selected.map((e, i) => (
                         <li key={i} className="flex items-center gap-1.5">
                           <span>{e.source_company_id}</span>
@@ -570,7 +569,7 @@ export function CombinedCompareView({
                     Operational Links ({result.direct_operational_relationships_between_selected.length})
                   </div>
                   {result.direct_operational_relationships_between_selected.length === 0 ? (
-                    <p className="m-0 text-[#7C8CA4]">No direct operational links in set.</p>
+                    <p className="m-0 text-slate-400">No direct operational links in set.</p>
                   ) : (
                     <ul className="m-0 list-none space-y-1.5 p-0 text-[11px]">
                       {result.direct_operational_relationships_between_selected.map((rel, i) => (
@@ -589,7 +588,7 @@ export function CombinedCompareView({
           </div>
 
           {/* Side-by-Side Comparison Matrix */}
-          <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+          <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
             <div>
               <h3 className="m-0 font-display text-sm font-medium text-slate-100">
                 Side-by-Side Structural &amp; Operational Comparison ({result.compared_entities.length})

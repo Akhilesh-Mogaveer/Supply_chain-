@@ -901,26 +901,35 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     vi.stubGlobal("fetch", vi.fn(mockFetchRouter));
   });
 
-  it("renders unique Supply Chain Landing first with real backend counts, 3D Earth labels, and interactive mechanics", async () => {
+  it("renders streamlined SupplySight Landing first, removes legacy clutter, and enters the platform", async () => {
     render(<App />);
 
-    await waitFor(() => {
-      expect(screen.getByText("250")).toBeInTheDocument();
-      expect(screen.getByText("445")).toBeInTheDocument();
-      expect(screen.getByText("16")).toBeInTheDocument();
-      expect(screen.getByText("0.007149")).toBeInTheDocument();
-      expect(screen.getByText("184")).toBeInTheDocument();
-    });
-
-    expect(screen.getByText(/SUPPLY CHAIN INTELLIGENCE/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Manufacturing/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Shipping/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Warehousing/i).length).toBeGreaterThanOrEqual(1);
     expect(
-      screen.getByRole("heading", { name: /How SCCS models disruption propagation/i })
+      screen.getByRole("heading", { level: 1, name: /SupplySight/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Integrated intelligence modules/i })
+      screen.getByText((_, element) =>
+        element?.tagName.toLowerCase() === "p" &&
+        /Analyze supply-chain dependencies, identify critical network vulnerabilities/i.test(
+          element.textContent ?? ""
+        )
+      )
+    ).toBeInTheDocument();
+
+    // Removed header, hero clutter & legacy sections stay absent
+    expect(screen.queryByRole("button", { name: /Watch Demo/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Explore Network Graph/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Get Started/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/GitHub/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Manufacturing/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Shipping/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Warehousing/i)).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", { name: /How SupplySight Models Disruption Propagation/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Integrated Intelligence Modules/i })
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
@@ -934,7 +943,7 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
   it("navigates across all 8 intelligence modules cleanly via the 7-destination sidebar and Structural hub", async () => {
     render(<App />);
 
-    await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
+    expect(screen.getByRole("heading", { level: 1, name: /SupplySight/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
     fireEvent.click(screen.getAllByRole("button", { name: /Structural Intelligence/i })[0]);
@@ -977,7 +986,7 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
   it("navigates across Operational Overview, Combined Overview, and foundation views cleanly", async () => {
     render(<App />);
 
-    await waitFor(() => expect(screen.getByText("250")).toBeInTheDocument());
+    expect(screen.getByRole("heading", { level: 1, name: /SupplySight/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Explore the Platform/i }));
 
     fireEvent.click(screen.getAllByRole("button", { name: /Operational Intelligence/i })[0]);
@@ -1072,7 +1081,7 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     }
   });
 
-  it("shows honest API error state on landing stats strip without fabricating numbers and routes capability cards", async () => {
+  it("renders landing page offline without fabricating stats and routes module cards directly", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn((urlInput: RequestInfo | URL, init?: RequestInit) => {
@@ -1087,12 +1096,10 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
     );
 
     render(<App />);
-    await waitFor(() => {
-      expect(screen.getByText(/Metrics are not fabricated when the API is offline/i)).toBeInTheDocument();
-    });
+    expect(screen.getByRole("heading", { level: 1, name: /SupplySight/i })).toBeInTheDocument();
 
-    // Clicking Key Capability navigates straight to Simulation Workbench
-    fireEvent.click(screen.getByRole("button", { name: /Cascade Simulation/i }));
+    // Clicking Integrated Module card navigates straight to Simulation Workbench
+    fireEvent.click(screen.getByRole("button", { name: /Open workspace: Disruption Simulation Workbench/i }));
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: /Simulation Workbench/i })).toBeInTheDocument();
     });

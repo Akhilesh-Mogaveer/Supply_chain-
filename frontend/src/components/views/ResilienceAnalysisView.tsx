@@ -87,10 +87,10 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
     <div className="flex flex-col gap-5">
       <ScientificDisclaimer note="Phase 3 Structural Resilience separates topological exposure from supplier redundancy against the complete affected set (target S union all downstream exposed firms). Having an unaffected recorded supplier does not guarantee sufficient capacity." />
 
-      <section aria-label="Target Supplier Selector" className="rounded-xl border border-seam bg-carbon px-5 py-4">
+      <section aria-label="Target Supplier Selector" className="rounded-lg border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#7C8CA4]">Phase 3 benchmarks</span>
+            <span className="text-xs font-medium text-slate-400">Phase 3 benchmarks</span>
             {BENCHMARKS.map((b) => (
               <button
                 key={b.id}
@@ -102,7 +102,7 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                 }}
                 className={`h-8 rounded-lg border px-3 text-xs font-medium transition-colors ${
                   targetId === b.id
-                    ? "border-teal-400/50 bg-teal-400 text-abyss"
+                    ? "border-sky-400/50 bg-sky-400 text-slate-950"
                     : "border-seam-strong bg-basalt text-[#A8B5C8] hover:border-white/25 hover:text-slate-100"
                 }`}
               >
@@ -112,7 +112,7 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="res-company-select" className="text-xs text-[#7C8CA4]">
+            <label htmlFor="res-company-select" className="text-xs text-slate-400">
               Company
             </label>
             <select
@@ -166,25 +166,25 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
 
           <HorizontalBarChart
             title={`Resilience by Cascade Tier: ${data.target_name}`}
-            subtitle="Emerald bar = unaffected recorded supplier present; iris bar = zero unaffected recorded suppliers"
+            subtitle="Emerald bar = unaffected recorded supplier present; slate bar = zero unaffected recorded suppliers"
             items={tierBars}
             secondaryLabel="No unaffected supplier"
           />
 
           <section
             aria-label="Exposed Companies & Unaffected Supplier Audit"
-            className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+            className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-sm font-medium text-slate-100">
                 Exposed companies &amp; unaffected supplier audit
               </h3>
-              <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+              <span className="font-mono text-xs tabular-nums text-slate-400">
                 {totalExposed} recorded downstream
               </span>
             </div>
             {totalExposed === 0 ? (
-              <p className="text-xs text-[#7C8CA4]">
+              <p className="text-xs text-slate-400">
                 No downstream customers recorded for {data.target_name} (downstream sink node)
               </p>
             ) : (
@@ -211,7 +211,7 @@ export function ResilienceAnalysisView({ onInspectCompany }: ResilienceAnalysisV
                             <button
                               type="button"
                               onClick={() => onInspectCompany(row.company_id)}
-                              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
+                              className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
                             >
                               {row.company_name}
                             </button>

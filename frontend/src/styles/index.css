@@ -1,46 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Archivo", "Public Sans", system-ui, sans-serif;
-  --font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-abyss: #070B12;
-  --color-basalt: #0D131F;
-  --color-carbon: #131B2B;
-  --color-graphite: #1B263B;
+  --color-abyss: #070C16;
+  --color-basalt: #0C1322;
+  --color-carbon: #11192B;
+  --color-graphite: #182338;
   --color-seam: #1E293B;
   --color-seam-strong: #334155;
 
-  --color-signal-teal: #2DD4BF;
+  --color-signal-teal: #38BDF8;
   --color-signal-amber: #F59E0B;
   --color-signal-crimson: #F43F5E;
   --color-signal-emerald: #10B981;
-  --color-signal-iris: #818CF8;
+  --color-signal-iris: #94A3B8;
 }
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #070B12;
-  --bg-surface: #0D131F;
-  --bg-card: #131B2B;
-  --bg-elevated: #1B263B;
-  --border-seam: rgba(241, 245, 249, 0.08);
-  --border-strong: rgba(241, 245, 249, 0.16);
+  --bg-canvas: #070C16;
+  --bg-surface: #0C1322;
+  --bg-card: #11192B;
+  --bg-elevated: #182338;
+  --border-seam: #1E293B;
+  --border-strong: #334155;
   --text-primary: #F1F5F9;
-  --text-secondary: #A8B5C8;
-  --text-muted: #7C8CA4;
-  --accent-teal: #2DD4BF;
-  --accent-amber: #E5A03D;
-  --accent-crimson: #E5484D;
-  --accent-emerald: #3DD68C;
-  --accent-iris: #818CF8;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-primary: #38BDF8;
+  --accent-teal: #38BDF8;
+  --accent-amber: #F59E0B;
+  --accent-crimson: #F43F5E;
+  --accent-emerald: #10B981;
+  --accent-iris: #94A3B8;
   --ease-atlas: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #293751 #070B12;
+  scrollbar-color: #293751 #070C16;
   scrollbar-width: thin;
 }
 
@@ -49,7 +50,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  caret-color: var(--accent-teal);
+  caret-color: var(--accent-primary);
 }
 
 ::-webkit-scrollbar {
@@ -58,7 +59,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070B12;
+  background: #070C16;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -71,7 +72,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-teal);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
@@ -79,43 +80,33 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Cosmic glassmorphism & holographic HUD layers */
+/* Standardized solid card surfaces */
 .cosmic-glass-panel {
-  background: linear-gradient(
-    154deg,
-    rgba(9, 22, 46, 0.64) 0%,
-    rgba(5, 14, 32, 0.54) 55%,
-    rgba(6, 14, 33, 0.62) 100%
-  );
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  background-color: var(--bg-card);
 }
 
 .cosmic-glass-tile {
-  background: linear-gradient(
-    165deg,
-    rgba(12, 30, 60, 0.44) 0%,
-    rgba(6, 16, 36, 0.36) 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.08);
+  background-color: var(--bg-surface);
 }
 
-.cosmic-horizon-mask {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 28%, #000 58%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 22%, #000 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 28%, #000 58%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 22%, #000 88%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* Landing page purposeful entrance */
-@keyframes word-rise {
+/* Landing page cinematic entrance & scroll animations */
+@keyframes hero-clip-reveal {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    clip-path: inset(-14% 100% -14% 0);
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(-14% -6% -14% 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-line-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
   }
   100% {
     opacity: 1;
@@ -123,38 +114,150 @@ body {
   }
 }
 
-.animate-word-rise {
-  animation: word-rise 420ms var(--ease-atlas) both;
+@keyframes hero-cta-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
+.hero-clip-word {
+  display: inline-block;
+  animation: hero-clip-reveal 720ms var(--ease-atlas) both;
+  will-change: clip-path, transform, opacity;
+}
+
+.hero-line-rise {
+  animation: hero-line-rise 680ms var(--ease-atlas) both;
+  will-change: transform, opacity;
+}
+
+.hero-cta-rise {
+  animation: hero-cta-rise 680ms var(--ease-atlas) both;
+  will-change: transform, opacity;
+}
+
+/* Scroll-triggered reveals (one-shot via IntersectionObserver) */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 420ms var(--ease-atlas),
-    transform 420ms var(--ease-atlas);
+  transform: translateY(24px) scale(0.975);
+  transition: opacity 700ms var(--ease-atlas),
+    transform 700ms var(--ease-atlas);
+  will-change: opacity, transform;
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.methodology-card-reveal {
+  opacity: 0;
+  transform: translateY(35px) scale(0.96);
+  transition: opacity 720ms var(--ease-atlas),
+    transform 720ms var(--ease-atlas);
+  will-change: opacity, transform;
+}
+
+.methodology-card-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.module-card-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: opacity 680ms var(--ease-atlas),
+    transform 680ms var(--ease-atlas);
+  will-change: opacity, transform;
+}
+
+.module-card-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.clip-mask-reveal {
+  opacity: 0;
+  clip-path: inset(-16% 100% -16% 0);
+  transform: translateY(14px);
+  transition: clip-path 860ms var(--ease-atlas),
+    transform 860ms var(--ease-atlas),
+    opacity 620ms ease-out;
+  will-change: clip-path, transform, opacity;
+}
+
+.clip-mask-reveal.is-visible {
+  opacity: 1;
+  clip-path: inset(-16% -6% -16% 0);
   transform: translateY(0);
+}
+
+/* Disruption graph node scale-in & pulse animations */
+@keyframes supply-edge-flow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes supply-node-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0.14;
+    transform: scale(1.28);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.34);
+  }
+}
+
+.graph-node-reveal {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.78);
+  transition: opacity 550ms var(--ease-atlas),
+    transform 550ms var(--ease-atlas),
+    fill 420ms ease-out,
+    stroke 420ms ease-out;
+}
+
+.graph-node-reveal.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.animate-edge-flow {
+  animation: supply-edge-flow 1.8s linear infinite;
+}
+
+.animate-node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: supply-node-ring 2.6s var(--ease-atlas) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-word-rise {
-    animation: none !important;
-  }
-  .scroll-reveal,
-  .scroll-reveal.is-visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  /* Keep SupplySight landing reveal, graph flow, and hover transitions active
+     with restrained easing so users with OS desktop animations disabled still
+     experience smooth, non-jarring interface and topology animations. */
+  .hero-clip-word,
+  .hero-line-rise,
+  .hero-cta-rise {
+    animation-duration: 620ms;
   }
 }

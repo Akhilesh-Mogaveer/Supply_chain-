@@ -213,7 +213,7 @@ export function SimulationWorkbenchView({
         subLabel: `${unbuffered} without unaffected recorded supplier`,
         value: count,
         secondaryValue: unbuffered,
-        color: Number(tier) === 1 ? "#F59E0B" : "#2DD4BF",
+        color: Number(tier) === 1 ? "#F59E0B" : "#38BDF8",
       };
     });
   }, [singleResult, multiResult]);
@@ -258,14 +258,14 @@ export function SimulationWorkbenchView({
 
       <section
         aria-label="Disruption Simulation Controls"
-        className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-5"
+        className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-display text-sm font-medium text-slate-100">
               Disruption scenario configuration
             </h3>
-            <p className="mt-1 text-xs text-[#7C8CA4]">
+            <p className="mt-1 text-xs text-slate-400">
               Single-supplier BFS traversal or simultaneous multi-supplier cascade removal
             </p>
           </div>
@@ -276,7 +276,7 @@ export function SimulationWorkbenchView({
               onClick={() => setMode("single")}
               className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
                 mode === "single"
-                  ? "bg-teal-400 text-abyss"
+                  ? "bg-sky-400 text-slate-950"
                   : "text-[#A8B5C8] hover:text-slate-100"
               }`}
             >
@@ -289,7 +289,7 @@ export function SimulationWorkbenchView({
               onClick={() => setMode("multiple")}
               className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors ${
                 mode === "multiple"
-                  ? "bg-teal-400 text-abyss"
+                  ? "bg-sky-400 text-slate-950"
                   : "text-[#A8B5C8] hover:text-slate-100"
               }`}
             >
@@ -335,13 +335,13 @@ export function SimulationWorkbenchView({
               placeholder="Scenario ID (optional)"
               value={scenarioId}
               onChange={(e) => setScenarioId(e.target.value)}
-              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
+              className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400"
             />
 
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-400 px-4 text-xs font-medium text-abyss transition-colors hover:bg-teal-300 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-400 px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300 disabled:opacity-50"
             >
               <Play size={14} strokeWidth={1.5} aria-hidden="true" />
               <span>{loading ? "Simulating" : "Execute single BFS"}</span>
@@ -384,7 +384,7 @@ export function SimulationWorkbenchView({
                 placeholder="Scenario ID (optional)"
                 value={scenarioId}
                 onChange={(e) => setScenarioId(e.target.value)}
-                className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4]"
+                className="h-9 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400"
               />
 
               <button
@@ -399,7 +399,7 @@ export function SimulationWorkbenchView({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-[#7C8CA4]">
+              <span className="text-xs text-slate-400">
                 Active disruption set ({multiTargets.length})
               </span>
               {multiTargets.map((tid) => (
@@ -424,7 +424,7 @@ export function SimulationWorkbenchView({
 
             {recommended.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2 border-t border-seam pt-3">
-                <span className="text-xs text-[#7C8CA4]">Phase 5 presets</span>
+                <span className="text-xs text-slate-400">Phase 5 presets</span>
                 {recommended.slice(0, 5).map((rec) => {
                   const tids = rec.target_supplier_ids
                     .split(";")
@@ -454,7 +454,7 @@ export function SimulationWorkbenchView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-lg border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
@@ -519,13 +519,13 @@ export function SimulationWorkbenchView({
           <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
             <section
               aria-label="Cascade Propagation Graph Overlay"
-              className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+              className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
             >
               <div>
                 <h3 className="font-display text-sm font-medium text-slate-100">
                   Cascade propagation topology
                 </h3>
-                <p className="mt-1 text-xs text-[#7C8CA4]">
+                <p className="mt-1 text-xs text-slate-400">
                   Crimson target(s), amber Tier 1 direct, teal Tier 2+ indirect
                 </p>
               </div>
@@ -544,7 +544,7 @@ export function SimulationWorkbenchView({
 
             <HorizontalBarChart
               title="Cascade tier & redundancy breakdown"
-              subtitle="Primary bar = total exposed; iris bar = zero unaffected recorded suppliers"
+              subtitle="Primary bar = total exposed; slate bar = zero unaffected recorded suppliers"
               items={activeTierItems}
               secondaryLabel="No unaffected supplier"
             />
@@ -552,13 +552,13 @@ export function SimulationWorkbenchView({
 
           <section
             aria-label="Exposed Downstream Companies"
-            className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+            className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
           >
             <div>
               <h3 className="font-display text-sm font-medium text-slate-100">
                 Exposed downstream companies
               </h3>
-              <p className="mt-1 text-xs text-[#7C8CA4]">
+              <p className="mt-1 text-xs text-slate-400">
                 Select any company to inspect recorded upstream suppliers and cascade path
               </p>
             </div>
@@ -567,7 +567,7 @@ export function SimulationWorkbenchView({
               {singleResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                    <tr className="border-b border-seam bg-basalt text-xs text-slate-400">
                       <th className="px-3 py-2.5 font-medium">Company</th>
                       <th className="px-3 py-2.5 font-medium">Depth</th>
                       <th className="px-3 py-2.5 font-medium">Immediate cascade supplier</th>
@@ -582,7 +582,7 @@ export function SimulationWorkbenchView({
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
                           >
                             {row.company_name}
                           </button>
@@ -606,7 +606,7 @@ export function SimulationWorkbenchView({
               ) : multiResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+                    <tr className="border-b border-seam bg-basalt text-xs text-slate-400">
                       <th className="px-3 py-2.5 font-medium">Company</th>
                       <th className="px-3 py-2.5 font-medium">Min depth</th>
                       <th className="px-3 py-2.5 font-medium">Disrupting sources</th>
@@ -622,7 +622,7 @@ export function SimulationWorkbenchView({
                           <button
                             type="button"
                             onClick={() => onInspectCompany(row.company_id)}
-                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
+                            className="font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
                           >
                             {row.company_name}
                           </button>
@@ -632,7 +632,7 @@ export function SimulationWorkbenchView({
                         </td>
                         <td className="px-3 py-2.5">
                           <span className="font-mono text-slate-200">{row.disrupting_sources_count}</span>
-                          <span className="ml-2 text-[#7C8CA4]">{row.disrupting_sources_list}</span>
+                          <span className="ml-2 text-slate-400">{row.disrupting_sources_list}</span>
                         </td>
                         <td className="px-3 py-2.5 text-[#A8B5C8]">{row.closest_disrupted_supplier}</td>
                         <td className="px-3 py-2.5 font-mono tabular-nums text-slate-200">

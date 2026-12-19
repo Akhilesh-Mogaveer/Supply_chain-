@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, HelpCircle, Inbox } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 
 export function LoadingSkeleton({
   rows = 4,
-  label = "Loading intelligence dataset...",
+  label = "Loading Supply Chain Atlas dataset...",
 }: {
   rows?: number;
   label?: string;
@@ -13,11 +14,14 @@ export function LoadingSkeleton({
       role="status"
       aria-live="polite"
       aria-label={label}
-      className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+      className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="h-4 w-48 animate-pulse rounded bg-graphite" />
-        <span className="text-xs text-[#7C8CA4]">{label}</span>
+        <div className="flex items-center gap-2.5">
+          <BrandLogo variant="icon" size="sm" />
+          <div className="h-4 w-48 animate-pulse rounded bg-graphite" />
+        </div>
+        <span className="text-xs text-slate-400">{label}</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: Math.min(rows, 4) }).map((_, i) => (
@@ -41,7 +45,7 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-start justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-5 sm:flex-row sm:items-center"
+      className="flex flex-col items-start justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-5 sm:flex-row sm:items-center"
     >
       <div className="flex items-start gap-3">
         <AlertTriangle
@@ -78,10 +82,10 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-seam bg-basalt/60 px-6 py-8 text-center">
-      <Inbox size={20} strokeWidth={1.5} aria-hidden="true" className="text-[#7C8CA4]" />
+    <div className="flex flex-col items-start justify-center gap-2 rounded-lg border border-seam bg-basalt px-6 py-6 text-left">
+      <Inbox size={20} strokeWidth={1.5} aria-hidden="true" className="text-slate-400" />
       <p className="m-0 font-display text-sm font-medium text-slate-200">{title}</p>
-      <p className="m-0 max-w-md text-xs text-[#7C8CA4]">{message}</p>
+      <p className="m-0 max-w-md text-xs text-slate-400">{message}</p>
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );

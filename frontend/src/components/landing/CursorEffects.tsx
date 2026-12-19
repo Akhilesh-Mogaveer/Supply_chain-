@@ -132,15 +132,8 @@ export function CursorEffectsOverlay() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
-      <div
-        ref={glowRef}
-        className="h-80 w-80 rounded-full opacity-0 transition-opacity duration-300 will-change-transform"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(56,189,248,0.12) 0%, rgba(14,165,233,0.04) 42%, transparent 72%)",
-        }}
-      />
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+      <div ref={glowRef} className="hidden" />
+      <canvas ref={canvasRef} className="hidden" />
     </div>
   );
 }

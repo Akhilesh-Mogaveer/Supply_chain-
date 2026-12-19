@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import {
-  Activity,
   ChevronDown,
   ChevronRight,
   Home,
@@ -15,6 +14,7 @@ import {
   type SidebarGroup,
 } from "../../navigation/routes";
 import type { ActiveTab, IntelligenceSection } from "../../types/sccs";
+import { BRAND_NAME, BrandLogo } from "../common/BrandLogo";
 
 interface CommandSidebarProps {
   activeTab: ActiveTab;
@@ -93,47 +93,41 @@ export function CommandSidebar({
       ref={asideRef}
       aria-label="Primary Console Navigation"
       data-compact={compact ? "true" : "false"}
-      className={`sticky top-0 z-30 hidden h-screen flex-col justify-between overflow-visible border-r border-cyan-300/14 bg-[#040D1E]/80 py-3.5 backdrop-blur-xl shadow-[inset_-1px_0_0_rgba(125,211,252,0.07)] transition-[padding] duration-200 md:flex ${
-        compact ? "px-2" : "px-2.5"
+      className={`sticky top-0 z-30 hidden h-screen flex-col justify-between overflow-visible border-r border-seam bg-basalt py-3.5 transition-[padding] duration-200 md:flex ${
+        compact ? "px-2" : "px-3"
       }`}
     >
-      {/* Floating HUD Tooltip for Compact Icon-Only Mode (never clipped by scroll containers) */}
+      {/* Floating Tooltip for Compact Icon-Only Mode */}
       {compact && tooltip ? (
         <div
           role="tooltip"
           style={{ top: tooltip.top }}
-          className="pointer-events-none absolute left-[calc(100%+10px)] z-50 -translate-y-1/2 whitespace-nowrap rounded-lg border border-cyan-300/35 bg-[#06152B]/95 px-2.5 py-1.5 text-xs font-medium text-slate-100 shadow-[0_8px_24px_rgba(2,6,18,0.75)] backdrop-blur-md"
+          className="pointer-events-none absolute left-[calc(100%+10px)] z-50 -translate-y-1/2 whitespace-nowrap rounded-md border border-seam-strong bg-carbon px-2.5 py-1.5 text-xs font-medium text-slate-100"
         >
           <span>{tooltip.label}</span>
-          {tooltip.badge ? (
-            <span className="ml-2 rounded border border-emerald-400/30 bg-emerald-400/12 px-1 py-0.5 font-mono text-[9px] text-emerald-300">
-              {tooltip.badge}
-            </span>
-          ) : null}
         </div>
       ) : null}
 
       <div className="flex min-h-0 flex-1 flex-col gap-3">
         {/* Brand Header + Full/Compact Toggle */}
         <div
-          className={`flex items-center border-b border-cyan-300/14 pb-3 ${
-            compact ? "flex-col gap-2 px-0.5" : "justify-between gap-2 px-1.5"
+          className={`flex items-center border-b border-seam pb-3 ${
+            compact ? "flex-col gap-2 px-0.5" : "justify-between gap-2 px-1"
           }`}
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <div
-              aria-hidden="true"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-cyan-300/35 bg-cyan-400/12 text-cyan-200 shadow-[inset_0_1px_0_rgba(186,230,253,0.28),0_0_14px_rgba(34,211,238,0.14)]"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-seam-strong bg-carbon p-0.5"
             >
-              <Activity size={15} strokeWidth={1.6} />
+              <BrandLogo variant="icon" size="sm" />
             </div>
             {!compact ? (
               <div className="min-w-0">
-                <p className="m-0 truncate font-display text-sm font-semibold tracking-tight text-slate-50">
-                  SCCS Console
+                <p className="m-0 truncate text-sm font-semibold tracking-tight text-slate-100">
+                  {BRAND_NAME}
                 </p>
-                <p className="m-0 truncate text-[11px] text-cyan-200/65">
-                  Command Navigation
+                <p className="m-0 truncate text-[11px] text-slate-400">
+                  Analytics Console
                 </p>
               </div>
             ) : null}
@@ -155,7 +149,7 @@ export function CommandSidebar({
             onBlur={() => setTooltip(null)}
             aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
             title={compact ? "Expand sidebar" : "Collapse sidebar"}
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-sky-300/18 bg-[#081730]/65 text-slate-300 transition-colors hover:border-cyan-300/45 hover:text-white"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-seam bg-carbon text-slate-300 transition-colors hover:border-sky-400/50 hover:text-white"
           >
             {compact ? (
               <PanelLeftOpen size={14} aria-hidden="true" />
@@ -165,10 +159,10 @@ export function CommandSidebar({
           </button>
         </div>
 
-        {/* Scrollable Three-Level Hierarchy Navigation */}
+        {/* Scrollable Two-Level Hierarchy Navigation */}
         <nav
           aria-label="Primary Destinations"
-          className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto pr-0.5"
+          className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-0.5"
         >
           {GROUPS.map((group) => {
             const items = SIDEBAR_DESTINATIONS.filter((d) => d.group === group.id);
@@ -182,11 +176,11 @@ export function CommandSidebar({
                 {compact ? (
                   <div
                     aria-hidden="true"
-                    className="mx-2 my-0.5 border-t border-cyan-300/12"
+                    className="mx-2 my-0.5 border-t border-seam"
                   />
                 ) : (
                   <div className="px-2 pb-0.5">
-                    <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-sky-300/55 uppercase">
+                    <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                       {group.label}
                     </span>
                   </div>
@@ -203,17 +197,16 @@ export function CommandSidebar({
                   return (
                     <div key={dest.navId} className="flex flex-col gap-0.5">
                       <div
-                        className={`relative flex items-center rounded-lg border transition-all duration-150 ${
+                        className={`relative flex items-center rounded-md border transition-colors duration-150 ${
                           isActiveGroup
-                            ? "border-cyan-300/35 bg-gradient-to-r from-cyan-400/16 via-sky-500/10 to-violet-500/14 text-white shadow-[inset_0_1px_0_rgba(186,230,253,0.20),0_0_12px_rgba(34,211,238,0.08)]"
-                            : "border-transparent text-[#A8B5C8] hover:border-sky-300/14 hover:bg-sky-400/[0.07] hover:text-slate-100"
+                            ? "border-sky-400/35 bg-sky-400/10 text-white"
+                            : "border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
                         }`}
                       >
-                        {/* Subtle Left Active Rail Indicator */}
                         {isActiveGroup ? (
                           <span
                             aria-hidden="true"
-                            className="absolute left-0.5 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.75)]"
+                            className="absolute left-0.5 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded bg-sky-400"
                           />
                         ) : null}
 
@@ -236,8 +229,8 @@ export function CommandSidebar({
                             showCompactTooltip(e.currentTarget, dest.label, dest.badge)
                           }
                           onBlur={() => setTooltip(null)}
-                          className={`flex h-8.5 min-w-0 flex-1 items-center gap-2 text-left text-xs font-medium focus-visible:rounded-lg ${
-                            compact ? "justify-center px-0" : "px-2"
+                          className={`flex h-9 min-w-0 flex-1 items-center gap-2 text-left text-xs font-medium focus-visible:rounded-md ${
+                            compact ? "justify-center px-0" : "px-2.5"
                           }`}
                         >
                           <Icon
@@ -246,18 +239,12 @@ export function CommandSidebar({
                             aria-hidden="true"
                             className={
                               isActiveGroup
-                                ? "shrink-0 text-cyan-300"
+                                ? "shrink-0 text-sky-400"
                                 : "shrink-0 text-slate-400"
                             }
                           />
                           {!compact ? <span className="truncate">{dest.label}</span> : null}
                         </button>
-
-                        {!compact && dest.badge === "Live" ? (
-                          <span className="mr-0.5 shrink-0 rounded border border-emerald-400/25 bg-emerald-400/10 px-1 py-0.5 font-mono text-[8.5px] text-emerald-300">
-                            Live
-                          </span>
-                        ) : null}
 
                         {!compact && section ? (
                           <button
@@ -265,7 +252,7 @@ export function CommandSidebar({
                             aria-expanded={isExpanded}
                             aria-label={`Toggle ${dest.label} modules`}
                             onClick={() => toggleSection(section)}
-                            className="mr-1 grid h-5 w-5 shrink-0 place-items-center rounded text-slate-400 transition-colors hover:bg-sky-400/10 hover:text-white"
+                            className="mr-1 grid h-5 w-5 shrink-0 place-items-center rounded text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white"
                           >
                             {isExpanded ? (
                               <ChevronDown size={13} aria-hidden="true" />
@@ -281,7 +268,7 @@ export function CommandSidebar({
                         <div
                           role="region"
                           aria-label={`${dest.label} modules`}
-                          className="ml-3.5 flex flex-col gap-0.5 border-l border-cyan-300/18 pl-2.5 py-0.5"
+                          className="ml-3.5 flex flex-col gap-0.5 border-l border-seam pl-2.5 py-0.5"
                         >
                           {children.map((mod) => {
                             const ModIcon = mod.icon;
@@ -293,29 +280,21 @@ export function CommandSidebar({
                                 title={mod.label}
                                 aria-current={isModActive ? "page" : undefined}
                                 onClick={() => onSelectTab(mod.id)}
-                                className={`relative flex h-7 w-full items-center justify-between gap-1.5 rounded-md px-2 text-left text-[11.5px] transition-colors ${
+                                className={`relative flex h-7 w-full items-center gap-2 rounded-md px-2 text-left text-xs transition-colors ${
                                   isModActive
-                                    ? "bg-cyan-400/14 font-medium text-cyan-100"
-                                    : "text-slate-400 hover:bg-sky-400/8 hover:text-slate-100"
+                                    ? "bg-sky-400/12 font-medium text-sky-200"
+                                    : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
                                 }`}
                               >
-                                <span className="flex min-w-0 items-center gap-2">
-                                  <ModIcon
-                                    size={13}
-                                    strokeWidth={1.5}
-                                    aria-hidden="true"
-                                    className={
-                                      isModActive ? "shrink-0 text-cyan-300" : "shrink-0 text-slate-500"
-                                    }
-                                  />
-                                  <span className="truncate">{mod.label}</span>
-                                </span>
-                                {mod.badge === "Live" ? (
-                                  <span
-                                    aria-hidden="true"
-                                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/85"
-                                  />
-                                ) : null}
+                                <ModIcon
+                                  size={13}
+                                  strokeWidth={1.5}
+                                  aria-hidden="true"
+                                  className={
+                                    isModActive ? "shrink-0 text-sky-400" : "shrink-0 text-slate-500"
+                                  }
+                                />
+                                <span className="truncate">{mod.label}</span>
                               </button>
                             );
                           })}
@@ -333,7 +312,7 @@ export function CommandSidebar({
       {/* Fixed Bottom Home Navigation */}
       <footer
         aria-label="Sidebar Footer"
-        className="border-t border-cyan-300/14 pt-2.5"
+        className="border-t border-seam pt-2.5"
       >
         <button
           type="button"
@@ -344,7 +323,7 @@ export function CommandSidebar({
           onMouseLeave={() => setTooltip(null)}
           onFocus={(e) => showCompactTooltip(e.currentTarget, "Home")}
           onBlur={() => setTooltip(null)}
-          className={`cosmic-glass-tile flex h-9 w-full items-center gap-2 rounded-xl border border-cyan-300/24 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-300/55 hover:bg-cyan-400/12 hover:text-white ${
+          className={`flex h-9 w-full items-center gap-2 rounded-md border border-seam bg-carbon text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white ${
             compact ? "justify-center px-0" : "px-3"
           }`}
         >
@@ -352,7 +331,7 @@ export function CommandSidebar({
             size={15}
             strokeWidth={1.6}
             aria-hidden="true"
-            className="shrink-0 text-cyan-300"
+            className="shrink-0 text-sky-400"
           />
           {!compact ? <span>Home</span> : null}
         </button>

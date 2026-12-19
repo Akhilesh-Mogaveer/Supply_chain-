@@ -80,7 +80,7 @@ export function OperationalCompaniesFoundationView() {
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.official_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.company_id} · {r.country}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.company_id} · {r.country}</div>
         </div>
       ),
     },
@@ -145,7 +145,7 @@ export function OperationalCompaniesFoundationView() {
           },
         ]}
         actions={
-          <span className="font-mono text-xs text-[#7C8CA4] tabular-nums">
+          <span className="font-mono text-xs text-slate-400 tabular-nums">
             Showing {items.length} of {totalCount} companies
           </span>
         }
@@ -215,7 +215,7 @@ export function OperationalCatalogFoundationView() {
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.component_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.component_id}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.component_id}</div>
         </div>
       ),
     },
@@ -258,7 +258,7 @@ export function OperationalCatalogFoundationView() {
           },
         ]}
         actions={
-          <span className="font-mono text-xs text-[#7C8CA4] tabular-nums">
+          <span className="font-mono text-xs text-slate-400 tabular-nums">
             {counts.products} products · {counts.components} components · {counts.procBom} procurement BOM · {counts.formBom} formulation BOM
           </span>
         }
@@ -381,7 +381,7 @@ export function CombinedExposureFoundationView({
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.display_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.canonical_entity_id}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</div>
         </div>
       ),
     },
@@ -469,7 +469,7 @@ export function CombinedExposureFoundationView({
           },
         ]}
         actions={
-          <span className="font-mono text-xs text-[#7C8CA4] tabular-nums">
+          <span className="font-mono text-xs text-slate-400 tabular-nums">
             Mode: {mode} · {rows.length} of {totalCount} entities
           </span>
         }
@@ -527,7 +527,7 @@ export function CombinedComponentsFoundationView() {
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.component_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">{r.component_id}</div>
+          <div className="font-mono text-[11px] text-slate-400">{r.component_id}</div>
         </div>
       ),
     },
@@ -555,7 +555,7 @@ export function CombinedComponentsFoundationView() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between rounded-xl border border-seam bg-carbon px-4 py-3 text-xs">
+      <div className="flex items-center justify-between rounded-lg border border-seam bg-carbon px-4 py-3 text-xs">
         <label className="inline-flex cursor-pointer items-center gap-2 text-slate-200">
           <input
             type="checkbox"
@@ -565,11 +565,11 @@ export function CombinedComponentsFoundationView() {
               setError(null);
               setLimitedOnly(e.target.checked);
             }}
-            className="accent-teal-400"
+            className="accent-sky-400"
           />
           <span>Show only components with zero verified qualified alternatives</span>
         </label>
-        <span className="font-mono text-[#7C8CA4] tabular-nums">{items.length} component(s)</span>
+        <span className="font-mono text-slate-400 tabular-nums">{items.length} component(s)</span>
       </div>
       {loading ? <LoadingSkeleton rows={3} label="Loading component alternatives..." /> : null}
       {error ? <ErrorState message={error} /> : null}
@@ -595,10 +595,10 @@ export function PhaseO7RoadmapPanel({
   onNavigateTab: (tab: ConsoleTab) => void;
 }) {
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-seam bg-carbon p-6">
+    <section className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <StatusBadge label="Phase O7.1 Route & API Foundation" variant="iris" />
-        <span className="font-mono text-xs text-[#7C8CA4]">{backingEndpoint}</span>
+        <span className="font-mono text-xs text-slate-400">{backingEndpoint}</span>
       </div>
       <div>
         <h2 className="m-0 font-display text-base font-medium text-slate-100">{title}</h2>
@@ -610,7 +610,7 @@ export function PhaseO7RoadmapPanel({
         <button
           type="button"
           onClick={() => onNavigateTab(overviewTab)}
-          className="inline-flex h-8 items-center rounded-lg bg-teal-400 px-3 text-xs font-medium text-abyss transition-colors hover:bg-teal-300"
+          className="inline-flex h-8 items-center rounded-lg bg-sky-400 px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300"
         >
           Return to live overview
         </button>

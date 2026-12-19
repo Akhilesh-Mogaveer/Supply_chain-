@@ -118,8 +118,8 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
   }));
 
   const chartColorMap: Record<ComparisonClassification, string> = {
-    structural_and_operational_exposure: "#2DD4BF",
-    structural_exposure_only: "#818CF8",
+    structural_and_operational_exposure: "#38BDF8",
+    structural_exposure_only: "#94A3B8",
     operational_exposure_only: "#10B981",
     insufficient_operational_evidence: "#F59E0B",
     insufficient_structural_evidence: "#F43F5E",
@@ -167,7 +167,7 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
               type="checkbox"
               checked={includeScenario}
               onChange={(e) => setIncludeScenario(e.target.checked)}
-              className="accent-indigo-400"
+              className="accent-amber-400"
             />
             <span>Include SCENARIO_ONLY highlights</span>
           </label>
@@ -176,13 +176,13 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
             type="button"
             disabled={refreshing}
             onClick={() => handleRefresh(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/40 disabled:opacity-60"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 disabled:opacity-60"
           >
             <RefreshCw
               size={13}
               strokeWidth={1.5}
               aria-hidden="true"
-              className={refreshing ? "animate-spin text-teal-300" : "text-[#7C8CA4]"}
+              className={refreshing ? "animate-spin text-sky-300" : "text-slate-400"}
             />
             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
           </button>
@@ -227,12 +227,12 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
 
       {/* Structural vs. Operational Exposure Classification + Compact Distribution Chart */}
       <section className="grid gap-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5 lg:col-span-7">
+        <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5 lg:col-span-7">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
               Structural vs. Operational Exposure Classifications
             </h2>
-            <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
+            <p className="mt-1 mb-0 text-xs text-slate-400">
               Evidence-based categories across {data.total_reconciled_entities} reconciled entities
             </p>
           </div>

@@ -53,16 +53,16 @@ export function ScatterRiskChart({
       className={
         variant === "cosmic"
           ? "flex flex-col gap-2.5"
-          : "flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+          : "flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
       }
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="m-0 font-display text-sm font-medium tracking-tight text-slate-100">
+          <h3 className="m-0 text-sm font-semibold tracking-tight text-slate-100">
             {title}
           </h3>
           {subtitle ? (
-            <p className="mt-1 mb-0 text-xs leading-relaxed text-[#8B9BB4]">{subtitle}</p>
+            <p className="mt-1 mb-0 text-xs leading-relaxed text-slate-400">{subtitle}</p>
           ) : null}
         </div>
         {hovered ? (
@@ -156,7 +156,7 @@ export function ScatterRiskChart({
               y1={padT}
               x2={toX(hovered.x)}
               y2={height - padB}
-              stroke="#2DD4BF"
+              stroke="#38BDF8"
               strokeOpacity={0.35}
               strokeDasharray="3 3"
             />
@@ -165,7 +165,7 @@ export function ScatterRiskChart({
               y1={toY(hovered.y)}
               x2={width - padR}
               y2={toY(hovered.y)}
-              stroke="#2DD4BF"
+              stroke="#38BDF8"
               strokeOpacity={0.35}
               strokeDasharray="3 3"
             />
@@ -206,26 +206,22 @@ export function ScatterRiskChart({
       </svg>
 
       <div
-        className={`flex flex-wrap gap-4 border-t pt-2.5 text-xs ${
-          variant === "cosmic"
-            ? "border-sky-300/14 text-slate-300"
-            : "border-seam text-[#8B9BB4]"
-        }`}
+        className="flex flex-wrap gap-4 border-t border-seam pt-2.5 text-xs text-slate-400"
       >
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-rose-500" />
           Critical (&ge;60)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
           High (40–60)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-teal-400" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-sky-400" />
           Moderate (20–40)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
           Low / Minimal (&lt;20)
         </span>
       </div>

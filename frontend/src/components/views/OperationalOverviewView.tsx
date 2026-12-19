@@ -185,7 +185,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
       render: (r) => (
         <div>
           <div className="font-medium text-slate-100">{r.official_name}</div>
-          <div className="font-mono text-[11px] text-[#7C8CA4]">
+          <div className="font-mono text-[11px] text-slate-400">
             {r.company_id} · {r.country}
           </div>
         </div>
@@ -254,7 +254,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
             <button
               type="button"
               onClick={() => onNavigateTab("op_relationships")}
-              className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-teal-300"
+              className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-sky-300"
             >
               Explore supply relationships
             </button>
@@ -263,13 +263,13 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
             type="button"
             disabled={refreshing}
             onClick={() => handleRefresh(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/40 disabled:opacity-60"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 disabled:opacity-60"
           >
             <RefreshCw
               size={13}
               strokeWidth={1.5}
               aria-hidden="true"
-              className={refreshing ? "animate-spin text-teal-300" : "text-[#7C8CA4]"}
+              className={refreshing ? "animate-spin text-sky-300" : "text-slate-400"}
             />
             <span>{refreshing ? "Refreshing..." : "Refresh overview"}</span>
           </button>
@@ -311,12 +311,12 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
 
       {/* Industry Coverage Matrix & Provenance / Facility Summary */}
       <section className="grid gap-5 lg:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+        <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
               Four-Industry Pilot Coverage
             </h2>
-            <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
+            <p className="mt-1 mb-0 text-xs text-slate-400">
               Actual pilot company, finished product, and component counts per industry
             </p>
           </div>
@@ -328,12 +328,12 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
           />
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-seam bg-carbon p-5">
+        <div className="flex flex-col justify-between gap-4 rounded-lg border border-seam bg-carbon p-5">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
               Relationship Provenance &amp; Facility Audit
             </h2>
-            <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
+            <p className="mt-1 mb-0 text-xs text-slate-400">
               {data.relationship_evidence_counts.evidence_backed_total} real evidence-backed links
               kept distinct from {data.relationship_evidence_counts.scenario_only_count} scenario-only pathway
             </p>
@@ -342,7 +342,7 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div className="flex items-center justify-between rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
               <EvidenceStatusBadge status="disclosed" />
-              <span className="font-mono text-base font-medium tabular-nums text-teal-300">
+              <span className="font-mono text-base font-medium tabular-nums text-sky-300">
                 {data.relationship_evidence_counts.disclosed_count}
               </span>
             </div>
@@ -358,9 +358,9 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
                 {data.relationship_evidence_counts.candidate_count}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-indigo-400/25 bg-indigo-400/[0.06] px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-3.5 py-2.5">
               <EvidenceStatusBadge status="scenario-only" />
-              <span className="font-mono text-base font-medium tabular-nums text-indigo-300">
+              <span className="font-mono text-base font-medium tabular-nums text-amber-300">
                 {data.relationship_evidence_counts.scenario_only_count}
               </span>
             </div>
@@ -368,19 +368,19 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
 
           <div className="grid gap-2.5 rounded-lg border border-seam bg-basalt p-3.5 text-xs sm:grid-cols-3">
             <div>
-              <div className="text-[#7C8CA4]">Manufacturing sites</div>
+              <div className="text-slate-400">Manufacturing sites</div>
               <div className="mt-0.5 font-mono text-sm font-medium text-emerald-300 tabular-nums">
                 {data.facility_coverage.manufacturing_or_processing_facilities}
               </div>
             </div>
             <div>
-              <div className="text-[#7C8CA4]">HQ / legal addresses</div>
+              <div className="text-slate-400">HQ / legal addresses</div>
               <div className="mt-0.5 font-mono text-sm font-medium text-slate-200 tabular-nums">
                 {data.facility_coverage.headquarters_legal_facilities}
               </div>
             </div>
             <div>
-              <div className="text-[#7C8CA4]">Unknown facility capacity</div>
+              <div className="text-slate-400">Unknown facility capacity</div>
               <div className="mt-0.5 font-mono text-sm font-medium text-amber-300 tabular-nums">
                 {data.facility_coverage.facilities_with_unknown_capacity} / {data.facility_coverage.total_facilities}
               </div>
@@ -392,14 +392,14 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
       {/* Integrated Pilot Company & Facility Directory (consolidated from standalone Company & Facility Explorer) */}
       <section
         aria-label="Pilot Company & Facility Directory"
-        className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+        className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="m-0 font-display text-sm font-medium text-slate-100">
               Pilot Company &amp; Facility Registry
             </h2>
-            <p className="mt-1 mb-0 text-xs text-[#7C8CA4]">
+            <p className="mt-1 mb-0 text-xs text-slate-400">
               Separates verified manufacturing capacity locations from legal headquarters across the pilot cohort
             </p>
           </div>

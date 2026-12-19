@@ -170,7 +170,7 @@ export function CombinedExposureExplorerView({
               <IndustryBadge industry={r.entity_mapping.operational_industry} />
             ) : null}
           </div>
-          <span className="font-mono text-[11px] text-[#7C8CA4]">
+          <span className="font-mono text-[11px] text-slate-400">
             {r.canonical_entity_id}
             {r.entity_mapping.structural_sector ? ` · ${r.entity_mapping.structural_sector}` : ""}
           </span>
@@ -244,7 +244,7 @@ export function CombinedExposureExplorerView({
               title="Toggle company in multi-entity comparison selection"
               className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
                 inCompare
-                  ? "border-indigo-400/50 bg-indigo-400/15 text-indigo-200"
+                  ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
                   : "border-seam bg-basalt text-[#A8B5C8] hover:border-seam-strong hover:text-slate-100"
               }`}
             >
@@ -256,8 +256,8 @@ export function CombinedExposureExplorerView({
               onClick={() => setSelectedInspectId(r.canonical_entity_id)}
               className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
                 isInspecting
-                  ? "border-teal-400/60 bg-teal-400/15 text-teal-200"
-                  : "border-seam bg-basalt text-slate-200 hover:border-teal-400/40"
+                  ? "border-sky-400/60 bg-sky-400/15 text-sky-200"
+                  : "border-seam bg-basalt text-slate-200 hover:border-sky-400/40"
               }`}
             >
               <Eye size={12} aria-hidden="true" />
@@ -274,7 +274,7 @@ export function CombinedExposureExplorerView({
   return (
     <div className="flex flex-col gap-5">
       {/* Top Action Strip */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-seam bg-carbon px-5 py-3.5">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge
             label={includeScenario ? "Scenario Overlay Enabled (SCENARIO_ONLY)" : "Real Evidence Default"}
@@ -290,7 +290,7 @@ export function CombinedExposureExplorerView({
             <button
               type="button"
               onClick={() => onSendToCompare(compareBasket)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-teal-400 px-3 text-xs font-medium text-abyss transition-colors hover:bg-teal-300"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-sky-400 px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-sky-300"
             >
               <GitCompare size={13} aria-hidden="true" />
               Compare {compareBasket.length} Queued
@@ -299,7 +299,7 @@ export function CombinedExposureExplorerView({
           <button
             type="button"
             onClick={() => onNavigateTab("comb_compare")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/40 hover:text-teal-200"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/40 hover:text-sky-200"
           >
             <Layers size={13} aria-hidden="true" />
             Comparison Builder
@@ -310,7 +310,7 @@ export function CombinedExposureExplorerView({
       {/* Filters */}
       <section
         aria-label="Combined Exposure Filters"
-        className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-4"
+        className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-4"
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="flex min-w-0 flex-col gap-1">
@@ -327,7 +327,7 @@ export function CombinedExposureExplorerView({
                 setSearch(e.target.value);
               }}
               placeholder="Search nvda, tsm, Eli Lilly..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
             />
           </div>
 
@@ -343,7 +343,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setIndustry(e.target.value as "" | IndustryType);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All industries</option>
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
@@ -366,7 +366,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setSector(e.target.value);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All structural sectors</option>
               {sectorOptions.map((s) => (
@@ -389,7 +389,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setClassification(e.target.value as "" | ComparisonClassification);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All classifications</option>
               <option value="structural_and_operational_exposure">Structural + Operational</option>
@@ -413,7 +413,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setMappingStatus(e.target.value as "" | MappingStatus);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All mapping statuses</option>
               <option value="matched">Matched</option>
@@ -435,7 +435,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setEvidenceTier(e.target.value as "" | EvidenceProvenanceTier);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-teal-400 focus:outline-none"
+              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-sky-400 focus:outline-none"
             >
               <option value="">All evidence tiers</option>
               <option value="disclosed">Disclosed</option>
@@ -456,7 +456,7 @@ export function CombinedExposureExplorerView({
                 setLoading(true);
                 setIncludeScenario(e.target.checked);
               }}
-              className="accent-indigo-400"
+              className="accent-amber-400"
             />
             <span>Include segregated SCENARIO_ONLY outcomes in entity records</span>
           </label>
@@ -503,7 +503,7 @@ export function CombinedExposureExplorerView({
           }}
         />
       ) : (
-        <section className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5">
+        <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="m-0 font-display text-sm font-medium text-slate-100">

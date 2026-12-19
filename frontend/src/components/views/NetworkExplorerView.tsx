@@ -121,7 +121,7 @@ export function NetworkExplorerView({
 
   return (
     <div className="flex flex-col gap-4">
-      <section aria-label="Network Filter Bar" className="rounded-xl border border-seam bg-carbon px-5 py-4">
+      <section aria-label="Network Filter Bar" className="rounded-lg border border-seam bg-carbon px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="net-search" className="sr-only">
@@ -132,11 +132,11 @@ export function NetworkExplorerView({
                 size={15}
                 strokeWidth={1.5}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7C8CA4]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
               <input
                 id="net-search"
-                className="h-9 w-full rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-[#7C8CA4] sm:min-w-60"
+                className="h-9 w-full rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-400 sm:min-w-60"
                 placeholder="Search companies"
                 value={search}
                 onChange={(e) => {
@@ -187,7 +187,7 @@ export function NetworkExplorerView({
             </select>
           </div>
 
-          <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+          <span className="font-mono text-xs tabular-nums text-slate-400">
             {nodes.length} nodes · {edges.length} directed edges
           </span>
         </div>
@@ -196,7 +196,7 @@ export function NetworkExplorerView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="rounded-lg border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
         >
           {error}
         </div>
@@ -205,13 +205,13 @@ export function NetworkExplorerView({
       <div className={selectedCompanyId ? "grid gap-4 lg:grid-cols-[1fr_360px]" : ""}>
         <section
           aria-label="Interactive Directed Graph Canvas"
-          className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+          className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
         >
           <div>
             <h3 className="font-display text-sm font-medium text-slate-100">
               Directed supply-chain topology (supplier_id &rarr; customer_id)
             </h3>
-            <p className="mt-1 text-xs text-[#7C8CA4]">
+            <p className="mt-1 text-xs text-slate-400">
               Drag to pan, scroll or use zoom controls, click any node to inspect suppliers and customers
             </p>
           </div>
@@ -228,21 +228,21 @@ export function NetworkExplorerView({
             />
           )}
 
-          <div className="flex flex-wrap gap-4 border-t border-seam pt-3 text-xs text-[#7C8CA4]">
+          <div className="flex flex-wrap gap-4 border-t border-seam pt-3 text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-rose-500" />
+              <span className="h-2 w-2 rounded-sm bg-rose-500" />
               Critical supplier
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
+              <span className="h-2 w-2 rounded-sm bg-amber-500" />
               High / outgoing edge
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-teal-400" />
+              <span className="h-2 w-2 rounded-sm bg-sky-400" />
               Moderate / incoming edge
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 rounded-sm bg-emerald-500" />
               Low criticality
             </span>
           </div>
@@ -260,14 +260,14 @@ export function NetworkExplorerView({
 
       <section
         aria-label="Company Directory & Adjacency Index"
-        className="flex flex-col gap-3 rounded-xl border border-seam bg-carbon p-5"
+        className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-sm font-medium text-slate-100">
               Company Directory &amp; Adjacency Index
             </h3>
-            <p className="mt-1 text-xs text-[#7C8CA4]">
+            <p className="mt-1 text-xs text-slate-400">
               {totalItems > 0
                 ? `Showing ${(page - 1) * DIRECTORY_PAGE_SIZE + 1}–${Math.min(
                     page * DIRECTORY_PAGE_SIZE,
@@ -285,7 +285,7 @@ export function NetworkExplorerView({
             >
               Previous
             </button>
-            <span className="font-mono text-xs tabular-nums text-[#7C8CA4]">
+            <span className="font-mono text-xs tabular-nums text-slate-400">
               Page {page} / {totalPages}
             </span>
             <button
@@ -302,7 +302,7 @@ export function NetworkExplorerView({
         <div className="overflow-x-auto rounded-lg border border-seam">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-seam bg-basalt text-xs text-[#7C8CA4]">
+              <tr className="border-b border-seam bg-basalt text-xs text-slate-400">
                 <th className="px-3 py-2.5 font-medium">Company</th>
                 <th className="px-3 py-2.5 font-medium">ID</th>
                 <th className="px-3 py-2.5 font-medium">Sector / Country</th>
@@ -327,12 +327,12 @@ export function NetworkExplorerView({
                     <button
                       type="button"
                       onClick={() => onSelectCompany(c.company_id)}
-                      className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400/50"
+                      className="text-left font-medium text-slate-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400/50"
                     >
                       {c.company_name}
                     </button>
                   </td>
-                  <td className="px-3 py-2.5 font-mono text-[#7C8CA4]">{c.company_id}</td>
+                  <td className="px-3 py-2.5 font-mono text-slate-400">{c.company_id}</td>
                   <td className="px-3 py-2.5 text-[#A8B5C8]">
                     {c.sector ?? "—"} · {c.country ?? "—"}
                   </td>
