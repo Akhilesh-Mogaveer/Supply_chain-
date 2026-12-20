@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Boxes, Eye, FilterX, FlaskConical, Info } from "lucide-react";
+import { BarChart3, Boxes, Eye, FilterX, FlaskConical, Info, Search } from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
+import { NB_RISK_COLORS } from "../../constants/theme";
 import type {
   ComponentCombinedExposureItem,
   ComponentLinkedCompany,
@@ -9,10 +9,9 @@ import type {
 import type { IndustryType } from "../../types/operational";
 import type { ConsoleTab } from "../../types/sccs";
 import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart";
-import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
+import { EmptyState, ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
 import { DataTable, type DataTableColumn } from "../common/DataTable";
-import { TablePagination } from "../common/TablePagination";
 import {
   EvidenceStatusBadge,
   IndustryBadge,
@@ -20,6 +19,7 @@ import {
 } from "../common/OperationalBadges";
 import { ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 import { INDUSTRY_LABELS } from "../common/badgeLabels";
 
 interface CombinedComponentScarcityViewProps {
@@ -141,109 +141,11 @@ export function CombinedComponentScarcityView({
       value: c.eligible_qualified_alternatives_count,
       secondaryValue: c.capable_manufacturers_count,
       subLabel: `${c.conditionally_eligible_alternatives_count} cond · ${c.ineligible_or_unknown_alternatives_count} inelig/unk`,
-      color: c.has_limited_qualified_alternatives ? "#F43F5E" : "#10B981",
+      color: c.has_limited_qualified_alternatives
+        ? NB_RISK_COLORS.critical
+        : NB_RISK_COLORS.low,
     }));
   }, [filteredItems]);
-
-  const columns: DataTableColumn<ComponentCombinedExposureItem>[] = [
-    {
-      key: "component",
-      header: "Component",
-      render: (r) => (
-        <div className="max-w-[240px]">
-          <div className="truncate font-medium text-slate-100" title={r.component_name}>
-            {r.component_name}
-          </div>
-          <div className="truncate font-mono text-[11px] text-slate-400">
-            {r.component_id} · {r.unit_of_measure ?? "Unit N/A"}
-          </div>
-        </div>
-      ),
-    },
-    {
-      key: "industry",
-      header: "Industry",
-      render: (r) => <IndustryBadge industry={r.industry} />,
-    },
-    {
-      key: "bom",
-      header: "BOM Scope",
-      render: (r) => (
-        <div className="flex flex-wrap gap-1">
-          {r.is_formulation_ingredient_only || r.formulation_bom_count > 0 ? (
-            <StatusBadge label={`Formulation (${r.formulation_bom_count})`} variant="amber" />
-          ) : null}
-          {r.procurement_bom_count > 0 ? (
-            <StatusBadge label={`Procurement (${r.procurement_bom_count})`} variant="teal" />
-          ) : null}
-        </div>
-      ),
-    },
-    {
-      key: "links",
-      header: "Real Links (Disc / Cand)",
-      align: "right",
-      render: (r) => (
-        <span className="font-mono tabular-nums">
-          <span className="text-[#F5B841]">{r.disclosed_or_verified_relationships_count}</span> /{" "}
-          <span className="text-amber-300">{r.candidate_relationships_count}</span>
-        </span>
-      ),
-    },
-    {
-      key: "alternatives",
-      header: "Alternatives (Qual / Cond)",
-      align: "right",
-      render: (r) => (
-        <div className="flex flex-col items-end gap-0.5">
-          <span className="font-mono tabular-nums">
-            <span className="text-emerald-300">{r.eligible_qualified_alternatives_count}</span> /{" "}
-            <span className="text-amber-300">{r.conditionally_eligible_alternatives_count}</span>
-          </span>
-          {r.has_limited_qualified_alternatives ? (
-            <StatusBadge label="Limited Alternatives" variant="crimson" />
-          ) : null}
-        </div>
-      ),
-    },
-    {
-      key: "reason",
-      header: includeScenario ? "Scarcity & Scenario Notes" : "Scarcity Assessment",
-      render: (r) => (
-        <div className="flex max-w-[260px] flex-col gap-1 text-[11px] text-[#A8987D]">
-          <span title={r.alternative_scarcity_reason}>{r.alternative_scarcity_reason}</span>
-          {includeScenario && r.scenario_shortage_observed ? (
-            <StatusBadge
-              label={`SCENARIO_ONLY Unmet: ${formatNumber(r.scenario_max_unmet_demand, 0)} ${r.unit_of_measure ?? ""}`}
-              variant="iris"
-            />
-          ) : null}
-        </div>
-      ),
-    },
-    {
-      key: "inspect",
-      header: "Details",
-      align: "right",
-      render: (r) => {
-        const active = selectedComponent?.component_id === r.component_id;
-        return (
-          <button
-            type="button"
-            onClick={() => setSelectedComponentId(r.component_id)}
-            className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
-              active
-                ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
-                : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
-            }`}
-          >
-            <Eye size={12} aria-hidden="true" />
-            {active ? "Selected" : "Inspect"}
-          </button>
-        );
-      },
-    },
-  ];
 
   const linkedCompanyColumns = (roleLabel: string): DataTableColumn<ComponentLinkedCompany>[] => [
     {
@@ -251,8 +153,8 @@ export function CombinedComponentScarcityView({
       header: roleLabel,
       render: (r) => (
         <div>
-          <div className="font-medium text-slate-100">{r.official_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</div>
+          <div className="font-bold text-[var(--ink)]">{r.official_name}</div>
+          <div className="font-mono text-[11px] text-[var(--ink-muted)]">{r.canonical_entity_id}</div>
         </div>
       ),
     },
@@ -271,7 +173,7 @@ export function CombinedComponentScarcityView({
       header: "Structural Criticality",
       align: "right",
       render: (r) => (
-        <span className="font-mono tabular-nums text-slate-200">
+        <span className="font-mono font-bold tabular-nums text-[var(--ink)]">
           {r.structural_criticality_score !== null
             ? `${r.structural_criticality_score.toFixed(1)} (${r.criticality_category})`
             : "Not in Graph"}
@@ -286,7 +188,7 @@ export function CombinedComponentScarcityView({
         <button
           type="button"
           onClick={() => setSelectedCompanyId(r.operational_company_id || r.canonical_entity_id)}
-          className="inline-flex h-7 items-center rounded-md border border-seam bg-basalt px-2 text-[11px] font-medium text-[#F5D692] hover:border-[#D99B38]"
+          className="nb-button inline-flex h-7 items-center !bg-[var(--surface)] px-2.5 text-[11px] hover:!bg-[var(--accent)]"
         >
           Profile
         </button>
@@ -295,63 +197,65 @@ export function CombinedComponentScarcityView({
   ];
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Header Controls */}
-      <section className="executive-panel flex flex-col gap-3 rounded-xl p-5">
+    <div className="flex flex-col gap-5 text-[var(--ink)]">
+      {/* Component Intelligence Overview Panel */}
+      <section className="nb-panel flex flex-col gap-3.5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <img
-              src={SUPPLYSIGHT_ASSETS.infrastructure.digital}
-              alt="Digital infrastructure and component dependency context"
-              className="hidden h-12 w-20 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
-            />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge label={INDUSTRY_LABELS[industry]} variant="teal" />
-                <StatusBadge
-                  label={includeScenario ? "Scenario Shortages Shown (SCENARIO_ONLY)" : "Real Evidence Default"}
-                  variant={includeScenario ? "iris" : "emerald"}
-                />
-              </div>
-              <h2 className="mt-2 mb-1 font-display text-base font-medium text-[#F8F4EA]">
-                Component Alternative Scarcity &amp; Structural Exposure
-              </h2>
-              <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#9CB2D4]">
-                Qualified manufacturing alternatives paired with linked buyers and suppliers from the 250-node graph.
-              </p>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge label={INDUSTRY_LABELS[industry]} variant="teal" />
+              {includeScenario ? (
+                <StatusBadge label="Scenario Shortages Shown (SCENARIO_ONLY)" variant="amber" />
+              ) : (
+                <StatusBadge label="Real Evidence Default" variant="emerald" />
+              )}
             </div>
+            <h2 className="font-display mt-2 mb-1 text-base font-bold tracking-wider text-[var(--ink)] uppercase">
+              Component Alternative Scarcity &amp; Structural Exposure
+            </h2>
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[var(--ink-soft)]">
+              Qualified manufacturing alternatives paired with linked buyers and suppliers from the 250-node graph.
+            </p>
           </div>
+
           <button
             type="button"
             onClick={() => onNavigateTab("op_alternatives")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#1E3B6E] bg-[#08152B] px-3 text-xs font-medium text-[#D8E6FA] hover:border-[#E5B84B] hover:text-[#F8F4EA]"
+            className="nb-button inline-flex h-9 items-center gap-1.5 !bg-[var(--surface)] px-3.5 text-xs hover:!bg-[var(--accent)]"
           >
-            <Boxes size={13} aria-hidden="true" />
+            <Boxes size={13} className="text-[var(--ink)]" aria-hidden="true" />
             Alternative Compatibility Workbench
           </button>
         </div>
 
         {/* Filter Bar */}
-        <div className="grid gap-3 border-t border-seam pt-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 border-t-2 border-[var(--ink)] pt-3.5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="comp-scarcity-search" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="comp-scarcity-search" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Search Component or Category
             </label>
-            <input
-              id="comp-scarcity-search"
-              type="search"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search wafer, HBM, inverter, elast..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
-            />
+            <div className="relative">
+              <Search
+                size={13}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[var(--ink-muted)]"
+              />
+              <input
+                id="comp-scarcity-search"
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Search wafer, HBM, inverter, elast..."
+                className="nb-input h-9 w-full min-w-0 pr-2.5 pl-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              />
+            </div>
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="comp-scarcity-industry" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="comp-scarcity-industry" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Industry Filter
             </label>
             <select
@@ -362,7 +266,7 @@ export function CombinedComponentScarcityView({
                 setIndustry(e.target.value as IndustryType);
                 setPage(1);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="nb-input h-9 w-full min-w-0 px-3 text-xs text-[var(--ink)]"
             >
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
                 <option key={ind} value={ind}>
@@ -372,8 +276,8 @@ export function CombinedComponentScarcityView({
             </select>
           </div>
 
-          <div className="flex flex-col justify-center gap-2 rounded-lg border border-seam bg-basalt px-3 py-2 text-xs">
-            <label className="flex cursor-pointer items-center gap-2 text-slate-200">
+          <div className="nb-well flex flex-col justify-center gap-2 px-3 py-2 text-xs">
+            <label className="flex cursor-pointer items-center gap-2 font-medium text-[var(--ink)]">
               <input
                 type="checkbox"
                 checked={limitedOnly}
@@ -382,11 +286,11 @@ export function CombinedComponentScarcityView({
                   setLimitedOnly(e.target.checked);
                   setPage(1);
                 }}
-                className="accent-amber-400"
+                className="accent-[var(--ink)]"
               />
               <span>Limited qualified alternatives only</span>
             </label>
-            <label className="flex cursor-pointer items-center gap-2 text-slate-200">
+            <label className="flex cursor-pointer items-center gap-2 font-medium text-[var(--ink)]">
               <input
                 type="checkbox"
                 checked={includeScenario}
@@ -395,7 +299,7 @@ export function CombinedComponentScarcityView({
                   setIncludeScenario(e.target.checked);
                   setPage(1);
                 }}
-                className="accent-amber-400"
+                className="accent-[var(--ink)]"
               />
               <span>Include SCENARIO_ONLY unmet flags</span>
             </label>
@@ -412,9 +316,9 @@ export function CombinedComponentScarcityView({
                 setSearch("");
                 setPage(1);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-seam bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-seam-strong"
+              className="nb-button inline-flex h-9 items-center gap-1.5 !bg-[var(--surface)] px-3.5 text-xs hover:!bg-[var(--accent)]"
             >
-              <FilterX size={13} aria-hidden="true" />
+              <FilterX size={13} className="text-[var(--ink)]" aria-hidden="true" />
               Reset filters
             </button>
           </div>
@@ -429,11 +333,11 @@ export function CombinedComponentScarcityView({
         ) : null}
       </section>
 
-      {/* Formulation Warning */}
-      <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/25 bg-amber-500/[0.06] px-4 py-2.5 text-xs text-amber-200">
-        <Info size={14} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
+      {/* Formulation Ingredient Distinction Warning */}
+      <div className="nb-panel-alt flex items-start gap-2.5 border-l-[6px] border-l-[var(--risk-high)] px-4 py-3 text-xs text-[var(--ink-soft)]">
+        <Info size={15} className="mt-0.5 shrink-0 text-[var(--ink)]" aria-hidden="true" />
         <span>
-          <strong>Formulation Ingredient Distinction:</strong> Active ingredients marked{" "}
+          <strong className="text-[var(--ink)]">Formulation Ingredient Distinction:</strong> Active ingredients marked{" "}
           <em>Formulation BOM</em> come from regulatory filings and are not classified as procurement bottlenecks without disclosed supply links.
         </span>
       </div>
@@ -455,47 +359,177 @@ export function CombinedComponentScarcityView({
           {chartItems.length > 0 ? (
             <HorizontalBarChart
               title="Qualified Alternatives vs. Capable Manufacturers (Key Components)"
-              subtitle="Primary emerald/crimson bar = qualified alternatives; slate bar = capable manufacturers"
+              subtitle="Primary emerald/crimson bar = qualified alternatives; secondary bar = capable manufacturers"
               items={chartItems}
               unit=" firms"
               secondaryLabel="Capable Mfg"
               selectedId={selectedComponent?.component_id ?? null}
               onSelect={(item) => setSelectedComponentId(item.id)}
+              variant="executive"
+              icon={<BarChart3 size={16} aria-hidden="true" />}
             />
           ) : null}
 
-          <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="m-0 font-display text-sm font-medium text-slate-100">
+          {/* Component Scarcity Matrix */}
+          <section className="nb-panel flex flex-col gap-3 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
+              <h3 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
                 Component Scarcity Matrix ({filteredItems.length})
               </h3>
-              <span className="text-xs text-[#A8987D]">
-                Limited alternatives: {summary.limited} · Formulation-only: {summary.formulationOnly}
+              <span className="font-mono text-xs text-[var(--ink-soft)]">
+                Limited alternatives:{" "}
+                <strong className="border-b-2 border-[var(--risk-critical)] text-[var(--ink)]">
+                  {summary.limited}
+                </strong>{" "}
+                · Formulation-only:{" "}
+                <strong className="border-b-2 border-[var(--risk-high)] text-[var(--ink)]">
+                  {summary.formulationOnly}
+                </strong>
               </span>
             </div>
-            <DataTable
-              caption="Component alternative scarcity explorer"
-              columns={columns}
-              rows={pagedItems}
-              rowKey={(r) => r.component_id}
-              emptyTitle="No matching components"
-              emptyMessage="Adjust active filters or reset filters to view components for this industry."
-            />
+
+            <div className="nb-well overflow-x-auto">
+              {pagedItems.length === 0 ? (
+                <EmptyState
+                  title="No matching components"
+                  message="Adjust active filters or reset filters to view components for this industry."
+                />
+              ) : (
+                <table className="w-full border-collapse text-left text-xs">
+                  <caption className="sr-only">Component alternative scarcity explorer</caption>
+                  <thead>
+                    <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Component
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Industry
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        BOM Scope
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Real Links (Disc / Cand)
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Alternatives (Qual / Cond)
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Scarcity Assessment
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Details
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                    {pagedItems.map((r) => {
+                      const active = selectedComponent?.component_id === r.component_id;
+                      return (
+                        <tr
+                          key={r.component_id}
+                          className={`transition-colors ${
+                            active ? "bg-[var(--surface-alt)]" : "hover:bg-[var(--surface-alt)]"
+                          }`}
+                        >
+                          <td className="px-3.5 py-2.5 align-middle">
+                            <div className="max-w-[230px]">
+                              <div className="truncate font-bold text-[var(--ink)]" title={r.component_name}>
+                                {r.component_name}
+                              </div>
+                              <div className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
+                                {r.component_id} · {r.unit_of_measure ?? "Unit N/A"}
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-3.5 py-2.5 align-middle">
+                            <IndustryBadge industry={r.industry} />
+                          </td>
+                          <td className="px-3.5 py-2.5 align-middle">
+                            <div className="flex flex-wrap gap-1">
+                              {r.is_formulation_ingredient_only || r.formulation_bom_count > 0 ? (
+                                <StatusBadge label={`Formulation (${r.formulation_bom_count})`} variant="amber" />
+                              ) : null}
+                              {r.procurement_bom_count > 0 ? (
+                                <StatusBadge label={`Procurement (${r.procurement_bom_count})`} variant="teal" />
+                              ) : null}
+                            </div>
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right align-middle font-mono font-bold tabular-nums text-[var(--ink)]">
+                            <span className="border-b-2 border-[var(--risk-moderate)]">
+                              {r.disclosed_or_verified_relationships_count}
+                            </span>{" "}
+                            <span className="text-[var(--ink-muted)]">/</span>{" "}
+                            <span className="border-b-2 border-[var(--risk-high)]">
+                              {r.candidate_relationships_count}
+                            </span>
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right align-middle">
+                            <div className="flex flex-col items-end gap-1">
+                              <span className="font-mono font-bold tabular-nums text-[var(--ink)]">
+                                <span className="border-b-2 border-[var(--risk-low)]">
+                                  {r.eligible_qualified_alternatives_count}
+                                </span>{" "}
+                                <span className="text-[var(--ink-muted)]">/</span>{" "}
+                                <span className="border-b-2 border-[var(--risk-high)]">
+                                  {r.conditionally_eligible_alternatives_count}
+                                </span>
+                              </span>
+                              {r.has_limited_qualified_alternatives ? (
+                                <StatusBadge label="Limited Alternatives" variant="crimson" />
+                              ) : null}
+                            </div>
+                          </td>
+                          <td className="px-3.5 py-2.5 align-middle">
+                            <div className="flex max-w-[260px] flex-col gap-1 text-[11px] leading-relaxed text-[var(--ink-soft)]">
+                              <span title={r.alternative_scarcity_reason}>{r.alternative_scarcity_reason}</span>
+                              {includeScenario && r.scenario_shortage_observed ? (
+                                <StatusBadge
+                                  label={`SCENARIO_ONLY Unmet: ${formatNumber(r.scenario_max_unmet_demand, 0)} ${r.unit_of_measure ?? ""}`}
+                                  variant="iris"
+                                />
+                              ) : null}
+                            </div>
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right align-middle">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedComponentId(r.component_id)}
+                              className={`nb-button inline-flex h-7 items-center gap-1 px-2.5 text-[11px] ${
+                                active
+                                  ? ""
+                                  : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
+                              }`}
+                            >
+                              <Eye size={12} aria-hidden="true" />
+                              {active ? "Selected" : "Inspect"}
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+            </div>
+
             <TablePagination
               page={safePage}
               pageSize={SCARCITY_PAGE_SIZE}
               totalItems={filteredItems.length}
               onPageChange={setPage}
               entityLabel="components"
+              variant="executive"
             />
           </section>
 
+          {/* Selected Component Supply Chain Breakdown */}
           {selectedComponent ? (
             <section
               aria-label="Selected component supply chain breakdown"
-              className="flex flex-col gap-4 rounded-lg border border-seam-strong bg-carbon p-5"
+              className="nb-panel flex flex-col gap-4 p-5"
             >
-              <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <IndustryBadge industry={selectedComponent.industry} />
@@ -507,15 +541,15 @@ export function CombinedComponentScarcityView({
                       <StatusBadge label="SCENARIO_ONLY Shortage" variant="iris" />
                     ) : null}
                   </div>
-                  <h3 className="mt-2 mb-0 font-display text-base font-medium text-slate-100">
+                  <h3 className="font-display mt-2 mb-0 text-base font-bold tracking-wide text-[var(--ink)]">
                     {selectedComponent.component_name}
                   </h3>
-                  <p className="mt-1 mb-0 text-xs text-[#A8987D]">
+                  <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
                     {selectedComponent.alternative_scarcity_reason}
                   </p>
                 </div>
                 {includeScenario && selectedComponent.scenario_provenance_note ? (
-                  <div className="flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-xs text-amber-200">
+                  <div className="nb-tile flex items-center gap-1.5 border-l-[6px] border-l-[var(--accent-2)] px-3 py-1.5 text-xs font-medium text-[var(--ink)]">
                     <FlaskConical size={13} aria-hidden="true" />
                     <span>{selectedComponent.scenario_provenance_note}</span>
                   </div>

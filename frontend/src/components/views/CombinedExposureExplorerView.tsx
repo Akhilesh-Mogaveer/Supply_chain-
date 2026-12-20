@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Eye, FilterX, GitCompare, Layers } from "lucide-react";
+import { Eye, FilterX, GitCompare, Layers, Search } from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   CombinedCompanyComparison,
@@ -9,10 +9,8 @@ import type {
 } from "../../types/combined";
 import type { IndustryType } from "../../types/operational";
 import type { ConsoleTab } from "../../types/sccs";
-import { ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
+import { EmptyState, ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
 import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
-import { DataTable, type DataTableColumn } from "../common/DataTable";
-import { TablePagination } from "../common/TablePagination";
 import {
   ComparisonClassificationBadge,
   IndustryBadge,
@@ -22,6 +20,7 @@ import {
 } from "../common/OperationalBadges";
 import { ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
+import { TablePagination } from "../common/TablePagination";
 import { INDUSTRY_LABELS } from "../common/badgeLabels";
 
 interface CombinedExposureExplorerViewProps {
@@ -158,129 +157,19 @@ export function CombinedExposureExplorerView({
     return Array.from(set).sort();
   }, [rows]);
 
-  const columns: DataTableColumn<CombinedCompanyComparison>[] = [
-    {
-      key: "entity",
-      header: "Reconciled Entity",
-      render: (r) => (
-        <div className="flex flex-col gap-0.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-medium text-slate-100">{r.display_name}</span>
-            {r.entity_mapping.operational_industry ? (
-              <IndustryBadge industry={r.entity_mapping.operational_industry} />
-            ) : null}
-          </div>
-          <span className="font-mono text-[11px] text-slate-400">
-            {r.canonical_entity_id}
-            {r.entity_mapping.structural_sector ? ` · ${r.entity_mapping.structural_sector}` : ""}
-          </span>
-        </div>
-      ),
-    },
-    {
-      key: "classification",
-      header: "Mapping & Classification",
-      render: (r) => (
-        <div className="flex flex-col items-start gap-1">
-          <ComparisonClassificationBadge classification={r.comparison_classification} />
-          <MappingStatusBadge status={r.entity_mapping.mapping_status} />
-        </div>
-      ),
-    },
-    {
-      key: "structural",
-      header: "Structural Metrics",
-      render: (r) =>
-        r.structural_exposure ? (
-          <div className="flex flex-col gap-1">
-            <StructuralExposureBadge
-              present
-              category={r.structural_exposure.criticality_category}
-            />
-            <span className="font-mono text-[11px] text-[#A8987D] tabular-nums">
-              Crit{" "}
-              {r.structural_exposure.structural_criticality_score !== null
-                ? r.structural_exposure.structural_criticality_score.toFixed(1)
-                : "—"}{" "}
-              · Out {r.structural_exposure.out_degree} · In {r.structural_exposure.in_degree}
-            </span>
-          </div>
-        ) : (
-          <UnavailableState label="Not in Graph" />
-        ),
-    },
-    {
-      key: "operational",
-      header: "Operational Evidence",
-      render: (r) =>
-        r.operational_exposure ? (
-          <div className="flex flex-col gap-1">
-            <OperationalExposureBadge
-              hasExposure={r.operational_exposure.has_real_operational_exposure}
-              tier={r.operational_exposure.relationship_evidence_tier}
-            />
-            <span className="font-mono text-[11px] text-[#A8987D] tabular-nums">
-              {r.operational_exposure.disclosed_or_verified_relationships_count} disc ·{" "}
-              {r.operational_exposure.candidate_relationships_count} cand ·{" "}
-              {r.operational_exposure.manufacturing_facility_count} mfg
-            </span>
-          </div>
-        ) : (
-          <UnavailableState label="Outside Pilot" />
-        ),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      align: "right",
-      render: (r) => {
-        const isInspecting = selectedInspectId === r.canonical_entity_id;
-        const inCompare = compareBasket.includes(r.canonical_entity_id);
-        return (
-          <div className="inline-flex items-center justify-end gap-1.5">
-            <button
-              type="button"
-              onClick={() => toggleCompareCandidate(r.canonical_entity_id)}
-              title="Toggle company in multi-entity comparison selection"
-              className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
-                inCompare
-                  ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
-                  : "border-seam bg-basalt text-[#CBB897] hover:border-seam-strong hover:text-slate-100"
-              }`}
-            >
-              <GitCompare size={12} aria-hidden="true" />
-              {inCompare ? "Queued" : "Compare"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedInspectId(r.canonical_entity_id)}
-              className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
-                isInspecting
-                  ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
-                  : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
-              }`}
-            >
-              <Eye size={12} aria-hidden="true" />
-              {isInspecting ? "Inspecting" : "Inspect"}
-            </button>
-          </div>
-        );
-      },
-    },
-  ];
-
   const currentPage = Math.floor(offset / PAGE_LIMIT) + 1;
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Top Action Strip */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-5 py-3.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge
-            label={includeScenario ? "Scenario Overlay Enabled (SCENARIO_ONLY)" : "Real Evidence Default"}
-            variant={includeScenario ? "iris" : "emerald"}
-          />
-          <span className="text-xs text-[#A8987D]">
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
+      {/* 1. Evidence Mode Banner */}
+      <section className="nb-panel flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {includeScenario ? (
+            <StatusBadge label="Scenario Overlay Enabled (SCENARIO_ONLY)" variant="amber" />
+          ) : (
+            <StatusBadge label="Real Evidence Default" variant="emerald" />
+          )}
+          <span className="text-xs font-medium text-[var(--ink-soft)]">
             Independent structural &amp; operational dimensions (no merged score)
           </span>
         </div>
@@ -290,7 +179,7 @@ export function CombinedExposureExplorerView({
             <button
               type="button"
               onClick={() => onSendToCompare(compareBasket)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#D99B38] px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841]"
+              className="nb-button inline-flex h-8 items-center gap-1.5 px-3 text-xs"
             >
               <GitCompare size={13} aria-hidden="true" />
               Compare {compareBasket.length} Queued
@@ -299,40 +188,47 @@ export function CombinedExposureExplorerView({
           <button
             type="button"
             onClick={() => onNavigateTab("comb_compare")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] hover:text-[#F5D692]"
+            className="nb-button inline-flex h-8 items-center gap-1.5 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)]"
           >
-            <Layers size={13} aria-hidden="true" />
+            <Layers size={13} className="text-[var(--ink)]" aria-hidden="true" />
             Comparison Builder
           </button>
         </div>
       </section>
 
-      {/* Filters */}
+      {/* 2. Six-Control Filter Panel */}
       <section
         aria-label="Combined Exposure Filters"
-        className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-4"
+        className="nb-panel flex flex-col gap-3 p-4 sm:p-5"
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-search" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="exp-search" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Search ID or Company
             </label>
-            <input
-              id="exp-search"
-              type="search"
-              value={search}
-              onChange={(e) => {
-                setLoading(true);
-                setOffset(0);
-                setSearch(e.target.value);
-              }}
-              placeholder="Search nvda, tsm, Eli Lilly..."
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400 focus:border-[#D99B38] focus:outline-none"
-            />
+            <div className="relative">
+              <Search
+                size={13}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[var(--ink-muted)]"
+              />
+              <input
+                id="exp-search"
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setLoading(true);
+                  setOffset(0);
+                  setSearch(e.target.value);
+                }}
+                placeholder="Search nvda, tsm, Eli Lilly..."
+                className="nb-input h-9 w-full min-w-0 pr-2.5 pl-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              />
+            </div>
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-industry" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="exp-industry" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Operational Industry
             </label>
             <select
@@ -343,7 +239,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setIndustry(e.target.value as "" | IndustryType);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">All industries</option>
               {(Object.keys(INDUSTRY_LABELS) as IndustryType[]).map((ind) => (
@@ -355,7 +251,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-sector" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="exp-sector" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Structural Sector
             </label>
             <select
@@ -366,7 +262,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setSector(e.target.value);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">All structural sectors</option>
               {sectorOptions.map((s) => (
@@ -378,7 +274,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-classification" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="exp-classification" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Classification
             </label>
             <select
@@ -389,7 +285,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setClassification(e.target.value as "" | ComparisonClassification);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">All classifications</option>
               <option value="structural_and_operational_exposure">Structural + Operational</option>
@@ -402,7 +298,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-mapping" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="exp-mapping" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Mapping Status
             </label>
             <select
@@ -413,7 +309,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setMappingStatus(e.target.value as "" | MappingStatus);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">All mapping statuses</option>
               <option value="matched">Matched</option>
@@ -424,7 +320,7 @@ export function CombinedExposureExplorerView({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="exp-tier" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="exp-tier" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Evidence Tier
             </label>
             <select
@@ -435,7 +331,7 @@ export function CombinedExposureExplorerView({
                 setOffset(0);
                 setEvidenceTier(e.target.value as "" | EvidenceProvenanceTier);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">All evidence tiers</option>
               <option value="disclosed">Disclosed</option>
@@ -447,8 +343,14 @@ export function CombinedExposureExplorerView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-seam pt-3">
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--ink)] pt-3">
+          <label
+            className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-[4px] border-2 border-[var(--ink)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors ${
+              includeScenario
+                ? "bg-[var(--accent)]"
+                : "bg-[var(--surface)] hover:bg-[var(--surface-alt)]"
+            }`}
+          >
             <input
               type="checkbox"
               checked={includeScenario}
@@ -456,7 +358,7 @@ export function CombinedExposureExplorerView({
                 setLoading(true);
                 setIncludeScenario(e.target.checked);
               }}
-              className="accent-amber-400"
+              className="accent-[var(--ink)]"
             />
             <span>Include segregated SCENARIO_ONLY outcomes in entity records</span>
           </label>
@@ -464,9 +366,9 @@ export function CombinedExposureExplorerView({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-seam-strong"
+            className="nb-button inline-flex h-8 items-center gap-1.5 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)]"
           >
-            <FilterX size={13} aria-hidden="true" />
+            <FilterX size={13} className="text-[var(--ink)]" aria-hidden="true" />
             Reset filters
           </button>
         </div>
@@ -480,7 +382,7 @@ export function CombinedExposureExplorerView({
         ) : null}
       </section>
 
-      {/* Main Table */}
+      {/* 3. Full-Width Reconciled Entities Table */}
       {loading && rows.length === 0 ? (
         <LoadingSkeleton rows={5} label="Loading Structural vs Operational Exposure explorer..." />
       ) : error ? (
@@ -503,26 +405,164 @@ export function CombinedExposureExplorerView({
           }}
         />
       ) : (
-        <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-                Reconciled Entities ({totalCount})
-              </h2>
-              <p className="mt-0.5 mb-0 text-xs text-[#A8987D]">
-                Select Inspect on any entity row to review its structural and operational profile.
-              </p>
+        <section className="nb-panel flex flex-col gap-3 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
+            <div className="flex items-start gap-2.5">
+              <Layers
+                size={18}
+                strokeWidth={1.8}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-[var(--ink)]"
+              />
+              <div>
+                <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+                  Reconciled Entities ({totalCount})
+                </h2>
+                <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
+                  Select Inspect on any entity row to review its structural and operational profile.
+                </p>
+              </div>
             </div>
           </div>
 
-          <DataTable
-            caption="Structural vs Operational Exposure Explorer"
-            columns={columns}
-            rows={rows}
-            rowKey={(r) => r.canonical_entity_id}
-            emptyTitle="No reconciled entities match filters"
-            emptyMessage="Try resetting one or more classification, industry, or mapping status filters."
-          />
+          <div className="nb-well overflow-x-auto">
+            {rows.length === 0 ? (
+              <EmptyState
+                title="No reconciled entities match filters"
+                message="Try resetting one or more classification, industry, or mapping status filters."
+              />
+            ) : (
+              <table className="w-full border-collapse text-left text-xs">
+                <caption className="sr-only">Structural vs Operational Exposure Explorer</caption>
+                <thead>
+                  <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Reconciled Entity
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Mapping &amp; Classification
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Structural Metrics
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Operational Evidence
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                  {rows.map((r) => {
+                    const isInspecting = selectedInspectId === r.canonical_entity_id;
+                    const inCompare = compareBasket.includes(r.canonical_entity_id);
+                    return (
+                      <tr
+                        key={r.canonical_entity_id}
+                        className={`transition-colors ${
+                          isInspecting ? "bg-[var(--surface-alt)]" : "hover:bg-[var(--surface-alt)]"
+                        }`}
+                      >
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <div className="flex flex-col gap-0.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-bold text-[var(--ink)]">
+                                {r.display_name}
+                              </span>
+                              {r.entity_mapping.operational_industry ? (
+                                <IndustryBadge industry={r.entity_mapping.operational_industry} />
+                              ) : null}
+                            </div>
+                            <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                              {r.canonical_entity_id}
+                              {r.entity_mapping.structural_sector
+                                ? ` · ${r.entity_mapping.structural_sector}`
+                                : ""}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <div className="flex flex-col items-start gap-1">
+                            <ComparisonClassificationBadge
+                              classification={r.comparison_classification}
+                            />
+                            <MappingStatusBadge status={r.entity_mapping.mapping_status} />
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          {r.structural_exposure ? (
+                            <div className="flex flex-col gap-1">
+                              <StructuralExposureBadge
+                                present
+                                category={r.structural_exposure.criticality_category}
+                              />
+                              <span className="font-mono text-[11px] whitespace-nowrap text-[var(--ink-soft)] tabular-nums">
+                                Crit{" "}
+                                {r.structural_exposure.structural_criticality_score !== null
+                                  ? r.structural_exposure.structural_criticality_score.toFixed(1)
+                                  : "—"}{" "}
+                                · Out {r.structural_exposure.out_degree} · In{" "}
+                                {r.structural_exposure.in_degree}
+                              </span>
+                            </div>
+                          ) : (
+                            <UnavailableState label="Not in Graph" />
+                          )}
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          {r.operational_exposure ? (
+                            <div className="flex flex-col gap-1">
+                              <OperationalExposureBadge
+                                hasExposure={r.operational_exposure.has_real_operational_exposure}
+                                tier={r.operational_exposure.relationship_evidence_tier}
+                              />
+                              <span className="font-mono text-[11px] whitespace-nowrap text-[var(--ink-soft)] tabular-nums">
+                                {r.operational_exposure.disclosed_or_verified_relationships_count}{" "}
+                                disc · {r.operational_exposure.candidate_relationships_count} cand ·{" "}
+                                {r.operational_exposure.manufacturing_facility_count} mfg
+                              </span>
+                            </div>
+                          ) : (
+                            <UnavailableState label="Outside Pilot" />
+                          )}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle">
+                          <div className="inline-flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => toggleCompareCandidate(r.canonical_entity_id)}
+                              title="Toggle company in multi-entity comparison selection"
+                              className={`nb-button inline-flex h-7 items-center gap-1 px-2 text-[11px] ${
+                                inCompare
+                                  ? ""
+                                  : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
+                              }`}
+                            >
+                              <GitCompare size={12} aria-hidden="true" />
+                              {inCompare ? "Queued" : "Compare"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedInspectId(r.canonical_entity_id)}
+                              className={`nb-button inline-flex h-7 items-center gap-1 px-2.5 text-[11px] ${
+                                isInspecting
+                                  ? ""
+                                  : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
+                              }`}
+                            >
+                              <Eye size={12} aria-hidden="true" />
+                              {isInspecting ? "Inspecting" : "Inspect"}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </div>
 
           <TablePagination
             page={currentPage}
@@ -533,6 +573,7 @@ export function CombinedExposureExplorerView({
               setOffset((nextPage - 1) * PAGE_LIMIT);
             }}
             entityLabel="entities"
+            variant="executive"
           />
         </section>
       )}

@@ -230,11 +230,8 @@ describe("Simulation Workbench Neo-Classical Redesign (Module 3)", () => {
     expect(within(kpiSummary).getByText("Tier 4")).toBeInTheDocument();
     expect(within(kpiSummary).getByText("44.07%")).toBeInTheDocument();
 
-    const topologyBg = screen.getByTestId("cascade-topology-panel-bg");
-    expect(topologyBg).toHaveStyle({
-      backgroundSize: "cover",
-      backgroundPosition: "center center",
-    });
+    expect(screen.queryByTestId("cascade-topology-panel-bg")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Zoom in network graph/i })).toBeInTheDocument();
 
     // Cascade tier breakdown & Table View toggle
     const tierChart = screen.getByRole("region", {

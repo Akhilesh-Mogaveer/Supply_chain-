@@ -1,5 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ExternalLink, FilterX, Network, SlidersHorizontal, Table2 } from "lucide-react";
+import {
+  AlertTriangle,
+  ExternalLink,
+  FileCheck2,
+  FileText,
+  FilterX,
+  FlaskConical,
+  Layers,
+  Network,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Table2,
+  Users,
+} from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type { CombinedCompanyComparison, OperationalAvailabilityState } from "../../types/combined";
 import type {
@@ -10,13 +24,9 @@ import type {
   OperationalCompanyItem,
   ScenarioPathwayItem,
 } from "../../types/operational";
-import { ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
-import { DataTable, FilterBar, type DataTableColumn } from "../common/DataTable";
-import {
-  EvidenceStatusBadge,
-  IndustryBadge,
-  MeasurementStatusBadge,
-} from "../common/OperationalBadges";
+import { EmptyState, ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
+import { MetricReadout } from "../common/KpiCard";
+import { EvidenceStatusBadge, MeasurementStatusBadge } from "../common/OperationalBadges";
 import { INDUSTRY_LABELS } from "../common/badgeLabels";
 import { ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
@@ -183,6 +193,18 @@ function buildRelationshipRows(
   });
 }
 
+function RelationshipIndustryTag({ industry }: { industry: IndustryType | "cross_industry" | "unknown" }) {
+  const label =
+    industry === "cross_industry" || industry === "unknown"
+      ? industry
+      : (INDUSTRY_LABELS[industry] ?? industry);
+  return (
+    <span className="inline-flex items-center rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface-alt)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--ink)] whitespace-nowrap">
+      {label}
+    </span>
+  );
+}
+
 function RelationshipFlowSvg({
   rows,
   selectedId,
@@ -218,23 +240,23 @@ function RelationshipFlowSvg({
   });
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-4">
+    <div className="nb-well flex flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-[#CBB897]">
+        <div className="flex flex-wrap items-center gap-3 font-medium text-[var(--ink)]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 bg-[#D99B38]" />
+            <span className="h-[3px] w-5 bg-[var(--risk-moderate)]" />
             <span>Disclosed / Verified</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 border-t-2 border-dashed border-amber-400" />
+            <span className="h-0.5 w-5 border-t-2 border-dashed border-[var(--risk-high)]" />
             <span>Candidate</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 border-t-2 border-dotted border-amber-400" />
+            <span className="h-0.5 w-5 border-t-2 border-dotted border-[var(--accent-2)]" />
             <span>Scenario-Only</span>
           </span>
         </div>
-        <span className="text-[11px] text-slate-400">
+        <span className="font-mono text-[11px] text-[var(--ink-muted)]">
           Showing {cappedRows.length} of {rows.length} edge(s); click an edge to inspect
         </span>
       </div>
@@ -246,10 +268,11 @@ function RelationshipFlowSvg({
           role="img"
           aria-label="Supplier-to-buyer operational relationship diagram"
         >
-          <text x={leftX} y={16} fill="#A8987D" fontSize="10" fontWeight="600">
+          <rect x={0} y={0} width={svgWidth} height={svgHeight} fill="var(--paper)" />
+          <text x={leftX} y={16} fill="var(--ink)" fontSize="11" fontWeight="700" fontFamily="var(--font-mono)">
             SUPPLIERS
           </text>
-          <text x={rightX} y={16} fill="#A8987D" fontSize="10" fontWeight="600">
+          <text x={rightX} y={16} fill="var(--ink)" fontSize="11" fontWeight="700" fontFamily="var(--font-mono)">
             BUYERS / CUSTOMERS
           </text>
 
@@ -264,12 +287,12 @@ function RelationshipFlowSvg({
 
             const strokeColor =
               row.evidenceStatus === "verified"
-                ? "#10B981"
+                ? "var(--risk-low)"
                 : row.evidenceStatus === "disclosed"
-                  ? "#38BDF8"
+                  ? "var(--risk-moderate)"
                   : row.evidenceStatus === "candidate"
-                    ? "#F59E0B"
-                    : "#94A3B8";
+                    ? "var(--risk-high)"
+                    : "var(--accent-2)";
             const dashArray =
               row.evidenceStatus === "candidate"
                 ? "6 4"
@@ -282,11 +305,11 @@ function RelationshipFlowSvg({
                 key={row.relationshipId + idx}
                 d={`M ${x1} ${y1} C ${mx} ${y1 + curveOffset}, ${mx} ${y2 - curveOffset}, ${x2} ${y2}`}
                 fill="none"
-                stroke={strokeColor}
-                strokeOpacity={isSelected ? 1 : 0.65}
-                strokeWidth={isSelected ? 3 : 1.75}
+                stroke={isSelected ? "var(--ink)" : strokeColor}
+                strokeOpacity={isSelected ? 1 : 0.85}
+                strokeWidth={isSelected ? 3.5 : 2}
                 strokeDasharray={dashArray}
-                className="cursor-pointer transition-opacity hover:stroke-white"
+                className="cursor-pointer transition-opacity hover:stroke-[var(--ink)]"
                 onClick={() => onSelect(row)}
               >
                 <title>
@@ -303,12 +326,12 @@ function RelationshipFlowSvg({
                 <rect
                   width={nodeW}
                   height={24}
-                  rx={6}
-                  fill="#1B150F"
-                  stroke="#7A5A32"
-                  strokeWidth={1}
+                  rx={4}
+                  fill="var(--surface)"
+                  stroke="var(--ink)"
+                  strokeWidth={2}
                 />
-                <text x={8} y={16} fill="#E2E8F0" fontSize="10.5" fontFamily="monospace">
+                <text x={8} y={16} fill="var(--ink)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
                   {id.toUpperCase()} · {name.slice(0, 18)}
                 </text>
               </g>
@@ -322,12 +345,12 @@ function RelationshipFlowSvg({
                 <rect
                   width={nodeW}
                   height={24}
-                  rx={6}
-                  fill="#1B150F"
-                  stroke="#7A5A32"
-                  strokeWidth={1}
+                  rx={4}
+                  fill="var(--surface)"
+                  stroke="var(--ink)"
+                  strokeWidth={2}
                 />
-                <text x={8} y={16} fill="#E2E8F0" fontSize="10.5" fontFamily="monospace">
+                <text x={8} y={16} fill="var(--ink)" fontSize="10.5" fontWeight="700" fontFamily="var(--font-mono)">
                   {id.toUpperCase()} · {name.slice(0, 18)}
                 </text>
               </g>
@@ -521,162 +544,8 @@ export function RelationshipExplorerView() {
     ).entries()
   ).sort((a, b) => a[1].localeCompare(b[1]));
 
-  const columns: DataTableColumn<ExploredRelationshipRow>[] = [
-    {
-      key: "pair",
-      header: "Supplier -> Buyer",
-      render: (r) => (
-        <button
-          type="button"
-          onClick={() => setSelectedRelKey(r.relationshipId)}
-          className={`text-left transition-colors hover:text-[#F5B841] ${
-            selectedRow?.relationshipId === r.relationshipId ? "text-[#F5B841]" : "text-slate-100"
-          }`}
-        >
-          <div className="font-medium">
-            {r.supplierName} &rarr; {r.buyerName}
-          </div>
-          <div className="font-mono text-[11px] text-slate-400">
-            {r.relationshipId} · {r.relationshipType}
-          </div>
-        </button>
-      ),
-    },
-    {
-      key: "item",
-      header: "Component / Product",
-      render: (r) =>
-        r.componentName || r.productName ? (
-          <div className="max-w-[220px]">
-            {r.componentName ? (
-              <div className="truncate text-xs text-slate-200">{r.componentName}</div>
-            ) : null}
-            {r.productName ? (
-              <div className="truncate font-mono text-[11px] text-slate-400">{r.productName}</div>
-            ) : null}
-          </div>
-        ) : (
-          <UnavailableState label="Not Component-Specific" />
-        ),
-    },
-    {
-      key: "industry",
-      header: "Industry",
-      render: (r) =>
-        r.industry === "cross_industry" || r.industry === "unknown" ? (
-          <StatusBadge label={r.industry} variant="neutral" />
-        ) : (
-          <IndustryBadge industry={r.industry} />
-        ),
-    },
-    {
-      key: "evidence",
-      header: "Evidence Status",
-      render: (r) => <EvidenceStatusBadge status={r.evidenceStatus} />,
-    },
-    {
-      key: "source",
-      header: "Source & Date",
-      render: (r) => (
-        <div>
-          <div className="font-mono text-[11px] text-slate-200">{r.sourceId}</div>
-          <div className="font-mono text-[11px] text-slate-400">
-            {r.evidenceDate ?? (r.period ? `Period ${r.period}` : "Date unavailable")}
-          </div>
-        </div>
-      ),
-    },
-  ];
-
-  const primarySelects = [
-    {
-      id: "rel-ind",
-      label: "Industry",
-      value: industry,
-      onChange: (val: string) => {
-        setIndustry(val);
-        setPage(1);
-      },
-      options: [
-        { label: "All industries", value: "" },
-        ...Object.entries(INDUSTRY_LABELS).map(([k, v]) => ({ value: k, label: v })),
-      ],
-    },
-    {
-      id: "rel-ev",
-      label: "Evidence Status",
-      value: evidenceFilter,
-      onChange: (val: string) => {
-        setEvidenceFilter(val);
-        setPage(1);
-      },
-      options: [
-        { label: "All active statuses", value: "" },
-        { label: "Disclosed", value: "disclosed" },
-        { label: "Verified", value: "verified" },
-        { label: "Candidate", value: "candidate" },
-        ...(includeScenario ? [{ label: "Scenario-Only", value: "scenario-only" }] : []),
-      ],
-    },
-    {
-      id: "rel-sup",
-      label: "Supplier",
-      value: supplierFilter,
-      onChange: (val: string) => {
-        setSupplierFilter(val);
-        setPage(1);
-      },
-      options: [
-        { label: "All suppliers", value: "" },
-        ...supplierOptions.map(([id, label]) => ({ value: id, label })),
-      ],
-    },
-    {
-      id: "rel-buy",
-      label: "Buyer",
-      value: buyerFilter,
-      onChange: (val: string) => {
-        setBuyerFilter(val);
-        setPage(1);
-      },
-      options: [
-        { label: "All buyers", value: "" },
-        ...buyerOptions.map(([id, label]) => ({ value: id, label })),
-      ],
-    },
-  ];
-
-  const advancedSelects = [
-    {
-      id: "rel-comp",
-      label: "Component",
-      value: componentFilter,
-      onChange: (val: string) => {
-        setComponentFilter(val);
-        setPage(1);
-      },
-      options: [
-        { label: "All components", value: "" },
-        ...componentOptions.map(([id, label]) => ({ value: id, label })),
-      ],
-    },
-    {
-      id: "rel-prod",
-      label: "Product",
-      value: productFilter,
-      onChange: (val: string) => {
-        setProductFilter(val);
-        setPage(1);
-      },
-      options: [
-        { label: "All products", value: "" },
-        ...productOptions.map(([id, label]) => ({ value: id, label })),
-      ],
-    },
-  ];
-
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
       {includeScenario ? (
         <ScenarioWarningBanner
           title="Scenario-Only Pathways Included"
@@ -685,18 +554,137 @@ export function RelationshipExplorerView() {
         />
       ) : null}
 
-      {/* Compact Filter Bar */}
-      <FilterBar
-        searchValue={search}
-        onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
-        }}
-        searchPlaceholder="Supplier, buyer, component, ID..."
-        selects={showAdvancedFilters ? [...primarySelects, ...advancedSelects] : primarySelects}
-        actions={
+      {/* Filter Panel */}
+      <section
+        aria-label="Relationship Filters"
+        className="nb-panel flex flex-col gap-3 p-4 sm:p-5"
+      >
+        {/* Row 1: Search, Industry, Evidence Status */}
+        <div className="grid gap-3 md:grid-cols-3">
+          <div className="flex min-w-0 flex-col gap-1">
+            <label htmlFor="sccs-filter-search" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+              Search
+            </label>
+            <div className="relative">
+              <Search
+                size={14}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--ink-muted)]"
+              />
+              <input
+                id="sccs-filter-search"
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Supplier, buyer, component..."
+                className="nb-input h-9 w-full pr-3 pl-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              />
+            </div>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-1">
+            <label htmlFor="rel-ind" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+              Industry
+            </label>
+            <select
+              id="rel-ind"
+              value={industry}
+              onChange={(e) => {
+                setIndustry(e.target.value);
+                setPage(1);
+              }}
+              className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)]"
+            >
+              <option value="">All industries</option>
+              {Object.entries(INDUSTRY_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-1">
+            <label htmlFor="rel-ev" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+              Evidence Status
+            </label>
+            <select
+              id="rel-ev"
+              value={evidenceFilter}
+              onChange={(e) => {
+                setEvidenceFilter(e.target.value);
+                setPage(1);
+              }}
+              className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)]"
+            >
+              <option value="">All active statuses</option>
+              <option value="disclosed">Disclosed</option>
+              <option value="verified">Verified</option>
+              <option value="candidate">Candidate</option>
+              {includeScenario ? <option value="scenario-only">Scenario-Only</option> : null}
+            </select>
+          </div>
+        </div>
+
+        {/* Row 2: Supplier, Buyer, and Action Controls */}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-1">
+              <label htmlFor="rel-sup" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+                Supplier
+              </label>
+              <select
+                id="rel-sup"
+                value={supplierFilter}
+                onChange={(e) => {
+                  setSupplierFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)]"
+              >
+                <option value="">All suppliers</option>
+                {supplierOptions.map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-1">
+              <label htmlFor="rel-buy" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+                Buyer
+              </label>
+              <select
+                id="rel-buy"
+                value={buyerFilter}
+                onChange={(e) => {
+                  setBuyerFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)]"
+              >
+                <option value="">All buyers</option>
+                {buyerOptions.map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-400/[0.06] px-2.5 text-xs text-amber-200">
+            <label
+              className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-[4px] border-2 border-[var(--ink)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors ${
+                includeScenario
+                  ? "bg-[var(--accent)]"
+                  : "bg-[var(--surface)] hover:bg-[var(--surface-alt)]"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={includeScenario}
@@ -709,7 +697,7 @@ export function RelationshipExplorerView() {
                   setPage(1);
                   setIncludeScenario(checked);
                 }}
-                className="accent-amber-400"
+                className="accent-[var(--ink)]"
               />
               <span>Include scenario-only</span>
             </label>
@@ -718,28 +706,30 @@ export function RelationshipExplorerView() {
               type="button"
               aria-expanded={showAdvancedFilters}
               onClick={() => setShowAdvancedFilters((v) => !v)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-300 hover:border-white/25 hover:text-white"
+              className="nb-button inline-flex h-9 items-center gap-1.5 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)]"
             >
-              <SlidersHorizontal size={12} aria-hidden="true" />
+              <SlidersHorizontal size={13} className="text-[var(--ink)]" aria-hidden="true" />
               <span>{showAdvancedFilters ? "Fewer filters" : "More filters"}</span>
             </button>
 
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs font-medium text-slate-200 hover:border-white/25"
+              className="nb-button inline-flex h-9 items-center gap-1.5 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)]"
             >
-              <FilterX size={13} strokeWidth={1.5} aria-hidden="true" />
+              <FilterX size={13} className="text-[var(--ink)]" strokeWidth={1.8} aria-hidden="true" />
               <span>Reset filters</span>
             </button>
 
-            <div className="inline-flex rounded-lg border border-seam-strong bg-basalt p-0.5">
+            <div className="inline-flex gap-1.5">
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
                 aria-pressed={viewMode === "table"}
-                className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
-                  viewMode === "table" ? "bg-graphite text-slate-100" : "text-slate-400"
+                className={`nb-button inline-flex h-9 items-center gap-1.5 px-3 text-xs ${
+                  viewMode === "table"
+                    ? ""
+                    : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
                 }`}
               >
                 <Table2 size={13} aria-hidden="true" />
@@ -749,8 +739,10 @@ export function RelationshipExplorerView() {
                 type="button"
                 onClick={() => setViewMode("diagram")}
                 aria-pressed={viewMode === "diagram"}
-                className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs ${
-                  viewMode === "diagram" ? "bg-graphite text-slate-100" : "text-slate-400"
+                className={`nb-button inline-flex h-9 items-center gap-1.5 px-3 text-xs ${
+                  viewMode === "diagram"
+                    ? ""
+                    : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
                 }`}
               >
                 <Network size={13} aria-hidden="true" />
@@ -758,36 +750,158 @@ export function RelationshipExplorerView() {
               </button>
             </div>
           </div>
-        }
-      />
+        </div>
 
-      {/* Compact inline evidence counts strip (replaces 4 redundant KPI cards) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-seam bg-carbon px-4 py-2.5 text-xs">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[#CBB897]">
-            Verified: <strong className="font-mono text-emerald-300">{countsByStatus.verified}</strong>
+        {/* Expandable Row 3: Component & Product */}
+        {showAdvancedFilters ? (
+          <div className="grid gap-3 border-t-2 border-[var(--ink)] pt-3 sm:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-1">
+              <label htmlFor="rel-comp" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+                Component
+              </label>
+              <select
+                id="rel-comp"
+                value={componentFilter}
+                onChange={(e) => {
+                  setComponentFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)]"
+              >
+                <option value="">All components</option>
+                {componentOptions.map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-1">
+              <label htmlFor="rel-prod" className="text-[11px] font-semibold text-[var(--ink-soft)]">
+                Product
+              </label>
+              <select
+                id="rel-prod"
+                value={productFilter}
+                onChange={(e) => {
+                  setProductFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)]"
+              >
+                <option value="">All products</option>
+                {productOptions.map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      {/* Four KPI Cards */}
+      <section aria-label="Evidence Status Metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricReadout
+          label="Verified"
+          value={countsByStatus.verified}
+          tone="emerald"
+          accentColor="emerald"
+          iconSize="lg"
+          layout="label-top"
+          icon={<ShieldCheck size={22} strokeWidth={1.7} aria-hidden="true" />}
+          hint={<StatusBadge label="Verified" variant="emerald" />}
+        />
+        <MetricReadout
+          label="Disclosed"
+          value={countsByStatus.disclosed}
+          tone="teal"
+          accentColor="cyan"
+          iconSize="lg"
+          layout="label-top"
+          icon={<FileText size={22} strokeWidth={1.7} aria-hidden="true" />}
+          hint={<StatusBadge label="SEC / Filing" variant="teal" />}
+        />
+        <MetricReadout
+          label="Candidate"
+          value={countsByStatus.candidate}
+          tone="amber"
+          accentColor="gold"
+          iconSize="lg"
+          layout="label-top"
+          icon={<Users size={22} strokeWidth={1.7} aria-hidden="true" />}
+          hint={<StatusBadge label="Unverified" variant="amber" />}
+        />
+        <MetricReadout
+          label="Scenario-Only"
+          value={includeScenario ? countsByStatus.scenarioOnly : "Hidden"}
+          tone="magenta"
+          accentColor="magenta"
+          iconSize="lg"
+          layout="label-top"
+          icon={<FlaskConical size={22} strokeWidth={1.7} aria-hidden="true" />}
+          hint={
+            <StatusBadge
+              label={includeScenario ? "Included in view" : "Hidden by default"}
+              variant="iris"
+            />
+          }
+        />
+      </section>
+
+      {/* Evidence Summary Strip */}
+      <div className="nb-panel-alt flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-4 text-[var(--ink-soft)]">
+          <span>
+            Verified:{" "}
+            <strong className="border-b-2 border-[var(--risk-low)] font-mono text-[var(--ink)]">
+              {countsByStatus.verified}
+            </strong>
           </span>
-          <span className="text-[#CBB897]">
-            Disclosed: <strong className="font-mono text-[#F5B841]">{countsByStatus.disclosed}</strong>
+          <span>
+            Disclosed:{" "}
+            <strong className="border-b-2 border-[var(--risk-moderate)] font-mono text-[var(--ink)]">
+              {countsByStatus.disclosed}
+            </strong>
           </span>
-          <span className="text-[#CBB897]">
-            Candidate: <strong className="font-mono text-amber-300">{countsByStatus.candidate}</strong>
+          <span>
+            Candidate:{" "}
+            <strong className="border-b-2 border-[var(--risk-high)] font-mono text-[var(--ink)]">
+              {countsByStatus.candidate}
+            </strong>
           </span>
-          <span className="text-[#CBB897]">
+          <span>
             Scenario-Only:{" "}
-            <strong className="font-mono text-amber-300">
+            <strong className="border-b-2 border-[var(--accent-2)] font-mono text-[var(--ink)]">
               {includeScenario ? countsByStatus.scenarioOnly : "Hidden"}
             </strong>
           </span>
         </div>
-        <span className="text-[11px] text-slate-400">
+        <span className="font-mono text-[11px] text-[var(--ink-muted)]">
           Select any row to inspect provenance &amp; source link
         </span>
       </div>
 
-      {/* Main Grid: Paginated Table / Diagram + Compact Evidence Inspector */}
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,1fr)]">
-        <section aria-label="Operational Supply Relationships" className="flex min-w-0 flex-col gap-3">
+      {/* Main Two-Column Workspace: Relationship Registry Table + Provenance Inspector */}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.72fr)_minmax(310px,1fr)]">
+        <section
+          aria-label="Operational Supply Relationships"
+          className="nb-panel flex min-w-0 flex-col gap-3 p-4 sm:p-5"
+        >
+          <div className="flex items-center gap-2.5 border-b-2 border-[var(--ink)] pb-2.5">
+            <Layers
+              size={17}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="shrink-0 text-[var(--ink)]"
+            />
+            <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+              Supplier &rarr; Buyer Relationship Registry
+            </h2>
+          </div>
+
           {viewMode === "diagram" && filteredRows.length > 0 ? (
             <RelationshipFlowSvg
               rows={filteredRows}
@@ -796,14 +910,88 @@ export function RelationshipExplorerView() {
             />
           ) : null}
 
-          <DataTable
-            caption="Operational Supply Relationships"
-            columns={columns}
-            rows={pagedRows}
-            rowKey={(r) => r.relationshipId}
-            emptyTitle="No relationships match active filters"
-            emptyMessage="Reset filters or toggle scenario-only pathways if exploring hypothetical commodity assumptions."
-          />
+          <div className="nb-well overflow-x-auto">
+            {pagedRows.length === 0 ? (
+              <EmptyState
+                title="No relationships match active filters"
+                message="Reset filters or toggle scenario-only pathways if exploring hypothetical commodity assumptions."
+              />
+            ) : (
+              <table className="w-full border-collapse text-left text-xs">
+                <caption className="sr-only">Operational Supply Relationships</caption>
+                <thead>
+                  <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                    <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                      Supplier &rarr; Buyer
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                      Component / Product
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                      Industry
+                    </th>
+                    <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                      Evidence Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                  {pagedRows.map((r) => {
+                    const isSelected = selectedRow?.relationshipId === r.relationshipId;
+                    return (
+                      <tr
+                        key={r.relationshipId}
+                        className={`transition-colors ${
+                          isSelected
+                            ? "bg-[var(--surface-alt)]"
+                            : "hover:bg-[var(--surface-alt)]"
+                        }`}
+                      >
+                        <td className="px-2.5 py-2.5 align-middle">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedRelKey(r.relationshipId)}
+                            className="text-left text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 hover:bg-[var(--accent)]"
+                          >
+                            <div className="font-bold">
+                              {r.supplierName} &rarr; {r.buyerName}
+                            </div>
+                            <div className="font-mono text-[11px] text-[var(--ink-muted)]">
+                              {r.relationshipId} · {r.relationshipType}
+                            </div>
+                          </button>
+                        </td>
+                        <td className="px-2.5 py-2.5 align-middle">
+                          {r.componentName || r.productName ? (
+                            <div className="max-w-[175px]">
+                              {r.componentName ? (
+                                <div className="truncate text-xs font-medium text-[var(--ink)]">
+                                  {r.componentName}
+                                </div>
+                              ) : null}
+                              {r.productName ? (
+                                <div className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
+                                  {r.productName}
+                                </div>
+                              ) : null}
+                            </div>
+                          ) : (
+                            <UnavailableState label="Not Component-Specific" />
+                          )}
+                        </td>
+                        <td className="px-2.5 py-2.5 align-middle">
+                          <RelationshipIndustryTag industry={r.industry} />
+                        </td>
+                        <td className="px-2.5 py-2.5 align-middle">
+                          <EvidenceStatusBadge status={r.evidenceStatus} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </div>
 
           <TablePagination
             page={safePage}
@@ -811,57 +999,85 @@ export function RelationshipExplorerView() {
             totalItems={filteredRows.length}
             onPageChange={setPage}
             entityLabel="relationships"
+            variant="executive"
           />
         </section>
 
-        {/* Compact Evidence Inspector */}
+        {/* Right Column: Provenance & Evidence Inspector */}
         <aside
           aria-label="Relationship Detail Inspector"
-          className="flex flex-col gap-3.5 rounded-lg border border-seam bg-carbon p-4"
+          className="nb-panel flex flex-col gap-3.5 p-5"
         >
           {selectedRow ? (
             <>
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-seam pb-3">
-                <div>
-                  <div className="font-mono text-[11px] text-slate-400">
+              <div className="flex items-start justify-between gap-2.5 border-b-2 border-[var(--ink)] pb-3">
+                <div className="min-w-0 flex-1">
+                  <div className="font-mono text-[11px] text-[var(--ink-muted)]">
                     {selectedRow.relationshipId}
                   </div>
-                  <h2 className="mt-0.5 mb-0 font-display text-sm font-medium text-slate-100">
+                  <h2 className="font-display mt-1 mb-0 text-sm font-bold tracking-wide text-[var(--ink)] uppercase">
                     {selectedRow.supplierName} &rarr; {selectedRow.buyerName}
                   </h2>
                 </div>
-                <EvidenceStatusBadge status={selectedRow.evidenceStatus} />
+                <div className="shrink-0">
+                  <EvidenceStatusBadge status={selectedRow.evidenceStatus} />
+                </div>
               </div>
 
               <div
-                className={`rounded-lg border px-3 py-2 text-xs leading-relaxed ${
+                className={`nb-tile flex items-start gap-2.5 border-l-[6px] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)] ${
                   selectedRow.evidenceStatus === "candidate"
-                    ? "border-amber-500/25 bg-amber-500/[0.06] text-amber-200/90"
+                    ? "border-l-[var(--risk-high)]"
                     : selectedRow.isScenarioOnly
-                      ? "border-amber-400/25 bg-amber-400/[0.06] text-amber-200/90"
-                      : "border-[#D99B38]/35 bg-[#D99B38]/10 text-[#F6ECD4]"
+                      ? "border-l-[var(--accent-2)]"
+                      : "border-l-[var(--risk-moderate)]"
                 }`}
               >
-                {selectedRow.evidenceStatus === "candidate"
-                  ? "Unverified Candidate: Inherited from baseline structural graph links; unconfirmed B2B contract."
-                  : selectedRow.isScenarioOnly
-                    ? "Scenario-Only Pathway: Synthetic stress-test assumption excluded from real evidence."
-                    : "Disclosed / Verified Link: Supported by cited public filing or registry provenance."}
+                {selectedRow.evidenceStatus === "candidate" ? (
+                  <AlertTriangle
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-[var(--ink)]"
+                  />
+                ) : selectedRow.isScenarioOnly ? (
+                  <FlaskConical
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-[var(--ink)]"
+                  />
+                ) : (
+                  <FileCheck2
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-[var(--ink)]"
+                  />
+                )}
+                <span>
+                  {selectedRow.evidenceStatus === "candidate"
+                    ? "Unverified Candidate: Inherited from baseline structural graph links; unconfirmed B2B contract."
+                    : selectedRow.isScenarioOnly
+                      ? "Scenario-Only Pathway: Synthetic stress-test assumption excluded from real evidence."
+                      : "Disclosed / Verified Link: Supported by cited public filing or registry provenance."}
+                </span>
               </div>
 
-              <dl className="m-0 flex flex-col gap-2 text-xs">
-                <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-slate-400">Classification</dt>
-                  <dd className="m-0 font-mono text-slate-200">{selectedRow.relationshipType}</dd>
+              <dl className="m-0 flex flex-col gap-2.5 text-xs">
+                <div className="flex justify-between gap-2 border-b border-[var(--ink)]/20 pb-2.5">
+                  <dt className="text-[var(--ink-soft)]">Classification</dt>
+                  <dd className="m-0 font-mono font-bold text-[var(--ink)]">
+                    {selectedRow.relationshipType}
+                  </dd>
                 </div>
-                <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-slate-400">Component / Product</dt>
-                  <dd className="m-0 text-right text-slate-200">
+                <div className="flex justify-between gap-2 border-b border-[var(--ink)]/20 pb-2.5">
+                  <dt className="text-[var(--ink-soft)]">Component / Product</dt>
+                  <dd className="m-0 text-right text-[var(--ink)]">
                     {selectedRow.componentName ?? selectedRow.productName ? (
                       <>
-                        <div>{selectedRow.componentName ?? "Component not specified"}</div>
+                        <div className="font-semibold">
+                          {selectedRow.componentName ?? "Component not specified"}
+                        </div>
                         {selectedRow.productName ? (
-                          <div className="font-mono text-[11px] text-slate-400">
+                          <div className="font-mono text-[11px] text-[var(--ink-muted)]">
                             {selectedRow.productName}
                           </div>
                         ) : null}
@@ -871,18 +1087,18 @@ export function RelationshipExplorerView() {
                     )}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-2 border-b border-seam/60 pb-2">
-                  <dt className="text-slate-400">Source &amp; Evidence Date</dt>
-                  <dd className="m-0 text-right font-mono text-slate-200">
-                    <div>{selectedRow.sourceId}</div>
-                    <div className="text-[11px] text-slate-400">
+                <div className="flex justify-between gap-2 border-b border-[var(--ink)]/20 pb-2.5">
+                  <dt className="text-[var(--ink-soft)]">Source &amp; Evidence Date</dt>
+                  <dd className="m-0 text-right font-mono text-[var(--ink)]">
+                    <div className="font-semibold">{selectedRow.sourceId}</div>
+                    <div className="text-[11px] text-[var(--ink-muted)]">
                       {selectedRow.evidenceDate ?? (selectedRow.period ?? "Date unavailable")}
                     </div>
                   </dd>
                 </div>
-                <div className="flex flex-col gap-1 border-b border-seam/60 pb-2">
-                  <dt className="text-slate-400">Provenance &amp; Source Link</dt>
-                  <dd className="m-0 text-slate-200">
+                <div className="flex flex-col gap-1.5 border-b border-[var(--ink)]/20 pb-2.5">
+                  <dt className="text-[var(--ink-soft)]">Provenance &amp; Source Link</dt>
+                  <dd className="m-0 leading-relaxed text-[var(--ink)]">
                     {selectedRow.provenanceNote ?? "No provenance note available."}
                   </dd>
                   {selectedRow.evidenceUrl ? (
@@ -891,33 +1107,36 @@ export function RelationshipExplorerView() {
                         href={selectedRow.evidenceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-[#F5B841] underline decoration-[#D99B38]/50"
+                        className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-2 hover:bg-[var(--accent)]"
                       >
                         <ExternalLink size={11} aria-hidden="true" />
                         <span>Open cited SEC/registry filing</span>
                       </a>
                     ) : (
-                      <span className="mt-1 font-mono text-[11px] text-slate-400">
+                      <span className="mt-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
                         {selectedRow.evidenceUrl}
                       </span>
                     )
                   ) : (
-                    <span className="mt-1 text-[11px] text-slate-400">Evidence URL unavailable</span>
+                    <span className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                      Evidence URL unavailable
+                    </span>
                   )}
                 </div>
               </dl>
 
-              <details className="rounded-lg border border-seam bg-basalt/70 px-3 py-2 text-xs">
-                <summary className="cursor-pointer font-medium text-[#CBB897] hover:text-slate-100">
+              <details className="nb-well px-3.5 py-2.5 text-xs">
+                <summary className="cursor-pointer font-bold text-[var(--ink)] hover:underline">
                   Supplier facility &amp; capacity context
                 </summary>
-                <dl className="m-0 mt-2 flex flex-col gap-1.5 border-t border-seam/60 pt-2">
+                <dl className="m-0 mt-2.5 flex flex-col gap-1.5 border-t-2 border-[var(--ink)] pt-2.5">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-400">Supplier Facilities</dt>
-                    <dd className="m-0 font-mono text-slate-200">
+                    <dt className="text-[var(--ink-soft)]">Supplier Facilities</dt>
+                    <dd className="m-0 font-mono font-bold text-[var(--ink)]">
                       {selectedRow.supplierManufacturingCount !== null ? (
                         <span>
-                          {selectedRow.supplierManufacturingCount} mfg · {selectedRow.supplierHqCount ?? 0} HQ
+                          {selectedRow.supplierManufacturingCount} mfg ·{" "}
+                          {selectedRow.supplierHqCount ?? 0} HQ
                         </span>
                       ) : (
                         <UnavailableState />
@@ -925,7 +1144,7 @@ export function RelationshipExplorerView() {
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-400">Supplier Capacity</dt>
+                    <dt className="text-[var(--ink-soft)]">Supplier Capacity</dt>
                     <dd className="m-0">
                       {selectedRow.supplierCapacityAvailability ? (
                         <MeasurementStatusBadge status={selectedRow.supplierCapacityAvailability} />

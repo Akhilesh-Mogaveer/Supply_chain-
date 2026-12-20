@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Globe2, Maximize2, Minimize2, Search } from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   CompanySummaryItem,
   GraphEdgeItem,
@@ -179,35 +178,35 @@ export function NetworkExplorerView({
   const displayedEdgeCount = graphTotals?.edges ?? edges.length;
 
   const renderGraphLegend = () => (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5B84B]/25 pt-3 text-xs text-[#879AB8]">
+    <div className="nb-tile flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs text-[var(--ink)]">
       <div className="flex flex-wrap gap-4">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-critical)]" />
           Critical supplier
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-high)]" />
           High / outgoing edge
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-moderate)]" />
           Moderate / incoming edge
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-low)]" />
           Low criticality
         </span>
       </div>
 
       {selectedCompanyId ? (
         <div className="flex items-center gap-2 font-mono text-[11px]">
-          <span className="text-[#E5B84B]">
+          <span className="font-bold text-[var(--ink)]">
             Focused: {selectedGraphNode?.company_name ?? selectedCompanyId}
           </span>
           <button
             type="button"
             onClick={() => onSelectCompany(null)}
-            className="executive-control-gold rounded px-2 py-0.5 text-[11px] text-[#F8F4EA] hover:text-[#F5D77F]"
+            className="nb-button !bg-[var(--surface)] px-2 py-0.5 text-[11px] hover:!bg-[var(--accent)]"
           >
             Clear selection
           </button>
@@ -217,11 +216,11 @@ export function NetworkExplorerView({
   );
 
   return (
-    <div className="flex flex-col gap-4 text-[#F8F4EA]">
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
       {/* SECTION C — COMPACT SEARCH & FILTERING TOOLBAR */}
       <section
         aria-label="Network Filter Bar"
-        className="executive-panel executive-panel-gold rounded-xl px-4 py-3 sm:px-5"
+        className="nb-panel px-4 py-3 sm:px-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-1 flex-wrap items-center gap-2.5">
@@ -231,13 +230,13 @@ export function NetworkExplorerView({
             <div className="relative min-w-[200px] flex-1 sm:max-w-sm">
               <Search
                 size={15}
-                strokeWidth={1.6}
+                strokeWidth={1.8}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#E5B84B]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]"
               />
               <input
                 id="net-search"
-                className="executive-control-gold h-9 w-full rounded-lg pl-9 pr-3 text-xs text-[#F8F4EA] placeholder:text-[#7D92B2] focus:outline-none"
+                className="nb-input h-9 w-full pl-9 pr-3 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
                 placeholder="Search companies (e.g. Nvidia, TSMC, Amazon)..."
                 value={search}
                 onChange={(e) => {
@@ -257,7 +256,7 @@ export function NetworkExplorerView({
                 setSector(e.target.value);
                 setPage(1);
               }}
-              className="executive-control-gold h-9 rounded-lg px-3 text-xs text-[#F8F4EA] focus:outline-none"
+              className="nb-input h-9 px-3 text-xs text-[var(--ink)]"
             >
               <option value="">All sectors ({sectors.length})</option>
               {sectors.map((sec) => (
@@ -277,7 +276,7 @@ export function NetworkExplorerView({
                 setSortBy(e.target.value);
                 setPage(1);
               }}
-              className="executive-control-gold h-9 rounded-lg px-3 text-xs text-[#F8F4EA] focus:outline-none"
+              className="nb-input h-9 px-3 text-xs text-[var(--ink)]"
             >
               <option value="supplier_criticality_score">Sort by: Criticality</option>
               <option value="structural_vulnerability_score">Sort by: Vulnerability</option>
@@ -288,13 +287,13 @@ export function NetworkExplorerView({
             </select>
 
             {highlightIds ? (
-              <span className="rounded-md border border-[#E5B84B]/55 bg-[#E5B84B]/14 px-2 py-1 font-mono text-[11px] text-[#F5D77F]">
+              <span className="rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] px-2 py-1 font-mono text-[11px] font-bold text-[var(--ink)]">
                 {highlightIds.size} highlighted
               </span>
             ) : null}
           </div>
 
-          <div className="shrink-0 font-mono text-xs tabular-nums text-[#F5D77F]">
+          <div className="shrink-0 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
             {displayedNodeCount} nodes · {displayedEdgeCount} directed edges
           </div>
         </div>
@@ -303,7 +302,7 @@ export function NetworkExplorerView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="border-2 border-[var(--ink)] border-l-[6px] border-l-[var(--risk-critical)] bg-[var(--surface-alt)] px-4 py-3 text-xs font-semibold text-[var(--ink)]"
         >
           {error}
         </div>
@@ -314,38 +313,17 @@ export function NetworkExplorerView({
         {/* MAIN DIRECTED SUPPLY-CHAIN TOPOLOGY */}
         <section
           aria-label="Interactive Directed Graph Canvas"
-          className="executive-panel executive-panel-gold-bright relative flex flex-col gap-3 overflow-hidden rounded-xl p-4 sm:p-5"
+          className="nb-panel relative flex flex-col gap-3 p-4 sm:p-5"
         >
-          <div
-            aria-hidden="true"
-            data-testid="topology-panel-bg"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage: `url(${SUPPLYSIGHT_ASSETS.network.globalBackground})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center center",
-              backgroundRepeat: "no-repeat",
-              opacity: 0.30,
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(6,15,31,0.84) 0%, rgba(5,12,24,0.68) 52%, rgba(4,10,21,0.90) 100%)",
-            }}
-          />
-
-          <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b border-[#E5B84B]/25 pb-2.5">
+          <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b-2 border-[var(--ink)] pb-2.5">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <Globe2 size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
-                <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                <Globe2 size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                <h2 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-base">
                   Directed Supply-Chain Topology (SUPPLIER_ID &rarr; CUSTOMER_ID)
                 </h2>
               </div>
-              <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+              <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
                 Drag to pan, scroll to zoom, select a node to inspect upstream and downstream
                 relationships
               </p>
@@ -356,7 +334,7 @@ export function NetworkExplorerView({
               onClick={() => setGraphExpanded(true)}
               aria-label="Expand directed supply-chain topology modal"
               title="Expand network graph"
-              className="executive-control-gold grid h-8 w-8 shrink-0 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+              className="nb-button grid h-8 w-8 shrink-0 place-items-center !bg-[var(--surface)] hover:!bg-[var(--accent)]"
             >
               <Maximize2 size={14} aria-hidden="true" />
             </button>
@@ -364,7 +342,7 @@ export function NetworkExplorerView({
 
           <div className="relative z-10">
             {loading && nodes.length === 0 ? (
-              <div className="h-[510px] animate-pulse rounded-lg border border-[#E5B84B]/25 bg-[#050C18]" />
+              <div className="nb-well h-[510px] bg-[var(--surface-alt)]" />
             ) : (
               <NetworkGraphCanvas
                 nodes={nodes}
@@ -406,14 +384,14 @@ export function NetworkExplorerView({
       {/* SECTION 7 — FULL-WIDTH COMPANY DIRECTORY & ADJACENCY INDEX */}
       <section
         aria-label="Company Directory & Adjacency Index"
-        className="executive-panel executive-panel-gold-bright flex flex-col gap-3 rounded-xl p-4 sm:p-5"
+        className="nb-panel flex flex-col gap-3 p-4 sm:p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5B84B]/25 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--ink)] pb-3">
           <div>
-            <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+            <h2 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)] sm:text-base">
               Company Directory &amp; Adjacency Index
             </h2>
-            <p className="mt-0.5 mb-0 text-xs text-[#879AB8]">
+            <p className="mt-0.5 mb-0 text-xs text-[var(--ink-soft)]">
               {totalItems > 0
                 ? `Showing ${(page - 1) * DIRECTORY_PAGE_SIZE + 1}–${Math.min(
                     page * DIRECTORY_PAGE_SIZE,
@@ -428,28 +406,28 @@ export function NetworkExplorerView({
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="executive-control-gold h-8 rounded-lg px-3 text-xs font-medium text-[#DDE6F3] hover:text-[#F5D77F] disabled:opacity-40"
+              className="nb-button h-8 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)] disabled:opacity-40"
             >
               Previous
             </button>
-            <span className="rounded-md border border-[#E5B84B]/35 bg-[#061020] px-2.5 py-1 font-mono text-xs tabular-nums text-[#F5D77F]">
+            <span className="rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface-alt)] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
               Page {page} / {totalPages}
             </span>
             <button
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="executive-control-gold h-8 rounded-lg px-3 text-xs font-medium text-[#DDE6F3] hover:text-[#F5D77F] disabled:opacity-40"
+              className="nb-button h-8 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)] disabled:opacity-40"
             >
               Next
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-[#E5B84B]/25 bg-[#050C18]/85 shadow-[inset_0_1px_0_rgba(245,215,127,0.10)]">
+        <div className="nb-panel overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E5B84B]/25 bg-[#071326] text-[11px] font-semibold tracking-wide text-[#F5D77F]">
+              <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold tracking-wide text-[var(--ink)] uppercase">
                 <th className="px-3.5 py-2.5">Company</th>
                 <th className="px-3.5 py-2.5">ID</th>
                 <th className="px-3.5 py-2.5">Sector / Country</th>
@@ -460,7 +438,7 @@ export function NetworkExplorerView({
                 <th className="px-3.5 py-2.5 text-right">Vulnerability</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1A335C]/75">
+            <tbody className="divide-y divide-[var(--ink)]/20">
               {companies.map((c) => {
                 const isSelected = selectedCompanyId === c.company_id;
                 return (
@@ -468,39 +446,39 @@ export function NetworkExplorerView({
                     key={c.company_id}
                     className={
                       isSelected
-                        ? "bg-[#E5B84B]/14"
-                        : "transition-colors hover:bg-[#E5B84B]/[0.06]"
+                        ? "bg-[var(--surface-alt)]"
+                        : "transition-colors hover:bg-[var(--surface-alt)]"
                     }
                   >
                     <td className="px-3.5 py-2.5">
                       <button
                         type="button"
                         onClick={() => onSelectCompany(c.company_id)}
-                        className="text-left font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                        className="text-left font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                       >
                         {c.company_name}
                       </button>
                     </td>
-                    <td className="px-3.5 py-2.5 font-mono text-[#879AB8]">{c.company_id}</td>
-                    <td className="px-3.5 py-2.5 text-[#C9D3E5]">
+                    <td className="px-3.5 py-2.5 font-mono text-[var(--ink-muted)]">{c.company_id}</td>
+                    <td className="px-3.5 py-2.5 text-[var(--ink-soft)]">
                       {c.sector ?? "—"} · {c.country ?? "—"}
                     </td>
-                    <td className="px-3.5 py-2.5 text-[#DDE6F3]">{c.structural_role ?? "—"}</td>
-                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                    <td className="px-3.5 py-2.5 text-[var(--ink-soft)]">{c.structural_role ?? "—"}</td>
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink)]">
                       {c.in_degree}
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink)]">
                       {c.out_degree}
                     </td>
-                    <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#F8F4EA] whitespace-nowrap">
-                      <span className="mr-2">
+                    <td className="px-3.5 py-2.5 font-mono tabular-nums text-[var(--ink)] whitespace-nowrap">
+                      <span className="mr-2 font-bold">
                         {c.supplier_criticality_score?.toFixed(2) ?? "0.00"}
                       </span>
                       {c.criticality_category ? (
                         <StatusBadge label={c.criticality_category} showIcon={false} />
                       ) : null}
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#C9D3E5]">
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-soft)]">
                       {c.structural_vulnerability_score?.toFixed(2) ?? "0.00"}
                     </td>
                   </tr>
@@ -517,13 +495,13 @@ export function NetworkExplorerView({
           role="dialog"
           aria-modal="true"
           aria-label="Expanded Directed Supply-Chain Topology"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020710]/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(17,17,17,0.5)] p-4"
         >
-          <div className="executive-panel executive-panel-gold flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 rounded-xl p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-3 border-b border-[#1A335C] pb-3">
+          <div className="nb-panel flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 p-4 !shadow-[var(--shadow-lg)] sm:p-5">
+            <div className="flex items-center justify-between gap-3 border-b-2 border-[var(--ink)] pb-3">
               <div className="flex items-center gap-2">
-                <Globe2 size={16} className="text-[#E5B84B]" aria-hidden="true" />
-                <h2 className="font-industrial m-0 text-sm font-semibold text-[#F8F4EA] sm:text-base">
+                <Globe2 size={16} className="text-[var(--ink)]" aria-hidden="true" />
+                <h2 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink)] sm:text-base">
                   Directed Supply-Chain Topology — Expanded View
                 </h2>
               </div>
@@ -531,7 +509,7 @@ export function NetworkExplorerView({
                 type="button"
                 onClick={() => setGraphExpanded(false)}
                 aria-label="Close expanded topology modal"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#284C85] bg-[#061020] px-2.5 text-xs font-medium text-[#F8F4EA] hover:border-[#E5B84B]"
+                className="nb-button inline-flex h-8 items-center gap-1.5 !bg-[var(--surface)] px-2.5 text-xs hover:!bg-[var(--accent)]"
               >
                 <Minimize2 size={13} aria-hidden="true" />
                 <span>Close</span>

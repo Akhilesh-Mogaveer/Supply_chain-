@@ -76,26 +76,30 @@ export function ExecutiveKpiStrip({ summary, graphTotals }: ExecutiveKpiStripPro
         return (
           <div
             key={item.label}
-            className="executive-kpi-card flex items-center gap-3 rounded-xl px-3.5 py-3 transition-all duration-150"
+            className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]"
           >
             <div
-              className={`executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border ${
-                isGold
-                  ? "border-[#E5B84B]/40 bg-[#E5B84B]/10 text-[#E5B84B]"
-                  : "border-sky-400/35 bg-sky-400/10 text-sky-300"
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] text-[var(--ink)] ${
+                isGold ? "bg-[var(--accent)]" : "bg-[var(--risk-moderate)]"
               }`}
             >
-              <Icon size={18} strokeWidth={1.65} aria-hidden="true" />
+              <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-medium leading-snug text-[#9EB0CC]">
+              <div className="text-[12px] font-semibold leading-snug text-[var(--ink-soft)]">
                 {item.label}
               </div>
-              <div className="mt-0.5 font-mono text-2xl font-bold leading-none tracking-tight tabular-nums text-[#F8F4EA]">
+              <div
+                className={`mt-1 inline-block border-b-[3px] pb-0.5 font-mono text-2xl font-bold leading-none tracking-tight tabular-nums text-[var(--ink)] ${
+                  isGold ? "border-[var(--accent)]" : "border-[var(--risk-moderate)]"
+                }`}
+              >
                 {item.value}
               </div>
-              <div className="mt-1 truncate text-[11px] text-[#7D92B2]">{item.sublabel}</div>
+              <div className="mt-1 truncate text-[11px] text-[var(--ink-muted)]">
+                {item.sublabel}
+              </div>
             </div>
           </div>
         );

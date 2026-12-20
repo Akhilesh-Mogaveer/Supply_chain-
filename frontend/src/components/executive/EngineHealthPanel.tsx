@@ -27,27 +27,27 @@ function statusMeta(status: EngineState) {
   switch (status) {
     case "Healthy":
       return {
-        badgeClass: "border-emerald-500/40 bg-emerald-500/14 text-emerald-300",
+        badgeClass: "bg-[var(--risk-low)] text-[var(--ink)]",
         Icon: CheckCircle2,
-        iconClass: "text-emerald-400",
+        iconClass: "text-[var(--ink)]",
       };
     case "Degraded":
       return {
-        badgeClass: "border-amber-500/40 bg-amber-500/14 text-amber-300",
+        badgeClass: "bg-[var(--risk-high)] text-[var(--ink)]",
         Icon: AlertTriangle,
-        iconClass: "text-amber-400",
+        iconClass: "text-[var(--ink)]",
       };
     case "Failed":
       return {
-        badgeClass: "border-rose-500/40 bg-rose-500/14 text-rose-300",
+        badgeClass: "bg-[var(--risk-critical)] text-[var(--ink)]",
         Icon: XCircle,
-        iconClass: "text-rose-400",
+        iconClass: "text-[var(--ink)]",
       };
     default:
       return {
-        badgeClass: "border-slate-500/40 bg-slate-500/14 text-slate-300",
+        badgeClass: "bg-[var(--surface-alt)] text-[var(--ink-soft)]",
         Icon: HelpCircle,
-        iconClass: "text-slate-400",
+        iconClass: "text-[var(--ink-muted)]",
       };
   }
 }
@@ -142,23 +142,23 @@ export function EngineHealthPanel({
   return (
     <section
       aria-label="System & Engine Health"
-      className="executive-panel flex h-full min-w-0 flex-col justify-between gap-3 rounded-xl p-4 sm:p-5"
+      className="nb-panel flex h-full min-w-0 flex-col justify-between gap-3 p-4 sm:p-5"
     >
-      <header className="flex items-start justify-between gap-2 border-b border-[#1A335C]/90 pb-3">
+      <header className="flex items-start justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Activity size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
-            <h2 className="m-0 text-sm font-semibold tracking-tight text-[#F8F4EA]">
+            <Activity size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+            <h2 className="font-display m-0 text-sm font-bold tracking-tight text-[var(--ink)]">
               System &amp; Engine Health
             </h2>
           </div>
-          <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+          <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
             Verified live subsystem &amp; API telemetry
           </p>
         </div>
 
         {health ? (
-          <span className="shrink-0 rounded border border-[#1A335C] bg-[#050C18] px-2 py-0.5 font-mono text-[10px] text-[#879AB8]">
+          <span className="shrink-0 rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface-alt)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)]">
             v{health.app_version}
           </span>
         ) : null}
@@ -171,18 +171,18 @@ export function EngineHealthPanel({
           return (
             <div
               key={row.name}
-              className="flex items-center justify-between gap-3 rounded-lg border border-[#1A335C]/80 bg-[#060F1F]/90 px-3.5 py-2.5"
+              className="nb-tile flex items-center justify-between gap-3 px-3.5 py-2.5"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <Icon size={16} className={`shrink-0 ${meta.iconClass}`} aria-hidden="true" />
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold text-[#F8F4EA]">{row.name}</div>
-                  <div className="truncate text-[11px] text-[#879AB8]">{row.detail}</div>
+                  <div className="truncate text-xs font-bold text-[var(--ink)]">{row.name}</div>
+                  <div className="truncate text-[11px] text-[var(--ink-soft)]">{row.detail}</div>
                 </div>
               </div>
 
               <span
-                className={`shrink-0 rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
+                className={`shrink-0 rounded-[4px] border-2 border-[var(--ink)] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase ${meta.badgeClass}`}
               >
                 {row.status}
               </span>

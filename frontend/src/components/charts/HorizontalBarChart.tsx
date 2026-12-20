@@ -23,6 +23,7 @@ interface HorizontalBarChartProps {
   variant?: "default" | "cosmic" | "executive";
   icon?: ReactNode;
   glowBars?: boolean;
+  className?: string;
 }
 
 export function HorizontalBarChart({
@@ -36,7 +37,7 @@ export function HorizontalBarChart({
   secondaryLabel,
   variant = "executive",
   icon,
-  glowBars = false,
+  className = "",
 }: HorizontalBarChartProps) {
   const [showTable, setShowTable] = useState(false);
 
@@ -69,110 +70,71 @@ export function HorizontalBarChart({
     <section
       aria-label={title}
       className={
-        variant === "executive"
-          ? "executive-panel executive-panel-gold-bright flex flex-col gap-4 rounded-xl p-4 sm:p-5"
-          : variant === "cosmic"
-          ? "flex flex-col gap-3"
-          : "steampunk-panel flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5"
+        variant === "cosmic"
+          ? `flex flex-col gap-3 ${className}`
+          : `nb-panel flex flex-col gap-4 p-4 sm:p-5 ${className}`
       }
     >
-      <div
-        className={`flex items-start justify-between gap-3 ${
-          variant === "executive" ? "border-b border-[#E5B84B]/25 pb-3" : ""
-        }`}
-      >
+      <div className="flex items-start justify-between gap-3 border-b-2 border-[var(--ink)] pb-3">
         <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
           <div className="flex items-center gap-2">
-            {icon ? <span className="shrink-0 text-[#E5B84B]">{icon}</span> : null}
-            <h3
-              className={
-                variant === "executive"
-                  ? "font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base"
-                  : "font-industrial m-0 text-sm font-semibold tracking-[0.03em] text-[#F6ECD4]"
-              }
-            >
+            {icon ? <span className="shrink-0 text-[var(--ink)]">{icon}</span> : null}
+            <h3 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-base">
               {title}
             </h3>
           </div>
           {subtitle ? (
-            <p
-              className={`mt-1 mb-0 text-xs leading-relaxed ${
-                variant === "executive" ? "text-[#879AB8]" : "text-slate-400"
-              }`}
-            >
-              {subtitle}
-            </p>
+            <p className="mt-1 mb-0 text-xs leading-relaxed text-[var(--ink-soft)]">{subtitle}</p>
           ) : null}
         </div>
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 ${
-            variant === "executive"
-              ? "executive-control-gold text-[#DDE6F3] hover:text-[#F5D77F]"
-              : "border-seam-strong bg-basalt text-slate-200 hover:border-[#D99B38] hover:text-white"
-          }`}
+          className="nb-button inline-flex h-8 shrink-0 items-center gap-1.5 !bg-[var(--surface)] px-2.5 text-xs hover:!bg-[var(--accent)]"
         >
-          <Table
-            size={15}
-            strokeWidth={1.5}
-            aria-hidden="true"
-            className={variant === "executive" ? "text-[#E5B84B]" : "text-[#F5B841]"}
-          />
+          <Table size={15} strokeWidth={1.75} aria-hidden="true" className="text-[var(--ink)]" />
           <span>{showTable ? "Bar view" : "Table view"}</span>
         </button>
       </div>
 
       {items.length === 0 ? (
-        <p className="m-0 text-xs text-slate-400">No chart records available for the active filter.</p>
+        <p className="m-0 text-xs text-[var(--ink-muted)]">
+          No chart records available for the active filter.
+        </p>
       ) : showTable ? (
-        <div
-          className={`overflow-x-auto rounded-lg border ${
-            variant === "executive"
-              ? "border-[#1A335C] bg-[#050C18]/80"
-              : "border-seam bg-basalt"
-          }`}
-        >
+        <div className="nb-well overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr
-                className={`border-b text-xs ${
-                  variant === "executive"
-                    ? "border-[#1A335C] bg-[#071326] text-[#E5B84B]"
-                    : "border-seam bg-basalt text-[#A8987D]"
-                }`}
-              >
-                <th className="px-3.5 py-2.5 font-medium">Entity</th>
-                <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
+              <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold tracking-wide text-[var(--ink)] uppercase">
+                <th className="px-3.5 py-2.5">Entity</th>
+                <th className="px-3.5 py-2.5 text-right whitespace-nowrap">
                   Value{unit ? ` (${unit})` : ""}
                 </th>
                 {secondaryLabel ? (
-                  <th className="px-3.5 py-2.5 text-right font-medium whitespace-nowrap">
+                  <th className="px-3.5 py-2.5 text-right whitespace-nowrap">
                     {secondaryLabel}
                   </th>
                 ) : null}
-                {items.some((i) => i.category) ? (
-                  <th className="px-3.5 py-2.5 font-medium">Category</th>
-                ) : null}
+                {items.some((i) => i.category) ? <th className="px-3.5 py-2.5">Category</th> : null}
               </tr>
             </thead>
-            <tbody className="divide-y divide-seam/60">
+            <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
               {items.map((item) => (
                 <tr
                   key={item.id}
                   className={
                     selectedId === item.id
-                      ? "bg-[#E5B84B]/14"
-                      : "hover:bg-[#E5B84B]/[0.06]"
+                      ? "bg-[var(--surface-alt)]"
+                      : "transition-colors hover:bg-[var(--surface-alt)]"
                   }
                 >
-                  <td className="px-3 py-2.5 text-slate-200">
+                  <td className="px-3.5 py-2.5 text-[var(--ink)]">
                     {onSelect ? (
                       <button
                         type="button"
                         onClick={() => onSelect(item)}
-                        className="text-left font-medium text-slate-100 underline decoration-[#E5B84B]/45 underline-offset-4 transition-colors hover:text-[#F5D77F] hover:decoration-[#F5D77F]"
+                        className="text-left font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                       >
                         {item.label}
                       </button>
@@ -180,19 +142,19 @@ export function HorizontalBarChart({
                       item.label
                     )}
                   </td>
-                  <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-slate-100">
+                  <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums text-[var(--ink)]">
                     {formatVal(item.value, valueDecimals)}
                     {formatInlineUnit()}
                   </td>
                   {secondaryLabel ? (
-                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-slate-300">
+                    <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-soft)]">
                       {item.secondaryValue !== undefined
                         ? `${formatVal(item.secondaryValue, secondaryDecimals)}${formatInlineUnit()}`
                         : "—"}
                     </td>
                   ) : null}
                   {items.some((i) => i.category) ? (
-                    <td className="px-3 py-2.5 text-slate-300">{item.category ?? "—"}</td>
+                    <td className="px-3.5 py-2.5 text-[var(--ink-soft)]">{item.category ?? "—"}</td>
                   ) : null}
                 </tr>
               ))}
@@ -208,19 +170,19 @@ export function HorizontalBarChart({
                 ? Math.max(0, Math.min(100, (item.secondaryValue / computedMax) * 100))
                 : null;
             const isSelected = selectedId === item.id;
-            const barColor = item.color ?? "#D99B38";
+            const barColor = item.color ?? "var(--accent)";
 
             return (
               <div
                 key={item.id}
-                className={`grid items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors duration-150 sm:gap-3 sm:px-2.5 ${
+                className={`grid items-center gap-2.5 px-2 py-1.5 transition-colors duration-100 sm:gap-3 sm:px-2.5 ${
                   variant === "cosmic"
                     ? "grid-cols-[minmax(95px,132px)_minmax(0,1fr)_auto]"
                     : "grid-cols-[minmax(88px,120px)_minmax(0,1fr)_auto] sm:grid-cols-[minmax(120px,200px)_minmax(0,1fr)_auto]"
                 } ${
                   isSelected
-                    ? "bg-[#E5B84B]/14 ring-1 ring-[#E5B84B]/55"
-                    : "hover:bg-[#E5B84B]/[0.06]"
+                    ? "border-2 border-[var(--ink)] bg-[var(--surface-alt)]"
+                    : "border-2 border-transparent hover:bg-[var(--surface-alt)]"
                 }`}
               >
                 <div className="min-w-0">
@@ -229,17 +191,20 @@ export function HorizontalBarChart({
                       type="button"
                       onClick={() => onSelect(item)}
                       title={item.label}
-                      className="w-full truncate text-left text-xs font-medium text-slate-100 transition-colors hover:text-[#F5D77F]"
+                      className="w-full truncate text-left text-xs font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                     >
                       {item.label}
                     </button>
                   ) : (
-                    <div className="truncate text-xs font-medium text-slate-100" title={item.label}>
+                    <div
+                      className="truncate text-xs font-semibold text-[var(--ink)]"
+                      title={item.label}
+                    >
                       {item.label}
                     </div>
                   )}
                   {item.subLabel ? (
-                    <div className="truncate text-[11px] text-slate-400">
+                    <div className="truncate text-[11px] text-[var(--ink-muted)]">
                       {item.subLabel}
                     </div>
                   ) : null}
@@ -249,46 +214,29 @@ export function HorizontalBarChart({
                   <div
                     role="img"
                     aria-label={`${item.label}: ${item.value}${unit}`}
-                    className={`h-2.5 w-full overflow-hidden rounded-full ${
-                      variant === "executive" ? "bg-[#050C18]" : "bg-abyss"
-                    }`}
+                    className="h-[14px] w-full overflow-hidden border-2 border-[var(--ink)] bg-[var(--paper)]"
                   >
                     <div
-                      className="h-full rounded-full transition-[width] duration-200"
+                      className="h-full border-r-2 border-[var(--ink)] transition-[width] duration-200"
                       style={{
                         width: `${pct}%`,
                         backgroundColor: barColor,
-                        boxShadow: glowBars
-                          ? barColor.toUpperCase() === "#10B981"
-                            ? "0 0 12px rgba(16, 185, 129, 0.50), 0 0 4px rgba(52, 211, 153, 0.35)"
-                            : `0 0 12px ${barColor}66`
-                          : undefined,
                       }}
                     />
                   </div>
                   {secPct !== null ? (
-                    <div
-                      className={`h-1.5 w-full overflow-hidden rounded-full ${
-                        variant === "executive" ? "bg-[#091529]" : "bg-abyss"
-                      }`}
-                    >
+                    <div className="h-[10px] w-full overflow-hidden border-2 border-[var(--ink)] bg-[var(--paper)]">
                       <div
-                        className={`h-full rounded-full transition-[width] duration-200 ${
-                          variant === "executive" ? "bg-[#5B79A6]" : "bg-slate-500"
-                        }`}
+                        className="h-full border-r-2 border-[var(--ink)] bg-[var(--accent-2)] transition-[width] duration-200"
                         style={{
                           width: `${secPct}%`,
-                          boxShadow:
-                            glowBars && variant === "executive"
-                              ? "0 0 10px rgba(96, 128, 178, 0.55)"
-                              : undefined,
                         }}
                       />
                     </div>
                   ) : null}
                 </div>
 
-                <div className="min-w-[52px] shrink-0 text-right font-mono text-xs font-medium tabular-nums text-slate-100 sm:min-w-[64px]">
+                <div className="min-w-[52px] shrink-0 text-right font-mono text-xs font-bold tabular-nums text-[var(--ink)] sm:min-w-[64px]">
                   {isCompactUnit ? (
                     <>
                       {formatVal(item.value, valueDecimals)}
@@ -297,7 +245,9 @@ export function HorizontalBarChart({
                   ) : (
                     <div className="flex flex-col items-end leading-tight">
                       <span>{formatVal(item.value, valueDecimals)}</span>
-                      <span className="text-[10px] font-normal text-[#7C8CA4]">{unitTrimmed}</span>
+                      <span className="text-[10px] font-normal text-[var(--ink-muted)]">
+                        {unitTrimmed}
+                      </span>
                     </div>
                   )}
                 </div>

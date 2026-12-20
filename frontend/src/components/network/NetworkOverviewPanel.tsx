@@ -7,7 +7,6 @@ import {
   Network,
   ShieldCheck,
 } from "lucide-react";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type { NetworkSummaryData } from "../../types/sccs";
 
 interface NetworkOverviewPanelProps {
@@ -32,129 +31,94 @@ export function NetworkOverviewPanel({
   return (
     <section
       aria-label="Network Overview"
-      className="executive-panel executive-panel-gold relative overflow-hidden rounded-xl p-4 sm:p-5"
+      className="nb-panel p-4 sm:p-5"
     >
-      <div
-        aria-hidden="true"
-        data-testid="network-overview-panel-bg"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `url(${SUPPLYSIGHT_ASSETS.network.supplierConnectivity})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center center",
-          backgroundRepeat: "no-repeat",
-          opacity: 0.25,
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(7,17,34,0.85) 0%, rgba(6,15,31,0.78) 55%, rgba(4,10,21,0.92) 100%)",
-        }}
-      />
-
-      <header className="relative z-10 mb-3.5 border-b border-[#E5B84B]/25 pb-2.5">
+      <header className="mb-3.5 border-b-2 border-[var(--ink)] pb-2.5">
         <div className="flex items-center gap-2">
-          <Network size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
-          <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA]">
+          <Network size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+          <h2 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)]">
             Network Overview
           </h2>
         </div>
-        <p className="mt-0.5 mb-0 text-[11px] text-[#879AB8]">
+        <p className="mt-0.5 mb-0 text-[11px] text-[var(--ink-soft)]">
           Verified topology &amp; graph summary metrics
         </p>
       </header>
 
-      <div className="relative z-10 grid grid-cols-2 gap-2.5">
-        <div className="executive-kpi-card flex items-center gap-2.5 rounded-lg px-3 py-2.5">
-          <div className="executive-kpi-icon grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#E5B84B]/35 bg-[#E5B84B]/10 text-[#E5B84B]">
-            <Building2 size={15} strokeWidth={1.6} aria-hidden="true" />
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="nb-tile flex items-center gap-2.5 px-3 py-2.5">
+          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <Building2 size={15} strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[var(--ink)]">
               {companiesCount !== null ? companiesCount.toLocaleString() : "—"}
             </div>
-            <div className="mt-1 truncate text-[11px] text-[#9EB0CC]">Companies</div>
+            <div className="mt-1 truncate text-[11px] text-[var(--ink-soft)]">Companies</div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-2.5 rounded-lg px-3 py-2.5">
-          <div className="executive-kpi-icon grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#E5B84B]/35 bg-[#E5B84B]/10 text-[#E5B84B]">
-            <Link2 size={15} strokeWidth={1.6} aria-hidden="true" />
+        <div className="nb-tile flex items-center gap-2.5 px-3 py-2.5">
+          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <Link2 size={15} strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[var(--ink)]">
               {edgesCount !== null ? edgesCount.toLocaleString() : "—"}
             </div>
-            <div className="mt-1 truncate text-[11px] text-[#9EB0CC]">Directed Edges</div>
+            <div className="mt-1 truncate text-[11px] text-[var(--ink-soft)]">Directed Edges</div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-2.5 rounded-lg px-3 py-2.5">
-          <div className="executive-kpi-icon grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#E5B84B]/35 bg-[#E5B84B]/10 text-[#E5B84B]">
-            <Layers size={15} strokeWidth={1.6} aria-hidden="true" />
+        <div className="nb-tile flex items-center gap-2.5 px-3 py-2.5">
+          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <Layers size={15} strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-base font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="font-mono text-base font-bold leading-none tabular-nums text-[var(--ink)]">
               {density}
             </div>
-            <div className="mt-1 truncate text-[11px] text-[#9EB0CC]">Network Density</div>
+            <div className="mt-1 truncate text-[11px] text-[var(--ink-soft)]">Network Density</div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-2.5 rounded-lg px-3 py-2.5">
-          <div className="executive-kpi-icon grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#E5B84B]/35 bg-[#E5B84B]/10 text-[#E5B84B]">
-            <GitFork size={15} strokeWidth={1.6} aria-hidden="true" />
+        <div className="nb-tile flex items-center gap-2.5 px-3 py-2.5">
+          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <GitFork size={15} strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[var(--ink)]">
               {wccCount !== null ? wccCount.toLocaleString() : "—"}
             </div>
-            <div className="mt-1 truncate text-[11px] text-[#9EB0CC]">WCC Clusters</div>
+            <div className="mt-1 truncate text-[11px] text-[var(--ink-soft)]">WCC Clusters</div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-2.5 rounded-lg px-3 py-2.5">
-          <div className="executive-kpi-icon grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#E5B84B]/35 bg-[#E5B84B]/10 text-[#E5B84B]">
-            <Maximize2 size={15} strokeWidth={1.6} aria-hidden="true" />
+        <div className="nb-tile flex items-center gap-2.5 px-3 py-2.5">
+          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <Maximize2 size={15} strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="font-mono text-lg font-bold leading-none tabular-nums text-[var(--ink)]">
               {largestWcc !== null ? largestWcc.toLocaleString() : "—"}
             </div>
-            <div className="mt-1 truncate text-[11px] text-[#9EB0CC]">Largest WCC</div>
+            <div className="mt-1 truncate text-[11px] text-[var(--ink-soft)]">Largest WCC</div>
           </div>
         </div>
 
-        <div
-          className={`executive-kpi-card flex items-center gap-2.5 rounded-lg px-3 py-2.5 ${
-            isDag ? "executive-kpi-card-active" : ""
-          }`}
-        >
+        <div className="nb-tile flex items-center gap-2.5 px-3 py-2.5">
           <div
-            className={`executive-kpi-icon grid h-8 w-8 shrink-0 place-items-center rounded-md border ${
-              isDag === false
-                ? "border-amber-400/40 bg-amber-400/12 text-amber-300"
-                : "border-emerald-400/40 bg-emerald-400/12 text-emerald-300"
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border-2 border-[var(--ink)] text-[var(--ink)] ${
+              isDag === false ? "bg-[var(--risk-high)]" : "bg-[var(--risk-low)]"
             }`}
           >
-            <ShieldCheck size={15} strokeWidth={1.6} aria-hidden="true" />
+            <ShieldCheck size={15} strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div
-              className={`font-mono text-sm font-bold leading-tight ${
-                isDag === null
-                  ? "text-[#879AB8]"
-                  : isDag
-                  ? "text-emerald-300"
-                  : "text-amber-300"
-              }`}
-            >
+            <div className="font-mono text-sm font-bold leading-tight text-[var(--ink)]">
               {isDag === null ? "—" : isDag ? "DAG" : "Cyclic"}
             </div>
-            <div className="mt-0.5 truncate text-[10px] text-[#9EB0CC]">
+            <div className="mt-0.5 truncate text-[10px] text-[var(--ink-soft)]">
               {isDag === null
                 ? "Network Type"
                 : isDag

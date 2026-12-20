@@ -31,8 +31,8 @@ function buildPageTokens(current: number, totalPages: number): PageToken[] {
 }
 
 /**
- * Shared dark cosmic/slate pagination bar displaying exact record range,
- * Previous/Next controls, and accessible compact page number buttons.
+ * Neo-Brutalist pagination bar displaying record range, Previous/Next controls,
+ * and numbered page buttons.
  */
 export function TablePagination({
   page,
@@ -40,9 +40,7 @@ export function TablePagination({
   totalItems,
   onPageChange,
   entityLabel = "records",
-  variant = "executive",
 }: TablePaginationProps) {
-  const isExecutive = variant === "executive";
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const safePage = Math.min(Math.max(1, page), totalPages);
   const startEntry = totalItems === 0 ? 0 : (safePage - 1) * pageSize + 1;
@@ -51,11 +49,7 @@ export function TablePagination({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-      <p
-        className={`m-0 font-mono text-xs tabular-nums ${
-          isExecutive ? "text-[#879AB8]" : "text-[#A8987D]"
-        }`}
-      >
+      <p className="m-0 font-mono text-xs tabular-nums text-[var(--ink-muted)]">
         {totalItems > 0
           ? `Showing ${startEntry}–${endEntry} of ${totalItems} ${entityLabel}`
           : `Showing 0 of 0 ${entityLabel}`}
@@ -69,11 +63,7 @@ export function TablePagination({
           type="button"
           disabled={safePage <= 1}
           onClick={() => onPageChange(Math.max(1, safePage - 1))}
-          className={`h-8 rounded-md border px-2.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-            isExecutive
-              ? "executive-control-gold text-[#DDE6F3] hover:text-[#F5D77F]"
-              : "border-seam-strong bg-basalt text-slate-200 hover:border-[#D99B38] hover:text-white"
-          }`}
+          className="nb-button h-8 !bg-[var(--surface)] px-2.5 text-xs hover:!bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
@@ -86,14 +76,10 @@ export function TablePagination({
               aria-label={`Page ${tok}`}
               aria-current={tok === safePage ? "page" : undefined}
               onClick={() => onPageChange(tok)}
-              className={`min-w-8 h-8 rounded-md border px-2 font-mono text-xs tabular-nums transition-colors ${
+              className={`nb-button h-8 min-w-8 px-2 font-mono text-xs tabular-nums ${
                 tok === safePage
-                  ? isExecutive
-                    ? "border-[#F5D77F] bg-[#E5B84B] font-semibold text-[#061020] shadow-[0_0_12px_rgba(229,184,75,0.28)]"
-                    : "border-[#F5B841] bg-[#D99B38] font-semibold text-[#120D08]"
-                  : isExecutive
-                  ? "executive-control-gold text-[#C9D3E5] hover:text-[#F5D77F]"
-                  : "border-seam-strong bg-basalt text-slate-300 hover:border-[#D99B38] hover:text-white"
+                  ? ""
+                  : "!bg-[var(--surface)] !font-medium hover:!bg-[var(--accent)]"
               }`}
             >
               {tok}
@@ -102,7 +88,7 @@ export function TablePagination({
             <span
               key={tok}
               aria-hidden="true"
-              className="px-1 font-mono text-xs text-slate-500"
+              className="px-1 font-mono text-xs text-[var(--ink-muted)]"
             >
               &hellip;
             </span>
@@ -113,11 +99,7 @@ export function TablePagination({
           type="button"
           disabled={safePage >= totalPages}
           onClick={() => onPageChange(Math.min(totalPages, safePage + 1))}
-          className={`h-8 rounded-md border px-2.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-            isExecutive
-              ? "executive-control-gold text-[#DDE6F3] hover:text-[#F5D77F]"
-              : "border-seam-strong bg-basalt text-slate-200 hover:border-[#D99B38] hover:text-white"
-          }`}
+          className="nb-button h-8 !bg-[var(--surface)] px-2.5 text-xs hover:!bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next
         </button>

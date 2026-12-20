@@ -14,21 +14,23 @@ export function LoadingSkeleton({
       role="status"
       aria-live="polite"
       aria-label={label}
-      className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+      className="nb-panel flex flex-col gap-3 p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <BrandLogo variant="icon" size="sm" />
-          <div className="h-4 w-48 animate-pulse rounded bg-graphite" />
+          <div className="h-4 w-48 border-2 border-[var(--ink)] bg-[var(--surface-alt)]" />
         </div>
-        <span className="text-xs text-slate-400">{label}</span>
+        <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">{label}</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: Math.min(rows, 4) }).map((_, i) => (
-          <div key={i} className="h-20 animate-pulse rounded-lg border border-seam bg-basalt" />
+          <div key={i} className="h-20 border-2 border-[var(--ink)] bg-[var(--surface-alt)]" />
         ))}
       </div>
-      {rows > 4 ? <div className="h-32 animate-pulse rounded-lg border border-seam bg-basalt" /> : null}
+      {rows > 4 ? (
+        <div className="h-32 border-2 border-[var(--ink)] bg-[var(--surface-alt)]" />
+      ) : null}
     </div>
   );
 }
@@ -45,25 +47,27 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-start justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-5 sm:flex-row sm:items-center"
+      className="nb-panel-alt flex flex-col items-start justify-between gap-3 border-l-[6px] border-l-[var(--risk-critical)] p-5 shadow-[var(--shadow-md)] sm:flex-row sm:items-center"
     >
       <div className="flex items-start gap-3">
         <AlertTriangle
           size={18}
-          strokeWidth={1.5}
+          strokeWidth={2}
           aria-hidden="true"
-          className="mt-0.5 shrink-0 text-rose-400"
+          className="mt-0.5 shrink-0 text-[var(--ink)]"
         />
         <div>
-          <h3 className="m-0 font-display text-sm font-medium text-rose-200">{title}</h3>
-          <p className="mt-1 mb-0 text-xs text-rose-200/80">{message}</p>
+          <h3 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink)]">
+            {title}
+          </h3>
+          <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">{message}</p>
         </div>
       </div>
       {onRetry ? (
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex h-8 shrink-0 items-center rounded-lg border border-rose-400/30 bg-abyss px-3 text-xs font-medium text-rose-200 transition-colors hover:border-rose-300"
+          className="nb-button inline-flex h-8 shrink-0 items-center !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--risk-critical)]"
         >
           Retry request
         </button>
@@ -82,10 +86,12 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-start justify-center gap-2 rounded-lg border border-seam bg-basalt px-6 py-6 text-left">
-      <Inbox size={20} strokeWidth={1.5} aria-hidden="true" className="text-slate-400" />
-      <p className="m-0 font-display text-sm font-medium text-slate-200">{title}</p>
-      <p className="m-0 max-w-md text-xs text-slate-400">{message}</p>
+    <div className="nb-panel-alt flex flex-col items-start justify-center gap-2 px-6 py-6 text-left">
+      <Inbox size={20} strokeWidth={1.75} aria-hidden="true" className="text-[var(--ink-soft)]" />
+      <p className="m-0 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink)]">
+        {title}
+      </p>
+      <p className="m-0 max-w-md text-xs text-[var(--ink-soft)]">{message}</p>
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
@@ -101,9 +107,9 @@ export function UnavailableState({
   return (
     <span
       title={reason}
-      className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2 py-0.5 text-xs text-[#A8B5C8]"
+      className="inline-flex items-center gap-1.5 rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface-alt)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ink)]"
     >
-      <HelpCircle size={12} strokeWidth={1.5} aria-hidden="true" className="text-amber-300" />
+      <HelpCircle size={12} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)]" />
       <span>{label}</span>
     </span>
   );

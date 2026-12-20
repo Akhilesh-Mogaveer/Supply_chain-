@@ -502,11 +502,6 @@ describe("Executive Intelligence Command Center Dashboard (Module 1)", () => {
         title="Executive Intelligence"
         subtitle="Global network topology, critical dependencies and disruption risk"
         onOpenQuickSearch={onSearch}
-        variant="executive"
-        serifTitle={true}
-        lastUpdated={new Date("2026-12-19T22:52:17")}
-        onRefresh={vi.fn()}
-        showTelemetryMeta={false}
       />
     );
 
@@ -552,12 +547,9 @@ describe("Executive Intelligence Command Center Dashboard (Module 1)", () => {
     expect(within(kpiSection).getByText("Weakly Connected Components")).toBeInTheDocument();
     expect(within(kpiSection).getByText("Largest Component Size")).toBeInTheDocument();
 
-    // Global Structural Supply Network full-panel decorative background image + controls + modal
-    const networkBg = screen.getByTestId("global-network-panel-bg");
-    expect(networkBg).toHaveStyle({
-      backgroundSize: "cover",
-      backgroundPosition: "center center",
-    });
+    // Global Structural Supply Network controls + canvas well + modal
+    expect(screen.queryByTestId("global-network-panel-bg")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Zoom in network graph/i })).toBeInTheDocument();
 
     const searchInput = screen.getByPlaceholderText(/Search companies/i);
     fireEvent.change(searchInput, { target: { value: "Nvidia" } });
@@ -580,10 +572,9 @@ describe("Executive Intelligence Command Center Dashboard (Module 1)", () => {
     expect(screen.queryByRole("region", { name: "System & Engine Health" })).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Intelligence Highlights" })).not.toBeInTheDocument();
 
-    // Structural Exposure (fitted banner image, 4 KPIs, Top 3 critical suppliers)
-    const exposureImg = screen.getByAltText(/Structural cascade resilience and risk containment analysis/i);
-    expect(exposureImg).toHaveAttribute("src", "/assets/supplysight/analytics/risk-resilience-analysis.png");
-    expect(exposureImg.className).toContain("object-cover");
+    // Structural Exposure (flat Neo-Brutalist cascade audit strip, 4 KPIs, Top 3 critical suppliers)
+    expect(screen.getByText(/STRUCTURAL CASCADE AUDIT/i)).toBeInTheDocument();
+    expect(screen.queryByAltText(/Structural cascade resilience and risk containment analysis/i)).not.toBeInTheDocument();
 
     expect(screen.getByText(/^Critical Suppliers$/i)).toBeInTheDocument();
     expect(screen.getByText(/Resilience Rate/i)).toBeInTheDocument();

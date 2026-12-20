@@ -79,8 +79,8 @@ export function OperationalCompaniesFoundationView() {
       header: "Company",
       render: (r) => (
         <div>
-          <div className="font-medium text-slate-100">{r.official_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">{r.company_id} · {r.country}</div>
+          <div className="font-medium text-[var(--ink)]">{r.official_name}</div>
+          <div className="font-mono text-[11px] text-[var(--ink-muted)]">{r.company_id} · {r.country}</div>
         </div>
       ),
     },
@@ -145,7 +145,7 @@ export function OperationalCompaniesFoundationView() {
           },
         ]}
         actions={
-          <span className="font-mono text-xs text-slate-400 tabular-nums">
+          <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
             Showing {items.length} of {totalCount} companies
           </span>
         }
@@ -214,8 +214,8 @@ export function OperationalCatalogFoundationView() {
       header: "Component / API",
       render: (r) => (
         <div>
-          <div className="font-medium text-slate-100">{r.component_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">{r.component_id}</div>
+          <div className="font-medium text-[var(--ink)]">{r.component_name}</div>
+          <div className="font-mono text-[11px] text-[var(--ink-muted)]">{r.component_id}</div>
         </div>
       ),
     },
@@ -227,7 +227,7 @@ export function OperationalCatalogFoundationView() {
     {
       key: "category",
       header: "Category",
-      render: (r) => <span className="text-xs text-[#CBB897]">{r.component_category}</span>,
+      render: (r) => <span className="text-xs text-[var(--ink-soft)]">{r.component_category}</span>,
     },
     {
       key: "unit",
@@ -258,7 +258,7 @@ export function OperationalCatalogFoundationView() {
           },
         ]}
         actions={
-          <span className="font-mono text-xs text-slate-400 tabular-nums">
+          <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
             {counts.products} products · {counts.components} components · {counts.procBom} procurement BOM · {counts.formBom} formulation BOM
           </span>
         }
@@ -380,8 +380,8 @@ export function CombinedExposureFoundationView({
       header: "Reconciled Entity",
       render: (r) => (
         <div>
-          <div className="font-medium text-slate-100">{r.display_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</div>
+          <div className="font-medium text-[var(--ink)]">{r.display_name}</div>
+          <div className="font-mono text-[11px] text-[var(--ink-muted)]">{r.canonical_entity_id}</div>
         </div>
       ),
     },
@@ -469,7 +469,7 @@ export function CombinedExposureFoundationView({
           },
         ]}
         actions={
-          <span className="font-mono text-xs text-slate-400 tabular-nums">
+          <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
             Mode: {mode} · {rows.length} of {totalCount} entities
           </span>
         }
@@ -526,8 +526,8 @@ export function CombinedComponentsFoundationView() {
       header: "Component",
       render: (r) => (
         <div>
-          <div className="font-medium text-slate-100">{r.component_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">{r.component_id}</div>
+          <div className="font-medium text-[var(--ink)]">{r.component_name}</div>
+          <div className="font-mono text-[11px] text-[var(--ink-muted)]">{r.component_id}</div>
         </div>
       ),
     },
@@ -549,14 +549,14 @@ export function CombinedComponentsFoundationView() {
     {
       key: "reason",
       header: "Scarcity Assessment",
-      render: (r) => <span className="text-xs text-[#CBB897]">{r.alternative_scarcity_reason}</span>,
+      render: (r) => <span className="text-xs text-[var(--ink-soft)]">{r.alternative_scarcity_reason}</span>,
     },
   ];
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between rounded-lg border border-seam bg-carbon px-4 py-3 text-xs">
-        <label className="inline-flex cursor-pointer items-center gap-2 text-slate-200">
+      <div className="nb-panel flex items-center justify-between px-4 py-3 text-xs">
+        <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-[var(--ink)]">
           <input
             type="checkbox"
             checked={limitedOnly}
@@ -565,11 +565,11 @@ export function CombinedComponentsFoundationView() {
               setError(null);
               setLimitedOnly(e.target.checked);
             }}
-            className="accent-amber-400"
+            className="accent-[var(--ink)]"
           />
           <span>Show only components with zero verified qualified alternatives</span>
         </label>
-        <span className="font-mono text-slate-400 tabular-nums">{items.length} component(s)</span>
+        <span className="font-mono font-bold text-[var(--ink-muted)] tabular-nums">{items.length} component(s)</span>
       </div>
       {loading ? <LoadingSkeleton rows={3} label="Loading component alternatives..." /> : null}
       {error ? <ErrorState message={error} /> : null}
@@ -595,14 +595,14 @@ export function PhaseO7RoadmapPanel({
   onNavigateTab: (tab: ConsoleTab) => void;
 }) {
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-6">
+    <section className="nb-panel flex flex-col gap-4 p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <StatusBadge label="Phase O7.1 Route & API Foundation" variant="iris" />
-        <span className="font-mono text-xs text-slate-400">{backingEndpoint}</span>
+        <span className="font-mono text-xs text-[var(--ink-muted)]">{backingEndpoint}</span>
       </div>
       <div>
-        <h2 className="m-0 font-display text-base font-medium text-slate-100">{title}</h2>
-        <p className="mt-1.5 mb-0 max-w-2xl text-xs leading-relaxed text-[#CBB897]">
+        <h2 className="font-display m-0 text-base font-bold text-[var(--ink)]">{title}</h2>
+        <p className="mt-1.5 mb-0 max-w-2xl text-xs leading-relaxed text-[var(--ink-soft)]">
           {description}
         </p>
       </div>
@@ -610,7 +610,7 @@ export function PhaseO7RoadmapPanel({
         <button
           type="button"
           onClick={() => onNavigateTab(overviewTab)}
-          className="inline-flex h-8 items-center rounded-lg bg-[#D99B38] px-3 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841]"
+          className="nb-button inline-flex h-8 items-center px-3 text-xs"
         >
           Return to live overview
         </button>

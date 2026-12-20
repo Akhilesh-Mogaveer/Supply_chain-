@@ -58,15 +58,15 @@ export function CommandSearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Command Module Search"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#020710]/80 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[rgba(17,17,17,0.5)] px-4 pt-16 sm:pt-24"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="executive-panel executive-panel-gold flex w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-2xl">
+      <div className="nb-panel flex w-full max-w-2xl flex-col overflow-hidden !shadow-[var(--shadow-lg)]">
         {/* Search Input Header */}
-        <div className="flex items-center gap-2.5 border-b border-[#1A335C] bg-[#061020] px-4 py-3">
-          <Search size={16} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
+        <div className="flex items-center gap-2.5 border-b-2 border-[var(--ink)] bg-[var(--surface-alt)] px-4 py-3">
+          <Search size={16} strokeWidth={2} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
           <label htmlFor="command-palette-search-input" className="sr-only">
             Jump to any Supply Chain Atlas module or route
           </label>
@@ -95,13 +95,13 @@ export function CommandSearchModal({
               }
             }}
             placeholder="Jump to module or hub by name, capability, or route..."
-            className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none"
+            className="nb-input h-9 w-full px-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quick search"
-            className="rounded border border-seam-strong bg-carbon px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:border-[#D99B38] hover:text-white"
+            className="nb-button h-7 !bg-[var(--surface)] px-2 font-mono text-[10px] hover:!bg-[var(--accent)]"
           >
             ESC
           </button>
@@ -109,16 +109,16 @@ export function CommandSearchModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded p-1 text-slate-400 hover:text-white"
+            className="nb-button grid h-7 w-7 shrink-0 place-items-center !bg-[var(--surface)] hover:!bg-[var(--accent)]"
           >
-            <X size={15} aria-hidden="true" />
+            <X size={14} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
 
         {/* Results List */}
-        <div className="max-h-[380px] overflow-y-auto p-2">
+        <div className="max-h-[380px] overflow-y-auto bg-[var(--surface)] p-2">
           {results.length === 0 ? (
-            <p className="m-0 px-3 py-8 text-center text-xs text-slate-400">
+            <p className="m-0 px-3 py-8 text-center text-xs text-[var(--ink-muted)]">
               No SupplySight modules match &ldquo;{query}&rdquo;.
             </p>
           ) : (
@@ -137,36 +137,37 @@ export function CommandSearchModal({
                       type="button"
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={() => handleChoose(route.id)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left transition-colors ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-[6px] border-2 px-3 py-2 text-left transition-colors ${
                         isSelected
-                          ? "border-[#D99B38]/55 bg-[#D99B38]/14 text-white"
-                          : "border-transparent text-slate-300 hover:bg-[#D99B38]/[0.06] hover:text-white"
+                          ? "border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)] shadow-[var(--shadow-sm)]"
+                          : "border-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--accent)]"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Icon
                           size={15}
+                          strokeWidth={1.75}
                           aria-hidden="true"
-                          className={isSelected ? "shrink-0 text-[#F5B841]" : "shrink-0 text-slate-400"}
+                          className="shrink-0 text-[var(--ink)]"
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-xs font-medium text-slate-100">
+                            <span className="truncate text-xs font-bold text-[var(--ink)]">
                               {route.label}
                             </span>
-                            <span className="rounded border border-seam bg-basalt px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                            <span className="rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)]">
                               {domainLabel}
                             </span>
                           </div>
-                          <div className="truncate text-[11px] text-slate-400">
+                          <div className="truncate text-[11px] text-[var(--ink-soft)]">
                             {route.subtitle}
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-[#F5B841]">
+                      <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] font-bold text-[var(--ink)]">
                         <span className="hidden sm:inline">{route.path}</span>
-                        <ArrowRight size={12} aria-hidden="true" />
+                        <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                       </div>
                     </button>
                   </li>
@@ -177,7 +178,7 @@ export function CommandSearchModal({
         </div>
 
         {/* Footer Hints */}
-        <div className="flex items-center justify-between border-t border-seam bg-basalt px-4 py-2 font-mono text-[10px] text-slate-400">
+        <div className="flex items-center justify-between border-t-2 border-[var(--ink)] bg-[var(--surface-alt)] px-4 py-2 font-mono text-[10px] font-medium text-[var(--ink-soft)]">
           <span>{results.length} destinations available</span>
           <span>Up/Down to select · Enter to navigate</span>
         </div>

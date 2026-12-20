@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import {
+  AlertTriangle,
+  BarChart3,
+  Boxes,
+  CheckCircle2,
+  GitFork,
+  Link2Off,
+  RefreshCw,
+  Table2,
+} from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
+import { NB_CLASSIFICATION_COLORS } from "../../constants/theme";
 import type {
   CombinedOverviewReport,
   ComparisonClassification,
@@ -9,17 +18,16 @@ import type {
 import type { ConsoleTab } from "../../types/sccs";
 import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart";
 import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
-import { DataTable, type DataTableColumn } from "../common/DataTable";
 import { MetricReadout } from "../common/KpiCard";
 import {
   ComparisonClassificationBadge,
   MappingStatusBadge,
 } from "../common/OperationalBadges";
+import { StatusBadge } from "../common/StatusBadge";
 import {
   CLASSIFICATION_DESCRIPTIONS,
   CLASSIFICATION_LABELS,
 } from "../common/badgeLabels";
-import { StatusBadge } from "../common/StatusBadge";
 
 interface CombinedOverviewViewProps {
   onNavigateTab: (tab: ConsoleTab) => void;
@@ -30,6 +38,14 @@ interface ClassificationRow {
   classification: ComparisonClassification;
   count: number;
   description: string;
+}
+
+export function CombinedClassificationPill({
+  classification,
+}: {
+  classification: ComparisonClassification;
+}) {
+  return <ComparisonClassificationBadge classification={classification} />;
 }
 
 export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
@@ -118,14 +134,7 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
     description: CLASSIFICATION_DESCRIPTIONS[cls],
   }));
 
-  const chartColorMap: Record<ComparisonClassification, string> = {
-    structural_and_operational_exposure: "#38BDF8",
-    structural_exposure_only: "#94A3B8",
-    operational_exposure_only: "#10B981",
-    insufficient_operational_evidence: "#F59E0B",
-    insufficient_structural_evidence: "#F43F5E",
-    no_detected_exposure_in_available_data: "#64748B",
-  };
+  const chartColorMap: Record<ComparisonClassification, string> = NB_CLASSIFICATION_COLORS;
 
   const classificationChartData: BarDatum[] = classificationRows.map((row) => ({
     id: row.classification,
@@ -134,46 +143,30 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
     color: chartColorMap[row.classification],
   }));
 
-  const columns: DataTableColumn<ClassificationRow>[] = [
-    {
-      key: "classification",
-      header: "Classification",
-      render: (r) => <ComparisonClassificationBadge classification={r.classification} />,
-    },
-    {
-      key: "count",
-      header: "Entities",
-      align: "right",
-      render: (r) => <span className="font-mono font-medium tabular-nums">{r.count}</span>,
-    },
-    {
-      key: "meaning",
-      header: "Evidence Criteria",
-      render: (r) => <span className="text-xs leading-relaxed text-[#CBB897]">{r.description}</span>,
-    },
-  ];
+  const reviewCount = ambiguous + requiresReview;
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Compact Header Strip */}
+    <div className="flex flex-col gap-5 text-[var(--ink)]">
+      {/* Status & Control Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <img
-            src={SUPPLYSIGHT_ASSETS.analytics.analytics}
-            alt="Combined supply chain analytics preview"
-            className="hidden h-9 w-14 shrink-0 rounded border border-[#284C85] object-cover sm:block"
-          />
           <StatusBadge label={`Phase ${data.phase} Combined Reconciliation`} variant="teal" />
-          <StatusBadge label="No synthetic composite score" variant="iris" />
+          <StatusBadge label="No synthetic composite score" variant="neutral" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-seam-strong bg-carbon px-3 text-xs text-slate-200">
+          <label
+            className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-[4px] border-2 border-[var(--ink)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors ${
+              includeScenario
+                ? "bg-[var(--accent)]"
+                : "bg-[var(--surface)] hover:bg-[var(--surface-alt)]"
+            }`}
+          >
             <input
               type="checkbox"
               checked={includeScenario}
               onChange={(e) => setIncludeScenario(e.target.checked)}
-              className="accent-amber-400"
+              className="accent-[var(--ink)]"
             />
             <span>Include SCENARIO_ONLY highlights</span>
           </label>
@@ -182,79 +175,129 @@ export function CombinedOverviewView(_props: CombinedOverviewViewProps) {
             type="button"
             disabled={refreshing}
             onClick={() => handleRefresh(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] disabled:opacity-60"
+            className="nb-button inline-flex h-8 items-center gap-1.5 !bg-[var(--surface)] px-3 text-xs hover:!bg-[var(--accent)] disabled:opacity-60"
           >
             <RefreshCw
               size={13}
-              strokeWidth={1.5}
+              strokeWidth={1.8}
               aria-hidden="true"
-              className={refreshing ? "animate-spin text-[#F5B841]" : "text-slate-400"}
+              className={refreshing ? "animate-spin text-[var(--ink)]" : "text-[var(--ink)]"}
             />
             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
           </button>
         </div>
       </div>
 
-      {/* Entity Reconciliation KPIs */}
+      {/* 5 Reconciliation KPI Cards */}
       <section aria-label="Reconciliation Coverage KPIs" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <MetricReadout
           label="Total Reconciled Entities"
           value={data.total_reconciled_entities}
           tone="teal"
+          accentColor="cyan"
+          icon={<GitFork size={16} className="shrink-0" aria-hidden="true" />}
           hint={`${data.structural_network_nodes} structural · ${data.operational_pilot_companies} pilot`}
         />
         <MetricReadout
           label="Matched Entities"
           value={matched}
           tone="emerald"
+          accentColor="emerald"
           badge={<MappingStatusBadge status="matched" />}
+          icon={<CheckCircle2 size={16} className="shrink-0" aria-hidden="true" />}
           hint="LEI / CIK & structural ID"
         />
         <MetricReadout
           label="Unmatched Entities"
           value={unmatched}
+          tone="default"
+          accentColor="gold"
           badge={<MappingStatusBadge status="unmatched" />}
+          icon={<Link2Off size={16} className="shrink-0" aria-hidden="true" />}
           hint="Single-domain only"
         />
         <MetricReadout
           label="Ambiguous / Review"
-          value={ambiguous + requiresReview}
-          tone={ambiguous + requiresReview > 0 ? "crimson" : "default"}
+          value={reviewCount}
+          tone={reviewCount > 0 ? "crimson" : "amber"}
+          accentColor="magenta"
           badge={<MappingStatusBadge status={ambiguous > 0 ? "ambiguous" : "requires_review"} />}
+          icon={<AlertTriangle size={16} className="shrink-0" aria-hidden="true" />}
           hint={`${ambiguous} ambiguous · ${requiresReview} review`}
         />
         <MetricReadout
           label="Limited-Alternative Components"
           value={`${data.components_with_limited_qualified_alternatives} / ${data.components_total}`}
           tone="amber"
+          accentColor="gold"
+          icon={<Boxes size={16} className="shrink-0" aria-hidden="true" />}
           hint="0 qualified alternatives"
         />
       </section>
 
-      {/* Structural vs. Operational Exposure Classification + Compact Distribution Chart */}
+      {/* Two-Column Area: Classifications Table + Distribution Horizontal Bar Chart */}
       <section className="grid gap-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5 lg:col-span-7">
-          <div>
-            <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              Structural vs. Operational Exposure Classifications
-            </h2>
-            <p className="mt-1 mb-0 text-xs text-slate-400">
-              Evidence-based categories across {data.total_reconciled_entities} reconciled entities
-            </p>
+        <div className="nb-panel flex flex-col gap-3.5 p-5 lg:col-span-7">
+          <div className="flex items-start gap-2.5 border-b-2 border-[var(--ink)] pb-3">
+            <Table2
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-[var(--ink)]"
+            />
+            <div>
+              <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+                Structural vs. Operational Exposure Classifications
+              </h2>
+              <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
+                Evidence-based categories across {data.total_reconciled_entities} reconciled entities
+              </p>
+            </div>
           </div>
-          <DataTable
-            caption="Combined Exposure Classifications"
-            columns={columns}
-            rows={classificationRows}
-            rowKey={(r) => r.classification}
-          />
+
+          <div className="nb-well overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <caption className="sr-only">Combined Exposure Classifications</caption>
+              <thead>
+                <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                  <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                    Classification
+                  </th>
+                  <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                    Entities
+                  </th>
+                  <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                    Evidence Criteria
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                {classificationRows.map((row) => (
+                  <tr key={row.classification} className="transition-colors hover:bg-[var(--surface-alt)]">
+                    <td className="px-3.5 py-2.5 align-middle">
+                      <ComparisonClassificationBadge classification={row.classification} />
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right align-middle font-mono text-sm font-bold text-[var(--ink)] tabular-nums">
+                      {row.count}
+                    </td>
+                    <td className="px-3.5 py-2.5 align-middle text-xs leading-relaxed text-[var(--ink-soft)]">
+                      {row.description}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-4 lg:col-span-5">
+        <div className="flex flex-col lg:col-span-5">
           <HorizontalBarChart
             title="Classification Count Distribution"
             subtitle="Reconciled entity distribution across exposure categories"
             items={classificationChartData}
+            variant="executive"
+            className="h-full"
+            icon={<BarChart3 size={17} strokeWidth={1.8} aria-hidden="true" />}
           />
         </div>
       </section>

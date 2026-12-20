@@ -1,22 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import {
+  Box,
+  CheckCircle2,
+  Database,
+  Factory,
+  FileText,
+  FlaskConical,
+  Layers,
+  Link2,
+  RefreshCw,
+  Search,
+  Share2,
+  TrendingUp,
+  Users,
+  Warehouse,
+} from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
 import type {
   IndustryType,
   OperationalCompanyItem,
   OperationalOverviewData,
 } from "../../types/operational";
 import type { ConsoleTab } from "../../types/sccs";
-import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
-import { DataTable, FilterBar, type DataTableColumn } from "../common/DataTable";
+import { EmptyState, ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { MetricReadout } from "../common/KpiCard";
-import {
-  EvidenceStatusBadge,
-  IndustryBadge,
-  MeasurementStatusBadge,
-} from "../common/OperationalBadges";
-import { ProvenancePanel, ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
+import { EvidenceStatusBadge, IndustryBadge } from "../common/OperationalBadges";
 import { StatusBadge } from "../common/StatusBadge";
 import { TablePagination } from "../common/TablePagination";
 
@@ -149,94 +157,13 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
     components: data.component_coverage.by_industry[ind] ?? 0,
   }));
 
-  const industryColumns: DataTableColumn<IndustryTableRow>[] = [
-    {
-      key: "industry",
-      header: "Industry",
-      render: (r) => <IndustryBadge industry={r.industry} />,
-    },
-    {
-      key: "companies",
-      header: "Pilot Firms",
-      align: "right",
-      render: (r) => (
-        <span className="font-mono tabular-nums">
-          {r.actualCompanies} / {r.targetCompanies}
-        </span>
-      ),
-    },
-    {
-      key: "products",
-      header: "Products",
-      align: "right",
-      render: (r) => <span className="font-mono tabular-nums">{r.products}</span>,
-    },
-    {
-      key: "components",
-      header: "Components",
-      align: "right",
-      render: (r) => <span className="font-mono tabular-nums">{r.components}</span>,
-    },
-  ];
-
-  const companyColumns: DataTableColumn<OperationalCompanyItem>[] = [
-    {
-      key: "name",
-      header: "Company",
-      render: (r) => (
-        <div>
-          <div className="font-medium text-slate-100">{r.official_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">
-            {r.company_id} · {r.country}
-          </div>
-        </div>
-      ),
-    },
-    {
-      key: "industry",
-      header: "Industry",
-      render: (r) => <IndustryBadge industry={r.industry} />,
-    },
-    {
-      key: "mapping",
-      header: "Structural Link",
-      render: (r) =>
-        r.structural_company_id ? (
-          <StatusBadge label={`Matched: ${r.structural_company_id}`} variant="emerald" />
-        ) : (
-          <StatusBadge label="Operational Only" variant="neutral" />
-        ),
-    },
-    {
-      key: "facilities",
-      header: "Facilities (Mfg / HQ / Dist)",
-      align: "right",
-      render: (r) => (
-        <span className="font-mono tabular-nums">
-          <span className="text-emerald-300">{r.manufacturing_facility_count} mfg</span>
-          {" · "}
-          <span className="text-slate-300">{r.headquarters_facility_count} HQ</span>
-          {r.distribution_facility_count > 0 ? ` · ${r.distribution_facility_count} dist` : ""}
-        </span>
-      ),
-    },
-    {
-      key: "rels",
-      header: "Real Links (Disc / Cand)",
-      align: "right",
-      render: (r) => (
-        <span className="font-mono tabular-nums">
-          {r.disclosed_outgoing_relationships} disc · {r.candidate_outgoing_relationships} cand
-        </span>
-      ),
-    },
-  ];
+  const qualityClean = data.data_quality.total_scenario_contamination_errors === 0;
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Header status & refresh strip */}
+    <div className="flex flex-col gap-5 text-[var(--ink)]">
+      {/* Top Status Badges & Action Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <StatusBadge label={`Phase ${data.phase} Operational Engine`} variant="teal" />
           <StatusBadge
             label={`Scenario validation: ${data.scenario_consistency.validation_status}`}
@@ -244,269 +171,392 @@ export function OperationalOverviewView({ onNavigateTab }: OperationalOverviewVi
           />
           <StatusBadge
             label={`Quality check: ${data.data_quality.overall_status}`}
-            variant={
-              data.data_quality.total_scenario_contamination_errors === 0 ? "emerald" : "crimson"
-            }
+            variant={qualityClean ? "emerald" : "crimson"}
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {onNavigateTab ? (
             <button
               type="button"
               onClick={() => onNavigateTab("op_relationships")}
-              className="inline-flex h-8 items-center rounded-lg border border-seam-strong bg-carbon px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:text-[#F5B841]"
+              className="nb-button inline-flex h-9 items-center gap-2 !bg-[var(--surface)] px-3.5 text-xs hover:!bg-[var(--accent)]"
             >
-              Explore supply relationships
+              <Link2 size={14} strokeWidth={1.8} aria-hidden="true" className="text-[var(--ink)]" />
+              <span>Explore supply relationships</span>
             </button>
           ) : null}
           <button
             type="button"
             disabled={refreshing}
             onClick={() => handleRefresh(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 transition-colors hover:border-[#D99B38] disabled:opacity-60"
+            className="nb-button inline-flex h-9 items-center gap-2 !bg-[var(--surface)] px-3.5 text-xs hover:!bg-[var(--accent)] disabled:opacity-60"
           >
             <RefreshCw
-              size={13}
-              strokeWidth={1.5}
+              size={14}
+              strokeWidth={1.8}
               aria-hidden="true"
-              className={refreshing ? "animate-spin text-[#F5B841]" : "text-slate-400"}
+              className={refreshing ? "animate-spin text-[var(--ink)]" : "text-[var(--ink)]"}
             />
             <span>{refreshing ? "Refreshing..." : "Refresh overview"}</span>
           </button>
         </div>
       </div>
 
-      <ScenarioWarningBanner
-        title="Operational Evidence vs. Scenario Boundary"
-        message="Real disclosed, verified, and candidate supply records remain strictly separated from scenario-only stress-test inputs. Missing physical inventory, capacity, and buyer demand measurements stay explicitly marked unavailable rather than being defaulted to zero."
-        compact
-      />
-
-      {/* Core Coverage KPIs */}
+      {/* Four KPI Cards */}
       <section aria-label="Operational Coverage Metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricReadout
           label="Pilot Companies"
           value={`${data.pilot_company_count} / ${data.target_pilot_company_count}`}
           tone="teal"
+          accentColor="gold"
+          iconSize="lg"
+          layout="label-top"
           hint={`Across ${data.supported_industries.length} target industries`}
+          icon={<Factory size={22} strokeWidth={1.7} aria-hidden="true" />}
         />
         <MetricReadout
           label="Product Coverage"
           value={data.product_coverage.total_products}
           tone="emerald"
+          accentColor="emerald"
+          iconSize="lg"
+          layout="label-top"
           hint={`${data.product_coverage.verified_count} verified · ${data.product_coverage.disclosed_count} disclosed`}
+          icon={<Layers size={22} strokeWidth={1.7} aria-hidden="true" />}
         />
         <MetricReadout
           label="Components & BOM Items"
           value={data.component_coverage.total_components}
+          tone="amber"
+          accentColor="cyan"
+          iconSize="lg"
+          layout="label-top"
           hint={`${data.component_coverage.manufacturing_procurement_boms} procurement BOM · ${data.component_coverage.formulation_composition_boms} formulation BOM`}
+          icon={<Box size={22} strokeWidth={1.7} aria-hidden="true" />}
         />
         <MetricReadout
           label="Facility Coverage"
           value={data.facility_coverage.total_facilities}
           tone="amber"
+          accentColor="magenta"
+          iconSize="lg"
+          layout="label-top"
           hint={`${data.facility_coverage.manufacturing_or_processing_facilities} mfg · ${data.facility_coverage.headquarters_legal_facilities} HQ · ${data.facility_coverage.distribution_facilities} dist`}
+          icon={<Warehouse size={22} strokeWidth={1.7} aria-hidden="true" />}
         />
       </section>
 
-      {/* Industry Coverage Matrix & Provenance / Facility Summary */}
+      {/* Two Side-by-Side Panels */}
       <section className="grid gap-5 lg:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-xl border border-[#1A335C] bg-[#0B1931] p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="m-0 font-display text-sm font-medium text-[#F8F4EA]">
-                Four-Industry Pilot Coverage
-              </h2>
-              <p className="mt-1 mb-0 text-xs text-[#879AB8]">
-                Actual pilot company, finished product, and component counts per industry
-              </p>
+        {/* Left Panel: Four-Industry Pilot Coverage */}
+        <div className="nb-panel p-5">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-start gap-2.5 border-b-2 border-[var(--ink)] pb-3">
+              <TrendingUp
+                size={18}
+                strokeWidth={1.8}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-[var(--ink)]"
+              />
+              <div>
+                <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+                  Four-Industry Pilot Coverage
+                </h2>
+                <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
+                  Actual pilot company, finished product, and component counts per industry
+                </p>
+              </div>
             </div>
-            <img
-              src={SUPPLYSIGHT_ASSETS.manufacturing.semiconductor}
-              alt="Semiconductor and four-industry manufacturing"
-              className="hidden h-10 w-16 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
-            />
+
+            <div className="nb-well overflow-x-auto">
+              {industryRows.length === 0 ? (
+                <EmptyState title="No industry coverage rows" message="No pilot industry summaries returned." />
+              ) : (
+                <table className="w-full border-collapse text-left text-xs">
+                  <caption className="sr-only">Industry Coverage Summary</caption>
+                  <thead>
+                    <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Industry
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Pilot Firms
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Products
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Components
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                    {industryRows.map((row) => (
+                      <tr key={row.industry} className="transition-colors hover:bg-[var(--surface-alt)]">
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <IndustryBadge industry={row.industry} />
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle font-mono font-bold text-[var(--ink)] tabular-nums">
+                          {row.actualCompanies} / {row.targetCompanies}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle font-mono font-bold text-[var(--ink)] tabular-nums">
+                          {row.products}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle font-mono font-bold text-[var(--ink)] tabular-nums">
+                          {row.components}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
           </div>
-          <DataTable
-            caption="Industry Coverage Summary"
-            columns={industryColumns}
-            rows={industryRows}
-            rowKey={(r) => r.industry}
-          />
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#1A335C] bg-[#0B1931] p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="m-0 font-display text-sm font-medium text-[#F8F4EA]">
-                Relationship Provenance &amp; Facility Audit
-              </h2>
-              <p className="mt-1 mb-0 text-xs text-[#879AB8]">
-                {data.relationship_evidence_counts.evidence_backed_total} real evidence-backed links
-                kept distinct from {data.relationship_evidence_counts.scenario_only_count} scenario-only pathway
-              </p>
-            </div>
-            <img
-              src={SUPPLYSIGHT_ASSETS.logistics.smartWarehousing}
-              alt="Smart warehousing and inventory verification posture"
-              className="hidden h-10 w-16 shrink-0 rounded-md border border-[#284C85] object-cover sm:block"
-            />
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            <div className="flex items-center justify-between rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
-              <EvidenceStatusBadge status="disclosed" />
-              <span className="font-mono text-base font-medium tabular-nums text-[#F5B841]">
-                {data.relationship_evidence_counts.disclosed_count}
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
-              <EvidenceStatusBadge status="verified" />
-              <span className="font-mono text-base font-medium tabular-nums text-emerald-300">
-                {data.relationship_evidence_counts.verified_count}
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
-              <EvidenceStatusBadge status="candidate" />
-              <span className="font-mono text-base font-medium tabular-nums text-amber-300">
-                {data.relationship_evidence_counts.candidate_count}
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-3.5 py-2.5">
-              <EvidenceStatusBadge status="scenario-only" />
-              <span className="font-mono text-base font-medium tabular-nums text-amber-300">
-                {data.relationship_evidence_counts.scenario_only_count}
-              </span>
-            </div>
-          </div>
-
-          <div className="grid gap-2.5 rounded-lg border border-seam bg-basalt p-3.5 text-xs sm:grid-cols-3">
-            <div>
-              <div className="text-slate-400">Manufacturing sites</div>
-              <div className="mt-0.5 font-mono text-sm font-medium text-emerald-300 tabular-nums">
-                {data.facility_coverage.manufacturing_or_processing_facilities}
+        {/* Right Panel: Relationship Provenance & Facility Audit */}
+        <div className="nb-panel p-5">
+          <div className="flex h-full flex-col justify-between gap-4">
+            <div className="flex items-start gap-2.5 border-b-2 border-[var(--ink)] pb-3">
+              <Share2
+                size={18}
+                strokeWidth={1.8}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-[var(--ink)]"
+              />
+              <div>
+                <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+                  Relationship Provenance &amp; Facility Audit
+                </h2>
+                <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
+                  {data.relationship_evidence_counts.evidence_backed_total} real evidence-backed links
+                  kept distinct from {data.relationship_evidence_counts.scenario_only_count} scenario-only pathway
+                </p>
               </div>
             </div>
-            <div>
-              <div className="text-slate-400">HQ / legal addresses</div>
-              <div className="mt-0.5 font-mono text-sm font-medium text-slate-200 tabular-nums">
-                {data.facility_coverage.headquarters_legal_facilities}
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="nb-tile flex items-center justify-between px-3.5 py-2.5">
+                <div className="flex items-center gap-2">
+                  <FileText size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                  <EvidenceStatusBadge status="disclosed" />
+                </div>
+                <span className="border-b-[3px] border-[var(--risk-moderate)] font-mono text-lg font-bold tabular-nums text-[var(--ink)]">
+                  {data.relationship_evidence_counts.disclosed_count}
+                </span>
+              </div>
+
+              <div className="nb-tile flex items-center justify-between px-3.5 py-2.5">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                  <EvidenceStatusBadge status="verified" />
+                </div>
+                <span className="border-b-[3px] border-[var(--risk-low)] font-mono text-lg font-bold tabular-nums text-[var(--ink)]">
+                  {data.relationship_evidence_counts.verified_count}
+                </span>
+              </div>
+
+              <div className="nb-tile flex items-center justify-between px-3.5 py-2.5">
+                <div className="flex items-center gap-2">
+                  <Users size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                  <EvidenceStatusBadge status="candidate" />
+                </div>
+                <span className="border-b-[3px] border-[var(--risk-high)] font-mono text-lg font-bold tabular-nums text-[var(--ink)]">
+                  {data.relationship_evidence_counts.candidate_count}
+                </span>
+              </div>
+
+              <div className="nb-tile flex items-center justify-between px-3.5 py-2.5">
+                <div className="flex items-center gap-2">
+                  <FlaskConical size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                  <EvidenceStatusBadge status="scenario-only" />
+                </div>
+                <span className="border-b-[3px] border-[var(--accent-2)] font-mono text-lg font-bold tabular-nums text-[var(--ink)]">
+                  {data.relationship_evidence_counts.scenario_only_count}
+                </span>
               </div>
             </div>
-            <div>
-              <div className="text-slate-400">Unknown facility capacity</div>
-              <div className="mt-0.5 font-mono text-sm font-medium text-amber-300 tabular-nums">
-                {data.facility_coverage.facilities_with_unknown_capacity} / {data.facility_coverage.total_facilities}
+
+            <div className="nb-well grid divide-y divide-[var(--ink)]/20 text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="px-4 py-3">
+                <div className="font-semibold text-[var(--ink-muted)]">Manufacturing sites</div>
+                <div className="mt-1 font-mono text-base font-bold text-[var(--ink)] tabular-nums">
+                  {data.facility_coverage.manufacturing_or_processing_facilities}
+                </div>
+              </div>
+              <div className="px-4 py-3">
+                <div className="font-semibold text-[var(--ink-muted)]">HQ / legal addresses</div>
+                <div className="mt-1 font-mono text-base font-bold text-[var(--ink)] tabular-nums">
+                  {data.facility_coverage.headquarters_legal_facilities}
+                </div>
+              </div>
+              <div className="px-4 py-3">
+                <div className="font-semibold text-[var(--ink-muted)]">Unknown facility capacity</div>
+                <div className="mt-1 font-mono text-base font-bold text-[var(--ink)] tabular-nums">
+                  {data.facility_coverage.facilities_with_unknown_capacity} /{" "}
+                  {data.facility_coverage.total_facilities}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Integrated Pilot Company & Facility Directory (consolidated from standalone Company & Facility Explorer) */}
+      {/* Full-Width Pilot Company & Facility Registry */}
       <section
         aria-label="Pilot Company & Facility Directory"
-        className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5"
+        className="nb-panel flex flex-col gap-4 p-5"
       >
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              Pilot Company &amp; Facility Registry
-            </h2>
-            <p className="mt-1 mb-0 text-xs text-slate-400">
-              Separates verified manufacturing capacity locations from legal headquarters across the pilot cohort
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--ink)] pb-3">
+          <div className="flex items-start gap-2.5">
+            <Database
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-[var(--ink)]"
+            />
+            <div>
+              <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+                Pilot Company &amp; Facility Registry
+              </h2>
+              <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
+                Separates verified manufacturing capacity locations from legal headquarters across the pilot cohort
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative">
+              <label htmlFor="op-co-search" className="sr-only">
+                Search
+              </label>
+              <Search
+                size={14}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--ink-muted)]"
+              />
+              <input
+                id="op-co-search"
+                type="search"
+                value={companySearch}
+                onChange={(e) => {
+                  setCompanySearch(e.target.value);
+                  setCompanyPage(1);
+                }}
+                placeholder="Company ID, name, or country..."
+                className="nb-input h-9 w-full min-w-[235px] max-w-[270px] pr-3 pl-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <label htmlFor="op-co-ind" className="text-xs font-semibold text-[var(--ink-soft)]">
+                Industry
+              </label>
+              <select
+                id="op-co-ind"
+                value={companyIndustry}
+                onChange={(e) => {
+                  setCompanyIndustry(e.target.value);
+                  setCompanyPage(1);
+                }}
+                className="nb-input h-9 px-3 text-xs text-[var(--ink)]"
+              >
+                {INDUSTRY_FILTER_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
-
-        <FilterBar
-          searchValue={companySearch}
-          onSearchChange={(val) => {
-            setCompanySearch(val);
-            setCompanyPage(1);
-          }}
-          searchPlaceholder="Company ID, name, or country..."
-          selects={[
-            {
-              id: "op-co-ind",
-              label: "Industry",
-              value: companyIndustry,
-              onChange: (val) => {
-                setCompanyIndustry(val);
-                setCompanyPage(1);
-              },
-              options: INDUSTRY_FILTER_OPTIONS,
-            },
-          ]}
-        />
 
         {companiesLoading ? (
           <LoadingSkeleton rows={3} label="Loading pilot companies..." />
         ) : (
           <>
-            <DataTable
-              caption="Operational Pilot Companies"
-              columns={companyColumns}
-              rows={pagedCompanies}
-              rowKey={(r) => r.company_id}
-              emptyTitle="No matching pilot companies"
-              emptyMessage="Adjust industry or search filter to inspect pilot firm facility separation."
-            />
+            <div className="nb-well overflow-x-auto">
+              {pagedCompanies.length === 0 ? (
+                <EmptyState
+                  title="No matching pilot companies"
+                  message="Adjust industry or search filter to inspect pilot firm facility separation."
+                />
+              ) : (
+                <table className="w-full border-collapse text-left text-xs">
+                  <caption className="sr-only">Operational Pilot Companies</caption>
+                  <thead>
+                    <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Company
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Industry
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                        Structural Link
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Facilities (Mfg / HQ / Dist)
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                        Real Links (Disc / Cand)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                    {pagedCompanies.map((r) => (
+                      <tr key={r.company_id} className="transition-colors hover:bg-[var(--surface-alt)]">
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <div className="font-bold text-[var(--ink)]">{r.official_name}</div>
+                          <div className="font-mono text-[11px] text-[var(--ink-muted)]">
+                            {r.company_id} · {r.country}
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <IndustryBadge industry={r.industry} />
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          {r.structural_company_id ? (
+                            <StatusBadge label={`Matched: ${r.structural_company_id}`} variant="emerald" />
+                          ) : (
+                            <StatusBadge label="Operational Only" variant="neutral" />
+                          )}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle font-mono tabular-nums text-[var(--ink)]">
+                          <span className="font-bold text-[var(--ink)]">
+                            {r.manufacturing_facility_count} mfg
+                          </span>
+                          <span className="text-[var(--ink-muted)]"> · </span>
+                          <span>{r.headquarters_facility_count} HQ</span>
+                          {r.distribution_facility_count > 0 ? (
+                            <span className="text-[var(--ink-muted)]">
+                              {` · ${r.distribution_facility_count} dist`}
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle font-mono font-semibold text-[var(--ink)] tabular-nums">
+                          {r.disclosed_outgoing_relationships} disc ·{" "}
+                          {r.candidate_outgoing_relationships} cand
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+
             <TablePagination
               page={safeCompanyPage}
               pageSize={10}
               totalItems={filteredCompanies.length}
               onPageChange={setCompanyPage}
               entityLabel="companies"
+              variant="executive"
             />
           </>
         )}
       </section>
-
-      {/* Real Operational Measurement Availability & Scenario Validation */}
-      <ProvenancePanel
-        title="Real Operational Measurement Availability & Scenario Validation"
-        subtitle={`Scenario validation: ${data.scenario_consistency.valid_pathway_count} valid pathway(s), ${data.scenario_consistency.invalid_pathway_count} invalid pathway(s), ${data.scenario_consistency.error_count} error(s)`}
-        rows={[
-          {
-            label: "Physical Component Inventory",
-            detail: `${data.physical_inventory_availability.note} Real usable rows: ${data.physical_inventory_availability.real_usable_record_count}; Non-physical / USD excluded rows: ${data.physical_inventory_availability.real_non_physical_or_unknown_count}; Scenario rows: ${data.physical_inventory_availability.scenario_only_record_count}.`,
-            statusNode: (
-              <MeasurementStatusBadge
-                status={data.physical_inventory_availability.availability_status}
-              />
-            ),
-          },
-          {
-            label: "Supplier Quantitative Capacity",
-            detail: `${data.supplier_capacity_availability.note} Known real records: ${data.supplier_capacity_availability.real_usable_record_count}; Unknown capability rows: ${data.supplier_capacity_availability.real_non_physical_or_unknown_count}; Scenario rows: ${data.supplier_capacity_availability.scenario_only_record_count}.`,
-            statusNode: (
-              <MeasurementStatusBadge
-                status={data.supplier_capacity_availability.availability_status}
-              />
-            ),
-          },
-          {
-            label: "Buyer Component Unit Demand",
-            detail: `${data.buyer_demand_availability.note} Disclosed real schedules: ${data.buyer_demand_availability.real_usable_record_count}; Scenario demand rows: ${data.buyer_demand_availability.scenario_only_record_count}.`,
-            statusNode: (
-              <MeasurementStatusBadge status={data.buyer_demand_availability.availability_status} />
-            ),
-          },
-          {
-            label: "Scenario Consistency Validation",
-            detail: `Validation status '${data.scenario_consistency.validation_status}' across ${data.scenario_consistency.pathway_count} total scenario pathway(s) (${data.scenario_consistency.warning_count} warning(s), ${data.data_quality.total_scenario_contamination_errors} contamination errors).`,
-            statusNode: (
-              <StatusBadge
-                label={data.scenario_consistency.is_valid ? "Consistent" : "Invalid Pathways"}
-                variant={data.scenario_consistency.is_valid ? "emerald" : "crimson"}
-              />
-            ),
-          },
-        ]}
-        warnings={data.data_quality.warnings}
-      />
     </div>
   );
 }

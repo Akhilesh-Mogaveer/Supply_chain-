@@ -48,9 +48,6 @@ export default function App() {
   const [summary, setSummary] = useState<NetworkSummaryData | null>(null);
   const [healthLoading, setHealthLoading] = useState(true);
   const [healthError, setHealthError] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [refreshTick, setRefreshTick] = useState(0);
-  const [refreshingExecutive, setRefreshingExecutive] = useState(false);
 
   const [drawerCompanyId, setDrawerCompanyId] = useState<string | null>(null);
   const [inspectorCompanyId, setInspectorCompanyId] = useState<string>("nvda");
@@ -113,21 +110,12 @@ export default function App() {
         setSummary(sumRes.data);
         setHealthError(false);
         setHealthLoading(false);
-        setLastUpdated(new Date());
       })
       .catch((err: unknown) => {
         if ((err as { name?: string })?.name === "AbortError") return;
         setHealthError(true);
         setHealthLoading(false);
       });
-  };
-
-  const handleRefreshExecutive = () => {
-    setRefreshingExecutive(true);
-    setRefreshTick((t) => t + 1);
-    void fetchOverviewStats().finally(() => {
-      setRefreshingExecutive(false);
-    });
   };
 
   const handleRetryOverviewStats = () => {
@@ -230,8 +218,6 @@ export default function App() {
             summary={summary}
             health={health}
             healthError={healthError}
-            refreshTick={refreshTick}
-            onDataRefreshed={setLastUpdated}
           />
         );
       case "network":
@@ -241,8 +227,6 @@ export default function App() {
             onSelectCompany={setDrawerCompanyId}
             onSimulateCompany={handleSimulateCompany}
             summary={summary}
-            refreshTick={refreshTick}
-            onDataRefreshed={setLastUpdated}
           />
         );
       case "simulator":
@@ -252,16 +236,12 @@ export default function App() {
             initialTargets={simTargets}
             initialScenarioId={simScenarioId}
             onInspectCompany={handleInspectCompany}
-            refreshTick={refreshTick}
-            onDataRefreshed={setLastUpdated}
           />
         );
       case "risk":
         return (
           <RiskIntelligenceView
             onInspectCompany={handleInspectCompany}
-            refreshTick={refreshTick}
-            onDataRefreshed={setLastUpdated}
           />
         );
       case "scenarios":
@@ -337,7 +317,7 @@ export default function App() {
   return (
     <OperationalSimulationProvider>
     <div
-      className={`executive-command-console neoclassical-network-console relative isolate grid min-h-screen bg-abyss text-slate-100 transition-[grid-template-columns] duration-200 ${
+      className={`relative isolate grid min-h-screen bg-[var(--paper)] font-sans text-[var(--ink)] transition-[grid-template-columns] duration-200 ${
         sidebarCompact
           ? "md:grid-cols-[68px_minmax(0,1fr)]"
           : "md:grid-cols-[250px_minmax(0,1fr)]"
@@ -351,7 +331,6 @@ export default function App() {
         onToggleCompact={() => setSidebarCompact((v) => !v)}
         onSelectTab={selectConsoleTab}
         onGoHome={handleReturnHome}
-        variant="executive"
       />
 
       {/* Main Content Workspace */}
@@ -364,26 +343,30 @@ export default function App() {
               : currentNav.subtitle
           }
           onOpenQuickSearch={() => setCommandSearchOpen(true)}
-          variant="executive"
-          serifTitle={true}
           titleIcon={
-            isSimulatorActive
+            isSimulatorActive || activeTab === "op_overview"
               ? "play"
-              : isRiskActive || activeTab === "resilience"
+              : activeTab === "op_relationships" ||
+                activeTab === "comb_overview" ||
+                activeTab === "comb_compare"
+              ? "link"
+              : activeTab === "comb_exposure"
+              ? "layers"
+              : activeTab === "comb_components"
+              ? "boxes"
+              : activeTab === "comb_mapping"
+              ? "network"
+              : isRiskActive || activeTab === "resilience" || activeTab === "company"
               ? "shield"
               : undefined
           }
-          lastUpdated={lastUpdated}
-          onRefresh={handleRefreshExecutive}
-          refreshing={refreshingExecutive}
-          showTelemetryMeta={!isExecutiveActive}
         />
 
-        {/* Responsive Mobile Switcher (zero overflow at 390px) */}
-        <div className="border-b border-[#1A335C] bg-[#060E1F] md:hidden">
+        {/* Responsive Mobile Switcher (zero overflow at 375px) */}
+        <div className="border-b-2 border-[var(--ink)] bg-[var(--surface)] md:hidden">
           <nav
             aria-label="Mobile Console Navigation"
-            className="flex gap-1.5 overflow-x-auto px-4 py-2"
+            className="flex gap-1.5 overflow-x-auto px-4 py-2 pr-6"
           >
             {SIDEBAR_DESTINATIONS.map((dest) => {
               const Icon = dest.icon;
@@ -394,17 +377,17 @@ export default function App() {
                   type="button"
                   aria-current={activeTab === dest.targetTab ? "page" : undefined}
                   onClick={() => selectConsoleTab(dest.targetTab)}
-                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[6px] border-2 px-2.5 text-xs transition-colors ${
                     isActive
-                      ? "border-[#E5B84B]/60 bg-[#E5B84B]/15 text-[#F8F4EA]"
-                      : "border-transparent text-[#879AB8] hover:text-[#F8F4EA]"
+                      ? "border-[var(--ink)] bg-[var(--accent)] font-bold text-[var(--ink)] shadow-[var(--shadow-sm)]"
+                      : "border-transparent font-medium text-[var(--ink-soft)] hover:border-[var(--ink)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)]"
                   }`}
                 >
                   <Icon
                     size={14}
-                    strokeWidth={1.5}
+                    strokeWidth={1.75}
                     aria-hidden="true"
-                    className={isActive ? "text-[#E5B84B]" : "text-sky-400/75"}
+                    className={isActive ? "text-[var(--ink)]" : "text-[var(--ink-soft)]"}
                   />
                   <span>{dest.label}</span>
                 </button>
@@ -413,7 +396,7 @@ export default function App() {
           </nav>
         </div>
 
-        <main className="mx-auto w-full max-w-[1640px] px-4 py-5 sm:px-6">
+        <main className="mx-auto w-full max-w-[1640px] px-4 py-5 pr-6 sm:px-6 sm:pr-8">
           <div className={showSideDrawer ? "grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]" : ""}>
             <div className="min-w-0">{renderMainView()}</div>
 
@@ -430,13 +413,11 @@ export default function App() {
       </div>
     </div>
     {commandSearchOpen ? (
-      <div className="executive-command-console neoclassical-network-console">
-        <CommandSearchModal
-          open={commandSearchOpen}
-          onClose={() => setCommandSearchOpen(false)}
-          onSelectTab={selectConsoleTab}
-        />
-      </div>
+      <CommandSearchModal
+        open={commandSearchOpen}
+        onClose={() => setCommandSearchOpen(false)}
+        onSelectTab={selectConsoleTab}
+      />
     ) : null}
     </OperationalSimulationProvider>
   );

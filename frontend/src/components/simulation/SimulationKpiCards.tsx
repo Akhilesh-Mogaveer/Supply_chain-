@@ -13,64 +13,72 @@ export function SimulationKpiCards({ singleResult, multiResult }: SimulationKpiC
         aria-label="Single Disruption Summary"
         className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-rose-500/40 bg-rose-500/12 text-rose-400">
-            <ShieldAlert size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--risk-critical)] text-[var(--ink)]">
+            <ShieldAlert size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Disrupted Supplier</div>
-            <div className="mt-0.5 truncate text-xl font-bold tracking-tight text-rose-400">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Disrupted Supplier
+            </div>
+            <div className="mt-0.5 inline-block max-w-full truncate border-b-[3px] border-[var(--risk-critical)] pb-0.5 font-mono text-xl font-bold tracking-tight text-[var(--ink)]">
               {singleResult.target_company_name}
             </div>
-            <div className="mt-0.5 truncate font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
               {singleResult.target_company_id} · Isolated removal{" "}
               {singleResult.scenario_graph_removed_target ? "Yes" : "No"}
             </div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E5B84B]/40 bg-[#E5B84B]/12 text-[#E5B84B]">
-            <Share2 size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--risk-moderate)] text-[var(--ink)]">
+            <Share2 size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Downstream Exposed Firms</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Downstream Exposed Firms
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-moderate)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               {singleResult.total_downstream_reachable}
             </div>
-            <div className="mt-1 font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
               Direct: {singleResult.total_direct_customers} · Indirect:{" "}
               {singleResult.total_indirect_companies}
             </div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E5B84B]/40 bg-[#E5B84B]/12 text-[#E5B84B]">
-            <Layers size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <Layers size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Maximum Cascade Depth</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[#E5B84B]">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Maximum Cascade Depth
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-high)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               Tier {singleResult.maximum_cascade_depth}
             </div>
-            <div className="mt-1 truncate font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
               {singleResult.percentage_of_network_exposed}% of {singleResult.master_graph_nodes_after}
               -firm network
             </div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-emerald-500/40 bg-emerald-500/12 text-emerald-400">
-            <ShieldCheck size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--risk-low)] text-[var(--ink)]">
+            <ShieldCheck size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Structural Resilience</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-emerald-400">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Structural Resilience
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-low)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               {singleResult.structural_resilience_percentage}%
             </div>
-            <div className="mt-1 truncate font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
               {singleResult.companies_with_unaffected_suppliers} buffered ·{" "}
               {singleResult.companies_without_unaffected_suppliers} unbuffered
             </div>
@@ -86,17 +94,19 @@ export function SimulationKpiCards({ singleResult, multiResult }: SimulationKpiC
         aria-label="Multi-Disruption Summary"
         className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-rose-500/40 bg-rose-500/12 text-rose-400">
-            <ShieldAlert size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--risk-critical)] text-[var(--ink)]">
+            <ShieldAlert size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Disrupted Suppliers</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-rose-400">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Disrupted Suppliers
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-critical)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               {multiResult.num_disrupted_suppliers} Targets
             </div>
             <div
-              className="mt-1 truncate text-[11px] text-[#879AB8]"
+              className="mt-1 truncate text-[11px] text-[var(--ink-muted)]"
               title={multiResult.target_company_names.join(", ")}
             >
               {multiResult.target_company_names.join(", ")} · Isolated{" "}
@@ -105,16 +115,18 @@ export function SimulationKpiCards({ singleResult, multiResult }: SimulationKpiC
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E5B84B]/40 bg-[#E5B84B]/12 text-[#E5B84B]">
-            <Share2 size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--risk-moderate)] text-[var(--ink)]">
+            <Share2 size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Unique Combined Exposed</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[#F8F4EA]">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Unique Combined Exposed
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-moderate)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               {multiResult.total_unique_exposed}
             </div>
-            <div className="mt-1 truncate font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
               Direct {multiResult.total_direct_customers} · Indirect{" "}
               {multiResult.total_indirect_companies} ({multiResult.double_counting_avoided} overlap
               deduped)
@@ -122,32 +134,36 @@ export function SimulationKpiCards({ singleResult, multiResult }: SimulationKpiC
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#E5B84B]/40 bg-[#E5B84B]/12 text-[#E5B84B]">
-            <Layers size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--ink)]">
+            <Layers size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Maximum Cascade Depth</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[#E5B84B]">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Maximum Cascade Depth
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-high)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               Tier {multiResult.maximum_cascade_depth}
             </div>
-            <div className="mt-1 truncate font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
               {multiResult.percentage_of_network_exposed}% exposed · Overlapping{" "}
               {multiResult.overlapping_exposed_companies_count} ({multiResult.overlap_percentage_of_exposed}%)
             </div>
           </div>
         </div>
 
-        <div className="executive-kpi-card flex items-center gap-3.5 rounded-xl px-4 py-3.5">
-          <div className="executive-kpi-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-emerald-500/40 bg-emerald-500/12 text-emerald-400">
-            <ShieldCheck size={19} strokeWidth={1.65} aria-hidden="true" />
+        <div className="nb-panel flex items-center gap-3.5 px-4 py-3.5 transition-[transform,box-shadow] duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[var(--shadow-lg)]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border-2 border-[var(--ink)] bg-[var(--risk-low)] text-[var(--ink)]">
+            <ShieldCheck size={20} strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-medium text-[#9EB0CC]">Structural Resilience</div>
-            <div className="mt-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-emerald-400">
+            <div className="text-[12px] font-semibold text-[var(--ink-soft)]">
+              Structural Resilience
+            </div>
+            <div className="mt-0.5 inline-block border-b-[3px] border-[var(--risk-low)] pb-0.5 font-mono text-2xl font-bold leading-none tabular-nums text-[var(--ink)]">
               {multiResult.structural_resilience_percentage}%
             </div>
-            <div className="mt-1 truncate font-mono text-[11px] text-[#879AB8]">
+            <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
               {multiResult.companies_with_unaffected_suppliers} buffered ·{" "}
               {multiResult.companies_without_unaffected_suppliers} unbuffered
             </div>
@@ -160,11 +176,11 @@ export function SimulationKpiCards({ singleResult, multiResult }: SimulationKpiC
   return (
     <section
       aria-label="Simulation Placeholder State"
-      className="executive-panel executive-panel-gold-bright rounded-xl px-5 py-6 text-center text-xs text-[#879AB8]"
+      className="nb-panel-alt px-5 py-6 text-center text-xs text-[var(--ink-soft)]"
     >
       Select a single supplier or simultaneous multi-supplier target set above and click{" "}
-      <span className="font-semibold text-[#E5B84B]">Execute Single BFS</span> or{" "}
-      <span className="font-semibold text-rose-300">Run simultaneous removal</span> to compute live
+      <span className="font-bold text-[var(--ink)]">Execute Single BFS</span> or{" "}
+      <span className="font-bold text-[var(--ink)]">Run simultaneous removal</span> to compute live
       BFS cascade exposure and redundancy results.
     </section>
   );

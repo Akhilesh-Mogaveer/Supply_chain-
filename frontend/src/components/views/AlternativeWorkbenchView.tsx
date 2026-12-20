@@ -1,22 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, CheckCircle2, HelpCircle, Play, ShieldAlert, XCircle } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  HelpCircle,
+  Play,
+  Search,
+  ShieldAlert,
+  XCircle,
+} from "lucide-react";
 import { sccsApi } from "../../api/client";
 import type {
   CatalogBomMappingItem,
   CatalogComponentItem,
   CatalogProductItem,
-  CompatibilityCandidateItem,
   CompatibilityStatus,
   OperationalCompanyItem,
   OperationalCompatibilityData,
 } from "../../types/operational";
 import { EmptyState, ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
-import { DataTable, type DataTableColumn } from "../common/DataTable";
-import {
-  CompatibilityStatusBadge,
-  IndustryBadge,
-  MeasurementStatusBadge,
-} from "../common/OperationalBadges";
+import { INDUSTRY_LABELS } from "../common/badgeLabels";
+import { CompatibilityStatusBadge } from "../common/OperationalBadges";
 import { ScenarioWarningBanner } from "../common/ScenarioWarningBanner";
 import { StatusBadge } from "../common/StatusBadge";
 import { TablePagination } from "../common/TablePagination";
@@ -284,94 +287,24 @@ export function AlternativeWorkbenchView() {
     companies.some((c) => c.company_id === "gm") &&
     components.some((c) => c.component_id === "comp_auto_inverter");
 
-  const columns: DataTableColumn<CompatibilityCandidateItem>[] = [
-    {
-      key: "supplier",
-      header: "Candidate Supplier",
-      render: (r) => (
-        <button
-          type="button"
-          onClick={() => setSelectedCandidateId(r.candidate_supplier_id)}
-          className={`text-left transition-colors hover:text-[#F5B841] ${
-            selectedCandidate?.candidate_supplier_id === r.candidate_supplier_id
-              ? "text-[#F5B841]"
-              : "text-slate-100"
-          }`}
-        >
-          <div className="font-medium">{r.candidate_supplier_name}</div>
-          <div className="font-mono text-[11px] text-slate-400">{r.candidate_supplier_id}</div>
-        </button>
-      ),
-    },
-    {
-      key: "status",
-      header: "Compatibility",
-      render: (r) => <CompatibilityStatusBadge status={r.eligibility} />,
-    },
-    {
-      key: "specs",
-      header: "Category & Specs",
-      render: (r) => (
-        <div className="flex flex-col gap-0.5 text-xs">
-          <span className={r.component_category_compatible ? "text-emerald-300" : "text-rose-300"}>
-            {r.component_category_compatible ? "Category match" : "Category mismatch"}
-          </span>
-          <span className="text-[11px] text-slate-400">
-            {r.technical_spec_compatible === true
-              ? "Specs verified"
-              : r.technical_spec_compatible === false
-                ? "Specs missing / unverified"
-                : "No spec filter checked"}
-          </span>
-        </div>
-      ),
-    },
-    {
-      key: "facility",
-      header: "Manufacturing & Qual.",
-      render: (r) => (
-        <div className="text-xs">
-          <div className={r.has_manufacturing_facility ? "text-slate-200" : "text-amber-300"}>
-            {r.headquarters_only
-              ? "HQ / legal only (ineligible)"
-              : r.has_manufacturing_facility
-                ? `${r.manufacturing_facility_count} mfg site(s)`
-                : "No facility record"}
-          </div>
-          <div className="font-mono text-[11px] text-slate-400">{r.qualification_status}</div>
-        </div>
-      ),
-    },
-    {
-      key: "capacity",
-      header: "Capacity & Lead Time",
-      render: (r) => (
-        <div className="flex flex-col gap-1">
-          {r.capacity_availability === "known" && r.capacity_value !== null ? (
-            <span className="font-mono text-xs text-emerald-300 tabular-nums">
-              {r.capacity_value.toLocaleString()} {r.capacity_unit ?? ""}
-            </span>
-          ) : r.capacity_availability === "scenario" && r.capacity_value !== null ? (
-            <span className="font-mono text-xs text-amber-300 tabular-nums">
-              Scenario: {r.capacity_value.toLocaleString()} {r.capacity_unit ?? ""}
-            </span>
-          ) : (
-            <MeasurementStatusBadge status="unknown" />
-          )}
-          <span className="text-[11px] text-slate-400">Lead time: Unknown / Unavailable</span>
-        </div>
-      ),
-    },
-  ];
+  const buyerIndustryLabel =
+    result && result.buyer_industry
+      ? (INDUSTRY_LABELS[result.buyer_industry] ?? result.buyer_industry)
+      : "";
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Compact Non-Allocation Safeguard Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-2.5 text-xs">
-        <div className="flex items-center gap-2 text-[#CBB897]">
-          <ShieldAlert size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-[#F5B841]" />
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
+      {/* 1. Read-Only Compatibility Screening Safeguard Strip */}
+      <div className="nb-panel-alt flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-2.5 text-[var(--ink-soft)]">
+          <ShieldAlert
+            size={16}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="shrink-0 text-[var(--ink)]"
+          />
           <span>
-            <strong className="text-slate-100">Read-only compatibility screening:</strong>{" "}
+            <strong className="text-[var(--ink)]">Read-only compatibility screening:</strong>{" "}
             Passing compatibility does not guarantee physical supply availability or quantity allocation.
           </span>
         </div>
@@ -387,17 +320,16 @@ export function AlternativeWorkbenchView() {
         ) : null}
       </div>
 
-      {/* Streamlined Evaluation Workflow Form */}
+      {/* 2. Configuration Panel */}
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-3.5 rounded-lg border border-seam bg-carbon p-4"
+        className="nb-panel flex flex-col gap-3.5 p-4 sm:p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="m-0 font-display text-sm font-medium text-slate-100">
-              1. Configure Buyer, Component &amp; Exclusions
-            </h2>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] pb-2.5">
+          <h2 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
+            1. Configure Buyer, Component &amp; Exclusions
+          </h2>
+
           <div className="flex flex-wrap gap-2">
             {canPresetNvdaEuv ? (
               <button
@@ -410,7 +342,7 @@ export function AlternativeWorkbenchView() {
                   setSpecKeywordsText("EUV");
                   evaluateCompatibility("nvda", "comp_semi_logic_wafer_euv", "tsm", "EUV", includeScenario);
                 }}
-                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-amber-200 hover:border-amber-400/50"
+                className="nb-button inline-flex h-7 items-center !bg-[var(--surface)] px-2.5 text-[11px] hover:!bg-[var(--accent)]"
               >
                 Preset: NVDA EUV (Conditional Intel)
               </button>
@@ -426,7 +358,7 @@ export function AlternativeWorkbenchView() {
                   setSpecKeywordsText("EUV, CoWoS");
                   evaluateCompatibility("nvda", "comp_semi_logic_wafer_euv", "tsm", "EUV, CoWoS", includeScenario);
                 }}
-                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-rose-200 hover:border-rose-400/50"
+                className="nb-button inline-flex h-7 items-center !bg-[var(--surface)] px-2.5 text-[11px] hover:!bg-[var(--accent)]"
               >
                 Preset: NVDA EUV + CoWoS (Strict)
               </button>
@@ -442,7 +374,7 @@ export function AlternativeWorkbenchView() {
                   setSpecKeywordsText("");
                   evaluateCompatibility("gm", "comp_auto_inverter", "bwa", "", includeScenario);
                 }}
-                className="inline-flex h-7 items-center rounded-md border border-seam-strong bg-basalt px-2.5 text-[11px] text-[#F5D692] hover:border-[#D99B38]"
+                className="nb-button inline-flex h-7 items-center !bg-[var(--surface)] px-2.5 text-[11px] hover:!bg-[var(--accent)]"
               >
                 Preset: GM EV Inverter (BWA)
               </button>
@@ -452,7 +384,7 @@ export function AlternativeWorkbenchView() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-buyer" className="text-xs font-medium text-[#CBB897]">
+            <label htmlFor="compat-buyer" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Buyer Company
             </label>
             <select
@@ -463,7 +395,7 @@ export function AlternativeWorkbenchView() {
                 setProductId("");
                 setValidationError(null);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">Select buyer...</option>
               {companies.map((co) => (
@@ -475,7 +407,7 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-component" className="text-xs font-medium text-[#CBB897]">
+            <label htmlFor="compat-component" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Target Component
             </label>
             <select
@@ -485,7 +417,7 @@ export function AlternativeWorkbenchView() {
                 setComponentId(e.target.value);
                 setValidationError(null);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">Select component...</option>
               {components.map((comp) => (
@@ -497,7 +429,7 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-supplier" className="text-xs font-medium text-[#CBB897]">
+            <label htmlFor="compat-supplier" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Disrupted Supplier (Optional)
             </label>
             <select
@@ -507,7 +439,7 @@ export function AlternativeWorkbenchView() {
                 setDisruptedSupplierId(e.target.value);
                 setValidationError(null);
               }}
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100"
+              className="nb-input h-9 w-full min-w-0 px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">None (evaluate all firms)</option>
               {companies.map((co) => (
@@ -519,7 +451,7 @@ export function AlternativeWorkbenchView() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="compat-specs" className="text-xs font-medium text-[#CBB897]">
+            <label htmlFor="compat-specs" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Tech Spec Keywords
             </label>
             <input
@@ -528,24 +460,24 @@ export function AlternativeWorkbenchView() {
               value={specKeywordsText}
               onChange={(e) => setSpecKeywordsText(e.target.value)}
               placeholder="e.g. EUV, CoWoS (optional)"
-              className="h-9 w-full min-w-0 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 placeholder:text-slate-400"
+              className="nb-input h-9 w-full min-w-0 px-3 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
             />
           </div>
         </div>
 
-        <details className="rounded-lg border border-seam bg-basalt/60 px-3 py-2 text-xs">
-          <summary className="cursor-pointer font-medium text-[#CBB897] hover:text-slate-100">
+        <details className="nb-well px-3.5 py-2 text-xs">
+          <summary className="cursor-pointer font-bold text-[var(--ink)] hover:underline">
             Optional buyer product lookup
           </summary>
-          <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-seam/60 pt-2">
-            <label htmlFor="compat-product" className="text-xs text-[#CBB897]">
+          <div className="mt-2.5 flex flex-wrap items-center gap-3 border-t-2 border-[var(--ink)] pt-2.5">
+            <label htmlFor="compat-product" className="text-xs font-semibold text-[var(--ink-soft)]">
               Buyer Product Helper:
             </label>
             <select
               id="compat-product"
               value={productId}
               onChange={(e) => handleProductSelect(e.target.value)}
-              className="h-8 min-w-[220px] rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100"
+              className="nb-input h-8 min-w-[220px] px-2.5 text-xs text-[var(--ink)]"
             >
               <option value="">Direct component selection</option>
               {buyerProducts.map((p) => (
@@ -558,24 +490,36 @@ export function AlternativeWorkbenchView() {
         </details>
 
         {selectedProductBomInfo?.hasFormulationOnly ? (
-          <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-xs text-amber-200">
+          <div className="nb-panel-alt border-l-[6px] border-l-[var(--risk-high)] px-3 py-2 text-xs font-medium text-[var(--ink)]">
             Selected product maps to an OpenFDA drug formulation ingredient (`formulation_composition`), not a confirmed B2B procurement supplier relationship.
           </div>
         ) : null}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-amber-200">
+            <label
+              className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-[4px] border-2 border-[var(--ink)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors ${
+                includeScenario
+                  ? "bg-[var(--accent)]"
+                  : "bg-[var(--surface)] hover:bg-[var(--surface-alt)]"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={includeScenario}
                 onChange={(e) => setIncludeScenario(e.target.checked)}
-                className="accent-amber-400"
+                className="accent-[var(--ink)]"
               />
               <span>Include scenario-only capabilities (`SCENARIO_ONLY`)</span>
             </label>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-200">
+            <label
+              className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-[4px] border-2 border-[var(--ink)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors ${
+                hideIneligibleUnlessSelected
+                  ? "bg-[var(--accent)]"
+                  : "bg-[var(--surface)] hover:bg-[var(--surface-alt)]"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={hideIneligibleUnlessSelected}
@@ -583,7 +527,7 @@ export function AlternativeWorkbenchView() {
                   setHideIneligibleUnlessSelected(e.target.checked);
                   setPage(1);
                 }}
-                className="accent-amber-400"
+                className="accent-[var(--ink)]"
               />
               <span>Hide rejected candidates</span>
             </label>
@@ -592,9 +536,9 @@ export function AlternativeWorkbenchView() {
           <button
             type="submit"
             disabled={evaluating}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841] disabled:opacity-60"
+            className="nb-button inline-flex h-9 items-center gap-2 px-4 text-xs disabled:opacity-60"
           >
-            <Play size={13} strokeWidth={2} aria-hidden="true" />
+            <Play size={13} strokeWidth={2.2} aria-hidden="true" />
             <span>{evaluating ? "Evaluating..." : "Evaluate alternatives"}</span>
           </button>
         </div>
@@ -632,18 +576,22 @@ export function AlternativeWorkbenchView() {
 
       {result ? (
         <>
-          {/* Step 2: Single Unified Status Filter Strip (replaces 4 redundant KPI cards) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seam bg-carbon px-4 py-3 text-xs">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter compatibility by status">
+          {/* 3. Compatibility Filter Tabs Strip */}
+          <div className="nb-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Filter compatibility by status"
+            >
               {(
                 [
-                  ["", `All (${result.total_candidates})`, "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"],
-                  ["eligible", `Qualified (${result.status_counts.eligible ?? 0})`, "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"],
-                  ["conditionally_eligible", `Conditional (${result.status_counts.conditionally_eligible ?? 0})`, "border-amber-400/50 bg-amber-500/15 text-amber-200"],
-                  ["ineligible", `Rejected (${result.status_counts.ineligible ?? 0})`, "border-rose-400/50 bg-rose-500/15 text-rose-200"],
-                  ["unknown", `Unknown (${result.status_counts.unknown ?? 0})`, "border-slate-400/50 bg-slate-500/15 text-slate-200"],
+                  ["", `All (${result.total_candidates})`],
+                  ["eligible", `Qualified (${result.status_counts.eligible ?? 0})`],
+                  ["conditionally_eligible", `Conditional (${result.status_counts.conditionally_eligible ?? 0})`],
+                  ["ineligible", `Rejected (${result.status_counts.ineligible ?? 0})`],
+                  ["unknown", `Unknown (${result.status_counts.unknown ?? 0})`],
                 ] as const
-              ).map(([val, label, activeCls]) => (
+              ).map(([val, label]) => (
                 <button
                   key={label}
                   type="button"
@@ -652,10 +600,10 @@ export function AlternativeWorkbenchView() {
                     setStatusFilter(val);
                     setPage(1);
                   }}
-                  className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                  className={`nb-button inline-flex h-8 items-center px-3 text-xs ${
                     statusFilter === val
-                      ? activeCls
-                      : "border-seam-strong bg-basalt text-[#CBB897] hover:text-slate-100"
+                      ? ""
+                      : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
                   }`}
                 >
                   {label}
@@ -663,33 +611,153 @@ export function AlternativeWorkbenchView() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
-              <IndustryBadge industry={result.buyer_industry} />
-              <input
-                type="search"
-                value={candidateSearch}
-                onChange={(e) => {
-                  setCandidateSearch(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Filter candidates or reasons..."
-                aria-label="Filter compatibility candidates"
-                className="h-8 w-52 rounded-lg border border-seam-strong bg-basalt px-2.5 text-xs text-slate-100 placeholder:text-slate-400"
-              />
+            <div className="flex flex-wrap items-center gap-2.5">
+              {buyerIndustryLabel ? <StatusBadge label={buyerIndustryLabel} variant="teal" /> : null}
+              <div className="relative">
+                <Search
+                  size={13}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[var(--ink-muted)]"
+                />
+                <input
+                  type="search"
+                  value={candidateSearch}
+                  onChange={(e) => {
+                    setCandidateSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Filter candidates or reasons..."
+                  aria-label="Filter compatibility candidates"
+                  className="nb-input h-8 w-56 pr-2.5 pl-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Step 2 Results Table (10/page) + Step 3 Selected Supplier Detail */}
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,1fr)]">
-            <section aria-label="Alternative Supplier Compatibility Results" className="flex min-w-0 flex-col gap-3">
-              <DataTable
-                caption="Alternative Supplier Compatibility Results"
-                columns={columns}
-                rows={pagedCandidates}
-                rowKey={(r) => r.candidate_supplier_id}
-                emptyTitle="No matching candidates for active status filter"
-                emptyMessage="Clear the status filter or inspect Rejected candidates to see why suppliers did not qualify."
-              />
+          {/* 4. Two-Column Results Area: Candidate Table (10/page) + Selected Candidate Detail */}
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(310px,1fr)]">
+            <section
+              aria-label="Alternative Supplier Compatibility Results"
+              className="nb-panel flex min-w-0 flex-col gap-3 p-4 sm:p-5"
+            >
+              <div className="nb-well overflow-x-auto">
+                {pagedCandidates.length === 0 ? (
+                  <EmptyState
+                    title="No matching candidates for active status filter"
+                    message="Clear the status filter or inspect Rejected candidates to see why suppliers did not qualify."
+                  />
+                ) : (
+                  <table className="w-full border-collapse text-left text-xs">
+                    <caption className="sr-only">Alternative Supplier Compatibility Results</caption>
+                    <thead>
+                      <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                        <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                          Candidate Supplier
+                        </th>
+                        <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                          Compatibility
+                        </th>
+                        <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                          Category &amp; Specs
+                        </th>
+                        <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                          Manufacturing &amp; Qual.
+                        </th>
+                        <th scope="col" className="px-2.5 py-2.5 whitespace-nowrap">
+                          Capacity &amp; Lead Time
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                      {pagedCandidates.map((r) => {
+                        const isSelected =
+                          selectedCandidate?.candidate_supplier_id === r.candidate_supplier_id;
+                        return (
+                          <tr
+                            key={r.candidate_supplier_id}
+                            className={`transition-colors ${
+                              isSelected
+                                ? "bg-[var(--surface-alt)]"
+                                : "hover:bg-[var(--surface-alt)]"
+                            }`}
+                          >
+                            <td className="px-2.5 py-2.5 align-middle">
+                              <button
+                                type="button"
+                                onClick={() => setSelectedCandidateId(r.candidate_supplier_id)}
+                                className="text-left text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 hover:bg-[var(--accent)]"
+                              >
+                                <div className="font-bold">{r.candidate_supplier_name}</div>
+                                <div className="font-mono text-[11px] text-[var(--ink-muted)]">
+                                  {r.candidate_supplier_id}
+                                </div>
+                              </button>
+                            </td>
+                            <td className="px-2.5 py-2.5 align-middle">
+                              <CompatibilityStatusBadge status={r.eligibility} />
+                            </td>
+                            <td className="px-2.5 py-2.5 align-middle">
+                              <div className="flex flex-col gap-0.5 text-xs">
+                                <span
+                                  className={`inline-block w-fit border-b-2 font-semibold text-[var(--ink)] ${
+                                    r.component_category_compatible
+                                      ? "border-[var(--risk-low)]"
+                                      : "border-[var(--risk-critical)]"
+                                  }`}
+                                >
+                                  {r.component_category_compatible
+                                    ? "Category match"
+                                    : "Category mismatch"}
+                                </span>
+                                <span className="text-[11px] text-[var(--ink-muted)]">
+                                  {r.technical_spec_compatible === true
+                                    ? "Specs verified"
+                                    : r.technical_spec_compatible === false
+                                      ? "Specs missing / unverified"
+                                      : "No spec filter checked"}
+                                </span>
+                              </div>
+                            </td>
+                            <td className="px-2.5 py-2.5 align-middle text-xs">
+                              <div className="font-semibold text-[var(--ink)]">
+                                {r.headquarters_only
+                                  ? "HQ / legal only (ineligible)"
+                                  : r.has_manufacturing_facility
+                                    ? `${r.manufacturing_facility_count} mfg site(s)`
+                                    : "No facility record"}
+                              </div>
+                              <div className="font-mono text-[11px] text-[var(--ink-muted)]">
+                                {r.qualification_status}
+                              </div>
+                            </td>
+                            <td className="px-2.5 py-2.5 align-middle">
+                              <div className="flex flex-col gap-1">
+                                {r.capacity_availability === "known" && r.capacity_value !== null ? (
+                                  <span className="font-mono text-xs font-bold text-[var(--ink)] tabular-nums">
+                                    {r.capacity_value.toLocaleString()} {r.capacity_unit ?? ""}
+                                  </span>
+                                ) : r.capacity_availability === "scenario" &&
+                                  r.capacity_value !== null ? (
+                                  <span className="font-mono text-xs font-bold text-[var(--ink)] tabular-nums">
+                                    Scenario: {r.capacity_value.toLocaleString()} {r.capacity_unit ?? ""}
+                                  </span>
+                                ) : (
+                                  <div>
+                                    <StatusBadge label="Unknown / Unavailable" variant="crimson" />
+                                  </div>
+                                )}
+                                <span className="text-[11px] text-[var(--ink-muted)]">
+                                  Lead time: Unknown / Unavailable
+                                </span>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                )}
+              </div>
 
               <TablePagination
                 page={safePage}
@@ -697,39 +765,42 @@ export function AlternativeWorkbenchView() {
                 totalItems={filteredCandidates.length}
                 onPageChange={setPage}
                 entityLabel="candidates"
+                variant="executive"
               />
             </section>
 
             <aside
               aria-label="Candidate Compatibility Detail"
-              className="flex flex-col gap-3.5 rounded-lg border border-seam bg-carbon p-4"
+              className="nb-panel flex flex-col gap-3.5 p-5"
             >
               {selectedCandidate ? (
                 <>
-                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-seam pb-3">
-                    <div>
-                      <div className="font-mono text-[11px] text-slate-400">
+                  <div className="flex items-start justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="font-mono text-[11px] text-[var(--ink-muted)]">
                         {selectedCandidate.candidate_supplier_id} · Buyer:{" "}
                         {selectedCandidate.buyer_company_id}
                       </div>
-                      <h3 className="mt-0.5 mb-0 font-display text-sm font-medium text-slate-100">
+                      <h3 className="font-display mt-1 mb-0 text-sm font-bold tracking-wide text-[var(--ink)] uppercase">
                         {selectedCandidate.candidate_supplier_name}
                       </h3>
                     </div>
-                    <CompatibilityStatusBadge status={selectedCandidate.eligibility} />
+                    <div className="shrink-0">
+                      <CompatibilityStatusBadge status={selectedCandidate.eligibility} />
+                    </div>
                   </div>
 
                   {selectedCandidate.eligibility === "eligible" ? (
-                    <div className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
-                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-300" />
+                    <div className="nb-tile flex items-start gap-2.5 border-l-[6px] border-l-[var(--risk-low)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
+                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[var(--ink)]" />
                       <div>
                         <strong>Qualified candidate:</strong> Compatibility &amp; qualification checks
                         passed ({result.allocation_performed ? "allocated" : "0 units allocated; no supply availability assumed"}).
                       </div>
                     </div>
                   ) : selectedCandidate.eligibility === "conditionally_eligible" ? (
-                    <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-                      <AlertCircle size={15} className="mt-0.5 shrink-0 text-amber-300" />
+                    <div className="nb-tile flex items-start gap-2.5 border-l-[6px] border-l-[var(--risk-high)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
+                      <AlertCircle size={15} className="mt-0.5 shrink-0 text-[var(--ink)]" />
                       <div>
                         <strong>Conditional only:</strong> Technical/category capability matches,
                         but lacks confirmed qualification and/or disclosed capacity. Not cleared for
@@ -737,25 +808,25 @@ export function AlternativeWorkbenchView() {
                       </div>
                     </div>
                   ) : selectedCandidate.eligibility === "ineligible" ? (
-                    <div className="flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
-                      <XCircle size={15} className="mt-0.5 shrink-0 text-rose-300" />
+                    <div className="nb-tile flex items-start gap-2.5 border-l-[6px] border-l-[var(--risk-critical)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
+                      <XCircle size={15} className="mt-0.5 shrink-0 text-[var(--ink)]" />
                       <div>
                         <strong>Rejected:</strong> Disqualified by category/specification mismatch or headquarters-only record.
                       </div>
                     </div>
                   ) : (
-                    <div className="flex items-start gap-2 rounded-lg border border-slate-500/30 bg-slate-500/10 px-3 py-2 text-xs text-slate-200">
-                      <HelpCircle size={15} className="mt-0.5 shrink-0 text-slate-300" />
+                    <div className="nb-tile flex items-start gap-2.5 border-l-[6px] border-l-[var(--risk-moderate)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
+                      <HelpCircle size={15} className="mt-0.5 shrink-0 text-[var(--ink)]" />
                       <div>
                         <strong>Unknown status:</strong> Missing verified facility evidence; cannot be treated as available capacity.
                       </div>
                     </div>
                   )}
 
-                  <dl className="m-0 flex flex-col gap-2 text-xs">
-                    <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-slate-400">Manufacturing Status</dt>
-                      <dd className="m-0 font-mono text-slate-200">
+                  <dl className="m-0 flex flex-col gap-2.5 text-xs">
+                    <div className="flex justify-between gap-2 border-b border-[var(--ink)]/20 pb-2">
+                      <dt className="text-[var(--ink-soft)]">Manufacturing Status</dt>
+                      <dd className="m-0 font-mono font-bold text-[var(--ink)]">
                         {selectedCandidate.has_manufacturing_facility
                           ? `${selectedCandidate.manufacturing_facility_count} mfg site(s)`
                           : selectedCandidate.headquarters_only
@@ -763,45 +834,45 @@ export function AlternativeWorkbenchView() {
                             : "No facility"}
                       </dd>
                     </div>
-                    <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-slate-400">Capability Evidence</dt>
-                      <dd className="m-0 font-mono text-slate-200">
+                    <div className="flex justify-between gap-2 border-b border-[var(--ink)]/20 pb-2">
+                      <dt className="text-[var(--ink-soft)]">Capability Evidence</dt>
+                      <dd className="m-0 font-mono font-semibold text-[var(--ink)]">
                         {selectedCandidate.manufacturer_capability_status}
                       </dd>
                     </div>
-                    <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-slate-400">Buyer Qualification</dt>
-                      <dd className="m-0 font-mono text-slate-200">
+                    <div className="flex justify-between gap-2 border-b border-[var(--ink)]/20 pb-2">
+                      <dt className="text-[var(--ink-soft)]">Buyer Qualification</dt>
+                      <dd className="m-0 font-mono font-semibold text-[var(--ink)]">
                         {selectedCandidate.qualification_status}
                       </dd>
                     </div>
-                    <div className="flex justify-between gap-2 border-b border-seam/60 pb-1.5">
-                      <dt className="text-slate-400">Capacity Availability</dt>
+                    <div className="flex items-center justify-between gap-2 border-b border-[var(--ink)]/20 pb-2">
+                      <dt className="text-[var(--ink-soft)]">Capacity Availability</dt>
                       <dd className="m-0">
                         {selectedCandidate.capacity_availability === "known" &&
                         selectedCandidate.capacity_value !== null ? (
-                          <span className="font-mono text-emerald-300">
+                          <span className="font-mono font-bold text-[var(--ink)]">
                             {selectedCandidate.capacity_value.toLocaleString()}{" "}
                             {selectedCandidate.capacity_unit ?? ""}
                           </span>
                         ) : selectedCandidate.capacity_availability === "scenario" &&
                           selectedCandidate.capacity_value !== null ? (
-                          <span className="font-mono text-amber-300">
+                          <span className="font-mono font-bold text-[var(--ink)]">
                             Scenario: {selectedCandidate.capacity_value.toLocaleString()}{" "}
                             {selectedCandidate.capacity_unit ?? ""}
                           </span>
                         ) : (
-                          <UnavailableState label="Unknown (0 allocatable)" />
+                          <StatusBadge label="Unknown (0 allocatable)" variant="amber" />
                         )}
                       </dd>
                     </div>
                   </dl>
 
                   <div>
-                    <h4 className="m-0 mb-1.5 text-xs font-medium text-slate-200">
+                    <h4 className="font-display m-0 mb-1.5 text-xs font-bold uppercase text-[var(--ink)]">
                       Eligibility Reasons
                     </h4>
-                    <ul className="m-0 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#CBB897]">
+                    <ul className="m-0 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--ink-soft)]">
                       {selectedCandidate.reasons.map((reason, idx) => (
                         <li key={idx}>{reason}</li>
                       ))}

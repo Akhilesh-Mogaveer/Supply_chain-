@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Globe2, Maximize2, Minimize2, ShieldCheck } from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
+import { NB_RISK_COLORS } from "../../constants/theme";
 import type {
   CompanySummaryItem,
   GraphEdgeItem,
@@ -236,7 +236,7 @@ export function SimulationWorkbenchView({
         subLabel: `${unbuffered} without unaffected recorded supplier`,
         value: count,
         secondaryValue: unbuffered,
-        color: Number(tier) === 1 ? "#F59E0B" : "#38BDF8",
+        color: Number(tier) === 1 ? NB_RISK_COLORS.high : NB_RISK_COLORS.moderate,
       };
     });
   }, [singleResult, multiResult]);
@@ -307,34 +307,34 @@ export function SimulationWorkbenchView({
     : null;
 
   const renderCascadeLegend = () => (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5B84B]/25 pt-3 text-xs text-[#879AB8]">
-      <div className="flex flex-wrap gap-4">
+    <div className="nb-tile flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs text-[var(--ink)]">
+      <div className="flex flex-wrap gap-4 font-mono text-[11px] font-medium">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-critical)]" />
           Target (Disrupted)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-high)]" />
           Tier 1 (Direct)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-moderate)]" />
           Tier 2+ (Indirect)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="h-3 w-3 border-2 border-[var(--ink)] bg-[var(--risk-low)]" />
           Buffered / Unaffected Supplier Present
         </span>
       </div>
 
       {activeTargetSummaryLabel ? (
-        <span className="font-mono text-[11px] text-rose-300">{activeTargetSummaryLabel}</span>
+        <span className="font-mono text-[11px] font-bold text-[var(--ink)]">{activeTargetSummaryLabel}</span>
       ) : null}
     </div>
   );
 
   return (
-    <div className="flex flex-col gap-4 text-[#F8F4EA]">
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
       {/* DISRUPTION SCENARIO CONFIGURATION */}
       <SimulationConfigPanel
         mode={mode}
@@ -370,7 +370,7 @@ export function SimulationWorkbenchView({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs text-rose-200"
+          className="border-2 border-[var(--ink)] border-l-[6px] border-l-[var(--risk-critical)] bg-[var(--surface-alt)] px-4 py-3 text-xs font-semibold text-[var(--ink)]"
         >
           {error}
         </div>
@@ -386,39 +386,18 @@ export function SimulationWorkbenchView({
             {/* CASCADE PROPAGATION TOPOLOGY */}
             <section
               aria-label="Cascade Propagation Graph Overlay"
-              className="executive-panel executive-panel-gold-bright relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl p-4 sm:p-5"
+              className="nb-panel relative flex flex-col justify-between gap-3 p-4 sm:p-5"
             >
-              <div
-                aria-hidden="true"
-                data-testid="cascade-topology-panel-bg"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  backgroundImage: `url(${SUPPLYSIGHT_ASSETS.network.globalBackground})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center center",
-                  backgroundRepeat: "no-repeat",
-                  opacity: 0.34,
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(6,15,31,0.82) 0%, rgba(5,12,24,0.68) 52%, rgba(4,10,21,0.88) 100%)",
-                }}
-              />
-
-              <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b border-[#E5B84B]/25 pb-2.5">
+              <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b-2 border-[var(--ink)] pb-2.5">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <Globe2 size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
-                    <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                    <Globe2 size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                    <h2 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-base">
                       Cascade Propagation Topology
                     </h2>
                   </div>
-                  <p className="mt-1 mb-0 text-xs text-[#879AB8]">
-                    Crimson target(s), amber Tier 1 direct, teal Tier 2+ indirect
+                  <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
+                    Crimson target(s), amber Tier 1 direct, blue Tier 2+ indirect
                   </p>
                 </div>
 
@@ -427,7 +406,7 @@ export function SimulationWorkbenchView({
                   onClick={() => setTopologyExpanded(true)}
                   aria-label="Expand cascade propagation topology modal"
                   title="Expand cascade topology"
-                  className="executive-control-gold grid h-8 w-8 shrink-0 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
+                  className="nb-button grid h-8 w-8 shrink-0 place-items-center !bg-[var(--surface)] hover:!bg-[var(--accent)]"
                 >
                   <Maximize2 size={14} aria-hidden="true" />
                 </button>
@@ -445,7 +424,6 @@ export function SimulationWorkbenchView({
                   simulationOverlay={simulationOverlay}
                   height={420}
                   variant="executive"
-                  transparentBackground
                 />
               </div>
 
@@ -462,22 +440,13 @@ export function SimulationWorkbenchView({
                 variant="executive"
               />
 
-              <div className="executive-panel executive-panel-gold flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <img
-                    src={SUPPLYSIGHT_ASSETS.analytics.resilienceAnalysis}
-                    alt="Structural resilience visual"
-                    className="h-9 w-14 shrink-0 rounded border border-[#E5B84B]/40 object-cover"
-                  />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 font-medium text-[#F8F4EA]">
-                      <ShieldCheck size={13} className="shrink-0 text-emerald-400" aria-hidden="true" />
-                      <span>Topological Redundancy Note</span>
-                    </div>
-                    <p className="m-0 truncate text-[11px] text-[#879AB8]">
-                      Scenarios measure structural reachability, not physical stock shortages.
-                    </p>
-                  </div>
+              <div className="nb-tile flex items-center gap-2.5 px-4 py-3 text-xs">
+                <ShieldCheck size={16} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="font-bold text-[var(--ink)]">Topological Redundancy Note</div>
+                  <p className="m-0 text-[11px] text-[var(--ink-soft)]">
+                    Scenarios measure structural reachability, not physical stock shortages.
+                  </p>
                 </div>
               </div>
             </div>
@@ -486,46 +455,46 @@ export function SimulationWorkbenchView({
           {/* SECTION 10 — EXPOSED DOWNSTREAM COMPANIES TABLE */}
           <section
             aria-label="Exposed Downstream Companies"
-            className="executive-panel executive-panel-gold-bright flex flex-col gap-3 rounded-xl p-4 sm:p-5"
+            className="nb-panel flex flex-col gap-3 p-4 sm:p-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5B84B]/25 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
               <div>
-                <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                <h2 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)] sm:text-base">
                   Exposed Downstream Companies
                 </h2>
-                <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+                <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
                   Select any company to inspect recorded upstream suppliers and cascade path
                 </p>
               </div>
-              <span className="font-mono text-xs tabular-nums text-[#F5D77F]">
+              <span className="font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
                 {exposedTotal} exposed firms
               </span>
             </div>
 
             {selectedExposedDetail ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5B84B]/45 bg-[#061020] px-3.5 py-2 text-xs">
+              <div className="nb-tile flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
                 <div className="min-w-0">
-                  <span className="font-semibold text-[#E5B84B]">
+                  <span className="font-bold text-[var(--ink)]">
                     Cascade Path ({selectedExposedDetail.name}):
                   </span>{" "}
-                  <span className="font-mono text-[11px] text-[#DDE6F3]">
+                  <span className="font-mono text-[11px] text-[var(--ink-soft)]">
                     {selectedExposedDetail.path}
                   </span>
                 </div>
-                <div className="font-mono text-[11px] text-[#879AB8]">
+                <div className="font-mono text-[11px] text-[var(--ink-muted)]">
                   Unaffected suppliers:{" "}
-                  <span className="text-emerald-300">
+                  <span className="font-bold text-[var(--ink)]">
                     {selectedExposedDetail.unaffectedList || "None recorded"}
                   </span>
                 </div>
               </div>
             ) : null}
 
-            <div className="overflow-x-auto rounded-lg border border-[#E5B84B]/25 bg-[#050C18]/85 shadow-[inset_0_1px_0_rgba(245,215,127,0.10)]">
+            <div className="nb-well overflow-x-auto">
               {singleResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#E5B84B]/25 bg-[#071326] text-[11px] font-semibold tracking-wide text-[#F5D77F]">
+                    <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
                       <th className="px-3.5 py-2.5">Company</th>
                       <th className="px-3.5 py-2.5">Depth</th>
                       <th className="px-3.5 py-2.5">Immediate Cascade Supplier</th>
@@ -533,7 +502,7 @@ export function SimulationWorkbenchView({
                       <th className="px-3.5 py-2.5">Resilience Classification</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1A335C]/75">
+                  <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
                     {pagedSingleExposed.map((row) => {
                       const isSelected = selectedNodeId === row.company_id;
                       return (
@@ -541,8 +510,8 @@ export function SimulationWorkbenchView({
                           key={row.company_id}
                           className={
                             isSelected
-                              ? "bg-[#E5B84B]/14"
-                              : "transition-colors hover:bg-[#E5B84B]/[0.06]"
+                              ? "bg-[var(--surface-alt)]"
+                              : "transition-colors hover:bg-[var(--surface-alt)]"
                           }
                         >
                           <td className="px-3.5 py-2.5">
@@ -552,18 +521,18 @@ export function SimulationWorkbenchView({
                                 setSelectedNodeId(row.company_id);
                                 onInspectCompany(row.company_id);
                               }}
-                              className="font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                              className="font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                             >
                               {row.company_name}
                             </button>
                           </td>
-                          <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#C9D3E5]">
+                          <td className="px-3.5 py-2.5 font-mono tabular-nums text-[var(--ink-soft)]">
                             Tier {row.cascade_depth}
                           </td>
-                          <td className="px-3.5 py-2.5 text-[#DDE6F3]">
+                          <td className="px-3.5 py-2.5 text-[var(--ink)]">
                             {row.immediate_supplier_in_cascade}
                           </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums text-[var(--ink)]">
                             {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
                           </td>
                           <td className="px-3.5 py-2.5">
@@ -577,7 +546,7 @@ export function SimulationWorkbenchView({
               ) : multiResult ? (
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#E5B84B]/25 bg-[#071326] text-[11px] font-semibold tracking-wide text-[#F5D77F]">
+                    <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
                       <th className="px-3.5 py-2.5">Company</th>
                       <th className="px-3.5 py-2.5">Min Depth</th>
                       <th className="px-3.5 py-2.5">Disrupting Sources</th>
@@ -586,7 +555,7 @@ export function SimulationWorkbenchView({
                       <th className="px-3.5 py-2.5">Resilience Classification</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1A335C]/75">
+                  <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
                     {pagedMultiExposed.map((row) => {
                       const isSelected = selectedNodeId === row.company_id;
                       return (
@@ -594,8 +563,8 @@ export function SimulationWorkbenchView({
                           key={row.company_id}
                           className={
                             isSelected
-                              ? "bg-[#E5B84B]/14"
-                              : "transition-colors hover:bg-[#E5B84B]/[0.06]"
+                              ? "bg-[var(--surface-alt)]"
+                              : "transition-colors hover:bg-[var(--surface-alt)]"
                           }
                         >
                           <td className="px-3.5 py-2.5">
@@ -605,24 +574,24 @@ export function SimulationWorkbenchView({
                                 setSelectedNodeId(row.company_id);
                                 onInspectCompany(row.company_id);
                               }}
-                              className="font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                              className="font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                             >
                               {row.company_name}
                             </button>
                           </td>
-                          <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#C9D3E5]">
+                          <td className="px-3.5 py-2.5 font-mono tabular-nums text-[var(--ink-soft)]">
                             Tier {row.min_cascade_depth}
                           </td>
                           <td className="px-3.5 py-2.5">
-                            <span className="font-mono text-[#F8F4EA]">
+                            <span className="font-mono font-bold text-[var(--ink)]">
                               {row.disrupting_sources_count}
                             </span>
-                            <span className="ml-2 text-[#879AB8]">{row.disrupting_sources_list}</span>
+                            <span className="ml-2 text-[var(--ink-muted)]">{row.disrupting_sources_list}</span>
                           </td>
-                          <td className="px-3.5 py-2.5 text-[#DDE6F3]">
+                          <td className="px-3.5 py-2.5 text-[var(--ink)]">
                             {row.closest_disrupted_supplier}
                           </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#F8F4EA]">
+                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums text-[var(--ink)]">
                             {row.total_recorded_suppliers} / {row.unaffected_suppliers_count}
                           </td>
                           <td className="px-3.5 py-2.5">
@@ -652,13 +621,13 @@ export function SimulationWorkbenchView({
               role="dialog"
               aria-modal="true"
               aria-label="Expanded Cascade Propagation Topology"
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#020710]/85 p-4 backdrop-blur-md"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(17,17,17,0.5)] p-4"
             >
-              <div className="executive-panel executive-panel-gold-bright flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 rounded-xl p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-3 border-b border-[#E5B84B]/25 pb-3">
+              <div className="nb-panel flex max-h-[92vh] w-full max-w-6xl flex-col gap-3 p-4 !shadow-[var(--shadow-lg)] sm:p-5">
+                <div className="flex items-center justify-between gap-3 border-b-2 border-[var(--ink)] pb-3">
                   <div className="flex items-center gap-2">
-                    <Globe2 size={16} className="text-[#E5B84B]" aria-hidden="true" />
-                    <h2 className="font-industrial m-0 text-sm font-semibold text-[#F8F4EA] sm:text-base">
+                    <Globe2 size={16} className="text-[var(--ink)]" aria-hidden="true" />
+                    <h2 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink)] sm:text-base">
                       Cascade Propagation Topology — Expanded View
                     </h2>
                   </div>
@@ -666,7 +635,7 @@ export function SimulationWorkbenchView({
                     type="button"
                     onClick={() => setTopologyExpanded(false)}
                     aria-label="Close expanded cascade topology modal"
-                    className="executive-control-gold inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-[#F8F4EA] hover:text-[#F5D77F]"
+                    className="nb-button inline-flex h-8 items-center gap-1.5 !bg-[var(--surface)] px-2.5 text-xs hover:!bg-[var(--accent)]"
                   >
                     <Minimize2 size={13} aria-hidden="true" />
                     <span>Close</span>

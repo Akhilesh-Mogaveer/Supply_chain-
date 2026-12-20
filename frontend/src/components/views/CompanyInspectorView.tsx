@@ -1,7 +1,18 @@
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Search, Zap } from "lucide-react";
+import {
+  AlertTriangle,
+  BarChart3,
+  Crosshair,
+  GitFork,
+  Layers,
+  Search,
+  Share2,
+  ShieldCheck,
+  Users,
+  Zap,
+} from "lucide-react";
 import { sccsApi } from "../../api/client";
-import { SUPPLYSIGHT_ASSETS } from "../../constants/assets";
+import { NB_RISK_COLORS, NB_THEME } from "../../constants/theme";
 import type {
   CompanyDetailData,
   CompanySummaryItem,
@@ -11,7 +22,6 @@ import type {
 } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
 import { MetricReadout } from "../common/KpiCard";
-import { ScientificDisclaimer } from "../common/ScientificDisclaimer";
 import { StatusBadge } from "../common/StatusBadge";
 
 interface CompanyInspectorViewProps {
@@ -85,26 +95,27 @@ export function CompanyInspectorView({
   const isLoading = loadedKey !== companyId && !error;
 
   return (
-    <div className="flex flex-col gap-5">
-      <ScientificDisclaimer />
-
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
       {/* Selector Bar */}
-      <section aria-label="Company Selection Bar" className="rounded-lg border border-seam bg-carbon px-5 py-4">
+      <section
+        aria-label="Company Selection Bar"
+        className="nb-panel px-4 py-3 sm:px-5"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative">
+          <div className="flex flex-1 flex-wrap items-center gap-2.5">
+            <div className="relative min-w-[180px] flex-1 sm:max-w-xs">
               <Search
                 size={15}
-                strokeWidth={1.5}
+                strokeWidth={1.8}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]"
               />
               <input
                 aria-label="Filter company selector"
-                placeholder="Search companies"
+                placeholder="Search companies..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="h-9 rounded-lg border border-seam-strong bg-basalt pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-400"
+                className="nb-input h-9 w-full pl-9 pr-3 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
               />
             </div>
 
@@ -115,11 +126,11 @@ export function CompanyInspectorView({
               id="inspector-select"
               value={companyId}
               onChange={(e) => onSelectCompany(e.target.value)}
-              className="h-9 w-full rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 sm:w-auto sm:min-w-60"
+              className="nb-input h-9 w-full px-3 text-xs text-[var(--ink)] sm:w-auto sm:min-w-64"
             >
               {filteredDirectory.map((c) => (
                 <option key={c.company_id} value={c.company_id}>
-                  {c.company_name} ({c.company_id}) — In:{c.in_degree} / Out:{c.out_degree}
+                  {c.company_name} ({c.company_id}) — In: {c.in_degree} / Out: {c.out_degree}
                 </option>
               ))}
             </select>
@@ -129,10 +140,10 @@ export function CompanyInspectorView({
             <button
               type="button"
               onClick={() => onSimulateCompany(detail.company_id)}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841]"
+              className="nb-button inline-flex h-9 shrink-0 items-center gap-2 px-4 text-xs"
             >
-              <Zap size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>Simulate {detail.company_name} disruption</span>
+              <Zap size={15} strokeWidth={1.8} aria-hidden="true" />
+              <span>Simulate {detail.company_name} Disruption</span>
             </button>
           ) : null}
         </div>
@@ -141,105 +152,138 @@ export function CompanyInspectorView({
       {error ? (
         <div
           role="alert"
-          className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+          className="border-2 border-[var(--ink)] border-l-[6px] border-l-[var(--risk-critical)] bg-[var(--surface-alt)] px-4 py-3 text-xs font-semibold text-[var(--ink)]"
         >
           {error}
         </div>
       ) : isLoading || !detail ? (
-        <div className="h-64 animate-pulse rounded-lg border border-seam bg-carbon" />
+        <div className="nb-panel h-64 bg-[var(--surface-alt)]" />
       ) : (
         <>
-          {/* Profile Header & Badges */}
-          <section className="executive-panel rounded-xl p-5">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
+          {/* Profile Identity Banner */}
+          <section
+            aria-label="Company Identity Overview"
+            className="nb-panel p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-[#879AB8]">{detail.company_id}</span>
+                  <span className="rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface-alt)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ink)]">
+                    {detail.company_id}
+                  </span>
                   {detail.network_metrics.structural_role ? (
                     <StatusBadge label={detail.network_metrics.structural_role} variant="teal" />
                   ) : null}
-                  {critDetail ? <StatusBadge label={`Crit: ${critDetail.criticality_category}`} variant="amber" /> : null}
-                  {vulnDetail ? <StatusBadge label={`Vuln: ${vulnDetail.vulnerability_category}`} variant="crimson" /> : null}
+                  {critDetail ? (
+                    <StatusBadge label={`Crit: ${critDetail.criticality_category}`} variant="amber" />
+                  ) : null}
+                  {vulnDetail ? (
+                    <StatusBadge
+                      label={`Vuln: ${vulnDetail.vulnerability_category}`}
+                      variant="crimson"
+                    />
+                  ) : null}
                 </div>
-                <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-[#F8F4EA]">
+                <h2 className="mt-2.5 mb-0 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
                   {detail.company_name}
                 </h2>
-                <p className="mt-1 text-xs text-[#879AB8]">
-                  Sector {detail.sector ?? "Unknown"} · Country {detail.country ?? "—"} · Segment{" "}
-                  {detail.segment ?? "—"} · WCC {detail.network_metrics.component_id ?? "—"} (
-                  {detail.network_metrics.component_size ?? 1} firms)
+                <p className="mt-1.5 mb-0 text-xs text-[var(--ink-soft)]">
+                  Sector: <span className="font-semibold text-[var(--ink)]">{detail.sector ?? "Unknown"}</span> ·
+                  Country: <span className="font-semibold text-[var(--ink)]">{detail.country ?? "—"}</span> · Segment:{" "}
+                  <span className="font-semibold text-[var(--ink)]">{detail.segment ?? "—"}</span> · WCC:{" "}
+                  <span className="font-mono font-semibold text-[var(--ink)]">
+                    {detail.network_metrics.component_id ?? "—"}
+                  </span>{" "}
+                  ({detail.network_metrics.component_size ?? 1} firms)
                 </p>
               </div>
-              <img
-                src={SUPPLYSIGHT_ASSETS.infrastructure.digital}
-                alt="Enterprise supply-chain infrastructure"
-                className="hidden h-14 w-24 shrink-0 rounded-lg border border-[#284C85] object-cover sm:block"
-              />
             </div>
           </section>
 
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4 KPI Cards with Large Illuminated Icons & Subtle Horizon Glow */}
+          <section
+            aria-label="Company Metrics Summary"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
             <MetricReadout
-              label="Criticality score"
+              label="Criticality Score"
               value={critDetail?.supplier_criticality_score.toFixed(2) ?? "0.00"}
               hint={`Rank #${critDetail?.criticality_rank ?? "—"} · ${critDetail?.downstream_reachable_count ?? 0} reachable`}
+              icon={<Crosshair size={22} strokeWidth={1.7} aria-hidden="true" />}
+              accentColor="gold"
+              iconSize="lg"
+              layout="label-top"
             />
             <MetricReadout
-              label="Vulnerability score"
+              label="Vulnerability Score"
               value={vulnDetail?.structural_vulnerability_score.toFixed(2) ?? "0.00"}
               hint={`Rank #${vulnDetail?.vulnerability_rank ?? "—"} · ${vulnDetail?.unbuffered_exposure_count ?? 0} unbuffered exposures`}
               tone="crimson"
+              icon={<AlertTriangle size={22} strokeWidth={1.7} aria-hidden="true" />}
+              accentColor="gold"
+              iconSize="lg"
+              layout="label-top"
             />
             <MetricReadout
-              label="Downstream cascade reach"
+              label="Downstream Cascade Reach"
               value={resilience?.total_downstream_reachable ?? 0}
-              hint={`Direct Tier 1 ${resilience?.total_direct_customers ?? 0} · Depth ${resilience?.maximum_cascade_depth ?? 0}`}
+              hint={`Direct Tier 1: ${resilience?.total_direct_customers ?? 0} · Depth: ${resilience?.maximum_cascade_depth ?? 0}`}
+              icon={<Share2 size={22} strokeWidth={1.7} aria-hidden="true" />}
+              accentColor="gold"
+              iconSize="lg"
+              layout="label-top"
             />
             <MetricReadout
-              label="Downstream resilience"
+              label="Downstream Resilience"
               value={`${resilience?.structural_resilience_percentage ?? 0}%`}
               hint={`${resilience?.companies_with_unaffected_suppliers ?? 0} buffered · ${resilience?.companies_without_unaffected_suppliers ?? 0} unbuffered`}
               tone="emerald"
+              icon={<ShieldCheck size={22} strokeWidth={1.7} aria-hidden="true" />}
+              accentColor="emerald"
+              iconSize="lg"
+              layout="label-top"
             />
           </section>
 
-          {/* Weighted Decompositions */}
+          {/* Two Side-by-Side Contribution Panels */}
           {critDetail && vulnDetail ? (
             <div className="grid gap-4 lg:grid-cols-2">
               <HorizontalBarChart
                 title="Criticality Score Component Contributions"
                 subtitle={critDetail.criticality_explanation}
                 maxValue={35}
+                variant="executive"
+                icon={<BarChart3 size={16} strokeWidth={1.7} aria-hidden="true" />}
                 items={[
                   {
                     id: "c_reach",
                     label: "Downstream Reach (0.30)",
                     value: critDetail.contrib_downstream_reach,
-                    color: "#38BDF8",
+                    color: NB_RISK_COLORS.moderate,
                   },
                   {
                     id: "c_unbuf",
                     label: "Unbuffered Downstream (0.25)",
                     value: critDetail.contrib_non_resilient_downstream,
-                    color: "#F43F5E",
+                    color: NB_RISK_COLORS.critical,
                   },
                   {
                     id: "c_pr",
                     label: "Reverse PageRank (0.20)",
                     value: critDetail.contrib_reverse_pagerank,
-                    color: "#10B981",
+                    color: NB_RISK_COLORS.low,
                   },
                   {
                     id: "c_betw",
                     label: "Betweenness Centrality (0.15)",
                     value: critDetail.contrib_betweenness,
-                    color: "#F59E0B",
+                    color: NB_RISK_COLORS.high,
                   },
                   {
                     id: "c_depth",
                     label: "Cascade Depth (0.10)",
                     value: critDetail.contrib_cascade_depth,
-                    color: "#94A3B8",
+                    color: NB_THEME.accent2,
                   },
                 ]}
               />
@@ -248,47 +292,52 @@ export function CompanyInspectorView({
                 title="Structural Vulnerability Contributions"
                 subtitle={vulnDetail.vulnerability_explanation}
                 maxValue={35}
+                variant="executive"
+                icon={<Layers size={16} strokeWidth={1.7} aria-hidden="true" />}
                 items={[
                   {
                     id: "v_unbuf",
                     label: "Unbuffered Upstream Freq (0.35)",
                     value: vulnDetail.contrib_unbuffered_exposure,
-                    color: "#F43F5E",
+                    color: NB_RISK_COLORS.critical,
                   },
                   {
                     id: "v_conc",
                     label: "Supplier Concentration 1/k (0.25)",
                     value: vulnDetail.contrib_supplier_concentration,
-                    color: "#F59E0B",
+                    color: NB_RISK_COLORS.high,
                   },
                   {
                     id: "v_up",
                     label: "Upstream Exposure Freq (0.20)",
                     value: vulnDetail.contrib_upstream_exposure,
-                    color: "#38BDF8",
+                    color: NB_RISK_COLORS.moderate,
                   },
                   {
                     id: "v_crit",
                     label: "Criticality Spillover (0.20)",
                     value: vulnDetail.contrib_criticality_spillover,
-                    color: "#94A3B8",
+                    color: NB_THEME.accent2,
                   },
                 ]}
               />
             </div>
           ) : null}
 
-          {/* Neighbors Lists */}
+          {/* Two Bottom Panels — Recorded Direct Suppliers & Customers */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-lg border border-seam bg-carbon p-5">
-              <div className="mb-3 flex items-center gap-2">
-                <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-slate-400" />
-                <h3 className="font-display text-sm font-medium text-slate-100">
-                  Recorded direct suppliers ({detail.recorded_suppliers_count})
+            <section
+              aria-label="Recorded Direct Suppliers"
+              className="nb-panel p-5"
+            >
+              <div className="mb-3.5 flex items-center gap-2 border-b-2 border-[var(--ink)] pb-2.5">
+                <GitFork size={16} strokeWidth={1.8} aria-hidden="true" className="text-[var(--ink)]" />
+                <h3 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)] sm:text-base">
+                  Recorded Direct Suppliers ({detail.recorded_suppliers_count})
                 </h3>
               </div>
               {detail.recorded_suppliers.length === 0 ? (
-                <p className="text-xs text-slate-400">None recorded (source node)</p>
+                <p className="text-xs text-[var(--ink-muted)]">None recorded (source node)</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {detail.recorded_suppliers.map((s) => (
@@ -296,25 +345,28 @@ export function CompanyInspectorView({
                       key={s.company_id}
                       type="button"
                       onClick={() => onSelectCompany(s.company_id)}
-                      className="rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-slate-100"
+                      className="nb-button !bg-[var(--surface)] px-3 py-1.5 text-xs hover:!bg-[var(--accent)]"
                     >
                       {s.company_name}{" "}
-                      <span className="font-mono text-slate-400">({s.company_id})</span>
+                      <span className="font-mono text-[var(--ink-muted)]">({s.company_id})</span>
                     </button>
                   ))}
                 </div>
               )}
             </section>
 
-            <section className="rounded-lg border border-seam bg-carbon p-5">
-              <div className="mb-3 flex items-center gap-2">
-                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-slate-400" />
-                <h3 className="font-display text-sm font-medium text-slate-100">
-                  Recorded direct customers ({detail.recorded_customers_count})
+            <section
+              aria-label="Recorded Direct Customers"
+              className="nb-panel p-5"
+            >
+              <div className="mb-3.5 flex items-center gap-2 border-b-2 border-[var(--ink)] pb-2.5">
+                <Users size={16} strokeWidth={1.8} aria-hidden="true" className="text-[var(--ink)]" />
+                <h3 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)] sm:text-base">
+                  Recorded Direct Customers ({detail.recorded_customers_count})
                 </h3>
               </div>
               {detail.recorded_customers.length === 0 ? (
-                <p className="text-xs text-slate-400">None recorded (sink node)</p>
+                <p className="text-xs text-[var(--ink-muted)]">None recorded (sink node)</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {detail.recorded_customers.map((c) => (
@@ -322,10 +374,10 @@ export function CompanyInspectorView({
                       key={c.company_id}
                       type="button"
                       onClick={() => onSelectCompany(c.company_id)}
-                      className="rounded-lg border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-slate-100"
+                      className="nb-button !bg-[var(--surface)] px-3 py-1.5 text-xs hover:!bg-[var(--accent)]"
                     >
                       {c.company_name}{" "}
-                      <span className="font-mono text-slate-400">({c.company_id})</span>
+                      <span className="font-mono text-[var(--ink-muted)]">({c.company_id})</span>
                     </button>
                   ))}
                 </div>

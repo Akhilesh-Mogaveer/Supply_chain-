@@ -87,7 +87,7 @@ export default function GlobeEarthCanvas({
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
-        alpha: true,
+        alpha: false,
         powerPreference: "high-performance",
       });
     } catch {
@@ -98,7 +98,7 @@ export default function GlobeEarthCanvas({
     const height = Math.max(host.clientHeight, 320);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(0x111111, 1);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.style.display = "block";
@@ -543,17 +543,17 @@ export default function GlobeEarthCanvas({
       <div
         role="img"
         aria-label="Global supply-chain globe telemetry visualizer (WebGL fallback)"
-        className="relative grid h-full w-full place-items-center"
+        className="relative grid h-full w-full place-items-center bg-[var(--ink)] p-4"
       >
-        <div className="relative aspect-square h-[min(88%,18rem)] max-w-[88%] rounded-full border border-sky-400/35 bg-radial from-sky-500/20 via-[#081A33] to-[#040B16] shadow-[0_0_80px_rgba(56,189,248,0.28)]">
-          <div className="absolute inset-6 rounded-full border border-dashed border-sky-300/30" />
-          <div className="absolute inset-12 rounded-full border border-sky-400/20" />
+        <div className="relative aspect-square h-[min(88%,18rem)] max-w-[88%] rounded-full border-2 border-[var(--accent)] bg-[var(--ink)]">
+          <div className="absolute inset-6 rounded-full border-2 border-dashed border-[var(--risk-moderate)]" />
+          <div className="absolute inset-12 rounded-full border border-[var(--surface)]/30" />
           <div className="grid h-full w-full place-items-center px-6 text-center">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-sky-300">
+              <p className="inline-block border-2 border-[var(--ink)] bg-[var(--accent)] px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--ink)]">
                 Global Network Atlas
               </p>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-2 font-mono text-xs text-[var(--surface)]">
                 {VERIFIED_GLOBE_NODES.length} verified facility &amp; hub pins ·{" "}
                 {VERIFIED_GLOBE_ARCS.length} recorded connections
               </p>

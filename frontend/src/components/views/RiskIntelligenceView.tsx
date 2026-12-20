@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import {
+  NB_RISK_COLORS,
+  NB_THEME,
+  getRiskCategoryColor,
+} from "../../constants/theme";
 import type {
   CriticalityDetailData,
   CriticalityItem,
@@ -21,16 +26,7 @@ interface RiskIntelligenceViewProps {
 }
 
 function categoryBarColor(category: string): string {
-  switch (category) {
-    case "Critical":
-      return "#E5484D";
-    case "High":
-      return "#E5A03D";
-    case "Moderate":
-      return "#38BDF8";
-    default:
-      return "#10B981";
-  }
+  return getRiskCategoryColor(category);
 }
 
 export function RiskIntelligenceView({
@@ -157,16 +153,16 @@ export function RiskIntelligenceView({
   const activeFallbackVuln = selectedVulnDetail ?? sortedVulnItems[0] ?? null;
 
   return (
-    <div className="flex flex-col gap-4 text-[#F8F4EA]">
+    <div className="flex flex-col gap-4 text-[var(--ink)]">
       {/* SECTION 5 — STRUCTURAL SCOPE BOUNDARY */}
       <aside
         aria-label="Structural Scope Boundary"
-        className="executive-panel flex flex-col items-start justify-between gap-2.5 rounded-xl px-4 py-3 text-xs sm:flex-row sm:items-center sm:px-5"
+        className="nb-panel-alt flex flex-col items-start justify-between gap-2.5 px-4 py-3 text-xs sm:flex-row sm:items-center sm:px-5"
       >
         <div className="flex min-w-0 items-start gap-2.5">
-          <Info size={16} className="mt-0.5 shrink-0 text-[#E5B84B]" aria-hidden="true" />
-          <p className="m-0 leading-relaxed text-[#C9D3E5]">
-            <span className="font-semibold text-[#E5B84B]">Structural Scope Boundary:</span>{" "}
+          <Info size={16} className="mt-0.5 shrink-0 text-[var(--ink)]" aria-hidden="true" />
+          <p className="m-0 leading-relaxed text-[var(--ink-soft)]">
+            <span className="font-bold text-[var(--ink)]">Structural Scope Boundary:</span>{" "}
             Phase 5 Criticality and Structural Vulnerability scores in [0, 100] reflect graph reach,
             centrality, and equal-weight supplier concentration proxies (1 / in_degree)—never
             failure probabilities or empirical spend shares.
@@ -250,35 +246,35 @@ export function RiskIntelligenceView({
                         label: "Downstream Reach",
                         weightLabel: "0.30",
                         value: selectedCritDetail.contrib_downstream_reach,
-                        color: "#38BDF8",
+                        color: NB_RISK_COLORS.moderate,
                       },
                       {
                         id: "unbuf",
                         label: "Non-Resilient Downstream",
                         weightLabel: "0.25",
                         value: selectedCritDetail.contrib_non_resilient_downstream,
-                        color: "#E5484D",
+                        color: NB_RISK_COLORS.critical,
                       },
                       {
                         id: "pr",
                         label: "Reverse PageRank Influence",
                         weightLabel: "0.20",
                         value: selectedCritDetail.contrib_reverse_pagerank,
-                        color: "#3DD68C",
+                        color: NB_RISK_COLORS.low,
                       },
                       {
                         id: "betw",
                         label: "Chokepoint Betweenness",
                         weightLabel: "0.15",
                         value: selectedCritDetail.contrib_betweenness,
-                        color: "#E5B84B",
+                        color: NB_THEME.accent,
                       },
                       {
                         id: "depth",
                         label: "Max Cascade Depth",
                         weightLabel: "0.10",
                         value: selectedCritDetail.contrib_cascade_depth,
-                        color: "#A78BFA",
+                        color: NB_THEME.accent2,
                       },
                     ]
                   : []
@@ -289,26 +285,26 @@ export function RiskIntelligenceView({
           {/* SECTION 8 — SUPPLIER RISK DIRECTORY */}
           <section
             aria-label="Supplier Criticality Ranking Table"
-            className="executive-panel executive-panel-gold flex flex-col gap-3 rounded-xl p-4 sm:p-5"
+            className="nb-panel flex flex-col gap-3 p-4 sm:p-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A335C]/90 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
               <div>
-                <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                <h2 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)] sm:text-base">
                   Supplier Risk Directory
                 </h2>
-                <p className="mt-0.5 mb-0 text-xs text-[#879AB8]">
+                <p className="mt-0.5 mb-0 text-xs text-[var(--ink-soft)]">
                   Phase 5 explainable structural criticality rankings &amp; cascade reachability
                 </p>
               </div>
-              <span className="font-mono text-xs tabular-nums text-[#E5B84B]">
+              <span className="font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
                 {sortedCritItems.length} suppliers
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-[#1A335C] bg-[#050C18]/75">
+            <div className="nb-panel overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#1A335C] bg-[#071326] text-[11px] font-semibold tracking-wide text-[#E5B84B]">
+                  <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold tracking-wide text-[var(--ink)] uppercase">
                     <th className="px-3.5 py-2.5">Rank</th>
                     <th className="px-3.5 py-2.5">Supplier</th>
                     <th className="px-3.5 py-2.5 text-right">Score</th>
@@ -320,7 +316,7 @@ export function RiskIntelligenceView({
                     <th className="px-3.5 py-2.5">Rationale</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1A335C]/70">
+                <tbody className="divide-y divide-[var(--ink)]/20">
                   {pagedCritItems.map((c) => {
                     const isSelected = selectedCritDetail?.company_id === c.company_id;
                     return (
@@ -328,11 +324,11 @@ export function RiskIntelligenceView({
                         key={c.company_id}
                         className={
                           isSelected
-                            ? "bg-[#E5B84B]/12"
-                            : "transition-colors hover:bg-sky-400/[0.05]"
+                            ? "bg-[var(--surface-alt)]"
+                            : "transition-colors hover:bg-[var(--surface-alt)]"
                         }
                       >
-                        <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#879AB8]">
+                        <td className="px-3.5 py-2.5 font-mono tabular-nums text-[var(--ink-muted)]">
                           #{c.criticality_rank}
                         </td>
                         <td className="px-3.5 py-2.5">
@@ -342,30 +338,30 @@ export function RiskIntelligenceView({
                               loadCriticalityBreakdown(c.company_id);
                               onInspectCompany(c.company_id);
                             }}
-                            className="text-left font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                            className="text-left font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                           >
                             {c.company_name}
                           </button>
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums text-[#F8F4EA]">
+                        <td className="px-3.5 py-2.5 text-right font-mono font-bold tabular-nums text-[var(--ink)]">
                           {c.supplier_criticality_score.toFixed(2)}
                         </td>
                         <td className="px-3.5 py-2.5">
                           <StatusBadge label={c.criticality_category} showIcon={false} />
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#DDE6F3]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink)]">
                           {c.out_degree}
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#DDE6F3] whitespace-nowrap">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink)] whitespace-nowrap">
                           {c.downstream_reachable_count} ({c.downstream_reachability_pct.toFixed(1)}%)
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#C9D3E5]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-soft)]">
                           {c.max_cascade_depth}
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#C9D3E5]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-soft)]">
                           {c.non_resilient_downstream_count}
                         </td>
-                        <td className="max-w-sm px-3.5 py-2.5 text-[#B8C7DD]">
+                        <td className="max-w-sm px-3.5 py-2.5 text-[var(--ink-soft)]">
                           {c.criticality_explanation}
                         </td>
                       </tr>
@@ -422,28 +418,28 @@ export function RiskIntelligenceView({
                         label: "Unbuffered Exposure",
                         weightLabel: "0.35",
                         value: selectedVulnDetail.contrib_unbuffered_exposure,
-                        color: "#E5484D",
+                        color: NB_RISK_COLORS.critical,
                       },
                       {
                         id: "v-conc",
                         label: "Supplier Concentration Proxy",
                         weightLabel: "0.25",
                         value: selectedVulnDetail.contrib_supplier_concentration,
-                        color: "#E5B84B",
+                        color: NB_THEME.accent,
                       },
                       {
                         id: "v-up",
                         label: "Upstream Exposure",
                         weightLabel: "0.20",
                         value: selectedVulnDetail.contrib_upstream_exposure,
-                        color: "#38BDF8",
+                        color: NB_RISK_COLORS.moderate,
                       },
                       {
                         id: "v-crit",
                         label: "Criticality Spillover",
                         weightLabel: "0.20",
                         value: selectedVulnDetail.contrib_criticality_spillover,
-                        color: "#A78BFA",
+                        color: NB_THEME.accent2,
                       },
                     ]
                   : []
@@ -454,27 +450,27 @@ export function RiskIntelligenceView({
           {/* STRUCTURAL VULNERABILITY DIRECTORY TABLE */}
           <section
             aria-label="Structural Vulnerability Ranking Table"
-            className="executive-panel executive-panel-gold flex flex-col gap-3 rounded-xl p-4 sm:p-5"
+            className="nb-panel flex flex-col gap-3 p-4 sm:p-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A335C]/90 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
               <div>
-                <h2 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                <h2 className="font-display m-0 text-sm font-bold tracking-[0.01em] text-[var(--ink)] sm:text-base">
                   Structural Vulnerability Directory
                 </h2>
-                <p className="mt-0.5 mb-0 text-xs text-[#879AB8]">
+                <p className="mt-0.5 mb-0 text-xs text-[var(--ink-soft)]">
                   Ranks upstream exposure frequency, inverse recorded supplier concentration (1 /
                   in_degree), and criticality spillover
                 </p>
               </div>
-              <span className="font-mono text-xs tabular-nums text-[#E5B84B]">
+              <span className="font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
                 {sortedVulnItems.length} companies
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-[#1A335C] bg-[#050C18]/75">
+            <div className="nb-panel overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#1A335C] bg-[#071326] text-[11px] font-semibold tracking-wide text-[#E5B84B]">
+                  <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold tracking-wide text-[var(--ink)] uppercase">
                     <th className="px-3.5 py-2.5">Rank</th>
                     <th className="px-3.5 py-2.5">Company</th>
                     <th className="px-3.5 py-2.5 text-right">Score</th>
@@ -486,7 +482,7 @@ export function RiskIntelligenceView({
                     <th className="px-3.5 py-2.5">Rationale</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1A335C]/70">
+                <tbody className="divide-y divide-[var(--ink)]/20">
                   {pagedVulnItems.map((v) => {
                     const isSelected = selectedVulnDetail?.company_id === v.company_id;
                     return (
@@ -494,11 +490,11 @@ export function RiskIntelligenceView({
                         key={v.company_id}
                         className={
                           isSelected
-                            ? "bg-[#E5B84B]/12"
-                            : "transition-colors hover:bg-sky-400/[0.05]"
+                            ? "bg-[var(--surface-alt)]"
+                            : "transition-colors hover:bg-[var(--surface-alt)]"
                         }
                       >
-                        <td className="px-3.5 py-2.5 font-mono tabular-nums text-[#879AB8]">
+                        <td className="px-3.5 py-2.5 font-mono tabular-nums text-[var(--ink-muted)]">
                           #{v.vulnerability_rank}
                         </td>
                         <td className="px-3.5 py-2.5">
@@ -508,30 +504,30 @@ export function RiskIntelligenceView({
                               loadVulnerabilityBreakdown(v.company_id);
                               onInspectCompany(v.company_id);
                             }}
-                            className="text-left font-medium text-[#F8F4EA] underline decoration-[#284C85] underline-offset-4 transition-colors hover:text-[#E5B84B] hover:decoration-[#E5B84B]"
+                            className="text-left font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 transition-colors hover:bg-[var(--accent)]"
                           >
                             {v.company_name}
                           </button>
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums text-[#F8F4EA]">
+                        <td className="px-3.5 py-2.5 text-right font-mono font-bold tabular-nums text-[var(--ink)]">
                           {v.structural_vulnerability_score.toFixed(2)}
                         </td>
                         <td className="px-3.5 py-2.5">
                           <StatusBadge label={v.vulnerability_category} showIcon={false} />
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#DDE6F3]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink)]">
                           {v.in_degree}
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#DDE6F3]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink)]">
                           {v.supplier_concentration_index.toFixed(2)}
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#C9D3E5]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-soft)]">
                           {v.upstream_exposure_count}
                         </td>
-                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#C9D3E5]">
+                        <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-soft)]">
                           {v.unbuffered_exposure_count}
                         </td>
-                        <td className="max-w-sm px-3.5 py-2.5 text-[#B8C7DD]">
+                        <td className="max-w-sm px-3.5 py-2.5 text-[var(--ink-soft)]">
                           {v.vulnerability_explanation}
                         </td>
                       </tr>

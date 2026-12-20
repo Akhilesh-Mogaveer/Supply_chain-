@@ -15,12 +15,12 @@ const CATEGORY_MAP: Record<string, Variant> = {
 };
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  teal: "bg-sky-400/10 text-sky-300 border-sky-400/25",
-  emerald: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
-  amber: "bg-amber-500/10 text-amber-300 border-amber-500/25",
-  crimson: "bg-rose-500/10 text-rose-300 border-rose-500/30",
-  iris: "bg-slate-800 text-slate-200 border-slate-700",
-  neutral: "bg-basalt text-slate-300 border-seam-strong",
+  teal: "bg-[var(--risk-moderate)] text-[var(--ink)] border-[var(--ink)]",
+  emerald: "bg-[var(--risk-low)] text-[var(--ink)] border-[var(--ink)]",
+  amber: "bg-[var(--risk-high)] text-[var(--ink)] border-[var(--ink)]",
+  crimson: "bg-[var(--risk-critical)] text-[var(--ink)] border-[var(--ink)]",
+  iris: "bg-[var(--accent-2)] text-[var(--paper)] border-[var(--ink)]",
+  neutral: "bg-[var(--risk-minimal)] text-[var(--ink)] border-[var(--ink)]",
 };
 
 interface StatusBadgeProps {
@@ -33,7 +33,7 @@ export function StatusBadge({ label, variant }: StatusBadgeProps) {
   const resolved = variant ?? CATEGORY_MAP[label] ?? "neutral";
   return (
     <span
-      className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${VARIANT_CLASSES[resolved]}`}
+      className={`inline-flex items-center rounded-[4px] border-2 px-2 py-0.5 font-mono text-[11px] font-bold uppercase whitespace-nowrap ${VARIANT_CLASSES[resolved]}`}
     >
       <span>{label}</span>
     </span>

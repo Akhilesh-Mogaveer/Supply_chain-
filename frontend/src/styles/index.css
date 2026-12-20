@@ -1,79 +1,82 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-industrial: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --color-abyss: #070C16;
-  --color-basalt: #0C1322;
-  --color-carbon: #11192B;
-  --color-graphite: #182338;
-  --color-seam: #1E293B;
-  --color-seam-strong: #334155;
-
-  --color-signal-teal: #38BDF8;
-  --color-signal-amber: #F59E0B;
-  --color-signal-crimson: #F43F5E;
-  --color-signal-emerald: #10B981;
-  --color-signal-iris: #94A3B8;
 }
 
 :root {
-  color-scheme: dark;
-  --bg-canvas: #070C16;
-  --bg-surface: #0C1322;
-  --bg-card: #11192B;
-  --bg-elevated: #182338;
-  --border-seam: #1E293B;
-  --border-strong: #334155;
-  --text-primary: #F1F5F9;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --accent-primary: #38BDF8;
-  --accent-teal: #38BDF8;
-  --accent-amber: #F59E0B;
-  --accent-crimson: #F43F5E;
-  --accent-emerald: #10B981;
-  --accent-iris: #94A3B8;
+  color-scheme: light;
+
+  --paper: #FFF8E7;
+  --surface: #FFFFFF;
+  --surface-alt: #FFF1C9;
+  --ink: #111111;
+  --ink-soft: #3D3D3D;
+  --ink-muted: #6B6B6B;
+  --accent: #FFD23F;
+  --accent-2: #6C5CE7;
+
+  --risk-critical: #FF4D5E;
+  --risk-high: #FF9F1C;
+  --risk-moderate: #4D9DFF;
+  --risk-low: #2ED47A;
+  --risk-minimal: #B8B8B8;
+
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 5px 5px 0 var(--ink);
+  --shadow-lg: 8px 8px 0 var(--ink);
+  --border: 2px solid var(--ink);
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
   --ease-atlas: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #293751 #070C16;
+  scrollbar-color: var(--ink) var(--paper);
   scrollbar-width: thin;
 }
 
 body {
   margin: 0;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
-  caret-color: var(--accent-primary);
+  caret-color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-caps: normal;
+  text-transform: none;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070C16;
+  background: var(--paper);
+  border: var(--border);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #233048;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #334769;
+  background: var(--ink);
+  border: var(--border);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 3px solid var(--accent-2);
   outline-offset: 2px;
 }
 
@@ -81,124 +84,169 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Standardized solid card surfaces */
-.cosmic-glass-panel {
-  background-color: var(--bg-card);
+/* ============================================================================
+   NEO-BRUTALISM SURFACES & CONTROLS
+   ============================================================================ */
+
+.nb-panel {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  border-radius: 0;
 }
 
-.cosmic-glass-tile {
-  background-color: var(--bg-surface);
+.nb-panel-alt {
+  background: var(--surface-alt);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 0;
 }
 
-/* Landing page cinematic entrance & scroll animations */
-@keyframes hero-clip-reveal {
+.nb-tile {
+  background: var(--surface-alt);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 0;
+}
+
+.nb-well {
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.nb-button {
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 6px;
+  transition: transform 80ms, box-shadow 80ms;
+}
+
+.nb-button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nb-button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.nb-input {
+  border: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nb-input:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.nb-button-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.nb-surface-alt {
+  background: var(--surface-alt);
+}
+
+.nb-surface-accent-soft {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+}
+
+.nb-hero-grid {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.nb-hero-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+/* ============================================================================
+   LANDING PAGE TRANSLATE + FADE REVEALS & SVG DIAGRAM TRANSITIONS (400ms)
+   ============================================================================ */
+
+@keyframes hero-fade-rise {
   0% {
     opacity: 0;
-    clip-path: inset(-14% 100% -14% 0);
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   100% {
     opacity: 1;
-    clip-path: inset(-14% -6% -14% 0);
     transform: translateY(0);
   }
 }
 
-@keyframes hero-line-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(110%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-cta-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(20px) scale(0.94);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.hero-clip-word {
-  display: inline-block;
-  animation: hero-clip-reveal 720ms var(--ease-atlas) both;
-  will-change: clip-path, transform, opacity;
-}
-
-.hero-line-rise {
-  animation: hero-line-rise 680ms var(--ease-atlas) both;
-  will-change: transform, opacity;
-}
-
+.hero-clip-word,
+.hero-line-rise,
 .hero-cta-rise {
-  animation: hero-cta-rise 680ms var(--ease-atlas) both;
+  display: inline-block;
+  animation: hero-fade-rise 400ms var(--ease-atlas) both;
   will-change: transform, opacity;
 }
 
-/* Scroll-triggered reveals (one-shot via IntersectionObserver) */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(24px) scale(0.975);
-  transition: opacity 700ms var(--ease-atlas),
-    transform 700ms var(--ease-atlas);
-  will-change: opacity, transform;
+.hero-line-rise,
+.hero-cta-rise {
+  display: block;
 }
 
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.methodology-card-reveal {
-  opacity: 0;
-  transform: translateY(35px) scale(0.96);
-  transition: opacity 720ms var(--ease-atlas),
-    transform 720ms var(--ease-atlas);
-  will-change: opacity, transform;
-}
-
-.methodology-card-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.module-card-reveal {
-  opacity: 0;
-  transform: translateY(30px) scale(0.95);
-  transition: opacity 680ms var(--ease-atlas),
-    transform 680ms var(--ease-atlas);
-  will-change: opacity, transform;
-}
-
-.module-card-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
+/* Scroll-triggered reveals (simple translate + fade, 400ms, no clip-path glow) */
+.scroll-reveal,
+.methodology-card-reveal,
+.module-card-reveal,
 .clip-mask-reveal {
   opacity: 0;
-  clip-path: inset(-16% 100% -16% 0);
-  transform: translateY(14px);
-  transition: clip-path 860ms var(--ease-atlas),
-    transform 860ms var(--ease-atlas),
-    opacity 620ms ease-out;
-  will-change: clip-path, transform, opacity;
+  transform: translateY(16px);
+  transition: opacity 400ms var(--ease-atlas), transform 400ms var(--ease-atlas);
+  will-change: opacity, transform;
 }
 
+.scroll-reveal.is-visible,
+.methodology-card-reveal.is-visible,
+.module-card-reveal.is-visible,
 .clip-mask-reveal.is-visible {
   opacity: 1;
-  clip-path: inset(-16% -6% -16% 0);
   transform: translateY(0);
 }
 
-/* Disruption graph node scale-in & pulse animations */
+.nb-stagger-1 { transition-delay: 60ms; animation-delay: 60ms; }
+.nb-stagger-2 { transition-delay: 120ms; animation-delay: 120ms; }
+.nb-stagger-3 { transition-delay: 180ms; animation-delay: 180ms; }
+.nb-stagger-4 { transition-delay: 240ms; animation-delay: 240ms; }
+.nb-stagger-5 { transition-delay: 300ms; animation-delay: 300ms; }
+.nb-stagger-6 { transition-delay: 360ms; animation-delay: 360ms; }
+.nb-stagger-7 { transition-delay: 420ms; animation-delay: 420ms; }
+
+/* Disruption diagram progressive transitions & stage progress bar */
+.nb-edge-draw {
+  transition: stroke-dashoffset 400ms var(--ease-atlas);
+}
+
+.nb-node-shape {
+  transition: fill 250ms ease, stroke 250ms ease;
+}
+
+.nb-progress-0 { width: 0%; }
+.nb-progress-1 { width: 25%; }
+.nb-progress-2 { width: 50%; }
+.nb-progress-3 { width: 75%; }
+
 @keyframes supply-edge-flow {
   0% {
     stroke-dashoffset: 32;
@@ -208,412 +256,43 @@ body {
   }
 }
 
-@keyframes supply-node-ring {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.96);
-  }
-  70% {
-    opacity: 0.14;
-    transform: scale(1.28);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.34);
-  }
-}
-
 .graph-node-reveal {
-  transform-box: fill-box;
-  transform-origin: center;
   opacity: 0;
-  transform: scale(0.78);
-  transition: opacity 550ms var(--ease-atlas),
-    transform 550ms var(--ease-atlas),
-    fill 420ms ease-out,
-    stroke 420ms ease-out;
+  transform: translateY(8px);
+  transition: opacity 400ms var(--ease-atlas), transform 400ms var(--ease-atlas);
 }
 
 .graph-node-reveal.is-visible {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0);
 }
 
 .animate-edge-flow {
   animation: supply-edge-flow 1.8s linear infinite;
 }
 
-.animate-node-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: supply-node-ring 2.6s var(--ease-atlas) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  /* Keep SupplySight landing reveal, graph flow, and hover transitions active
-     with restrained easing so users with OS desktop animations disabled still
-     experience smooth, non-jarring interface and topology animations. */
+  .nb-button {
+    transition: none;
+  }
+  .nb-button:hover:not(:disabled),
+  .nb-button:active:not(:disabled) {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
   .hero-clip-word,
   .hero-line-rise,
   .hero-cta-rise {
-    animation-duration: 620ms;
+    animation-duration: 300ms;
   }
-  .executive-kpi-card,
-  .executive-kpi-card::before,
-  .executive-panel-gold::before,
-  .executive-panel-gold-bright,
-  .executive-panel-gold-bright::before {
-    animation: none !important;
-    transition: border-color 180ms ease, box-shadow 180ms ease !important;
+  .scroll-reveal,
+  .methodology-card-reveal,
+  .module-card-reveal,
+  .clip-mask-reveal,
+  .graph-node-reveal {
+    transition-duration: 200ms;
   }
-  .executive-kpi-card:hover,
-  .executive-kpi-card:hover .executive-kpi-icon {
-    transform: none !important;
-  }
-}
-
-/* ============================================================================
-   UNIFIED NEO-CLASSICAL MIDNIGHT-NAVY & GOLD CONSOLE THEME
-   ============================================================================ */
-
-.steampunk-console {
-  --color-abyss: #050c18;
-  --color-basalt: #081326;
-  --color-carbon: #0b1931;
-  --color-graphite: #112445;
-  --color-seam: #1a335c;
-  --color-seam-strong: #284c85;
-  --color-signal-teal: #38bdf8;
-  --color-slate-100: #f8f4ea;
-  --color-slate-200: #dde6f3;
-  --color-slate-300: #b8c7dd;
-  --color-slate-400: #879ab8;
-  --color-slate-500: #5c7194;
-
-  --bg-canvas: #050c18;
-  --bg-surface: #081326;
-  --bg-card: #0b1931;
-  --bg-elevated: #112445;
-  --border-seam: #1a335c;
-  --border-strong: #284c85;
-  --text-primary: #f8f4ea;
-  --text-secondary: #b8c7dd;
-  --text-muted: #879ab8;
-  --accent-primary: #e5b84b;
-  --accent-teal: #38bdf8;
-  --gold-champagne: #f5d77f;
-  --gold-antique: #e5b84b;
-  --gold-border-subtle: rgba(229, 184, 75, 0.36);
-  --gold-border-bright: rgba(245, 215, 127, 0.58);
-  --gold-glow-ambient: rgba(229, 184, 75, 0.12);
-  --gold-glow-hover: rgba(245, 215, 127, 0.24);
-
-  background-color: #050c18;
-  color: #f8f4ea;
-  caret-color: #e5b84b;
-  accent-color: #e5b84b;
-  scrollbar-color: #254373 #050c18;
-}
-
-.steampunk-console :focus-visible {
-  outline: 2px solid #e5b84b;
-  outline-offset: 2px;
-}
-
-.steampunk-console ::-webkit-scrollbar-track {
-  background: #050c18;
-}
-
-.steampunk-console ::-webkit-scrollbar-thumb {
-  background: #1f3b66;
-  border: 1px solid #0b1931;
-}
-
-.steampunk-console ::-webkit-scrollbar-thumb:hover {
-  background: #2f558e;
-}
-
-.font-industrial {
-  font-family: var(--font-industrial);
-  letter-spacing: 0.025em;
-}
-
-.steampunk-bg {
-  background-color: #050c18;
-  background-image:
-    radial-gradient(ellipse 80% 38% at 52% 0%, rgba(56, 189, 248, 0.09), transparent 64%),
-    radial-gradient(circle at 86% 14%, rgba(229, 184, 75, 0.07), transparent 40%),
-    radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.05), transparent 42%);
-}
-
-.steampunk-panel {
-  position: relative;
-  background: linear-gradient(180deg, rgba(14, 30, 58, 0.90) 0%, rgba(8, 19, 38, 0.96) 100%);
-  border-color: rgba(40, 76, 133, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(229, 184, 75, 0.14),
-    0 10px 26px rgba(2, 6, 16, 0.48);
-  backdrop-filter: blur(10px);
-}
-
-.steampunk-well {
-  background-color: #061020;
-  box-shadow:
-    inset 0 2px 6px rgba(2, 6, 16, 0.65),
-    0 1px 0 rgba(229, 184, 75, 0.08);
-}
-
-.steampunk-console .cosmic-glass-panel {
-  background: linear-gradient(180deg, rgba(14, 30, 58, 0.90) 0%, rgba(8, 19, 38, 0.96) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(229, 184, 75, 0.14),
-    0 8px 22px rgba(2, 6, 16, 0.44);
-}
-
-.steampunk-console .cosmic-glass-tile {
-  background-color: #061020;
-  box-shadow: inset 0 1px 4px rgba(2, 6, 16, 0.55);
-}
-
-.steampunk-console section.bg-carbon,
-.steampunk-console section.border-seam {
-  box-shadow:
-    inset 0 1px 0 rgba(229, 184, 75, 0.12),
-    0 8px 20px rgba(2, 6, 16, 0.42);
-}
-
-.steampunk-console header h1,
-.steampunk-console main h2,
-.steampunk-console main h3 {
-  font-family: var(--font-industrial);
-  letter-spacing: 0.02em;
-  color: #f8f4ea;
-}
-
-/* ============================================================================
-   EXECUTIVE INTELLIGENCE COMMAND THEME (scoped to .executive-command-console)
-   Deep midnight navy, dark blue glass surfaces, warm gold & cyan accents.
-   Strictly isolated from other console views.
-   ============================================================================ */
-
-.executive-command-console {
-  --color-abyss: #050c18;
-  --color-basalt: #081326;
-  --color-carbon: #0b1931;
-  --color-graphite: #112445;
-  --color-seam: #1a335c;
-  --color-seam-strong: #284c85;
-  --color-signal-teal: #38bdf8;
-  --color-slate-100: #f8f4ea;
-  --color-slate-200: #dde6f3;
-  --color-slate-300: #b8c7dd;
-  --color-slate-400: #879ab8;
-  --color-slate-500: #5c7194;
-
-  --bg-canvas: #050c18;
-  --bg-surface: #081326;
-  --bg-card: #0b1931;
-  --bg-elevated: #112445;
-  --border-seam: #1a335c;
-  --border-strong: #284c85;
-  --text-primary: #f8f4ea;
-  --text-secondary: #b8c7dd;
-  --text-muted: #879ab8;
-  --accent-primary: #e5b84b;
-  --accent-teal: #38bdf8;
-  --gold-champagne: #f5d77f;
-  --gold-antique: #e5b84b;
-  --gold-border-subtle: rgba(229, 184, 75, 0.36);
-  --gold-border-bright: rgba(245, 215, 127, 0.58);
-  --gold-glow-ambient: rgba(229, 184, 75, 0.12);
-  --gold-glow-hover: rgba(245, 215, 127, 0.24);
-
-  background-color: #050c18;
-  background-image:
-    radial-gradient(ellipse 80% 38% at 52% 0%, rgba(56, 189, 248, 0.10), transparent 64%),
-    radial-gradient(circle at 86% 14%, rgba(229, 184, 75, 0.08), transparent 40%),
-    radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.06), transparent 42%);
-  color: #f8f4ea;
-  caret-color: #e5b84b;
-  accent-color: #e5b84b;
-  scrollbar-color: #254373 #050c18;
-}
-
-.executive-command-console :focus-visible {
-  outline: 2px solid #e5b84b;
-  outline-offset: 2px;
-}
-
-.executive-command-console ::-webkit-scrollbar-track {
-  background: #050c18;
-}
-
-.executive-command-console ::-webkit-scrollbar-thumb {
-  background: #1f3b66;
-  border: 1px solid #0b1931;
-}
-
-.executive-command-console ::-webkit-scrollbar-thumb:hover {
-  background: #2f558e;
-}
-
-@property --gold-edge-angle {
-  syntax: "<angle>";
-  initial-value: 115deg;
-  inherits: false;
-}
-
-@keyframes goldEdgeSweep {
-  0% {
-    --gold-edge-angle: 115deg;
-  }
-  100% {
-    --gold-edge-angle: 475deg;
-  }
-}
-
-.executive-panel {
-  position: relative;
-  background: linear-gradient(180deg, rgba(14, 30, 58, 0.90) 0%, rgba(8, 19, 38, 0.96) 100%);
-  border: 1px solid rgba(40, 76, 133, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(229, 184, 75, 0.16),
-    inset 0 0 24px rgba(56, 189, 248, 0.03),
-    0 12px 30px rgba(2, 6, 16, 0.52);
-  backdrop-filter: blur(12px);
-  transition: border-color 240ms ease, box-shadow 240ms ease;
-}
-
-.executive-panel-gold {
-  border-color: rgba(229, 184, 75, 0.38);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 215, 127, 0.24),
-    0 0 22px rgba(229, 184, 75, 0.11),
-    0 12px 30px rgba(2, 6, 16, 0.54);
-}
-
-.executive-panel-gold-bright {
-  border-color: rgba(229, 184, 75, 0.54);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 215, 127, 0.34),
-    0 0 28px rgba(229, 184, 75, 0.16),
-    0 14px 34px rgba(2, 6, 16, 0.58);
-}
-
-.executive-panel-gold::before,
-.executive-panel-gold-bright::before,
-.executive-kpi-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--gold-edge-angle),
-    rgba(229, 184, 75, 0.08) 0%,
-    rgba(245, 215, 127, 0.78) 10%,
-    rgba(229, 184, 75, 0.16) 22%,
-    transparent 45%,
-    rgba(245, 215, 127, 0.48) 64%,
-    rgba(229, 184, 75, 0.12) 76%,
-    transparent 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: goldEdgeSweep 8.5s linear infinite;
-}
-
-.executive-control-gold {
-  border: 1px solid rgba(229, 184, 75, 0.34);
-  background-color: rgba(6, 16, 32, 0.94);
-  box-shadow: inset 0 1px 0 rgba(245, 215, 127, 0.10), 0 0 10px rgba(229, 184, 75, 0.06);
-  transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    background-color 220ms ease,
-    color 220ms ease;
-}
-
-.executive-control-gold:hover:not(:disabled),
-.executive-control-gold:focus-visible {
-  border-color: rgba(245, 215, 127, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 215, 127, 0.24),
-    0 0 14px rgba(229, 184, 75, 0.20);
-}
-
-.executive-kpi-card {
-  position: relative;
-  background: linear-gradient(160deg, rgba(16, 35, 67, 0.92) 0%, rgba(9, 21, 43, 0.96) 100%);
-  border: 1px solid rgba(229, 184, 75, 0.38);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 215, 127, 0.24),
-    0 0 16px rgba(229, 184, 75, 0.10),
-    0 8px 22px rgba(2, 6, 16, 0.46);
-  backdrop-filter: blur(10px);
-  transition:
-    border-color 240ms ease,
-    box-shadow 240ms ease,
-    transform 240ms ease;
-}
-
-.executive-kpi-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(245, 215, 127, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 215, 127, 0.40),
-    0 0 28px rgba(229, 184, 75, 0.26),
-    0 14px 30px rgba(2, 6, 16, 0.62);
-}
-
-.executive-kpi-icon {
-  box-shadow:
-    inset 0 0 10px rgba(229, 184, 75, 0.18),
-    0 0 12px rgba(229, 184, 75, 0.16);
-  transition:
-    box-shadow 240ms ease,
-    filter 240ms ease,
-    transform 240ms ease;
-}
-
-.executive-kpi-card:hover .executive-kpi-icon {
-  box-shadow:
-    inset 0 0 14px rgba(245, 215, 127, 0.34),
-    0 0 18px rgba(245, 215, 127, 0.34);
-  filter: brightness(1.18);
-  transform: scale(1.04);
-}
-
-.executive-kpi-card-active {
-  border-color: rgba(245, 215, 127, 0.66);
-  box-shadow:
-    inset 0 1px 0 rgba(245, 215, 127, 0.38),
-    0 0 22px rgba(229, 184, 75, 0.20),
-    0 10px 26px rgba(2, 6, 16, 0.54);
-}
-
-.executive-command-console main h2,
-.executive-command-console main h3 {
-  font-family: var(--font-sans);
-  letter-spacing: -0.01em;
-  color: #f8f4ea;
-}
-
-/* Neo-classical serif heading accent strictly scoped to Network Explorer (Module 2) */
-.neoclassical-network-console header h1,
-.neoclassical-network-console main h2,
-.neoclassical-network-console main h3 {
-  font-family: var(--font-industrial);
-  letter-spacing: 0.02em;
-  color: #f8f4ea;
 }

@@ -995,7 +995,13 @@ describe("SCCS Enterprise Platform (Landing + Structural + Operational + Combine
       expect(screen.getByText("30 / 30")).toBeInTheDocument();
       expect(screen.getByText(/Four-Industry Pilot Coverage/i)).toBeInTheDocument();
       expect(screen.getByText("NVIDIA CORP")).toBeInTheDocument();
-      expect(screen.getAllByText(/Unknown \/ Unavailable/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText(/Unknown facility capacity/i)).toBeInTheDocument();
+      expect(
+        screen.queryByRole("region", {
+          name: /Real Operational Measurement Availability & Scenario Validation/i,
+        })
+      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/Analysis Key Takeaways/i)).not.toBeInTheDocument();
     });
 
     fireEvent.click(screen.getAllByRole("button", { name: /Combined Intelligence/i })[0]);

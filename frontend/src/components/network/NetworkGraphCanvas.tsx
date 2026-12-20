@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LocateFixed, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  NB_RISK_COLORS,
+  NB_THEME,
+  getRiskCategoryColor,
+} from "../../constants/theme";
 import type { GraphEdgeItem, GraphNodeItem } from "../../types/sccs";
 import {
   placeNonOverlappingLabels,
@@ -32,18 +37,7 @@ interface NetworkGraphCanvasProps {
 }
 
 function categoryColor(cat: string | null): string {
-  switch (cat) {
-    case "Critical":
-      return "#F43F5E";
-    case "High":
-      return "#F59E0B";
-    case "Moderate":
-      return "#38BDF8";
-    case "Low":
-      return "#10B981";
-    default:
-      return "#64748B";
-  }
+  return getRiskCategoryColor(cat ?? undefined);
 }
 
 function computeGraphLayout(
@@ -155,7 +149,6 @@ export function NetworkGraphCanvas({
   highlightIds,
   height = 540,
   variant = "default",
-  transparentBackground = false,
 }: NetworkGraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -224,9 +217,20 @@ export function NetworkGraphCanvas({
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(h * dpr);
 
+    const rootStyle =
+      typeof window !== "undefined" && typeof getComputedStyle === "function"
+        ? getComputedStyle(document.documentElement)
+        : null;
+    const paperColor = rootStyle?.getPropertyValue("--paper").trim() || NB_THEME.paper;
+    const accent2Color = rootStyle?.getPropertyValue("--accent-2").trim() || NB_THEME.accent2;
+
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, h);
+    if (typeof ctx.fillRect === "function") {
+      ctx.fillStyle = paperColor;
+      ctx.fillRect(0, 0, width, h);
+    }
 
     const cx = width / 2 + pan.x;
     const cy = h / 2 + pan.y;
@@ -241,13 +245,8 @@ export function NetworkGraphCanvas({
       const x2 = cx + dst.x * zoom;
       const y2 = cy + dst.y * zoom;
 
-      let stroke =
-        variant === "executive"
-          ? "rgba(56, 189, 248, 0.24)"
-          : variant === "cosmic"
-          ? "rgba(217, 155, 56, 0.25)"
-          : "rgba(184, 134, 65, 0.22)";
-      let lineWidth = variant === "cosmic" || variant === "executive" ? 0.95 : 0.85;
+      let stroke = "rgba(17, 17, 17, 0.22)";
+      let lineWidth = 1;
 
       if (simulationOverlay) {
         const srcIn =
@@ -259,21 +258,21 @@ export function NetworkGraphCanvas({
           simulationOverlay.indirectIds.has(dst.company_id);
         if (srcIn && dstExposed) {
           stroke = simulationOverlay.targetIds.has(src.company_id)
-            ? "rgba(245, 158, 11, 0.78)"
-            : "rgba(56, 189, 248, 0.62)";
-          lineWidth = 1.45;
+            ? "rgba(255, 159, 28, 0.9)"
+            : "rgba(77, 157, 255, 0.75)";
+          lineWidth = simulationOverlay.targetIds.has(src.company_id) ? 2 : 1.6;
         } else {
-          stroke = "rgba(71, 85, 105, 0.10)";
+          stroke = "rgba(17, 17, 17, 0.06)";
         }
       } else if (selectedCompanyId) {
         if (src.company_id === selectedCompanyId || dst.company_id === selectedCompanyId) {
           stroke =
             src.company_id === selectedCompanyId
-              ? "rgba(245, 158, 11, 0.84)"
-              : "rgba(56, 189, 248, 0.84)";
-          lineWidth = 1.65;
+              ? "rgba(255, 159, 28, 0.95)"
+              : "rgba(77, 157, 255, 0.95)";
+          lineWidth = 2.5;
         } else {
-          stroke = "rgba(100, 116, 139, 0.08)";
+          stroke = "rgba(17, 17, 17, 0.06)";
         }
       }
 
@@ -307,66 +306,55 @@ export function NetworkGraphCanvas({
 
       let fill = categoryColor(node.criticality_category);
       let radius = 3.8 + Math.min(7, Math.sqrt(node.total_degree + 1) * 1.15);
-      let alpha = 0.94;
-      let stroke = "#070B12";
-      let strokeW = 1.2;
+      if ((node.criticality_score ?? 0) >= 62) {
+        radius += 2;
+      }
+      let alpha = 1;
+      const stroke = NB_THEME.ink;
+      let strokeW = 2;
+      let isExposedSimNode = false;
+      let isUnbufferedSimNode = false;
 
       if (simulationOverlay) {
         if (simulationOverlay.targetIds.has(node.company_id)) {
-          fill = "#F43F5E";
+          fill = NB_RISK_COLORS.critical;
           radius = 10.5;
-          stroke = "#FFF1F2";
-          strokeW = 2.4;
+          strokeW = 3.5;
         } else if (simulationOverlay.directIds.has(node.company_id)) {
-          fill = "#F59E0B";
+          fill = NB_RISK_COLORS.high;
           radius = 7;
-          stroke = simulationOverlay.unbufferedIds.has(node.company_id)
-            ? "#FDA4AF"
-            : "#10B981";
-          strokeW = 1.8;
+          strokeW = 2;
+          isExposedSimNode = true;
+          isUnbufferedSimNode = simulationOverlay.unbufferedIds.has(node.company_id);
         } else if (simulationOverlay.indirectIds.has(node.company_id)) {
-          fill = "#38BDF8";
+          fill = NB_RISK_COLORS.moderate;
           radius = 6;
-          stroke = simulationOverlay.unbufferedIds.has(node.company_id)
-            ? "#FDA4AF"
-            : "#10B981";
-          strokeW = 1.6;
+          strokeW = 2;
+          isExposedSimNode = true;
+          isUnbufferedSimNode = simulationOverlay.unbufferedIds.has(node.company_id);
         } else {
-          alpha = 0.15;
+          alpha = 0.25;
           radius = 3.4;
         }
       } else if (highlightIds && highlightIds.size > 0) {
         if (!highlightIds.has(node.company_id)) {
-          alpha = 0.16;
+          alpha = 0.25;
         } else {
           radius += 1.5;
-          stroke = "#F1F5F9";
+          strokeW = 2.5;
         }
       } else if (selectedCompanyId && !connectedToSelected.has(node.company_id)) {
-        alpha = 0.2;
+        alpha = 0.25;
       }
 
-      if (node.company_id === selectedCompanyId) {
-        stroke = variant === "executive" ? "#E5B84B" : "#F1F5F9";
-        strokeW = 2.6;
+      const isSelected = node.company_id === selectedCompanyId;
+      if (isSelected) {
+        strokeW = 3.5;
         radius = Math.max(radius, 8.5);
         alpha = 1;
       }
 
       ctx.globalAlpha = alpha;
-      if (
-        variant === "executive" &&
-        alpha > 0.45 &&
-        (node.company_id === selectedCompanyId || (node.criticality_score ?? 0) >= 62)
-      ) {
-        ctx.beginPath();
-        ctx.arc(sx, sy, radius + 4.5, 0, Math.PI * 2);
-        ctx.fillStyle =
-          node.company_id === selectedCompanyId
-            ? "rgba(229, 184, 75, 0.24)"
-            : "rgba(56, 189, 248, 0.14)";
-        ctx.fill();
-      }
       ctx.beginPath();
       ctx.arc(sx, sy, radius, 0, Math.PI * 2);
       ctx.fillStyle = fill;
@@ -374,6 +362,30 @@ export function NetworkGraphCanvas({
       ctx.lineWidth = strokeW;
       ctx.strokeStyle = stroke;
       ctx.stroke();
+
+      if (isExposedSimNode) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius + 3.5, 0, Math.PI * 2);
+        ctx.lineWidth = 3;
+        if (isUnbufferedSimNode) {
+          if (typeof ctx.setLineDash === "function") ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = NB_THEME.ink;
+        } else {
+          ctx.strokeStyle = NB_RISK_COLORS.low;
+        }
+        ctx.stroke();
+        if (isUnbufferedSimNode && typeof ctx.setLineDash === "function") {
+          ctx.setLineDash([]);
+        }
+      }
+
+      if (isSelected) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius + 4, 0, Math.PI * 2);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = accent2Color;
+        ctx.stroke();
+      }
 
       if (alpha > 0.35) {
         circleObstacles.push({ id: node.company_id, sx, sy, radius });
@@ -400,13 +412,13 @@ export function NetworkGraphCanvas({
       ctx.globalAlpha = 1;
     }
 
-    ctx.font = "500 10.5px 'Public Sans', sans-serif";
+    ctx.font = "700 11px 'JetBrains Mono', 'Inter', monospace";
     const placedLabels = placeNonOverlappingLabels(
       labelCandidates,
       circleObstacles,
       width,
       h,
-      (t) => (typeof ctx.measureText === "function" ? ctx.measureText(t).width : t.length * 6.4)
+      (t) => (typeof ctx.measureText === "function" ? ctx.measureText(t).width : t.length * 6.8)
     );
 
     for (const lbl of placedLabels) {
@@ -420,17 +432,29 @@ export function NetworkGraphCanvas({
         ctx.beginPath();
         ctx.moveTo(startX, startY);
         ctx.lineTo(edgeX, edgeY);
-        ctx.strokeStyle = "rgba(241, 245, 249, 0.28)";
+        ctx.strokeStyle = "rgba(17, 17, 17, 0.45)";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
       if (typeof ctx.fillRect === "function") {
-        ctx.fillStyle = "rgba(7, 11, 18, 0.84)";
-        ctx.fillRect(lbl.boxX, lbl.boxY, lbl.boxW, lbl.boxH);
+        ctx.fillStyle = NB_THEME.surface;
+        ctx.strokeStyle = NB_THEME.ink;
+        ctx.lineWidth = 2;
+        if (typeof ctx.roundRect === "function") {
+          ctx.beginPath();
+          ctx.roundRect(lbl.boxX, lbl.boxY, lbl.boxW, lbl.boxH, 3);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.fillRect(lbl.boxX, lbl.boxY, lbl.boxW, lbl.boxH);
+          if (typeof ctx.strokeRect === "function") {
+            ctx.strokeRect(lbl.boxX, lbl.boxY, lbl.boxW, lbl.boxH);
+          }
+        }
       }
 
-      ctx.fillStyle = "#F1F5F9";
+      ctx.fillStyle = NB_THEME.ink;
       ctx.fillText(lbl.text, lbl.textX, lbl.textY);
       ctx.globalAlpha = 1;
     }
@@ -477,13 +501,7 @@ export function NetworkGraphCanvas({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-lg border ${
-        variant === "executive"
-          ? transparentBackground
-            ? "border-[#1A335C] bg-[#040A15]/45 backdrop-blur-[1px]"
-            : "border-[#1A335C] bg-[#040A15]"
-          : "border-seam bg-abyss"
-      }`}
+      className="nb-well relative w-full overflow-hidden"
       style={{ height }}
     >
 
@@ -529,25 +547,17 @@ export function NetworkGraphCanvas({
           type="button"
           aria-label="Zoom in network graph"
           onClick={() => setZoom((z) => Math.min(3.5, z * 1.2))}
-          className={
-            variant === "executive"
-              ? "executive-control-gold grid h-8 w-8 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
-              : "grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#E5B84B] hover:text-[#F5D77F]"
-          }
+          className="nb-button grid h-8 w-8 place-items-center !bg-[var(--surface)] hover:!bg-[var(--accent)]"
         >
-          <ZoomIn size={16} strokeWidth={1.5} aria-hidden="true" />
+          <ZoomIn size={16} strokeWidth={2} aria-hidden="true" />
         </button>
         <button
           type="button"
           aria-label="Zoom out network graph"
           onClick={() => setZoom((z) => Math.max(0.45, z * 0.85))}
-          className={
-            variant === "executive"
-              ? "executive-control-gold grid h-8 w-8 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
-              : "grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#E5B84B] hover:text-[#F5D77F]"
-          }
+          className="nb-button grid h-8 w-8 place-items-center !bg-[var(--surface)] hover:!bg-[var(--accent)]"
         >
-          <ZoomOut size={16} strokeWidth={1.5} aria-hidden="true" />
+          <ZoomOut size={16} strokeWidth={2} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -556,40 +566,34 @@ export function NetworkGraphCanvas({
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
-          className={
-            variant === "executive"
-              ? "executive-control-gold grid h-8 w-8 place-items-center rounded-md text-[#E5B84B] hover:text-[#F5D77F]"
-              : "grid h-8 w-8 place-items-center rounded-md border border-seam-strong bg-basalt text-slate-200 transition-colors duration-150 hover:border-[#E5B84B] hover:text-[#F5D77F]"
-          }
+          className="nb-button grid h-8 w-8 place-items-center !bg-[var(--surface)] hover:!bg-[var(--accent)]"
         >
-          <LocateFixed size={16} strokeWidth={1.5} aria-hidden="true" />
+          <LocateFixed size={16} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
       {hoveredNode ? (
         <div
-          className={`pointer-events-none absolute z-20 max-w-60 rounded-lg border px-3 py-2 text-xs shadow-lg ${
-            variant === "executive"
-              ? "border-[#E5B84B]/45 bg-[#050C18]/95"
-              : "border-seam-strong bg-abyss/95"
-          }`}
+          className="nb-panel-alt pointer-events-none absolute z-20 max-w-60 px-3 py-2 text-xs text-[var(--ink)]"
           style={{
             left: Math.min(hoveredNode.screenX + 12, Math.max(12, viewportWidth - 252)),
             top: Math.max(12, hoveredNode.screenY - 12),
           }}
         >
-          <div className="font-medium text-slate-100">
+          <div className="font-bold text-[var(--ink)]">
             {hoveredNode.node.company_name}{" "}
-            <span className="font-mono text-[#7C8CA4]">({hoveredNode.node.company_id})</span>
+            <span className="font-mono font-medium text-[var(--ink-muted)]">
+              ({hoveredNode.node.company_id})
+            </span>
           </div>
-          <div className="text-xs text-[#7C8CA4]">
+          <div className="text-xs text-[var(--ink-soft)]">
             {hoveredNode.node.sector ?? "Unknown sector"} · {hoveredNode.node.country ?? "—"}
           </div>
-          <div className="mt-1 font-mono text-xs tabular-nums text-[#A8B5C8]">
+          <div className="mt-1 font-mono text-xs tabular-nums text-[var(--ink-soft)]">
             Suppliers {hoveredNode.node.in_degree} · Customers {hoveredNode.node.out_degree}
           </div>
           {hoveredNode.node.criticality_score !== null ? (
-            <div className="font-mono text-xs tabular-nums text-slate-200">
+            <div className="font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
               Criticality {hoveredNode.node.criticality_score.toFixed(1)} · Vuln{" "}
               {hoveredNode.node.vulnerability_score?.toFixed(1) ?? "—"}
             </div>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { PieChart } from "lucide-react";
+import { NB_RISK_COLORS, NB_THEME } from "../../constants/theme";
 import type { CompanySummaryItem } from "../../types/sccs";
 
 interface RoleDistributionDonutProps {
@@ -14,30 +15,29 @@ interface RoleSlice {
 }
 
 const ROLE_COLORS: Record<string, string> = {
-  "Dual Hub & Intermediary": "#E5B84B",
-  "Critical Intermediary Chokepoint": "#F43F5E",
-  "Major Upstream Source Hub": "#38BDF8",
-  "Major Downstream Sink Hub": "#FB923C",
-  "Major Supplier / Distributor": "#22D3EE",
-  "Major Consumer / Integrator": "#A78BFA",
-  "Upstream Vendor": "#10B981",
-  "Downstream Customer": "#60A5FA",
-  "Balanced Node": "#FBBF24",
-  "Isolated Firm": "#64748B",
+  "Dual Hub & Intermediary": NB_THEME.accent,
+  "Critical Intermediary Chokepoint": NB_RISK_COLORS.critical,
+  "Major Upstream Source Hub": NB_RISK_COLORS.moderate,
+  "Major Downstream Sink Hub": NB_RISK_COLORS.high,
+  "Major Supplier / Distributor": NB_RISK_COLORS.low,
+  "Major Consumer / Integrator": NB_THEME.accent2,
+  "Upstream Vendor": NB_RISK_COLORS.low,
+  "Downstream Customer": NB_RISK_COLORS.moderate,
+  "Balanced Node": NB_THEME.accent,
+  "Isolated Firm": NB_RISK_COLORS.minimal,
 };
 
 const FALLBACK_COLORS = [
-  "#38BDF8",
-  "#E5B84B",
-  "#10B981",
-  "#F43F5E",
-  "#A78BFA",
-  "#FB923C",
-  "#22D3EE",
-  "#60A5FA",
-  "#FBBF24",
-  "#64748B",
+  NB_RISK_COLORS.moderate,
+  NB_THEME.accent,
+  NB_RISK_COLORS.low,
+  NB_RISK_COLORS.critical,
+  NB_THEME.accent2,
+  NB_RISK_COLORS.high,
+  NB_RISK_COLORS.minimal,
 ];
+
+const INK_STROKE = NB_THEME.ink;
 
 export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps) {
   const [hoveredRole, setHoveredRole] = useState<RoleSlice | null>(null);
@@ -62,8 +62,8 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
   }, [companies]);
 
   const totalCount = companies.length;
-  const radius = 56;
-  const strokeWidth = 18;
+  const radius = 54;
+  const strokeWidth = 20;
   const circumference = 2 * Math.PI * radius;
 
   const segments = useMemo(() => {
@@ -72,7 +72,7 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
       const arcLen = totalCount > 0 ? (slice.count / totalCount) * circumference : 0;
       const seg = {
         ...slice,
-        dashArray: `${Math.max(1.5, arcLen - 1.2)} ${circumference}`,
+        dashArray: `${Math.max(1.5, arcLen - 2.2)} ${circumference}`,
         dashOffset: -offset,
       };
       offset += arcLen;
@@ -83,17 +83,17 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
   return (
     <section
       aria-label="Company Role Distribution"
-      className="executive-panel flex h-full min-w-0 flex-col justify-between gap-3 rounded-xl p-4 sm:p-5"
+      className="nb-panel flex h-full min-w-0 flex-col justify-between gap-3 p-4 sm:p-5"
     >
-      <header className="flex items-start justify-between gap-2 border-b border-[#1A335C]/90 pb-3">
+      <header className="flex items-start justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <PieChart size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
-            <h2 className="m-0 text-sm font-semibold tracking-tight text-[#F8F4EA]">
+            <PieChart size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+            <h2 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold tracking-[-0.02em] text-[var(--ink)]">
               Company Role Distribution
             </h2>
           </div>
-          <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+          <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
             {slices.length > 0
               ? `${slices.length} structural role classes across ${totalCount} firms`
               : "Topological structural role breakdown"}
@@ -101,32 +101,33 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
         </div>
 
         {hoveredRole ? (
-          <span className="shrink-0 rounded border border-[#E5B84B]/40 bg-[#E5B84B]/10 px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#E5B84B]">
+          <span className="shrink-0 rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[var(--ink)]">
             {hoveredRole.count} ({hoveredRole.pct.toFixed(1)}%)
           </span>
         ) : null}
       </header>
 
       {slices.length === 0 ? (
-        <div className="flex flex-1 items-center justify-center rounded-lg border border-[#1A335C]/60 bg-[#050C18]/60 p-6 text-xs text-[#879AB8]">
+        <div className="nb-well flex flex-1 items-center justify-center p-6 text-xs text-[var(--ink-muted)]">
           Structural role breakdown unavailable until company records load.
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-between gap-3">
-          {/* Donut Ring */}
-          <div className="relative flex h-[132px] w-[132px] shrink-0 items-center justify-center">
+          {/* Donut Ring in Paper Well */}
+          <div className="nb-well relative flex h-[142px] w-[142px] shrink-0 items-center justify-center">
             <svg
               viewBox="0 0 152 152"
               className="h-[132px] w-[132px] -rotate-90"
               role="img"
               aria-label={`Company role distribution across ${slices.length} structural classes (${totalCount} companies)`}
             >
+              {/* Ink base ring produces 2px ink separators between dasharray segments */}
               <circle
                 cx="76"
                 cy="76"
                 r={radius}
                 fill="none"
-                stroke="#0B1931"
+                stroke={INK_STROKE}
                 strokeWidth={strokeWidth}
               />
               {segments.map((seg) => {
@@ -139,10 +140,10 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
                     r={radius}
                     fill="none"
                     stroke={seg.color}
-                    strokeWidth={isActive ? strokeWidth + 3 : strokeWidth}
+                    strokeWidth={isActive ? strokeWidth - 2 : strokeWidth - 4}
                     strokeDasharray={seg.dashArray}
                     strokeDashoffset={seg.dashOffset}
-                    opacity={hoveredRole && !isActive ? 0.38 : 0.95}
+                    opacity={hoveredRole && !isActive ? 0.45 : 1}
                     className="cursor-pointer transition-all duration-150"
                     tabIndex={0}
                     aria-label={`${seg.role}: ${seg.count} companies (${seg.pct.toFixed(1)}%)`}
@@ -153,18 +154,34 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
                   />
                 );
               })}
+              <circle
+                cx="76"
+                cy="76"
+                r={radius + strokeWidth / 2}
+                fill="none"
+                stroke={INK_STROKE}
+                strokeWidth={2}
+              />
+              <circle
+                cx="76"
+                cy="76"
+                r={radius - strokeWidth / 2}
+                fill="none"
+                stroke={INK_STROKE}
+                strokeWidth={2}
+              />
             </svg>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-mono text-xl font-bold tabular-nums text-[#F8F4EA]">
+              <span className="font-mono text-xl font-bold tabular-nums text-[var(--ink)]">
                 {hoveredRole ? hoveredRole.count : totalCount}
               </span>
-              <span className="max-w-[76px] truncate text-[10px] font-medium text-[#879AB8]">
+              <span className="max-w-[76px] truncate font-mono text-[11px] font-bold text-[var(--ink)]">
                 {hoveredRole ? `${hoveredRole.pct.toFixed(1)}%` : "Companies"}
               </span>
             </div>
           </div>
 
-          {/* All Role Classes Legend (Full readable names, no truncation hiding classes) */}
+          {/* All Role Classes Legend */}
           <ul className="m-0 grid w-full list-none grid-cols-1 gap-x-2.5 gap-y-1 p-0 sm:grid-cols-2">
             {slices.map((slice) => {
               const isActive = hoveredRole?.role === slice.role;
@@ -176,23 +193,27 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
                     onMouseLeave={() => setHoveredRole(null)}
                     onFocus={() => setHoveredRole(slice)}
                     onBlur={() => setHoveredRole(null)}
-                    className={`flex w-full items-center justify-between gap-1.5 rounded-md px-2 py-1 text-left text-[11px] transition-colors ${
-                      isActive ? "bg-sky-400/12 text-[#F8F4EA]" : "hover:bg-sky-400/[0.06]"
+                    className={`flex w-full items-center justify-between gap-1.5 border-2 px-2 py-1 text-left font-mono text-[11px] text-[var(--ink)] transition-colors ${
+                      isActive
+                        ? "border-[var(--ink)] bg-[var(--accent)] font-bold"
+                        : "border-transparent hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-1.5">
                       <span
-                        className="h-2 w-2 shrink-0 rounded-xs"
+                        className="h-2.5 w-2.5 shrink-0 border-2 border-[var(--ink)]"
                         style={{ backgroundColor: slice.color }}
                         aria-hidden="true"
                       />
-                      <span className="truncate text-[#C9D3E5]" title={slice.role}>
+                      <span className="truncate font-sans text-[11px] font-medium" title={slice.role}>
                         {slice.role}
                       </span>
                     </span>
-                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#F8F4EA]">
+                    <span className="shrink-0 font-mono text-[11px] font-bold tabular-nums text-[var(--ink)]">
                       {slice.count}{" "}
-                      <span className="text-[#879AB8]">({slice.pct.toFixed(1)}%)</span>
+                      <span className="font-normal text-[var(--ink-soft)]">
+                        ({slice.pct.toFixed(1)}%)
+                      </span>
                     </span>
                   </button>
                 </li>
@@ -203,9 +224,9 @@ export function RoleDistributionDonut({ companies }: RoleDistributionDonutProps)
       )}
 
       {hoveredRole ? (
-        <div className="rounded-md border border-[#1A335C] bg-[#050C18]/75 px-3 py-1.5 text-[11px] text-[#C9D3E5]">
-          <span className="font-semibold text-[#E5B84B]">{hoveredRole.role}</span>:{" "}
-          {hoveredRole.count} firms ({hoveredRole.pct.toFixed(1)}% of recorded companies)
+        <div className="border-2 border-[var(--ink)] bg-[var(--surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--ink)] shadow-[var(--shadow-sm)]">
+          <span className="font-bold">{hoveredRole.role}</span>: {hoveredRole.count} firms (
+          {hoveredRole.pct.toFixed(1)}% of recorded companies)
         </div>
       ) : null}
     </section>

@@ -6,6 +6,7 @@ import type {
   ScenarioRiskComparisonItem,
 } from "../../types/sccs";
 import { HorizontalBarChart } from "../charts/HorizontalBarChart";
+import { ErrorState, LoadingSkeleton } from "../common/AsyncStates";
 import { MetricReadout } from "../common/KpiCard";
 
 interface ScenarioIntelligenceViewProps {
@@ -73,20 +74,20 @@ export function ScenarioIntelligenceView({
   };
 
   return (
-    <div className="flex flex-col gap-5 text-[#F8F4EA]">
+    <div className="flex flex-col gap-5 text-[var(--ink)]">
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricReadout
           label="Curated scenarios"
           value={recommended.length}
           hint="Deduplicated multi-supplier benchmarks"
-          icon={<ClipboardCheck size={18} strokeWidth={1.65} aria-hidden="true" />}
+          icon={<ClipboardCheck size={18} strokeWidth={1.9} aria-hidden="true" />}
           accentColor="gold"
         />
         <MetricReadout
           label="Compared scenarios"
           value={comparison.length}
           hint={typeFilter === "all" ? "All scenarios" : "Multi-supplier scenarios"}
-          icon={<Layers size={18} strokeWidth={1.65} aria-hidden="true" />}
+          icon={<Layers size={18} strokeWidth={1.9} aria-hidden="true" />}
           accentColor="gold"
         />
         <MetricReadout
@@ -94,44 +95,39 @@ export function ScenarioIntelligenceView({
           value={maxExposure}
           hint="Downstream firms in widest scenario"
           tone="crimson"
-          icon={<AlertTriangle size={18} strokeWidth={1.65} aria-hidden="true" />}
+          icon={<AlertTriangle size={18} strokeWidth={1.9} aria-hidden="true" />}
           accentColor="crimson"
         />
         <MetricReadout
           label="Peak multi-source overlap"
           value={maxOverlap}
           hint="Companies reached simultaneously by >=2 targets"
-          icon={<GitFork size={18} strokeWidth={1.65} aria-hidden="true" />}
+          icon={<GitFork size={18} strokeWidth={1.9} aria-hidden="true" />}
           accentColor="gold"
         />
       </section>
 
       {error ? (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
-        >
-          {error}
-        </div>
+        <ErrorState title="Scenario intelligence unavailable" message={error} />
       ) : loading ? (
-        <div className="h-60 animate-pulse rounded-xl border border-[#E5B84B]/25 bg-[#081326]" />
+        <LoadingSkeleton rows={4} label="Loading scenario comparison benchmarks..." />
       ) : (
         <>
-          <section className="executive-panel executive-panel-gold-bright rounded-xl px-5 py-4">
+          <section className="nb-panel px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-2.5">
-                <Filter size={15} className="mt-1 shrink-0 text-[#E5B84B]" aria-hidden="true" />
+                <Filter size={15} className="mt-1 shrink-0 text-[var(--ink)]" aria-hidden="true" />
                 <div>
-                  <h3 className="font-industrial m-0 text-sm font-semibold tracking-[0.02em] text-[#F8F4EA] sm:text-base">
+                  <h3 className="m-0 font-[family-name:var(--font-display)] text-sm font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-base">
                     Scenario Comparison Filter
                   </h3>
-                  <p className="mt-0.5 mb-0 text-xs text-[#879AB8]">
+                  <p className="mt-0.5 mb-0 text-xs text-[var(--ink-soft)]">
                     View all compared scenarios or focus on multi-supplier disruption combinations
                   </p>
                 </div>
               </div>
               <div
-                className="flex gap-1.5 rounded-lg border border-[#E5B84B]/35 bg-[#061020] p-1"
+                className="flex gap-1.5"
                 role="group"
                 aria-label="Scenario type filter"
               >
@@ -139,10 +135,10 @@ export function ScenarioIntelligenceView({
                   type="button"
                   aria-pressed={typeFilter === "all"}
                   onClick={() => setTypeFilter("all")}
-                  className={`h-8 rounded-md px-3.5 text-xs font-semibold transition-all ${
+                  className={`nb-button h-8 px-3.5 text-xs ${
                     typeFilter === "all"
-                      ? "bg-[#E5B84B] text-[#061020] shadow-[0_0_12px_rgba(229,184,75,0.3)]"
-                      : "text-[#B8C7DD] hover:text-[#F5D77F]"
+                      ? ""
+                      : "!bg-[var(--surface)] !font-medium hover:!bg-[var(--accent)]"
                   }`}
                 >
                   All
@@ -151,13 +147,13 @@ export function ScenarioIntelligenceView({
                   type="button"
                   aria-pressed={typeFilter === "multi"}
                   onClick={() => setTypeFilter("multi")}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3.5 text-xs font-semibold transition-all ${
+                  className={`nb-button inline-flex h-8 items-center gap-1.5 px-3.5 text-xs ${
                     typeFilter === "multi"
-                      ? "bg-[#E5B84B] text-[#061020] shadow-[0_0_12px_rgba(229,184,75,0.3)]"
-                      : "text-[#B8C7DD] hover:text-[#F5D77F]"
+                      ? ""
+                      : "!bg-[var(--surface)] !font-medium hover:!bg-[var(--accent)]"
                   }`}
                 >
-                  <Layers size={13} strokeWidth={1.6} aria-hidden="true" />
+                  <Layers size={13} strokeWidth={1.75} aria-hidden="true" />
                   <span>Multi</span>
                 </button>
               </div>
@@ -166,10 +162,9 @@ export function ScenarioIntelligenceView({
 
           <HorizontalBarChart
             title="Unique combined exposure vs. overlapping exposure"
-            subtitle="Primary bar = unique exposed firms; slate bar = multi-target overlap · Select any scenario to open Simulation Workbench"
+            subtitle="Primary bar = unique exposed firms; violet bar = multi-target overlap · Select any scenario to open Simulation Workbench"
             variant="executive"
-            icon={<BarChart3 size={16} strokeWidth={1.7} aria-hidden="true" />}
-            glowBars
+            icon={<BarChart3 size={16} strokeWidth={1.9} aria-hidden="true" />}
             items={comparison.map((s) => ({
               id: s.scenario_id,
               label: `${s.target_supplier_names} (${s.scenario_type})`,
@@ -177,7 +172,7 @@ export function ScenarioIntelligenceView({
               value: s.unique_exposed_companies,
               secondaryValue: s.overlapping_exposed_companies,
               category: `${s.network_exposure_pct.toFixed(1)}% net`,
-              color: "#10B981",
+              color: "var(--risk-low)",
             }))}
             secondaryLabel="Overlapping exposed"
             onSelect={(item) => handleSelectScenario(item.id)}

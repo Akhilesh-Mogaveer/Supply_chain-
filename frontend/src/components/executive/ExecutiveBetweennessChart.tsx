@@ -69,17 +69,17 @@ export function ExecutiveBetweennessChart({
   return (
     <section
       aria-label="Top Companies by Betweenness Centrality"
-      className="executive-panel executive-panel-gold flex h-full min-w-0 flex-col justify-between gap-3 rounded-xl p-4 sm:p-5"
+      className="nb-panel flex h-full min-w-0 flex-col justify-between gap-3 p-4 sm:p-5"
     >
-      <header className="flex items-start justify-between gap-2 border-b border-[#1A335C]/90 pb-3">
+      <header className="flex items-start justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Award size={15} className="shrink-0 text-[#E5B84B]" aria-hidden="true" />
-            <h2 className="m-0 text-sm font-semibold tracking-tight text-[#F8F4EA]">
+            <Award size={15} className="shrink-0 text-[var(--ink)]" aria-hidden="true" />
+            <h2 className="font-display m-0 text-sm font-bold tracking-tight text-[var(--ink)]">
               Top Companies by Betweenness Centrality
             </h2>
           </div>
-          <p className="mt-1 mb-0 text-xs text-[#879AB8]">
+          <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
             Shortest-path intermediation bottlenecks across directed tiers
           </p>
         </div>
@@ -88,48 +88,48 @@ export function ExecutiveBetweennessChart({
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-[#284C85] bg-[#081326] px-2 text-[11px] font-medium text-[#C9D3E5] transition-colors hover:border-[#E5B84B]/70 hover:text-[#F8F4EA]"
+          className="nb-button inline-flex h-8 shrink-0 items-center gap-1.5 !bg-[var(--surface)] px-2.5 text-[11px] hover:!bg-[var(--accent)]"
         >
-          <Table size={13} className="text-[#E5B84B]" aria-hidden="true" />
+          <Table size={13} className="text-[var(--ink)]" aria-hidden="true" />
           <span>{showTable ? "Chart" : "Table"}</span>
         </button>
       </header>
 
       {rows.length === 0 ? (
-        <div className="flex flex-1 items-center justify-center rounded-lg border border-[#1A335C]/60 bg-[#050C18]/60 p-6 text-xs text-[#879AB8]">
+        <div className="nb-well flex flex-1 items-center justify-center p-6 text-xs text-[var(--ink-muted)]">
           No non-zero betweenness centrality metrics available.
         </div>
       ) : showTable ? (
-        <div className="flex-1 overflow-x-auto rounded-lg border border-[#1A335C] bg-[#060F1F]">
+        <div className="nb-well flex-1 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#1A335C] text-[11px] text-[#879AB8]">
-                <th className="px-3 py-2 font-medium">#</th>
-                <th className="px-3 py-2 font-medium">Company</th>
-                <th className="px-3 py-2 text-right font-medium">Betweenness</th>
+              <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                <th className="px-3 py-2">#</th>
+                <th className="px-3 py-2">Company</th>
+                <th className="px-3 py-2 text-right">Betweenness</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1A335C]/60">
+            <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
               {rows.map((row, idx) => (
                 <tr
                   key={row.company_id}
                   className={
                     selectedCompanyId === row.company_id
-                      ? "bg-[#E5B84B]/12"
-                      : "hover:bg-sky-400/[0.05]"
+                      ? "bg-[var(--surface-alt)]"
+                      : "hover:bg-[var(--surface-alt)]"
                   }
                 >
-                  <td className="px-3 py-2 font-mono text-[11px] text-[#879AB8]">{idx + 1}</td>
+                  <td className="px-3 py-2 font-mono text-[11px] text-[var(--ink-muted)]">{idx + 1}</td>
                   <td className="px-3 py-2">
                     <button
                       type="button"
                       onClick={() => onSelectCompany(row.company_id)}
-                      className="text-left font-medium text-[#F8F4EA] hover:text-[#E5B84B]"
+                      className="text-left font-semibold text-[var(--ink)] underline decoration-[var(--accent-2)] decoration-2 underline-offset-4 hover:bg-[var(--accent)]"
                     >
                       {row.company_name}
                     </button>
                   </td>
-                  <td className="px-3 py-2 text-right font-mono tabular-nums text-[#E5B84B]">
+                  <td className="px-3 py-2 text-right font-mono font-bold tabular-nums text-[var(--ink)]">
                     {row.betweenness_centrality.toFixed(6)}
                   </td>
                 </tr>
@@ -138,14 +138,14 @@ export function ExecutiveBetweennessChart({
           </table>
         </div>
       ) : (
-        <div className="relative flex flex-1 flex-col justify-between gap-2 rounded-lg border border-[#1A335C]/70 bg-[#050C18]/65 p-3">
+        <div className="nb-well relative flex flex-1 flex-col justify-between gap-2 p-3">
           {/* Subtle vertical reference gridlines */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-3 left-[128px] right-16 grid grid-cols-4"
           >
             {[0, 1, 2, 3].map((col) => (
-              <div key={col} className="border-r border-dashed border-sky-400/12" />
+              <div key={col} className="border-r border-dashed border-[var(--ink)]/20" />
             ))}
           </div>
 
@@ -159,28 +159,26 @@ export function ExecutiveBetweennessChart({
                   type="button"
                   onClick={() => onSelectCompany(row.company_id)}
                   title={`${row.company_name} (${row.company_id}): ${row.betweenness_centrality.toFixed(6)}`}
-                  className={`group grid grid-cols-[110px_minmax(0,1fr)_56px] items-center gap-2.5 rounded-md px-1.5 py-1.5 text-left transition-colors ${
+                  className={`group grid grid-cols-[110px_minmax(0,1fr)_56px] items-center gap-2.5 border-2 px-1.5 py-1.5 text-left transition-colors ${
                     isSelected
-                      ? "bg-[#E5B84B]/12 ring-1 ring-[#E5B84B]/50"
-                      : "hover:bg-sky-400/[0.06]"
+                      ? "border-[var(--ink)] bg-[var(--accent)]"
+                      : "border-transparent hover:border-[var(--ink)] hover:bg-[var(--surface-alt)]"
                   }`}
                 >
-                  <span className="truncate text-xs font-medium text-[#DDE6F3] group-hover:text-[#F8F4EA]">
+                  <span className="truncate text-xs font-semibold text-[var(--ink)]">
                     {row.company_name}
                   </span>
 
-                  <div className="h-3 w-full overflow-hidden rounded-sm bg-[#0B1931]">
+                  <div className="h-[14px] w-full overflow-hidden border-2 border-[var(--ink)] bg-[var(--surface)]">
                     <div
-                      className="h-full rounded-sm transition-[width] duration-300"
+                      className="h-full border-r-2 border-[var(--ink)] bg-[var(--accent)] transition-[width] duration-300"
                       style={{
                         width: `${widthPct}%`,
-                        background:
-                          "linear-gradient(90deg, rgba(180, 128, 36, 0.92) 0%, rgba(229, 184, 75, 0.98) 65%, rgba(250, 217, 120, 1) 100%)",
                       }}
                     />
                   </div>
 
-                  <span className="text-right font-mono text-[11px] font-medium tabular-nums text-[#E5B84B]">
+                  <span className="text-right font-mono text-[11px] font-bold tabular-nums text-[var(--ink)]">
                     {row.betweenness_centrality.toFixed(4)}
                   </span>
                 </button>

@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Eye, GitCompare, Layers, Plus, X } from "lucide-react";
+import { ArrowRight, BarChart3, Eye, GitCompare, Layers, Plus, X } from "lucide-react";
 import { sccsApi } from "../../api/client";
+import {
+  NB_CLASSIFICATION_COLORS,
+  NB_RISK_COLORS,
+} from "../../constants/theme";
 import type {
   CombinedCompanyComparison,
   CombinedCompareResponse,
+  ComparisonClassification,
 } from "../../types/combined";
 import { HorizontalBarChart, type BarDatum } from "../charts/HorizontalBarChart";
 import { EmptyState, ErrorState, LoadingSkeleton, UnavailableState } from "../common/AsyncStates";
 import { CombinedCompanyInspector } from "../common/CombinedCompanyInspector";
-import { DataTable, type DataTableColumn } from "../common/DataTable";
 import {
   ComparisonClassificationBadge,
   EvidenceStatusBadge,
@@ -47,6 +51,9 @@ const COMPARE_PRESETS: Array<{ label: string; ids: string[]; description: string
     description: "Pharmaceutical containment & drug sponsor links",
   },
 ];
+
+const BAR_COLOR_MAP: Partial<Record<ComparisonClassification, string>> =
+  NB_CLASSIFICATION_COLORS;
 
 function formatNumber(val: number | null | undefined, digits = 2): string {
   if (val === null || val === undefined) return "—";
@@ -196,145 +203,20 @@ export function CombinedCompareView({
       id: cls,
       label: CLASSIFICATION_LABELS[cls as keyof typeof CLASSIFICATION_LABELS] ?? cls,
       value: count,
-      color: "#38BDF8",
+      color: BAR_COLOR_MAP[cls as ComparisonClassification] ?? NB_RISK_COLORS.moderate,
     }));
   }, [result]);
 
-  const comparedColumns: DataTableColumn<CombinedCompanyComparison>[] = [
-    {
-      key: "entity",
-      header: "Entity",
-      render: (r) => (
-        <div className="flex flex-col gap-0.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-medium text-slate-100">{r.display_name}</span>
-            {r.entity_mapping.operational_industry ? (
-              <IndustryBadge industry={r.entity_mapping.operational_industry} />
-            ) : null}
-          </div>
-          <span className="font-mono text-[11px] text-slate-400">{r.canonical_entity_id}</span>
-        </div>
-      ),
-    },
-    {
-      key: "mapping",
-      header: "Mapping & Class",
-      render: (r) => (
-        <div className="flex flex-col items-start gap-1">
-          <MappingStatusBadge status={r.entity_mapping.mapping_status} />
-          <ComparisonClassificationBadge classification={r.comparison_classification} />
-        </div>
-      ),
-    },
-    {
-      key: "structural",
-      header: "Structural Metrics",
-      render: (r) =>
-        r.structural_exposure ? (
-          <div className="flex flex-col gap-0.5 font-mono text-xs tabular-nums text-slate-200">
-            <span>
-              Crit: <strong className="text-[#F5B841]">{formatNumber(r.structural_exposure.structural_criticality_score)}</strong>{" "}
-              ({r.structural_exposure.criticality_category})
-            </span>
-            <span className="text-[11px] text-[#A8987D]">
-              Vuln: {formatNumber(r.structural_exposure.structural_vulnerability_score)} · Out:{" "}
-              {r.structural_exposure.out_degree} · In: {r.structural_exposure.in_degree}
-            </span>
-            <span className="text-[11px] text-emerald-300">
-              Resilience:{" "}
-              {r.structural_exposure.disruption_impact_summary.structural_resilience_percentage !== null
-                ? `${r.structural_exposure.disruption_impact_summary.structural_resilience_percentage.toFixed(1)}%`
-                : "—"}
-            </span>
-          </div>
-        ) : (
-          <UnavailableState label="Not in Graph" />
-        ),
-    },
-    {
-      key: "operational",
-      header: "Operational Evidence",
-      render: (r) =>
-        r.operational_exposure ? (
-          <div className="flex flex-col gap-1 text-xs">
-            <span className="font-mono text-slate-200 tabular-nums">
-              {r.operational_exposure.disclosed_or_verified_relationships_count} disc ·{" "}
-              {r.operational_exposure.candidate_relationships_count} cand ·{" "}
-              {r.operational_exposure.manufacturing_facility_count} mfg
-            </span>
-            <div className="flex flex-wrap gap-1">
-              <MeasurementStatusBadge
-                status={r.operational_exposure.physical_inventory_availability}
-              />
-              {r.operational_exposure.financial_usd_inventory_records_excluded > 0 ? (
-                <StatusBadge
-                  label={`${r.operational_exposure.financial_usd_inventory_records_excluded} USD excl.`}
-                  variant="amber"
-                  showIcon={false}
-                />
-              ) : null}
-            </div>
-          </div>
-        ) : (
-          <UnavailableState label="Outside Pilot" />
-        ),
-    },
-    {
-      key: "scenario",
-      header: includeScenario ? "Scenario Outcome" : "Real Impact Limits",
-      render: (r) => {
-        if (includeScenario && r.operational_exposure?.scenario_outcomes) {
-          const sc = r.operational_exposure.scenario_outcomes;
-          return (
-            <div className="flex flex-col gap-1">
-              <StatusBadge label={sc.provenance_label} variant="iris" />
-              <span className="font-mono text-[11px] text-amber-200 tabular-nums">
-                {sc.scenarios_evaluated} run(s) · Max unmet:{" "}
-                {sc.max_scenario_unmet_demand !== null
-                  ? formatNumber(sc.max_scenario_unmet_demand, 0)
-                  : "0"}
-              </span>
-            </div>
-          );
-        }
-        return (
-          <span className="text-[11px] text-[#A8987D]">
-            {r.limitations[0] ?? "Independent engine views preserved."}
-          </span>
-        );
-      },
-    },
-    {
-      key: "inspect",
-      header: "Dossier",
-      align: "right",
-      render: (r) => (
-        <button
-          type="button"
-          onClick={() => setSelectedInspectId(r.canonical_entity_id)}
-          className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors ${
-            selectedInspectId === r.canonical_entity_id
-              ? "border-[#D99B38]/60 bg-[#D99B38]/16 text-[#F5D692]"
-              : "border-seam bg-basalt text-slate-200 hover:border-[#D99B38]"
-          }`}
-        >
-          <Eye size={12} aria-hidden="true" />
-          Inspect
-        </button>
-      ),
-    },
-  ];
-
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 text-[var(--ink)]">
       {/* Multi-Company Selection Builder */}
-      <section className="flex flex-col gap-4 rounded-lg border border-seam bg-carbon p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <section className="nb-panel flex flex-col gap-4 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[var(--ink)] pb-3">
           <div>
-            <h2 className="m-0 mb-1 font-display text-base font-medium text-slate-100">
+            <h2 className="font-display m-0 mb-1 text-base font-bold tracking-wider text-[var(--ink)] uppercase">
               Multi-Company Comparison Builder ({selectedIds.length} / 25 selected)
             </h2>
-            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[#A8987D]">
+            <p className="m-0 max-w-3xl text-xs leading-relaxed text-[var(--ink-soft)]">
               Compare structural centrality and operational component dependencies side-by-side without blended scores.
             </p>
           </div>
@@ -352,7 +234,7 @@ export function CombinedCompareView({
                 runComparison(preset.ids, includeScenario);
               }}
               title={preset.description}
-              className="inline-flex items-center gap-1.5 rounded-md border border-seam-strong bg-basalt px-2.5 py-1.5 text-xs text-slate-200 transition-colors hover:border-[#D99B38] hover:text-white"
+              className="nb-button inline-flex items-center gap-1.5 !bg-[var(--surface)] px-3 py-1.5 text-xs hover:!bg-[var(--accent)]"
             >
               {preset.label}
             </button>
@@ -362,7 +244,7 @@ export function CombinedCompareView({
         {/* Directory Dropdown + Direct ID Input */}
         <div className="grid gap-3 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-1">
-            <label htmlFor="cmp-directory" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="cmp-directory" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Add Company from Reconciled Directory ({sortedDirectory.length})
             </label>
             <div className="flex gap-2">
@@ -375,7 +257,7 @@ export function CombinedCompareView({
                   setPickerValue("");
                   if (val) addCompanyId(val);
                 }}
-                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs text-slate-100 focus:border-[#D99B38] focus:outline-none"
+                className="nb-input h-9 min-w-0 flex-1 px-3 text-xs text-[var(--ink)]"
               >
                 <option value="">
                   {dirLoading ? "Loading entities..." : "Select company to add..."}
@@ -388,7 +270,7 @@ export function CombinedCompareView({
               </select>
             </div>
             {dirError ? (
-              <span className="text-[11px] text-amber-300">Directory warning: {dirError}</span>
+              <span className="text-[11px] font-semibold text-[var(--ink)]">Directory warning: {dirError}</span>
             ) : null}
           </div>
 
@@ -400,7 +282,7 @@ export function CombinedCompareView({
             }}
             className="flex min-w-0 flex-col gap-1"
           >
-            <label htmlFor="cmp-manual-id" className="text-[11px] font-medium text-[#A8987D]">
+            <label htmlFor="cmp-manual-id" className="text-[11px] font-semibold text-[var(--ink-soft)]">
               Or Add Exact Company ID Directly
             </label>
             <div className="flex gap-2">
@@ -410,13 +292,13 @@ export function CombinedCompareView({
                 value={manualIdInput}
                 onChange={(e) => setManualIdInput(e.target.value)}
                 placeholder="e.g. nvda, amzn, wst, bg..."
-                className="h-9 min-w-0 flex-1 rounded-lg border border-seam-strong bg-basalt px-3 font-mono text-xs text-slate-100 placeholder:text-[#64748B] focus:border-[#D99B38] focus:outline-none"
+                className="nb-input h-9 min-w-0 flex-1 px-3 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
               />
               <button
                 type="submit"
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-seam-strong bg-basalt px-3 text-xs font-medium text-slate-200 hover:border-[#D99B38]"
+                className="nb-button inline-flex h-9 shrink-0 items-center gap-1 !bg-[var(--surface)] px-3.5 text-xs hover:!bg-[var(--accent)]"
               >
-                <Plus size={13} aria-hidden="true" />
+                <Plus size={13} className="text-[var(--ink)]" aria-hidden="true" />
                 Add
               </button>
             </div>
@@ -424,24 +306,24 @@ export function CombinedCompareView({
         </div>
 
         {/* Selected Chips */}
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-seam bg-basalt px-3.5 py-2.5">
+        <div className="nb-well flex flex-wrap items-center gap-2 px-3.5 py-2.5">
           {selectedIds.length === 0 ? (
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[var(--ink-muted)]">
               No companies selected. Pick at least one company above.
             </span>
           ) : (
             selectedIds.map((id) => (
               <span
                 key={id}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#D99B38]/45 bg-[#D99B38]/14 px-2 py-1 text-xs text-[#F6ECD4]"
+                className="inline-flex items-center gap-1.5 rounded-[4px] border-2 border-[var(--ink)] bg-[var(--accent)] px-2.5 py-1 text-xs font-bold text-[var(--ink)]"
               >
                 <span>{entityLabelById.get(id) ?? id.toUpperCase()}</span>
-                <span className="font-mono text-[10px] text-[#F5B841]">({id})</span>
+                <span className="font-mono text-[10px] text-[var(--ink-soft)]">({id})</span>
                 <button
                   type="button"
                   onClick={() => removeCompanyId(id)}
                   aria-label={`Remove ${id} from comparison`}
-                  className="ml-0.5 text-[#E6D5B8] hover:text-white"
+                  className="ml-0.5 rounded-[2px] p-0.5 text-[var(--ink)] hover:bg-[var(--surface)]"
                 >
                   <X size={12} aria-hidden="true" />
                 </button>
@@ -450,13 +332,19 @@ export function CombinedCompareView({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-seam pt-3">
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--ink)] pt-3">
+          <label
+            className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-[4px] border-2 border-[var(--ink)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors ${
+              includeScenario
+                ? "bg-[var(--accent)]"
+                : "bg-[var(--surface)] hover:bg-[var(--surface-alt)]"
+            }`}
+          >
             <input
               type="checkbox"
               checked={includeScenario}
               onChange={(e) => setIncludeScenario(e.target.checked)}
-              className="accent-amber-400"
+              className="accent-[var(--ink)]"
             />
             <span>Include segregated SCENARIO_ONLY outcomes in comparison</span>
           </label>
@@ -465,7 +353,7 @@ export function CombinedCompareView({
             type="button"
             disabled={comparing || selectedIds.length === 0}
             onClick={() => runComparison(selectedIds, includeScenario)}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-medium text-slate-950 transition-colors hover:bg-[#F5B841] disabled:cursor-not-allowed disabled:opacity-55"
+            className="nb-button inline-flex h-9 items-center gap-2 px-4 text-xs disabled:cursor-not-allowed disabled:opacity-55"
           >
             <GitCompare size={14} aria-hidden="true" />
             {comparing ? "Running Comparison..." : "Compare Selected Companies"}
@@ -483,7 +371,7 @@ export function CombinedCompareView({
         {validationError ? (
           <div
             role="alert"
-            className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200"
+            className="nb-panel-alt border-l-[6px] border-l-[var(--risk-high)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)]"
           >
             {validationError}
           </div>
@@ -514,28 +402,35 @@ export function CombinedCompareView({
               subtitle="Entity counts across independent comparison categories"
               items={classificationBars}
               unit=" entities"
+              variant="executive"
+              className="h-full"
+              icon={<BarChart3 size={16} aria-hidden="true" />}
             />
 
-            <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
-              <div className="flex items-center gap-2">
-                <Layers size={15} className="text-[#F5B841]" aria-hidden="true" />
-                <h3 className="m-0 font-display text-sm font-medium text-slate-100">
+            <section className="nb-panel flex flex-col gap-3.5 p-5">
+              <div className="flex items-center gap-2 border-b-2 border-[var(--ink)] pb-3">
+                <Layers
+                  size={16}
+                  className="shrink-0 text-[var(--ink)]"
+                  aria-hidden="true"
+                />
+                <h3 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
                   Inter-Company Links &amp; Shared Components
                 </h3>
               </div>
 
-              <div className="rounded-lg border border-seam bg-basalt p-3.5 text-xs">
-                <div className="mb-1.5 font-medium text-slate-200">
+              <div className="nb-tile p-3.5 text-xs">
+                <div className="mb-2 font-bold text-[var(--ink)]">
                   Shared Operational Components ({result.shared_operational_components.length})
                 </div>
                 {result.shared_operational_components.length === 0 ? (
-                  <p className="m-0 text-slate-400">None shared across the selected entities.</p>
+                  <p className="m-0 text-[var(--ink-muted)]">None shared across the selected entities.</p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
                     {result.shared_operational_components.map((cid) => (
                       <span
                         key={cid}
-                        className="rounded border border-seam-strong bg-carbon px-2 py-0.5 font-mono text-[11px] text-[#F5D692]"
+                        className="rounded-[4px] border-2 border-[var(--ink)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--ink)]"
                       >
                         {cid}
                       </span>
@@ -545,18 +440,18 @@ export function CombinedCompareView({
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border border-seam bg-basalt p-3.5 text-xs">
-                  <div className="mb-1.5 font-medium text-slate-200">
+                <div className="nb-tile p-3.5 text-xs">
+                  <div className="mb-2 font-bold text-[var(--ink)]">
                     Structural Edges ({result.direct_structural_edges_between_selected.length})
                   </div>
                   {result.direct_structural_edges_between_selected.length === 0 ? (
-                    <p className="m-0 text-slate-400">No direct structural links in set.</p>
+                    <p className="m-0 text-[var(--ink-muted)]">No direct structural links in set.</p>
                   ) : (
-                    <ul className="m-0 list-none space-y-1 p-0 font-mono text-[11px] text-amber-200">
+                    <ul className="m-0 list-none space-y-1.5 p-0 font-mono text-[11px] font-bold text-[var(--ink)]">
                       {result.direct_structural_edges_between_selected.map((e, i) => (
                         <li key={i} className="flex items-center gap-1.5">
                           <span>{e.source_company_id}</span>
-                          <ArrowRight size={11} aria-hidden="true" />
+                          <ArrowRight size={11} className="text-[var(--ink)]" aria-hidden="true" />
                           <span>{e.target_company_id}</span>
                         </li>
                       ))}
@@ -564,17 +459,17 @@ export function CombinedCompareView({
                   )}
                 </div>
 
-                <div className="rounded-lg border border-seam bg-basalt p-3.5 text-xs">
-                  <div className="mb-1.5 font-medium text-slate-200">
+                <div className="nb-tile p-3.5 text-xs">
+                  <div className="mb-2 font-bold text-[var(--ink)]">
                     Operational Links ({result.direct_operational_relationships_between_selected.length})
                   </div>
                   {result.direct_operational_relationships_between_selected.length === 0 ? (
-                    <p className="m-0 text-slate-400">No direct operational links in set.</p>
+                    <p className="m-0 text-[var(--ink-muted)]">No direct operational links in set.</p>
                   ) : (
-                    <ul className="m-0 list-none space-y-1.5 p-0 text-[11px]">
+                    <ul className="m-0 list-none space-y-2 p-0 text-[11px]">
                       {result.direct_operational_relationships_between_selected.map((rel, i) => (
                         <li key={i} className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className="font-mono text-slate-200">
+                          <span className="font-mono font-bold text-[var(--ink)]">
                             {rel.supplier_id} → {rel.customer_id}
                           </span>
                           <EvidenceStatusBadge status={rel.evidence_status} />
@@ -588,24 +483,174 @@ export function CombinedCompareView({
           </div>
 
           {/* Side-by-Side Comparison Matrix */}
-          <section className="flex flex-col gap-3 rounded-lg border border-seam bg-carbon p-5">
-            <div>
-              <h3 className="m-0 font-display text-sm font-medium text-slate-100">
+          <section className="nb-panel flex flex-col gap-3 p-5">
+            <div className="border-b-2 border-[var(--ink)] pb-3">
+              <h3 className="font-display m-0 text-sm font-bold tracking-wider text-[var(--ink)] uppercase">
                 Side-by-Side Structural &amp; Operational Comparison ({result.compared_entities.length})
               </h3>
-              <p className="mt-0.5 mb-0 text-xs text-[#A8987D]">
+              <p className="mt-1 mb-0 text-xs text-[var(--ink-soft)]">
                 Preserves structural centrality, operational disclosures, and measurement boundaries separately.
               </p>
             </div>
-            <DataTable
-              caption="Multi-company combined comparison matrix"
-              columns={comparedColumns}
-              rows={result.compared_entities}
-              rowKey={(r) => r.canonical_entity_id}
-            />
+
+            <div className="nb-well overflow-x-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                <caption className="sr-only">Multi-company combined comparison matrix</caption>
+                <thead>
+                  <tr className="border-b-2 border-[var(--ink)] bg-[var(--accent)] text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Entity
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Mapping &amp; Classification
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Structural Metrics
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      Operational Evidence
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                      {includeScenario ? "Scenario Outcome" : "Real Impact Limits"}
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                      Dossier
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--ink)]/20 bg-[var(--surface)]">
+                  {result.compared_entities.map((r) => {
+                    const isInspecting = selectedInspectId === r.canonical_entity_id;
+                    return (
+                      <tr
+                        key={r.canonical_entity_id}
+                        className={`transition-colors ${
+                          isInspecting ? "bg-[var(--surface-alt)]" : "hover:bg-[var(--surface-alt)]"
+                        }`}
+                      >
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <div className="flex flex-col gap-0.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-bold text-[var(--ink)]">
+                                {r.display_name}
+                              </span>
+                              {r.entity_mapping.operational_industry ? (
+                                <IndustryBadge industry={r.entity_mapping.operational_industry} />
+                              ) : null}
+                            </div>
+                            <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                              {r.canonical_entity_id}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          <div className="flex flex-col items-start gap-1">
+                            <MappingStatusBadge status={r.entity_mapping.mapping_status} />
+                            <ComparisonClassificationBadge
+                              classification={r.comparison_classification}
+                            />
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          {r.structural_exposure ? (
+                            <div className="flex flex-col gap-0.5 font-mono text-xs tabular-nums text-[var(--ink)]">
+                              <span>
+                                Crit:{" "}
+                                <strong className="font-bold text-[var(--ink)]">
+                                  {formatNumber(r.structural_exposure.structural_criticality_score)}
+                                </strong>{" "}
+                                ({r.structural_exposure.criticality_category})
+                              </span>
+                              <span className="text-[11px] text-[var(--ink-soft)]">
+                                Vuln: {formatNumber(r.structural_exposure.structural_vulnerability_score)}{" "}
+                                · Out: {r.structural_exposure.out_degree} · In:{" "}
+                                {r.structural_exposure.in_degree}
+                              </span>
+                              <span className="text-[11px] font-semibold text-[var(--ink)]">
+                                Resilience:{" "}
+                                {r.structural_exposure.disruption_impact_summary
+                                  .structural_resilience_percentage !== null
+                                  ? `${r.structural_exposure.disruption_impact_summary.structural_resilience_percentage.toFixed(1)}%`
+                                  : "—"}
+                              </span>
+                            </div>
+                          ) : (
+                            <UnavailableState label="Not in Graph" />
+                          )}
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          {r.operational_exposure ? (
+                            <div className="flex flex-col gap-1 text-xs">
+                              <span className="font-mono font-semibold text-[var(--ink)] tabular-nums">
+                                {r.operational_exposure.disclosed_or_verified_relationships_count}{" "}
+                                disc · {r.operational_exposure.candidate_relationships_count} cand ·{" "}
+                                {r.operational_exposure.manufacturing_facility_count} mfg
+                              </span>
+                              <div className="flex flex-wrap gap-1">
+                                <MeasurementStatusBadge
+                                  status={r.operational_exposure.physical_inventory_availability}
+                                />
+                                {r.operational_exposure.financial_usd_inventory_records_excluded > 0 ? (
+                                  <StatusBadge
+                                    label={`${r.operational_exposure.financial_usd_inventory_records_excluded} USD excl.`}
+                                    variant="amber"
+                                    showIcon={false}
+                                  />
+                                ) : null}
+                              </div>
+                            </div>
+                          ) : (
+                            <UnavailableState label="Outside Pilot" />
+                          )}
+                        </td>
+                        <td className="px-3.5 py-2.5 align-middle">
+                          {includeScenario && r.operational_exposure?.scenario_outcomes ? (
+                            <div className="flex flex-col gap-1">
+                              <StatusBadge
+                                label={r.operational_exposure.scenario_outcomes.provenance_label}
+                                variant="iris"
+                              />
+                              <span className="font-mono text-[11px] font-semibold text-[var(--ink)] tabular-nums">
+                                {r.operational_exposure.scenario_outcomes.scenarios_evaluated} run(s) ·
+                                Max unmet:{" "}
+                                {r.operational_exposure.scenario_outcomes.max_scenario_unmet_demand !==
+                                null
+                                  ? formatNumber(
+                                      r.operational_exposure.scenario_outcomes.max_scenario_unmet_demand,
+                                      0
+                                    )
+                                  : "0"}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-[11px] leading-relaxed text-[var(--ink-soft)]">
+                              {r.limitations[0] ?? "Independent engine views preserved."}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right align-middle">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedInspectId(r.canonical_entity_id)}
+                            className={`nb-button inline-flex h-7 items-center gap-1 px-2.5 text-[11px] ${
+                              isInspecting
+                                ? ""
+                                : "!bg-[var(--surface)] hover:!bg-[var(--accent)]"
+                            }`}
+                          >
+                            <Eye size={12} aria-hidden="true" />
+                            Inspect
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
 
             {result.comparison_notes.length > 0 ? (
-              <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[#A8987D]">
+              <ul className="m-0 list-disc space-y-1 pl-4 text-xs text-[var(--ink-soft)]">
                 {result.comparison_notes.map((n, i) => (
                   <li key={i}>{n}</li>
                 ))}
